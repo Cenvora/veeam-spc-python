@@ -4,7 +4,7 @@ This file shamelessly taken from the requests library"""
 
 __title__ = "veeam-spc"
 __description__ = "A basic Veeam Service Provider Console REST API client."
-__url__ = "https://github.com/Cenvora/veeam-spc"
+__url__ = "https://github.com/Cenvora/veeam-spc-python"
 __version__ = "0.1.0"
 __author__ = "Jonah May"
 __author_email__ = "jonah@mayfamily.me"

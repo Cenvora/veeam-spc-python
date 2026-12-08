@@ -1,6 +1,6 @@
 <h1 align="center">
 <br>
-<img src="https://raw.githubusercontent.com/Cenvora/veeam-spc/main/media/Veeam_logo_2024_RGB_main_20.png"
+<img src="https://raw.githubusercontent.com/Cenvora/veeam-spc-python/main/media/Veeam_logo_2024_RGB_main_20.png"
      alt="Veeam Logo"
      height="100">
 <br>
@@ -89,8 +89,8 @@ This project is an independent, open source Python client for the Veeam Service 
 ### From Source
 Clone the repository and install dependencies:
 ```sh
-git clone https://github.com/Cenvora/veeam-spc.git
-cd veeam-spc
+git clone https://github.com/Cenvora/veeam-spc-python.git
+cd veeam-spc-python
 pip install -e .
 ```
 
