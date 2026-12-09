@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerAgentLicenseStatus(str, Enum):
+class BackupServerAgentLicenseStatus(StrEnum):
     LICENSED = "Licensed"
     LICENSEREVOKED = "LicenseRevoked"
     UNKNOWN = "Unknown"

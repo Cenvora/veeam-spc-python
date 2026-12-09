@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.windows_workstation_job_retention_settings import WindowsWorkstationJobRetentionSettings
-    from ..models.windows_workstation_job_schedule_settings import WindowsWorkstationJobScheduleSettings
+    from ..models.windows_workstation_job_retention_settings import (
+        WindowsWorkstationJobRetentionSettings,
+    )
+    from ..models.windows_workstation_job_schedule_settings import (
+        WindowsWorkstationJobScheduleSettings,
+    )
 
 
 T = TypeVar("T", bound="WindowsWorkstationModeJobSettings")
@@ -18,20 +24,20 @@ T = TypeVar("T", bound="WindowsWorkstationModeJobSettings")
 class WindowsWorkstationModeJobSettings:
     """
     Attributes:
-        schedule_setting (Union[Unset, WindowsWorkstationJobScheduleSettings]):
-        retention_settings (Union[Unset, WindowsWorkstationJobRetentionSettings]):
+        schedule_setting (WindowsWorkstationJobScheduleSettings | Unset):
+        retention_settings (WindowsWorkstationJobRetentionSettings | Unset):
     """
 
-    schedule_setting: Union[Unset, "WindowsWorkstationJobScheduleSettings"] = UNSET
-    retention_settings: Union[Unset, "WindowsWorkstationJobRetentionSettings"] = UNSET
+    schedule_setting: WindowsWorkstationJobScheduleSettings | Unset = UNSET
+    retention_settings: WindowsWorkstationJobRetentionSettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        schedule_setting: Union[Unset, dict[str, Any]] = UNSET
+        schedule_setting: dict[str, Any] | Unset = UNSET
         if not isinstance(self.schedule_setting, Unset):
             schedule_setting = self.schedule_setting.to_dict()
 
-        retention_settings: Union[Unset, dict[str, Any]] = UNSET
+        retention_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.retention_settings, Unset):
             retention_settings = self.retention_settings.to_dict()
 
@@ -46,24 +52,32 @@ class WindowsWorkstationModeJobSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_workstation_job_retention_settings import WindowsWorkstationJobRetentionSettings
-        from ..models.windows_workstation_job_schedule_settings import WindowsWorkstationJobScheduleSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_workstation_job_retention_settings import (
+            WindowsWorkstationJobRetentionSettings,
+        )
+        from ..models.windows_workstation_job_schedule_settings import (
+            WindowsWorkstationJobScheduleSettings,
+        )
 
         d = dict(src_dict)
         _schedule_setting = d.pop("scheduleSetting", UNSET)
-        schedule_setting: Union[Unset, WindowsWorkstationJobScheduleSettings]
+        schedule_setting: WindowsWorkstationJobScheduleSettings | Unset
         if isinstance(_schedule_setting, Unset):
             schedule_setting = UNSET
         else:
-            schedule_setting = WindowsWorkstationJobScheduleSettings.from_dict(_schedule_setting)
+            schedule_setting = WindowsWorkstationJobScheduleSettings.from_dict(
+                _schedule_setting
+            )
 
         _retention_settings = d.pop("retentionSettings", UNSET)
-        retention_settings: Union[Unset, WindowsWorkstationJobRetentionSettings]
+        retention_settings: WindowsWorkstationJobRetentionSettings | Unset
         if isinstance(_retention_settings, Unset):
             retention_settings = UNSET
         else:
-            retention_settings = WindowsWorkstationJobRetentionSettings.from_dict(_retention_settings)
+            retention_settings = WindowsWorkstationJobRetentionSettings.from_dict(
+                _retention_settings
+            )
 
         windows_workstation_mode_job_settings = cls(
             schedule_setting=schedule_setting,

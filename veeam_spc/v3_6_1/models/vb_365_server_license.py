@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.vb_365_server_license_status import Vb365ServerLicenseStatus
 from ..models.vb_365_server_license_type import Vb365ServerLicenseType
@@ -19,37 +20,37 @@ class Vb365ServerLicense:
     """
     Attributes:
         auto_update_enabled (bool): Indicates whether license updates automatically.
-        vb_365_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 server.
-        company (Union[Unset, str]): Name of an organization to which a license is issued.
-        email (Union[Unset, str]): Email address of an organization to which a license is issued.
-        expiration_date (Union[None, Unset, datetime.datetime]): License expiration date and time.
-        support_expiration_date (Union[None, Unset, datetime.datetime]): Support expiration date and time.
-        license_id (Union[None, UUID, Unset]): License ID.
-        support_id (Union[Unset, str]): License ID required to contact Veeam Support.
-        status (Union[Unset, Vb365ServerLicenseStatus]): Current status of the license.
-        licensed_users (Union[Unset, int]): Number of licensed users.
-        protected_users (Union[Unset, int]): Number of protected users.
-        type_ (Union[Unset, Vb365ServerLicenseType]): Type of the license.
+        vb_365_server_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 server.
+        company (str | Unset): Name of an organization to which a license is issued.
+        email (str | Unset): Email address of an organization to which a license is issued.
+        expiration_date (datetime.datetime | None | Unset): License expiration date and time.
+        support_expiration_date (datetime.datetime | None | Unset): Support expiration date and time.
+        license_id (None | Unset | UUID): License ID.
+        support_id (str | Unset): License ID required to contact Veeam Support.
+        status (Vb365ServerLicenseStatus | Unset): Current status of the license.
+        licensed_users (int | Unset): Number of licensed users.
+        protected_users (int | Unset): Number of protected users.
+        type_ (Vb365ServerLicenseType | Unset): Type of the license.
     """
 
     auto_update_enabled: bool
-    vb_365_server_uid: Union[Unset, UUID] = UNSET
-    company: Union[Unset, str] = UNSET
-    email: Union[Unset, str] = UNSET
-    expiration_date: Union[None, Unset, datetime.datetime] = UNSET
-    support_expiration_date: Union[None, Unset, datetime.datetime] = UNSET
-    license_id: Union[None, UUID, Unset] = UNSET
-    support_id: Union[Unset, str] = UNSET
-    status: Union[Unset, Vb365ServerLicenseStatus] = UNSET
-    licensed_users: Union[Unset, int] = UNSET
-    protected_users: Union[Unset, int] = UNSET
-    type_: Union[Unset, Vb365ServerLicenseType] = UNSET
+    vb_365_server_uid: UUID | Unset = UNSET
+    company: str | Unset = UNSET
+    email: str | Unset = UNSET
+    expiration_date: datetime.datetime | None | Unset = UNSET
+    support_expiration_date: datetime.datetime | None | Unset = UNSET
+    license_id: None | Unset | UUID = UNSET
+    support_id: str | Unset = UNSET
+    status: Vb365ServerLicenseStatus | Unset = UNSET
+    licensed_users: int | Unset = UNSET
+    protected_users: int | Unset = UNSET
+    type_: Vb365ServerLicenseType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         auto_update_enabled = self.auto_update_enabled
 
-        vb_365_server_uid: Union[Unset, str] = UNSET
+        vb_365_server_uid: str | Unset = UNSET
         if not isinstance(self.vb_365_server_uid, Unset):
             vb_365_server_uid = str(self.vb_365_server_uid)
 
@@ -57,7 +58,7 @@ class Vb365ServerLicense:
 
         email = self.email
 
-        expiration_date: Union[None, Unset, str]
+        expiration_date: None | str | Unset
         if isinstance(self.expiration_date, Unset):
             expiration_date = UNSET
         elif isinstance(self.expiration_date, datetime.datetime):
@@ -65,7 +66,7 @@ class Vb365ServerLicense:
         else:
             expiration_date = self.expiration_date
 
-        support_expiration_date: Union[None, Unset, str]
+        support_expiration_date: None | str | Unset
         if isinstance(self.support_expiration_date, Unset):
             support_expiration_date = UNSET
         elif isinstance(self.support_expiration_date, datetime.datetime):
@@ -73,7 +74,7 @@ class Vb365ServerLicense:
         else:
             support_expiration_date = self.support_expiration_date
 
-        license_id: Union[None, Unset, str]
+        license_id: None | str | Unset
         if isinstance(self.license_id, Unset):
             license_id = UNSET
         elif isinstance(self.license_id, UUID):
@@ -83,7 +84,7 @@ class Vb365ServerLicense:
 
         support_id = self.support_id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -91,7 +92,7 @@ class Vb365ServerLicense:
 
         protected_users = self.protected_users
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -128,12 +129,12 @@ class Vb365ServerLicense:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         auto_update_enabled = d.pop("autoUpdateEnabled")
 
         _vb_365_server_uid = d.pop("vb365ServerUid", UNSET)
-        vb_365_server_uid: Union[Unset, UUID]
+        vb_365_server_uid: UUID | Unset
         if isinstance(_vb_365_server_uid, Unset):
             vb_365_server_uid = UNSET
         else:
@@ -143,7 +144,7 @@ class Vb365ServerLicense:
 
         email = d.pop("email", UNSET)
 
-        def _parse_expiration_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_expiration_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -151,16 +152,18 @@ class Vb365ServerLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expiration_date_type_0 = isoparse(data)
+                expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expiration_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         expiration_date = _parse_expiration_date(d.pop("expirationDate", UNSET))
 
-        def _parse_support_expiration_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_support_expiration_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -168,16 +171,18 @@ class Vb365ServerLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                support_expiration_date_type_0 = isoparse(data)
+                support_expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return support_expiration_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        support_expiration_date = _parse_support_expiration_date(d.pop("supportExpirationDate", UNSET))
+        support_expiration_date = _parse_support_expiration_date(
+            d.pop("supportExpirationDate", UNSET)
+        )
 
-        def _parse_license_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_license_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -188,16 +193,16 @@ class Vb365ServerLicense:
                 license_id_type_0 = UUID(data)
 
                 return license_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         license_id = _parse_license_id(d.pop("licenseId", UNSET))
 
         support_id = d.pop("supportId", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, Vb365ServerLicenseStatus]
+        status: Vb365ServerLicenseStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -208,7 +213,7 @@ class Vb365ServerLicense:
         protected_users = d.pop("protectedUsers", UNSET)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, Vb365ServerLicenseType]
+        type_: Vb365ServerLicenseType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

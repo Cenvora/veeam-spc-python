@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.mac_gfs_monthly_retention_settings import MacGfsMonthlyRetentionSettings
+    from ..models.mac_gfs_monthly_retention_settings import (
+        MacGfsMonthlyRetentionSettings,
+    )
     from ..models.mac_gfs_weekly_retention_settings import MacGfsWeeklyRetentionSettings
     from ..models.mac_gfs_yearly_retention_settings import MacGfsYearlyRetentionSettings
 
@@ -19,26 +23,26 @@ T = TypeVar("T", bound="MacGfsRetentionSettings")
 class MacGfsRetentionSettings:
     """
     Attributes:
-        weekly (Union[Unset, MacGfsWeeklyRetentionSettings]):
-        monthly (Union[Unset, MacGfsMonthlyRetentionSettings]):
-        yearly (Union[Unset, MacGfsYearlyRetentionSettings]):
+        weekly (MacGfsWeeklyRetentionSettings | Unset):
+        monthly (MacGfsMonthlyRetentionSettings | Unset):
+        yearly (MacGfsYearlyRetentionSettings | Unset):
     """
 
-    weekly: Union[Unset, "MacGfsWeeklyRetentionSettings"] = UNSET
-    monthly: Union[Unset, "MacGfsMonthlyRetentionSettings"] = UNSET
-    yearly: Union[Unset, "MacGfsYearlyRetentionSettings"] = UNSET
+    weekly: MacGfsWeeklyRetentionSettings | Unset = UNSET
+    monthly: MacGfsMonthlyRetentionSettings | Unset = UNSET
+    yearly: MacGfsYearlyRetentionSettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        weekly: Union[Unset, dict[str, Any]] = UNSET
+        weekly: dict[str, Any] | Unset = UNSET
         if not isinstance(self.weekly, Unset):
             weekly = self.weekly.to_dict()
 
-        monthly: Union[Unset, dict[str, Any]] = UNSET
+        monthly: dict[str, Any] | Unset = UNSET
         if not isinstance(self.monthly, Unset):
             monthly = self.monthly.to_dict()
 
-        yearly: Union[Unset, dict[str, Any]] = UNSET
+        yearly: dict[str, Any] | Unset = UNSET
         if not isinstance(self.yearly, Unset):
             yearly = self.yearly.to_dict()
 
@@ -55,28 +59,34 @@ class MacGfsRetentionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.mac_gfs_monthly_retention_settings import MacGfsMonthlyRetentionSettings
-        from ..models.mac_gfs_weekly_retention_settings import MacGfsWeeklyRetentionSettings
-        from ..models.mac_gfs_yearly_retention_settings import MacGfsYearlyRetentionSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.mac_gfs_monthly_retention_settings import (
+            MacGfsMonthlyRetentionSettings,
+        )
+        from ..models.mac_gfs_weekly_retention_settings import (
+            MacGfsWeeklyRetentionSettings,
+        )
+        from ..models.mac_gfs_yearly_retention_settings import (
+            MacGfsYearlyRetentionSettings,
+        )
 
         d = dict(src_dict)
         _weekly = d.pop("weekly", UNSET)
-        weekly: Union[Unset, MacGfsWeeklyRetentionSettings]
+        weekly: MacGfsWeeklyRetentionSettings | Unset
         if isinstance(_weekly, Unset):
             weekly = UNSET
         else:
             weekly = MacGfsWeeklyRetentionSettings.from_dict(_weekly)
 
         _monthly = d.pop("monthly", UNSET)
-        monthly: Union[Unset, MacGfsMonthlyRetentionSettings]
+        monthly: MacGfsMonthlyRetentionSettings | Unset
         if isinstance(_monthly, Unset):
             monthly = UNSET
         else:
             monthly = MacGfsMonthlyRetentionSettings.from_dict(_monthly)
 
         _yearly = d.pop("yearly", UNSET)
-        yearly: Union[Unset, MacGfsYearlyRetentionSettings]
+        yearly: MacGfsYearlyRetentionSettings | Unset
         if isinstance(_yearly, Unset):
             yearly = UNSET
         else:

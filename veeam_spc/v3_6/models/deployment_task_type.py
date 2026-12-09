@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DeploymentTaskType(str, Enum):
+class DeploymentTaskType(StrEnum):
     DEPLOY = "Deploy"
     DEPLOYVBR = "DeployVbr"
     DEPLOYVONE = "DeployVOne"

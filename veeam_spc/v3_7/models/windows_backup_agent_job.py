@@ -2,20 +2,23 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_agent_job_backup_mode import BackupAgentJobBackupMode
 from ..models.backup_agent_job_schedule_type import BackupAgentJobScheduleType
 from ..models.backup_agent_job_status import BackupAgentJobStatus
 from ..models.backup_agent_operation_mode import BackupAgentOperationMode
 from ..models.backup_policy_assign_status import BackupPolicyAssignStatus
-from ..models.windows_backup_agent_job_schedule_events_item import WindowsBackupAgentJobScheduleEventsItem
-from ..models.windows_backup_agent_job_target_type import WindowsBackupAgentJobTargetType
+from ..models.windows_backup_agent_job_schedule_events_item import (
+    WindowsBackupAgentJobScheduleEventsItem,
+)
+from ..models.windows_backup_agent_job_target_type import (
+    WindowsBackupAgentJobTargetType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsBackupAgentJob")
@@ -23,13 +26,13 @@ T = TypeVar("T", bound="WindowsBackupAgentJob")
 
 @_attrs_define
 class WindowsBackupAgentJob:
-    r"""
+    """
     Example:
         {'backupAgentUid': 'CCEB5975-B409-49B5-8ECE-FFFECB13494F', 'name': 'VAW job 2 Cloud', 'configUid':
             'AF097BD3-4AE9-4841-8152-8FF5CC703EAB', 'status': 'Success', 'operationMode': 'Server', 'backupMode': 'File',
-            'destination': '\\\\share\\backup\\test', 'restorePoints': 4, 'lastRun': '2018-11-01T10:35:00.0000000+00:00',
-            'lastEndTime': '2018-11-01T10:45:00.0000000+00:00', 'lastDuration': 600, 'nextRun':
-            '2018-12-01T10:35:00.0000000+00:00', 'avgDuration': 575, 'targetType': 'Local', 'isEnabled': True,
+            'destination': '\\\\\\\\share\\\\backup\\\\test', 'restorePoints': 4, 'lastRun':
+            '2018-11-01T10:35:00.0000000+00:00', 'lastEndTime': '2018-11-01T10:45:00.0000000+00:00', 'lastDuration': 600,
+            'nextRun': '2018-12-01T10:35:00.0000000+00:00', 'avgDuration': 575, 'targetType': 'Local', 'isEnabled': True,
             'schedulingType': 'Periodically', 'failureMessage': '', 'lastModifiedDate': '2018-11-01T10:45:00.0000000+00:00',
             'lastModifiedBy': 'someuser', 'backedUpSize': 12550788}
 
@@ -329,7 +332,7 @@ class WindowsBackupAgentJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         status = BackupAgentJobStatus(d.pop("status"))
 
@@ -410,7 +413,9 @@ class WindowsBackupAgentJob:
         if isinstance(_backup_policy_assign_status, Unset):
             backup_policy_assign_status = UNSET
         else:
-            backup_policy_assign_status = BackupPolicyAssignStatus(_backup_policy_assign_status)
+            backup_policy_assign_status = BackupPolicyAssignStatus(
+                _backup_policy_assign_status
+            )
 
         def _parse_backup_policy_failure_message(data: object) -> None | str | Unset:
             if data is None:
@@ -419,7 +424,9 @@ class WindowsBackupAgentJob:
                 return data
             return cast(None | str | Unset, data)
 
-        backup_policy_failure_message = _parse_backup_policy_failure_message(d.pop("backupPolicyFailureMessage", UNSET))
+        backup_policy_failure_message = _parse_backup_policy_failure_message(
+            d.pop("backupPolicyFailureMessage", UNSET)
+        )
 
         _operation_mode = d.pop("operationMode", UNSET)
         operation_mode: BackupAgentOperationMode | Unset
@@ -454,7 +461,7 @@ class WindowsBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_run_type_0 = isoparse(data)
+                last_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -471,7 +478,7 @@ class WindowsBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_end_time_type_0 = isoparse(data)
+                last_end_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_end_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -497,7 +504,7 @@ class WindowsBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_run_type_0 = isoparse(data)
+                next_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -543,7 +550,9 @@ class WindowsBackupAgentJob:
         if _schedule_events is not UNSET:
             schedule_events = []
             for schedule_events_item_data in _schedule_events:
-                schedule_events_item = WindowsBackupAgentJobScheduleEventsItem(schedule_events_item_data)
+                schedule_events_item = WindowsBackupAgentJobScheduleEventsItem(
+                    schedule_events_item_data
+                )
 
                 schedule_events.append(schedule_events_item)
 
@@ -555,7 +564,7 @@ class WindowsBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_modified_date_type_0 = isoparse(data)
+                last_modified_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_modified_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

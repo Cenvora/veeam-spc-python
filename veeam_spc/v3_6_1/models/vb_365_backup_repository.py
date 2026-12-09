@@ -1,17 +1,31 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.vb_365_backup_repository_daily_type import Vb365BackupRepositoryDailyType
-from ..models.vb_365_backup_repository_monthly_day_number import Vb365BackupRepositoryMonthlyDayNumber
-from ..models.vb_365_backup_repository_monthly_day_of_week import Vb365BackupRepositoryMonthlyDayOfWeek
-from ..models.vb_365_backup_repository_retention_frequency_type import Vb365BackupRepositoryRetentionFrequencyType
-from ..models.vb_365_backup_repository_retention_period_type import Vb365BackupRepositoryRetentionPeriodType
-from ..models.vb_365_backup_repository_retention_type import Vb365BackupRepositoryRetentionType
-from ..models.vb_365_backup_repository_yearly_retention_period import Vb365BackupRepositoryYearlyRetentionPeriod
+from ..models.vb_365_backup_repository_monthly_day_number import (
+    Vb365BackupRepositoryMonthlyDayNumber,
+)
+from ..models.vb_365_backup_repository_monthly_day_of_week import (
+    Vb365BackupRepositoryMonthlyDayOfWeek,
+)
+from ..models.vb_365_backup_repository_retention_frequency_type import (
+    Vb365BackupRepositoryRetentionFrequencyType,
+)
+from ..models.vb_365_backup_repository_retention_period_type import (
+    Vb365BackupRepositoryRetentionPeriodType,
+)
+from ..models.vb_365_backup_repository_retention_type import (
+    Vb365BackupRepositoryRetentionType,
+)
+from ..models.vb_365_backup_repository_yearly_retention_period import (
+    Vb365BackupRepositoryYearlyRetentionPeriod,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Vb365BackupRepository")
@@ -21,79 +35,78 @@ T = TypeVar("T", bound="Vb365BackupRepository")
 class Vb365BackupRepository:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a backup repository.
-        name (Union[Unset, str]): Name of a backup repository
-        description (Union[Unset, str]): Description of a backup repository
-        proxy_uid (Union[None, UUID, Unset]): UID assigned to a backup proxy.
-        proxy_pool_uid (Union[None, UUID, Unset]): UID assigned to a backup proxy pool.
-        path (Union[Unset, str]): Path to a folder that contains backup files.
-        is_archive_repository (Union[Unset, bool]): Indicates whether a backup repository is used as an archive
-            repository.
-        is_available_for_backup_job (Union[Unset, bool]): Indicates whether a backup repository can be used to store
-            backups.
-        is_available_for_copy_job (Union[Unset, bool]): Indicates whether a backup repository can be used to store
-            backup copies.
-        is_object_storage_repository (Union[Unset, bool]): Indicates whether a backup repository is used as an object
-            storage.
-        object_storage_repository_uid (Union[None, UUID, Unset]): UID assigned to an object storage.
-        object_storage_repository_cache_path (Union[Unset, str]): Path to the directory of the backup repository on a
-            backup proxy server.
-        object_storage_repository_encryption_enabled (Union[None, Unset, bool]): Indicates whether the object storage
+        instance_uid (UUID | Unset): UID assigned to a backup repository.
+        name (str | Unset): Name of a backup repository
+        description (str | Unset): Description of a backup repository
+        proxy_uid (None | Unset | UUID): UID assigned to a backup proxy.
+        proxy_pool_uid (None | Unset | UUID): UID assigned to a backup proxy pool.
+        path (str | Unset): Path to a folder that contains backup files.
+        is_archive_repository (bool | Unset): Indicates whether a backup repository is used as an archive repository.
+        is_available_for_backup_job (bool | Unset): Indicates whether a backup repository can be used to store backups.
+        is_available_for_copy_job (bool | Unset): Indicates whether a backup repository can be used to store backup
+            copies.
+        is_object_storage_repository (bool | Unset): Indicates whether a backup repository is used as an object storage.
+        object_storage_repository_uid (None | Unset | UUID): UID assigned to an object storage.
+        object_storage_repository_cache_path (str | Unset): Path to the directory of the backup repository on a backup
+            proxy server.
+        object_storage_repository_encryption_enabled (bool | None | Unset): Indicates whether the object storage
             encryption is enabled.
-        encryption_key_id (Union[None, UUID, Unset]): ID assigned to an encryption key.
-        is_out_of_sync (Union[Unset, bool]): Indicates whether a backup proxy server must be synchronized with the
-            object storage to get the same cache state.
-        capacity_bytes (Union[None, Unset, int]): Storage capacity, in bytes.
-        free_space_bytes (Union[None, Unset, int]): Amount of free disk space on a backup repository, in bytes.
-        used_space_bytes (Union[None, Unset, int]): Amount of used disk space on a backup repository, in bytes.
-        daily_retention_period (Union[None, Unset, int]): Retention period in days.
-        monthly_retention_period (Union[None, Unset, int]): Retention period in months.
-        daily_time (Union[Unset, str]): Time of the day when the daily clean-up must be performed.
-        monthly_time (Union[Unset, str]):  Time of the day when the monthly clean-up must be performed.
-        retention_type (Union[Unset, Vb365BackupRepositoryRetentionType]): Type of the retention policy.
-        retention_period_type (Union[Unset, Vb365BackupRepositoryRetentionPeriodType]): Retention period type.
-        yearly_retention_period (Union[Unset, Vb365BackupRepositoryYearlyRetentionPeriod]): Retention period in years.
-        retention_frequency_type (Union[Unset, Vb365BackupRepositoryRetentionFrequencyType]): Clean-up schedule type.
-        daily_type (Union[Unset, Vb365BackupRepositoryDailyType]): Days when the daily clean-up must be performed.
-        monthly_day_number (Union[Unset, Vb365BackupRepositoryMonthlyDayNumber]): Ordinal number of the week when the
-            monthly clean-up must be performed.
-        monthly_day_of_week (Union[Unset, Vb365BackupRepositoryMonthlyDayOfWeek]): Day of the week when the monthly
+        encryption_key_id (None | Unset | UUID): ID assigned to an encryption key.
+        is_out_of_sync (bool | Unset): Indicates whether a backup proxy server must be synchronized with the object
+            storage to get the same cache state.
+        capacity_bytes (int | None | Unset): Storage capacity, in bytes.
+        free_space_bytes (int | None | Unset): Amount of free disk space on a backup repository, in bytes.
+        used_space_bytes (int | None | Unset): Amount of used disk space on a backup repository, in bytes.
+        daily_retention_period (int | None | Unset): Retention period in days.
+        monthly_retention_period (int | None | Unset): Retention period in months.
+        daily_time (str | Unset): Time of the day when the daily clean-up must be performed.
+        monthly_time (str | Unset):  Time of the day when the monthly clean-up must be performed.
+        retention_type (Vb365BackupRepositoryRetentionType | Unset): Type of the retention policy.
+        retention_period_type (Vb365BackupRepositoryRetentionPeriodType | Unset): Retention period type.
+        yearly_retention_period (Vb365BackupRepositoryYearlyRetentionPeriod | Unset): Retention period in years.
+        retention_frequency_type (Vb365BackupRepositoryRetentionFrequencyType | Unset): Clean-up schedule type.
+        daily_type (Vb365BackupRepositoryDailyType | Unset): Days when the daily clean-up must be performed.
+        monthly_day_number (Vb365BackupRepositoryMonthlyDayNumber | Unset): Ordinal number of the week when the monthly
             clean-up must be performed.
+        monthly_day_of_week (Vb365BackupRepositoryMonthlyDayOfWeek | Unset): Day of the week when the monthly clean-up
+            must be performed.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    proxy_uid: Union[None, UUID, Unset] = UNSET
-    proxy_pool_uid: Union[None, UUID, Unset] = UNSET
-    path: Union[Unset, str] = UNSET
-    is_archive_repository: Union[Unset, bool] = UNSET
-    is_available_for_backup_job: Union[Unset, bool] = UNSET
-    is_available_for_copy_job: Union[Unset, bool] = UNSET
-    is_object_storage_repository: Union[Unset, bool] = UNSET
-    object_storage_repository_uid: Union[None, UUID, Unset] = UNSET
-    object_storage_repository_cache_path: Union[Unset, str] = UNSET
-    object_storage_repository_encryption_enabled: Union[None, Unset, bool] = UNSET
-    encryption_key_id: Union[None, UUID, Unset] = UNSET
-    is_out_of_sync: Union[Unset, bool] = UNSET
-    capacity_bytes: Union[None, Unset, int] = UNSET
-    free_space_bytes: Union[None, Unset, int] = UNSET
-    used_space_bytes: Union[None, Unset, int] = UNSET
-    daily_retention_period: Union[None, Unset, int] = UNSET
-    monthly_retention_period: Union[None, Unset, int] = UNSET
-    daily_time: Union[Unset, str] = UNSET
-    monthly_time: Union[Unset, str] = UNSET
-    retention_type: Union[Unset, Vb365BackupRepositoryRetentionType] = UNSET
-    retention_period_type: Union[Unset, Vb365BackupRepositoryRetentionPeriodType] = UNSET
-    yearly_retention_period: Union[Unset, Vb365BackupRepositoryYearlyRetentionPeriod] = UNSET
-    retention_frequency_type: Union[Unset, Vb365BackupRepositoryRetentionFrequencyType] = UNSET
-    daily_type: Union[Unset, Vb365BackupRepositoryDailyType] = UNSET
-    monthly_day_number: Union[Unset, Vb365BackupRepositoryMonthlyDayNumber] = UNSET
-    monthly_day_of_week: Union[Unset, Vb365BackupRepositoryMonthlyDayOfWeek] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    description: str | Unset = UNSET
+    proxy_uid: None | Unset | UUID = UNSET
+    proxy_pool_uid: None | Unset | UUID = UNSET
+    path: str | Unset = UNSET
+    is_archive_repository: bool | Unset = UNSET
+    is_available_for_backup_job: bool | Unset = UNSET
+    is_available_for_copy_job: bool | Unset = UNSET
+    is_object_storage_repository: bool | Unset = UNSET
+    object_storage_repository_uid: None | Unset | UUID = UNSET
+    object_storage_repository_cache_path: str | Unset = UNSET
+    object_storage_repository_encryption_enabled: bool | None | Unset = UNSET
+    encryption_key_id: None | Unset | UUID = UNSET
+    is_out_of_sync: bool | Unset = UNSET
+    capacity_bytes: int | None | Unset = UNSET
+    free_space_bytes: int | None | Unset = UNSET
+    used_space_bytes: int | None | Unset = UNSET
+    daily_retention_period: int | None | Unset = UNSET
+    monthly_retention_period: int | None | Unset = UNSET
+    daily_time: str | Unset = UNSET
+    monthly_time: str | Unset = UNSET
+    retention_type: Vb365BackupRepositoryRetentionType | Unset = UNSET
+    retention_period_type: Vb365BackupRepositoryRetentionPeriodType | Unset = UNSET
+    yearly_retention_period: Vb365BackupRepositoryYearlyRetentionPeriod | Unset = UNSET
+    retention_frequency_type: Vb365BackupRepositoryRetentionFrequencyType | Unset = (
+        UNSET
+    )
+    daily_type: Vb365BackupRepositoryDailyType | Unset = UNSET
+    monthly_day_number: Vb365BackupRepositoryMonthlyDayNumber | Unset = UNSET
+    monthly_day_of_week: Vb365BackupRepositoryMonthlyDayOfWeek | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -101,7 +114,7 @@ class Vb365BackupRepository:
 
         description = self.description
 
-        proxy_uid: Union[None, Unset, str]
+        proxy_uid: None | str | Unset
         if isinstance(self.proxy_uid, Unset):
             proxy_uid = UNSET
         elif isinstance(self.proxy_uid, UUID):
@@ -109,7 +122,7 @@ class Vb365BackupRepository:
         else:
             proxy_uid = self.proxy_uid
 
-        proxy_pool_uid: Union[None, Unset, str]
+        proxy_pool_uid: None | str | Unset
         if isinstance(self.proxy_pool_uid, Unset):
             proxy_pool_uid = UNSET
         elif isinstance(self.proxy_pool_uid, UUID):
@@ -127,7 +140,7 @@ class Vb365BackupRepository:
 
         is_object_storage_repository = self.is_object_storage_repository
 
-        object_storage_repository_uid: Union[None, Unset, str]
+        object_storage_repository_uid: None | str | Unset
         if isinstance(self.object_storage_repository_uid, Unset):
             object_storage_repository_uid = UNSET
         elif isinstance(self.object_storage_repository_uid, UUID):
@@ -137,13 +150,15 @@ class Vb365BackupRepository:
 
         object_storage_repository_cache_path = self.object_storage_repository_cache_path
 
-        object_storage_repository_encryption_enabled: Union[None, Unset, bool]
+        object_storage_repository_encryption_enabled: bool | None | Unset
         if isinstance(self.object_storage_repository_encryption_enabled, Unset):
             object_storage_repository_encryption_enabled = UNSET
         else:
-            object_storage_repository_encryption_enabled = self.object_storage_repository_encryption_enabled
+            object_storage_repository_encryption_enabled = (
+                self.object_storage_repository_encryption_enabled
+            )
 
-        encryption_key_id: Union[None, Unset, str]
+        encryption_key_id: None | str | Unset
         if isinstance(self.encryption_key_id, Unset):
             encryption_key_id = UNSET
         elif isinstance(self.encryption_key_id, UUID):
@@ -153,31 +168,31 @@ class Vb365BackupRepository:
 
         is_out_of_sync = self.is_out_of_sync
 
-        capacity_bytes: Union[None, Unset, int]
+        capacity_bytes: int | None | Unset
         if isinstance(self.capacity_bytes, Unset):
             capacity_bytes = UNSET
         else:
             capacity_bytes = self.capacity_bytes
 
-        free_space_bytes: Union[None, Unset, int]
+        free_space_bytes: int | None | Unset
         if isinstance(self.free_space_bytes, Unset):
             free_space_bytes = UNSET
         else:
             free_space_bytes = self.free_space_bytes
 
-        used_space_bytes: Union[None, Unset, int]
+        used_space_bytes: int | None | Unset
         if isinstance(self.used_space_bytes, Unset):
             used_space_bytes = UNSET
         else:
             used_space_bytes = self.used_space_bytes
 
-        daily_retention_period: Union[None, Unset, int]
+        daily_retention_period: int | None | Unset
         if isinstance(self.daily_retention_period, Unset):
             daily_retention_period = UNSET
         else:
             daily_retention_period = self.daily_retention_period
 
-        monthly_retention_period: Union[None, Unset, int]
+        monthly_retention_period: int | None | Unset
         if isinstance(self.monthly_retention_period, Unset):
             monthly_retention_period = UNSET
         else:
@@ -187,31 +202,31 @@ class Vb365BackupRepository:
 
         monthly_time = self.monthly_time
 
-        retention_type: Union[Unset, str] = UNSET
+        retention_type: str | Unset = UNSET
         if not isinstance(self.retention_type, Unset):
             retention_type = self.retention_type.value
 
-        retention_period_type: Union[Unset, str] = UNSET
+        retention_period_type: str | Unset = UNSET
         if not isinstance(self.retention_period_type, Unset):
             retention_period_type = self.retention_period_type.value
 
-        yearly_retention_period: Union[Unset, str] = UNSET
+        yearly_retention_period: str | Unset = UNSET
         if not isinstance(self.yearly_retention_period, Unset):
             yearly_retention_period = self.yearly_retention_period.value
 
-        retention_frequency_type: Union[Unset, str] = UNSET
+        retention_frequency_type: str | Unset = UNSET
         if not isinstance(self.retention_frequency_type, Unset):
             retention_frequency_type = self.retention_frequency_type.value
 
-        daily_type: Union[Unset, str] = UNSET
+        daily_type: str | Unset = UNSET
         if not isinstance(self.daily_type, Unset):
             daily_type = self.daily_type.value
 
-        monthly_day_number: Union[Unset, str] = UNSET
+        monthly_day_number: str | Unset = UNSET
         if not isinstance(self.monthly_day_number, Unset):
             monthly_day_number = self.monthly_day_number.value
 
-        monthly_day_of_week: Union[Unset, str] = UNSET
+        monthly_day_of_week: str | Unset = UNSET
         if not isinstance(self.monthly_day_of_week, Unset):
             monthly_day_of_week = self.monthly_day_of_week.value
 
@@ -241,9 +256,13 @@ class Vb365BackupRepository:
         if object_storage_repository_uid is not UNSET:
             field_dict["objectStorageRepositoryUid"] = object_storage_repository_uid
         if object_storage_repository_cache_path is not UNSET:
-            field_dict["objectStorageRepositoryCachePath"] = object_storage_repository_cache_path
+            field_dict["objectStorageRepositoryCachePath"] = (
+                object_storage_repository_cache_path
+            )
         if object_storage_repository_encryption_enabled is not UNSET:
-            field_dict["objectStorageRepositoryEncryptionEnabled"] = object_storage_repository_encryption_enabled
+            field_dict["objectStorageRepositoryEncryptionEnabled"] = (
+                object_storage_repository_encryption_enabled
+            )
         if encryption_key_id is not UNSET:
             field_dict["encryptionKeyId"] = encryption_key_id
         if is_out_of_sync is not UNSET:
@@ -280,10 +299,10 @@ class Vb365BackupRepository:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -293,7 +312,7 @@ class Vb365BackupRepository:
 
         description = d.pop("description", UNSET)
 
-        def _parse_proxy_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_proxy_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -304,13 +323,13 @@ class Vb365BackupRepository:
                 proxy_uid_type_0 = UUID(data)
 
                 return proxy_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         proxy_uid = _parse_proxy_uid(d.pop("proxyUid", UNSET))
 
-        def _parse_proxy_pool_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_proxy_pool_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -321,9 +340,9 @@ class Vb365BackupRepository:
                 proxy_pool_uid_type_0 = UUID(data)
 
                 return proxy_pool_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         proxy_pool_uid = _parse_proxy_pool_uid(d.pop("proxyPoolUid", UNSET))
 
@@ -337,7 +356,7 @@ class Vb365BackupRepository:
 
         is_object_storage_repository = d.pop("isObjectStorageRepository", UNSET)
 
-        def _parse_object_storage_repository_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_object_storage_repository_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -348,26 +367,34 @@ class Vb365BackupRepository:
                 object_storage_repository_uid_type_0 = UUID(data)
 
                 return object_storage_repository_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        object_storage_repository_uid = _parse_object_storage_repository_uid(d.pop("objectStorageRepositoryUid", UNSET))
+        object_storage_repository_uid = _parse_object_storage_repository_uid(
+            d.pop("objectStorageRepositoryUid", UNSET)
+        )
 
-        object_storage_repository_cache_path = d.pop("objectStorageRepositoryCachePath", UNSET)
+        object_storage_repository_cache_path = d.pop(
+            "objectStorageRepositoryCachePath", UNSET
+        )
 
-        def _parse_object_storage_repository_encryption_enabled(data: object) -> Union[None, Unset, bool]:
+        def _parse_object_storage_repository_encryption_enabled(
+            data: object,
+        ) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
-        object_storage_repository_encryption_enabled = _parse_object_storage_repository_encryption_enabled(
-            d.pop("objectStorageRepositoryEncryptionEnabled", UNSET)
+        object_storage_repository_encryption_enabled = (
+            _parse_object_storage_repository_encryption_enabled(
+                d.pop("objectStorageRepositoryEncryptionEnabled", UNSET)
+            )
         )
 
-        def _parse_encryption_key_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_encryption_key_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -378,111 +405,125 @@ class Vb365BackupRepository:
                 encryption_key_id_type_0 = UUID(data)
 
                 return encryption_key_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         encryption_key_id = _parse_encryption_key_id(d.pop("encryptionKeyId", UNSET))
 
         is_out_of_sync = d.pop("isOutOfSync", UNSET)
 
-        def _parse_capacity_bytes(data: object) -> Union[None, Unset, int]:
+        def _parse_capacity_bytes(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         capacity_bytes = _parse_capacity_bytes(d.pop("capacityBytes", UNSET))
 
-        def _parse_free_space_bytes(data: object) -> Union[None, Unset, int]:
+        def _parse_free_space_bytes(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         free_space_bytes = _parse_free_space_bytes(d.pop("freeSpaceBytes", UNSET))
 
-        def _parse_used_space_bytes(data: object) -> Union[None, Unset, int]:
+        def _parse_used_space_bytes(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         used_space_bytes = _parse_used_space_bytes(d.pop("usedSpaceBytes", UNSET))
 
-        def _parse_daily_retention_period(data: object) -> Union[None, Unset, int]:
+        def _parse_daily_retention_period(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        daily_retention_period = _parse_daily_retention_period(d.pop("dailyRetentionPeriod", UNSET))
+        daily_retention_period = _parse_daily_retention_period(
+            d.pop("dailyRetentionPeriod", UNSET)
+        )
 
-        def _parse_monthly_retention_period(data: object) -> Union[None, Unset, int]:
+        def _parse_monthly_retention_period(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        monthly_retention_period = _parse_monthly_retention_period(d.pop("monthlyRetentionPeriod", UNSET))
+        monthly_retention_period = _parse_monthly_retention_period(
+            d.pop("monthlyRetentionPeriod", UNSET)
+        )
 
         daily_time = d.pop("dailyTime", UNSET)
 
         monthly_time = d.pop("monthlyTime", UNSET)
 
         _retention_type = d.pop("retentionType", UNSET)
-        retention_type: Union[Unset, Vb365BackupRepositoryRetentionType]
+        retention_type: Vb365BackupRepositoryRetentionType | Unset
         if isinstance(_retention_type, Unset):
             retention_type = UNSET
         else:
             retention_type = Vb365BackupRepositoryRetentionType(_retention_type)
 
         _retention_period_type = d.pop("retentionPeriodType", UNSET)
-        retention_period_type: Union[Unset, Vb365BackupRepositoryRetentionPeriodType]
+        retention_period_type: Vb365BackupRepositoryRetentionPeriodType | Unset
         if isinstance(_retention_period_type, Unset):
             retention_period_type = UNSET
         else:
-            retention_period_type = Vb365BackupRepositoryRetentionPeriodType(_retention_period_type)
+            retention_period_type = Vb365BackupRepositoryRetentionPeriodType(
+                _retention_period_type
+            )
 
         _yearly_retention_period = d.pop("yearlyRetentionPeriod", UNSET)
-        yearly_retention_period: Union[Unset, Vb365BackupRepositoryYearlyRetentionPeriod]
+        yearly_retention_period: Vb365BackupRepositoryYearlyRetentionPeriod | Unset
         if isinstance(_yearly_retention_period, Unset):
             yearly_retention_period = UNSET
         else:
-            yearly_retention_period = Vb365BackupRepositoryYearlyRetentionPeriod(_yearly_retention_period)
+            yearly_retention_period = Vb365BackupRepositoryYearlyRetentionPeriod(
+                _yearly_retention_period
+            )
 
         _retention_frequency_type = d.pop("retentionFrequencyType", UNSET)
-        retention_frequency_type: Union[Unset, Vb365BackupRepositoryRetentionFrequencyType]
+        retention_frequency_type: Vb365BackupRepositoryRetentionFrequencyType | Unset
         if isinstance(_retention_frequency_type, Unset):
             retention_frequency_type = UNSET
         else:
-            retention_frequency_type = Vb365BackupRepositoryRetentionFrequencyType(_retention_frequency_type)
+            retention_frequency_type = Vb365BackupRepositoryRetentionFrequencyType(
+                _retention_frequency_type
+            )
 
         _daily_type = d.pop("dailyType", UNSET)
-        daily_type: Union[Unset, Vb365BackupRepositoryDailyType]
+        daily_type: Vb365BackupRepositoryDailyType | Unset
         if isinstance(_daily_type, Unset):
             daily_type = UNSET
         else:
             daily_type = Vb365BackupRepositoryDailyType(_daily_type)
 
         _monthly_day_number = d.pop("monthlyDayNumber", UNSET)
-        monthly_day_number: Union[Unset, Vb365BackupRepositoryMonthlyDayNumber]
+        monthly_day_number: Vb365BackupRepositoryMonthlyDayNumber | Unset
         if isinstance(_monthly_day_number, Unset):
             monthly_day_number = UNSET
         else:
-            monthly_day_number = Vb365BackupRepositoryMonthlyDayNumber(_monthly_day_number)
+            monthly_day_number = Vb365BackupRepositoryMonthlyDayNumber(
+                _monthly_day_number
+            )
 
         _monthly_day_of_week = d.pop("monthlyDayOfWeek", UNSET)
-        monthly_day_of_week: Union[Unset, Vb365BackupRepositoryMonthlyDayOfWeek]
+        monthly_day_of_week: Vb365BackupRepositoryMonthlyDayOfWeek | Unset
         if isinstance(_monthly_day_of_week, Unset):
             monthly_day_of_week = UNSET
         else:
-            monthly_day_of_week = Vb365BackupRepositoryMonthlyDayOfWeek(_monthly_day_of_week)
+            monthly_day_of_week = Vb365BackupRepositoryMonthlyDayOfWeek(
+                _monthly_day_of_week
+            )
 
         vb_365_backup_repository = cls(
             instance_uid=instance_uid,

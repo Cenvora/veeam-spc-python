@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupWanAcceleratorStatus(str, Enum):
+class BackupWanAcceleratorStatus(StrEnum):
     ERROR = "Error"
     HEALTHY = "Healthy"
     UNKNOWN = "Unknown"

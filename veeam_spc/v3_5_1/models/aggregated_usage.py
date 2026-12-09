@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,18 +16,18 @@ T = TypeVar("T", bound="AggregatedUsage")
 class AggregatedUsage:
     """
     Attributes:
-        value (Union[Unset, int]): Counter value.
-        type_ (Union[Unset, AggregatedUsageType]): Counter type.
+        value (int | Unset): Counter value.
+        type_ (AggregatedUsageType | Unset): Counter type.
     """
 
-    value: Union[Unset, int] = UNSET
-    type_: Union[Unset, AggregatedUsageType] = UNSET
+    value: int | Unset = UNSET
+    type_: AggregatedUsageType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         value = self.value
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -40,12 +42,12 @@ class AggregatedUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         value = d.pop("value", UNSET)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, AggregatedUsageType]
+        type_: AggregatedUsageType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,13 +19,13 @@ class PublicCloudGoogleNewApplianceInputNetworkType0:
         Attributes:
             network_id (str): ID assigned to a network.
             subnet_id (str): ID assigned to a subnet.
-            network_tag_id (Union[None, Unset, str]): ID assigned to a network tag.
+            network_tag_id (None | str | Unset): ID assigned to a network tag.
                 > Provide the `null` value to create a new network tag.
     """
 
     network_id: str
     subnet_id: str
-    network_tag_id: Union[None, Unset, str] = UNSET
+    network_tag_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,7 +33,7 @@ class PublicCloudGoogleNewApplianceInputNetworkType0:
 
         subnet_id = self.subnet_id
 
-        network_tag_id: Union[None, Unset, str]
+        network_tag_id: None | str | Unset
         if isinstance(self.network_tag_id, Unset):
             network_tag_id = UNSET
         else:
@@ -51,18 +53,18 @@ class PublicCloudGoogleNewApplianceInputNetworkType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         network_id = d.pop("networkId")
 
         subnet_id = d.pop("subnetId")
 
-        def _parse_network_tag_id(data: object) -> Union[None, Unset, str]:
+        def _parse_network_tag_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         network_tag_id = _parse_network_tag_id(d.pop("networkTagId", UNSET))
 

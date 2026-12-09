@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.discovery_rule_notification_settings_schedule_type import DiscoveryRuleNotificationSettingsScheduleType
+from ..models.discovery_rule_notification_settings_schedule_type import (
+    DiscoveryRuleNotificationSettingsScheduleType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -39,7 +41,9 @@ class DiscoveryRuleNotificationSettings:
     schedule_type: DiscoveryRuleNotificationSettingsScheduleType
     is_enabled: bool | Unset = True
     schedule_time: str | Unset = "10:00"
-    week_settings: DiscoveryRuleNotificationSettingsWeekSettingsType0 | None | Unset = UNSET
+    week_settings: DiscoveryRuleNotificationSettingsWeekSettingsType0 | None | Unset = (
+        UNSET
+    )
     to: None | str | Unset = UNSET
     subject: None | str | Unset = UNSET
     notify_on_the_first_run: bool | Unset = False
@@ -59,7 +63,9 @@ class DiscoveryRuleNotificationSettings:
         week_settings: dict[str, Any] | None | Unset
         if isinstance(self.week_settings, Unset):
             week_settings = UNSET
-        elif isinstance(self.week_settings, DiscoveryRuleNotificationSettingsWeekSettingsType0):
+        elif isinstance(
+            self.week_settings, DiscoveryRuleNotificationSettingsWeekSettingsType0
+        ):
             week_settings = self.week_settings.to_dict()
         else:
             week_settings = self.week_settings
@@ -101,19 +107,23 @@ class DiscoveryRuleNotificationSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_notification_settings_week_settings_type_0 import (
             DiscoveryRuleNotificationSettingsWeekSettingsType0,
         )
 
         d = dict(src_dict)
-        schedule_type = DiscoveryRuleNotificationSettingsScheduleType(d.pop("scheduleType"))
+        schedule_type = DiscoveryRuleNotificationSettingsScheduleType(
+            d.pop("scheduleType")
+        )
 
         is_enabled = d.pop("isEnabled", UNSET)
 
         schedule_time = d.pop("scheduleTime", UNSET)
 
-        def _parse_week_settings(data: object) -> DiscoveryRuleNotificationSettingsWeekSettingsType0 | None | Unset:
+        def _parse_week_settings(
+            data: object,
+        ) -> DiscoveryRuleNotificationSettingsWeekSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -121,12 +131,16 @@ class DiscoveryRuleNotificationSettings:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                week_settings_type_0 = DiscoveryRuleNotificationSettingsWeekSettingsType0.from_dict(data)
+                week_settings_type_0 = (
+                    DiscoveryRuleNotificationSettingsWeekSettingsType0.from_dict(data)
+                )
 
                 return week_settings_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(DiscoveryRuleNotificationSettingsWeekSettingsType0 | None | Unset, data)
+            return cast(
+                DiscoveryRuleNotificationSettingsWeekSettingsType0 | None | Unset, data
+            )
 
         week_settings = _parse_week_settings(d.pop("weekSettings", UNSET))
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SiteLicenseStatus(str, Enum):
+class SiteLicenseStatus(StrEnum):
     ERROR = "Error"
     EXPIRED = "Expired"
     UNKNOWN = "Unknown"

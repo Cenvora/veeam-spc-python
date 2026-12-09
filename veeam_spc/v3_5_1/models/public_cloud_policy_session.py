@@ -1,12 +1,15 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.public_cloud_policy_session_status_readonly import PublicCloudPolicySessionStatusReadonly
+from ..models.public_cloud_policy_session_status_readonly import (
+    PublicCloudPolicySessionStatusReadonly,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PublicCloudPolicySession")
@@ -16,26 +19,26 @@ T = TypeVar("T", bound="PublicCloudPolicySession")
 class PublicCloudPolicySession:
     """
     Attributes:
-        end_time (Union[Unset, datetime.datetime]): End date and time of a Veeam Backup for Public Clouds policy session
-        failure_message (Union[Unset, str]): Message containing information on failed Veeam Backup for Public Clouds
-            policy session.
-        status (Union[Unset, PublicCloudPolicySessionStatusReadonly]): Status of a Veeam Backup for Public Clouds policy
+        end_time (datetime.datetime | Unset): End date and time of a Veeam Backup for Public Clouds policy session
+        failure_message (str | Unset): Message containing information on failed Veeam Backup for Public Clouds policy
+            session.
+        status (PublicCloudPolicySessionStatusReadonly | Unset): Status of a Veeam Backup for Public Clouds policy
             session.
     """
 
-    end_time: Union[Unset, datetime.datetime] = UNSET
-    failure_message: Union[Unset, str] = UNSET
-    status: Union[Unset, PublicCloudPolicySessionStatusReadonly] = UNSET
+    end_time: datetime.datetime | Unset = UNSET
+    failure_message: str | Unset = UNSET
+    status: PublicCloudPolicySessionStatusReadonly | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        end_time: Union[Unset, str] = UNSET
+        end_time: str | Unset = UNSET
         if not isinstance(self.end_time, Unset):
             end_time = self.end_time.isoformat()
 
         failure_message = self.failure_message
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -52,19 +55,19 @@ class PublicCloudPolicySession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _end_time = d.pop("endTime", UNSET)
-        end_time: Union[Unset, datetime.datetime]
+        end_time: datetime.datetime | Unset
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         failure_message = d.pop("failureMessage", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, PublicCloudPolicySessionStatusReadonly]
+        status: PublicCloudPolicySessionStatusReadonly | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:

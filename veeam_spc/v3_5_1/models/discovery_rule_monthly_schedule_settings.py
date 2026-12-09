@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,7 +24,7 @@ class DiscoveryRuleMonthlyScheduleSettings:
     """
 
     time: str
-    calendar_settings: "DiscoveryRuleMonthlyScheduleCalendarWithDaySettings"
+    calendar_settings: DiscoveryRuleMonthlyScheduleCalendarWithDaySettings
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,7 +44,7 @@ class DiscoveryRuleMonthlyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_monthly_schedule_calendar_with_day_settings import (
             DiscoveryRuleMonthlyScheduleCalendarWithDaySettings,
         )
@@ -50,7 +52,11 @@ class DiscoveryRuleMonthlyScheduleSettings:
         d = dict(src_dict)
         time = d.pop("time")
 
-        calendar_settings = DiscoveryRuleMonthlyScheduleCalendarWithDaySettings.from_dict(d.pop("calendarSettings"))
+        calendar_settings = (
+            DiscoveryRuleMonthlyScheduleCalendarWithDaySettings.from_dict(
+                d.pop("calendarSettings")
+            )
+        )
 
         discovery_rule_monthly_schedule_settings = cls(
             time=time,

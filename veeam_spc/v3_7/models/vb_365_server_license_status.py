@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365ServerLicenseStatus(str, Enum):
+class Vb365ServerLicenseStatus(StrEnum):
     ERROR = "Error"
     EXPIRED = "Expired"
     UNKNOWN = "Unknown"

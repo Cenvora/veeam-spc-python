@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxOracleApplicationAwareProcessingSettingsProcessingType(str, Enum):
+class LinuxOracleApplicationAwareProcessingSettingsProcessingType(StrEnum):
     DISABLEPROCESS = "DisableProcess"
     REQUIRESUCCESS = "RequireSuccess"
     TRYPROCESS = "TryProcess"

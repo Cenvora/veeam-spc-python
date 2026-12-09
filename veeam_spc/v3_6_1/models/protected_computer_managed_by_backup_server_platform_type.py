@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedComputerManagedByBackupServerPlatformType(str, Enum):
+class ProtectedComputerManagedByBackupServerPlatformType(StrEnum):
     LINUX = "Linux"
     MAC = "Mac"
     UNKNOWN = "Unknown"

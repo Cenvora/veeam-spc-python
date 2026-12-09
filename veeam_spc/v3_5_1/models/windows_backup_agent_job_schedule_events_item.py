@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsBackupAgentJobScheduleEventsItem(str, Enum):
+class WindowsBackupAgentJobScheduleEventsItem(StrEnum):
     ATLOCK = "AtLock"
     ATLOGOFF = "AtLogoff"
     UNKNOWN = "Unknown"

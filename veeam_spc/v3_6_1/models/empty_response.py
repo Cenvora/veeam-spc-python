@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,14 +21,14 @@ T = TypeVar("T", bound="EmptyResponse")
 class EmptyResponse:
     """
     Attributes:
-        errors (list['ResponseError']):
-        data (Union[Unset, EmptyResponseData]):
-        meta (Union['ResponseMetadataType0', None, Unset]):
+        errors (list[ResponseError]):
+        data (EmptyResponseData | Unset):
+        meta (None | ResponseMetadataType0 | Unset):
     """
 
-    errors: list["ResponseError"]
-    data: Union[Unset, "EmptyResponseData"] = UNSET
-    meta: Union["ResponseMetadataType0", None, Unset] = UNSET
+    errors: list[ResponseError]
+    data: EmptyResponseData | Unset = UNSET
+    meta: None | ResponseMetadataType0 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,11 +39,11 @@ class EmptyResponse:
             errors_item = errors_item_data.to_dict()
             errors.append(errors_item)
 
-        data: Union[Unset, dict[str, Any]] = UNSET
+        data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
 
-        meta: Union[None, Unset, dict[str, Any]]
+        meta: dict[str, Any] | None | Unset
         if isinstance(self.meta, Unset):
             meta = UNSET
         elif isinstance(self.meta, ResponseMetadataType0):
@@ -64,7 +66,7 @@ class EmptyResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.empty_response_data import EmptyResponseData
         from ..models.response_error import ResponseError
         from ..models.response_metadata_type_0 import ResponseMetadataType0
@@ -78,13 +80,13 @@ class EmptyResponse:
             errors.append(errors_item)
 
         _data = d.pop("data", UNSET)
-        data: Union[Unset, EmptyResponseData]
+        data: EmptyResponseData | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
             data = EmptyResponseData.from_dict(_data)
 
-        def _parse_meta(data: object) -> Union["ResponseMetadataType0", None, Unset]:
+        def _parse_meta(data: object) -> None | ResponseMetadataType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -92,12 +94,14 @@ class EmptyResponse:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_response_metadata_type_0 = ResponseMetadataType0.from_dict(data)
+                componentsschemas_response_metadata_type_0 = (
+                    ResponseMetadataType0.from_dict(data)
+                )
 
                 return componentsschemas_response_metadata_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["ResponseMetadataType0", None, Unset], data)
+            return cast(None | ResponseMetadataType0 | Unset, data)
 
         meta = _parse_meta(d.pop("meta", UNSET))
 

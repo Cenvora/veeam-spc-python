@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_encryption_type_nullable import BackupServerEncryptionTypeNullable
+from ..models.backup_server_encryption_type_nullable import (
+    BackupServerEncryptionTypeNullable,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerBackupJobStorageSettingsEncryptionType0")
@@ -79,7 +81,7 @@ class BackupServerBackupJobStorageSettingsEncryptionType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled", UNSET)
 
@@ -105,7 +107,9 @@ class BackupServerBackupJobStorageSettingsEncryptionType0:
                 pass
             return cast(None | Unset | UUID, data)
 
-        encryption_password_id = _parse_encryption_password_id(d.pop("encryptionPasswordId", UNSET))
+        encryption_password_id = _parse_encryption_password_id(
+            d.pop("encryptionPasswordId", UNSET)
+        )
 
         def _parse_encryption_password_tag(data: object) -> None | str | Unset:
             if data is None:
@@ -114,7 +118,9 @@ class BackupServerBackupJobStorageSettingsEncryptionType0:
                 return data
             return cast(None | str | Unset, data)
 
-        encryption_password_tag = _parse_encryption_password_tag(d.pop("encryptionPasswordTag", UNSET))
+        encryption_password_tag = _parse_encryption_password_tag(
+            d.pop("encryptionPasswordTag", UNSET)
+        )
 
         def _parse_kms_server_id(data: object) -> None | Unset | UUID:
             if data is None:

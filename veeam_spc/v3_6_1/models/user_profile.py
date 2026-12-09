@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,52 +20,52 @@ class UserProfile:
             'address': '90 West Broad St Columbus OH 43215', 'phone': '(524) 745-5371'}
 
     Attributes:
-        first_name (Union[None, Unset, str]): User first name.
-        last_name (Union[None, Unset, str]): User last name.
-        title (Union[Unset, UserProfileTitle]): User title. Default: UserProfileTitle.UNKNOWN.
-        email (Union[None, Unset, str]): User email address.
-        address (Union[None, Unset, str]): Address of a user or user organization.
-        phone (Union[None, Unset, str]): Telephone number of a user or user organization.
+        first_name (None | str | Unset): User first name.
+        last_name (None | str | Unset): User last name.
+        title (UserProfileTitle | Unset): User title. Default: UserProfileTitle.UNKNOWN.
+        email (None | str | Unset): User email address.
+        address (None | str | Unset): Address of a user or user organization.
+        phone (None | str | Unset): Telephone number of a user or user organization.
     """
 
-    first_name: Union[None, Unset, str] = UNSET
-    last_name: Union[None, Unset, str] = UNSET
-    title: Union[Unset, UserProfileTitle] = UserProfileTitle.UNKNOWN
-    email: Union[None, Unset, str] = UNSET
-    address: Union[None, Unset, str] = UNSET
-    phone: Union[None, Unset, str] = UNSET
+    first_name: None | str | Unset = UNSET
+    last_name: None | str | Unset = UNSET
+    title: UserProfileTitle | Unset = UserProfileTitle.UNKNOWN
+    email: None | str | Unset = UNSET
+    address: None | str | Unset = UNSET
+    phone: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        first_name: Union[None, Unset, str]
+        first_name: None | str | Unset
         if isinstance(self.first_name, Unset):
             first_name = UNSET
         else:
             first_name = self.first_name
 
-        last_name: Union[None, Unset, str]
+        last_name: None | str | Unset
         if isinstance(self.last_name, Unset):
             last_name = UNSET
         else:
             last_name = self.last_name
 
-        title: Union[Unset, str] = UNSET
+        title: str | Unset = UNSET
         if not isinstance(self.title, Unset):
             title = self.title.value
 
-        email: Union[None, Unset, str]
+        email: None | str | Unset
         if isinstance(self.email, Unset):
             email = UNSET
         else:
             email = self.email
 
-        address: Union[None, Unset, str]
+        address: None | str | Unset
         if isinstance(self.address, Unset):
             address = UNSET
         else:
             address = self.address
 
-        phone: Union[None, Unset, str]
+        phone: None | str | Unset
         if isinstance(self.phone, Unset):
             phone = UNSET
         else:
@@ -88,58 +90,58 @@ class UserProfile:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_first_name(data: object) -> Union[None, Unset, str]:
+        def _parse_first_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         first_name = _parse_first_name(d.pop("firstName", UNSET))
 
-        def _parse_last_name(data: object) -> Union[None, Unset, str]:
+        def _parse_last_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         last_name = _parse_last_name(d.pop("lastName", UNSET))
 
         _title = d.pop("title", UNSET)
-        title: Union[Unset, UserProfileTitle]
+        title: UserProfileTitle | Unset
         if isinstance(_title, Unset):
             title = UNSET
         else:
             title = UserProfileTitle(_title)
 
-        def _parse_email(data: object) -> Union[None, Unset, str]:
+        def _parse_email(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         email = _parse_email(d.pop("email", UNSET))
 
-        def _parse_address(data: object) -> Union[None, Unset, str]:
+        def _parse_address(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         address = _parse_address(d.pop("address", UNSET))
 
-        def _parse_phone(data: object) -> Union[None, Unset, str]:
+        def _parse_phone(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         phone = _parse_phone(d.pop("phone", UNSET))
 

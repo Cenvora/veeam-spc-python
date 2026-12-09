@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,21 +20,21 @@ class Vb365JobItemGroup:
         id (str): ID assigned to an organization group.
         name (str): Name of an organization group.
         display_name (str): Display name of an organization group.
-        on_premises_sid (Union[Unset, str]): SID assigned to an on-premises organization group.
-        group_type (Union[Unset, Vb365JobItemGroupGroupType]): Type of an organization group.
-        location_type (Union[Unset, Vb365JobItemGroupLocationType]): Type of an organization group location.
-        managed_by (Union[Unset, str]): Name of a user that manages an organization group.
-        site (Union[Unset, str]): URL of an organization group site.
+        on_premises_sid (str | Unset): SID assigned to an on-premises organization group.
+        group_type (Vb365JobItemGroupGroupType | Unset): Type of an organization group.
+        location_type (Vb365JobItemGroupLocationType | Unset): Type of an organization group location.
+        managed_by (str | Unset): Name of a user that manages an organization group.
+        site (str | Unset): URL of an organization group site.
     """
 
     id: str
     name: str
     display_name: str
-    on_premises_sid: Union[Unset, str] = UNSET
-    group_type: Union[Unset, Vb365JobItemGroupGroupType] = UNSET
-    location_type: Union[Unset, Vb365JobItemGroupLocationType] = UNSET
-    managed_by: Union[Unset, str] = UNSET
-    site: Union[Unset, str] = UNSET
+    on_premises_sid: str | Unset = UNSET
+    group_type: Vb365JobItemGroupGroupType | Unset = UNSET
+    location_type: Vb365JobItemGroupLocationType | Unset = UNSET
+    managed_by: str | Unset = UNSET
+    site: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,11 +46,11 @@ class Vb365JobItemGroup:
 
         on_premises_sid = self.on_premises_sid
 
-        group_type: Union[Unset, str] = UNSET
+        group_type: str | Unset = UNSET
         if not isinstance(self.group_type, Unset):
             group_type = self.group_type.value
 
-        location_type: Union[Unset, str] = UNSET
+        location_type: str | Unset = UNSET
         if not isinstance(self.location_type, Unset):
             location_type = self.location_type.value
 
@@ -79,7 +81,7 @@ class Vb365JobItemGroup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -90,14 +92,14 @@ class Vb365JobItemGroup:
         on_premises_sid = d.pop("onPremisesSid", UNSET)
 
         _group_type = d.pop("groupType", UNSET)
-        group_type: Union[Unset, Vb365JobItemGroupGroupType]
+        group_type: Vb365JobItemGroupGroupType | Unset
         if isinstance(_group_type, Unset):
             group_type = UNSET
         else:
             group_type = Vb365JobItemGroupGroupType(_group_type)
 
         _location_type = d.pop("locationType", UNSET)
-        location_type: Union[Unset, Vb365JobItemGroupLocationType]
+        location_type: Vb365JobItemGroupLocationType | Unset
         if isinstance(_location_type, Unset):
             location_type = UNSET
         else:

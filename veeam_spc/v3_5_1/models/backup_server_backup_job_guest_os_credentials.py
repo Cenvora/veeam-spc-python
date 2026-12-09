@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -24,13 +26,15 @@ class BackupServerBackupJobGuestOsCredentials:
     Attributes:
         credentials_id (UUID): UID assigned to a credentials record that is used to access Microsoft Windows VMs.
         credentials_type (BackupServerCredentialsType): Credentials type.
-        credentials_per_machine (Union[Unset, list['BackupServerBackupJobGuestOsCredentialsPerMachine']]): Array of
-            individual credentials for VMs.
+        credentials_per_machine (list[BackupServerBackupJobGuestOsCredentialsPerMachine] | Unset): Array of individual
+            credentials for VMs.
     """
 
     credentials_id: UUID
     credentials_type: BackupServerCredentialsType
-    credentials_per_machine: Union[Unset, list["BackupServerBackupJobGuestOsCredentialsPerMachine"]] = UNSET
+    credentials_per_machine: (
+        list[BackupServerBackupJobGuestOsCredentialsPerMachine] | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,11 +42,13 @@ class BackupServerBackupJobGuestOsCredentials:
 
         credentials_type = self.credentials_type.value
 
-        credentials_per_machine: Union[Unset, list[dict[str, Any]]] = UNSET
+        credentials_per_machine: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.credentials_per_machine, Unset):
             credentials_per_machine = []
             for credentials_per_machine_item_data in self.credentials_per_machine:
-                credentials_per_machine_item = credentials_per_machine_item_data.to_dict()
+                credentials_per_machine_item = (
+                    credentials_per_machine_item_data.to_dict()
+                )
                 credentials_per_machine.append(credentials_per_machine_item)
 
         field_dict: dict[str, Any] = {}
@@ -59,7 +65,7 @@ class BackupServerBackupJobGuestOsCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_guest_os_credentials_per_machine import (
             BackupServerBackupJobGuestOsCredentialsPerMachine,
         )
@@ -69,14 +75,20 @@ class BackupServerBackupJobGuestOsCredentials:
 
         credentials_type = BackupServerCredentialsType(d.pop("credentialsType"))
 
-        credentials_per_machine = []
         _credentials_per_machine = d.pop("credentialsPerMachine", UNSET)
-        for credentials_per_machine_item_data in _credentials_per_machine or []:
-            credentials_per_machine_item = BackupServerBackupJobGuestOsCredentialsPerMachine.from_dict(
-                credentials_per_machine_item_data
-            )
+        credentials_per_machine: (
+            list[BackupServerBackupJobGuestOsCredentialsPerMachine] | Unset
+        ) = UNSET
+        if _credentials_per_machine is not UNSET:
+            credentials_per_machine = []
+            for credentials_per_machine_item_data in _credentials_per_machine:
+                credentials_per_machine_item = (
+                    BackupServerBackupJobGuestOsCredentialsPerMachine.from_dict(
+                        credentials_per_machine_item_data
+                    )
+                )
 
-            credentials_per_machine.append(credentials_per_machine_item)
+                credentials_per_machine.append(credentials_per_machine_item)
 
         backup_server_backup_job_guest_os_credentials = cls(
             credentials_id=credentials_id,

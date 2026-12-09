@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class OAuth2IssueTokenBodyGrantType(str, Enum):
+class OAuth2IssueTokenBodyGrantType(StrEnum):
     AS = "as"
     AUTHORIZATION_CODE = "authorization_code"
     MFA = "mfa"

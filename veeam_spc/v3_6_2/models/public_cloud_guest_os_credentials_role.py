@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudGuestOsCredentialsRole(str, Enum):
+class PublicCloudGuestOsCredentialsRole(StrEnum):
     COMPANYADMINISTRATOR = "companyAdministrator"
     SERVICEPROVIDERADMINISTRATOR = "serviceProviderAdministrator"
 

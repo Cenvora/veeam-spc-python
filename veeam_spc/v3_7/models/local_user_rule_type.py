@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LocalUserRuleType(str, Enum):
+class LocalUserRuleType(StrEnum):
     WINNTGROUP = "winNTGroup"
     WINNTUSER = "winNTUser"
 

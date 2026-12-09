@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerEncryptionTypeNullable(str, Enum):
+class BackupServerEncryptionTypeNullable(StrEnum):
     BYKMS = "ByKms"
     BYUSERPASSWORD = "ByUserPassword"
 

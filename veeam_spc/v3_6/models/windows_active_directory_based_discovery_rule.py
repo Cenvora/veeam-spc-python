@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +13,9 @@ from ..models.windows_active_directory_based_discovery_rule_ad_method import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_windows_discovery_rule_children import EmbeddedForWindowsDiscoveryRuleChildren
+    from ..models.embedded_for_windows_discovery_rule_children import (
+        EmbeddedForWindowsDiscoveryRuleChildren,
+    )
 
 
 T = TypeVar("T", bound="WindowsActiveDirectoryBasedDiscoveryRule")
@@ -22,25 +26,25 @@ class WindowsActiveDirectoryBasedDiscoveryRule:
     """
     Attributes:
         ad_method (WindowsActiveDirectoryBasedDiscoveryRuleAdMethod): Microsoft Entra ID discovery method.
-        instance_uid (Union[Unset, UUID]): UID assigned to an Microsoft Entra ID discovery rule.
-        custom_query (Union[Unset, str]): LDAP query that returns a list of computers to scan.
-        skip_offline_computers_days (Union[Unset, int]): Number of days for which offline computers are skipped from
+        instance_uid (UUID | Unset): UID assigned to an Microsoft Entra ID discovery rule.
+        custom_query (str | Unset): LDAP query that returns a list of computers to scan.
+        skip_offline_computers_days (int | Unset): Number of days for which offline computers are skipped from
             discovery.
-        field_embedded (Union[Unset, EmbeddedForWindowsDiscoveryRuleChildren]): Resource representation of the related
-            Windows discovery rule entity.
+        field_embedded (EmbeddedForWindowsDiscoveryRuleChildren | Unset): Resource representation of the related Windows
+            discovery rule entity.
     """
 
     ad_method: WindowsActiveDirectoryBasedDiscoveryRuleAdMethod
-    instance_uid: Union[Unset, UUID] = UNSET
-    custom_query: Union[Unset, str] = UNSET
-    skip_offline_computers_days: Union[Unset, int] = UNSET
-    field_embedded: Union[Unset, "EmbeddedForWindowsDiscoveryRuleChildren"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    custom_query: str | Unset = UNSET
+    skip_offline_computers_days: int | Unset = UNSET
+    field_embedded: EmbeddedForWindowsDiscoveryRuleChildren | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         ad_method = self.ad_method.value
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -48,7 +52,7 @@ class WindowsActiveDirectoryBasedDiscoveryRule:
 
         skip_offline_computers_days = self.skip_offline_computers_days
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -71,14 +75,16 @@ class WindowsActiveDirectoryBasedDiscoveryRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_windows_discovery_rule_children import EmbeddedForWindowsDiscoveryRuleChildren
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_windows_discovery_rule_children import (
+            EmbeddedForWindowsDiscoveryRuleChildren,
+        )
 
         d = dict(src_dict)
         ad_method = WindowsActiveDirectoryBasedDiscoveryRuleAdMethod(d.pop("adMethod"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -89,11 +95,13 @@ class WindowsActiveDirectoryBasedDiscoveryRule:
         skip_offline_computers_days = d.pop("skipOfflineComputersDays", UNSET)
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, EmbeddedForWindowsDiscoveryRuleChildren]
+        field_embedded: EmbeddedForWindowsDiscoveryRuleChildren | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:
-            field_embedded = EmbeddedForWindowsDiscoveryRuleChildren.from_dict(_field_embedded)
+            field_embedded = EmbeddedForWindowsDiscoveryRuleChildren.from_dict(
+                _field_embedded
+            )
 
         windows_active_directory_based_discovery_rule = cls(
             ad_method=ad_method,

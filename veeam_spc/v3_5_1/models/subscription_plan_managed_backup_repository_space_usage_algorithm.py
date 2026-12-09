@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm(str, Enum):
+class SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm(StrEnum):
     ALLOCATED = "Allocated"
     CONSUMED = "Consumed"
     GRANULAR = "Granular"

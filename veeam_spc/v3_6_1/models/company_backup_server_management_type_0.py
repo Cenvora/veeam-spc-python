@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,16 +16,16 @@ class CompanyBackupServerManagementType0:
     """Managed Veeam Backup & Replication server quota.
 
     Attributes:
-        backup_server_quota (Union[None, Unset, int]): Number of Veeam Backup & Replication servers that a company is
-            allowed to manage.
+        backup_server_quota (int | None | Unset): Number of Veeam Backup & Replication servers that a company is allowed
+            to manage.
             > The `null` value indicates that the amount is unlimited.
     """
 
-    backup_server_quota: Union[None, Unset, int] = UNSET
+    backup_server_quota: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_server_quota: Union[None, Unset, int]
+        backup_server_quota: int | None | Unset
         if isinstance(self.backup_server_quota, Unset):
             backup_server_quota = UNSET
         else:
@@ -38,17 +40,19 @@ class CompanyBackupServerManagementType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_backup_server_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_backup_server_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        backup_server_quota = _parse_backup_server_quota(d.pop("backupServerQuota", UNSET))
+        backup_server_quota = _parse_backup_server_quota(
+            d.pop("backupServerQuota", UNSET)
+        )
 
         company_backup_server_management_type_0 = cls(
             backup_server_quota=backup_server_quota,

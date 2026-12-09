@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_script_periodicity_type import BackupServerScriptPeriodicityType
+from ..models.backup_server_script_periodicity_type import (
+    BackupServerScriptPeriodicityType,
+)
 from ..models.days_of_week import DaysOfWeek
 from ..types import UNSET, Unset
 
@@ -20,41 +24,50 @@ class BackupServerJobScriptsSettingsType0:
     """Script settings.
 
     Attributes:
-        pre_command (Union[Unset, BackupServerScriptCommand]):
-        post_command (Union[Unset, BackupServerScriptCommand]):
-        periodicity_type (Union[Unset, BackupServerScriptPeriodicityType]): Type of script execution periodicity.
-        run_script_every (Union[None, Unset, int]): Number of backup job sessions after which the scripts must be
-            executed.
-        day_of_week (Union[None, Unset, list[DaysOfWeek]]): Days of the week when the scripts must be executed.
+        pre_command (BackupServerScriptCommand | None | Unset): Script executed before a backup job.
+        post_command (BackupServerScriptCommand | None | Unset): Script executed after a backup job.
+        periodicity_type (BackupServerScriptPeriodicityType | Unset): Type of script execution periodicity.
+        run_script_every (int | None | Unset): Number of backup job sessions after which the scripts must be executed.
+        day_of_week (list[DaysOfWeek] | None | Unset): Days of the week when the scripts must be executed.
     """
 
-    pre_command: Union[Unset, "BackupServerScriptCommand"] = UNSET
-    post_command: Union[Unset, "BackupServerScriptCommand"] = UNSET
-    periodicity_type: Union[Unset, BackupServerScriptPeriodicityType] = UNSET
-    run_script_every: Union[None, Unset, int] = UNSET
-    day_of_week: Union[None, Unset, list[DaysOfWeek]] = UNSET
+    pre_command: BackupServerScriptCommand | None | Unset = UNSET
+    post_command: BackupServerScriptCommand | None | Unset = UNSET
+    periodicity_type: BackupServerScriptPeriodicityType | Unset = UNSET
+    run_script_every: int | None | Unset = UNSET
+    day_of_week: list[DaysOfWeek] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        pre_command: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.pre_command, Unset):
+        from ..models.backup_server_script_command import BackupServerScriptCommand
+
+        pre_command: dict[str, Any] | None | Unset
+        if isinstance(self.pre_command, Unset):
+            pre_command = UNSET
+        elif isinstance(self.pre_command, BackupServerScriptCommand):
             pre_command = self.pre_command.to_dict()
+        else:
+            pre_command = self.pre_command
 
-        post_command: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.post_command, Unset):
+        post_command: dict[str, Any] | None | Unset
+        if isinstance(self.post_command, Unset):
+            post_command = UNSET
+        elif isinstance(self.post_command, BackupServerScriptCommand):
             post_command = self.post_command.to_dict()
+        else:
+            post_command = self.post_command
 
-        periodicity_type: Union[Unset, str] = UNSET
+        periodicity_type: str | Unset = UNSET
         if not isinstance(self.periodicity_type, Unset):
             periodicity_type = self.periodicity_type.value
 
-        run_script_every: Union[None, Unset, int]
+        run_script_every: int | None | Unset
         if isinstance(self.run_script_every, Unset):
             run_script_every = UNSET
         else:
             run_script_every = self.run_script_every
 
-        day_of_week: Union[None, Unset, list[str]]
+        day_of_week: list[str] | None | Unset
         if isinstance(self.day_of_week, Unset):
             day_of_week = UNSET
         elif isinstance(self.day_of_week, list):
@@ -83,41 +96,66 @@ class BackupServerJobScriptsSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_script_command import BackupServerScriptCommand
 
         d = dict(src_dict)
-        _pre_command = d.pop("preCommand", UNSET)
-        pre_command: Union[Unset, BackupServerScriptCommand]
-        if isinstance(_pre_command, Unset):
-            pre_command = UNSET
-        else:
-            pre_command = BackupServerScriptCommand.from_dict(_pre_command)
 
-        _post_command = d.pop("postCommand", UNSET)
-        post_command: Union[Unset, BackupServerScriptCommand]
-        if isinstance(_post_command, Unset):
-            post_command = UNSET
-        else:
-            post_command = BackupServerScriptCommand.from_dict(_post_command)
+        def _parse_pre_command(
+            data: object,
+        ) -> BackupServerScriptCommand | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                pre_command_type_0 = BackupServerScriptCommand.from_dict(data)
+
+                return pre_command_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerScriptCommand | None | Unset, data)
+
+        pre_command = _parse_pre_command(d.pop("preCommand", UNSET))
+
+        def _parse_post_command(
+            data: object,
+        ) -> BackupServerScriptCommand | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                post_command_type_0 = BackupServerScriptCommand.from_dict(data)
+
+                return post_command_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerScriptCommand | None | Unset, data)
+
+        post_command = _parse_post_command(d.pop("postCommand", UNSET))
 
         _periodicity_type = d.pop("periodicityType", UNSET)
-        periodicity_type: Union[Unset, BackupServerScriptPeriodicityType]
+        periodicity_type: BackupServerScriptPeriodicityType | Unset
         if isinstance(_periodicity_type, Unset):
             periodicity_type = UNSET
         else:
             periodicity_type = BackupServerScriptPeriodicityType(_periodicity_type)
 
-        def _parse_run_script_every(data: object) -> Union[None, Unset, int]:
+        def _parse_run_script_every(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         run_script_every = _parse_run_script_every(d.pop("runScriptEvery", UNSET))
 
-        def _parse_day_of_week(data: object) -> Union[None, Unset, list[DaysOfWeek]]:
+        def _parse_day_of_week(data: object) -> list[DaysOfWeek] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -133,9 +171,9 @@ class BackupServerJobScriptsSettingsType0:
                     day_of_week_type_0.append(day_of_week_type_0_item)
 
                 return day_of_week_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[DaysOfWeek]], data)
+            return cast(list[DaysOfWeek] | None | Unset, data)
 
         day_of_week = _parse_day_of_week(d.pop("dayOfWeek", UNSET))
 

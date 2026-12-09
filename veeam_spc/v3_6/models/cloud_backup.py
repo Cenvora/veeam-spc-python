@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,63 +17,63 @@ T = TypeVar("T", bound="CloudBackup")
 class CloudBackup:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a backup.
-        name (Union[Unset, str]): Name of a backup.
-        tenant_uid (Union[Unset, UUID]): UID assigned to a tenant.
-        sub_tenant_uid (Union[Unset, UUID]): UID assigned to a subtenant.
-        type_ (Union[Unset, CloudBackupType]): Type of a backed up object.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        repository_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect repository.
-        job_uid (Union[Unset, UUID]): UID assigned to a backup job that created the backup.
-        source_installation_uid (Union[Unset, UUID]): Installation UID of a Veeam product that is installed on the
-            backed up object.
-        restore_points_count (Union[Unset, int]): Number of restore points.
+        instance_uid (UUID | Unset): UID assigned to a backup.
+        name (str | Unset): Name of a backup.
+        tenant_uid (UUID | Unset): UID assigned to a tenant.
+        sub_tenant_uid (UUID | Unset): UID assigned to a subtenant.
+        type_ (CloudBackupType | Unset): Type of a backed up object.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        repository_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect repository.
+        job_uid (UUID | Unset): UID assigned to a backup job that created the backup.
+        source_installation_uid (UUID | Unset): Installation UID of a Veeam product that is installed on the backed up
+            object.
+        restore_points_count (int | Unset): Number of restore points.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    tenant_uid: Union[Unset, UUID] = UNSET
-    sub_tenant_uid: Union[Unset, UUID] = UNSET
-    type_: Union[Unset, CloudBackupType] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    repository_uid: Union[Unset, UUID] = UNSET
-    job_uid: Union[Unset, UUID] = UNSET
-    source_installation_uid: Union[Unset, UUID] = UNSET
-    restore_points_count: Union[Unset, int] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    tenant_uid: UUID | Unset = UNSET
+    sub_tenant_uid: UUID | Unset = UNSET
+    type_: CloudBackupType | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    repository_uid: UUID | Unset = UNSET
+    job_uid: UUID | Unset = UNSET
+    source_installation_uid: UUID | Unset = UNSET
+    restore_points_count: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        tenant_uid: Union[Unset, str] = UNSET
+        tenant_uid: str | Unset = UNSET
         if not isinstance(self.tenant_uid, Unset):
             tenant_uid = str(self.tenant_uid)
 
-        sub_tenant_uid: Union[Unset, str] = UNSET
+        sub_tenant_uid: str | Unset = UNSET
         if not isinstance(self.sub_tenant_uid, Unset):
             sub_tenant_uid = str(self.sub_tenant_uid)
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        repository_uid: Union[Unset, str] = UNSET
+        repository_uid: str | Unset = UNSET
         if not isinstance(self.repository_uid, Unset):
             repository_uid = str(self.repository_uid)
 
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
-        source_installation_uid: Union[Unset, str] = UNSET
+        source_installation_uid: str | Unset = UNSET
         if not isinstance(self.source_installation_uid, Unset):
             source_installation_uid = str(self.source_installation_uid)
 
@@ -104,10 +106,10 @@ class CloudBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -116,49 +118,49 @@ class CloudBackup:
         name = d.pop("name", UNSET)
 
         _tenant_uid = d.pop("tenantUid", UNSET)
-        tenant_uid: Union[Unset, UUID]
+        tenant_uid: UUID | Unset
         if isinstance(_tenant_uid, Unset):
             tenant_uid = UNSET
         else:
             tenant_uid = UUID(_tenant_uid)
 
         _sub_tenant_uid = d.pop("subTenantUid", UNSET)
-        sub_tenant_uid: Union[Unset, UUID]
+        sub_tenant_uid: UUID | Unset
         if isinstance(_sub_tenant_uid, Unset):
             sub_tenant_uid = UNSET
         else:
             sub_tenant_uid = UUID(_sub_tenant_uid)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, CloudBackupType]
+        type_: CloudBackupType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = CloudBackupType(_type_)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
         _repository_uid = d.pop("repositoryUid", UNSET)
-        repository_uid: Union[Unset, UUID]
+        repository_uid: UUID | Unset
         if isinstance(_repository_uid, Unset):
             repository_uid = UNSET
         else:
             repository_uid = UUID(_repository_uid)
 
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
             job_uid = UUID(_job_uid)
 
         _source_installation_uid = d.pop("sourceInstallationUid", UNSET)
-        source_installation_uid: Union[Unset, UUID]
+        source_installation_uid: UUID | Unset
         if isinstance(_source_installation_uid, Unset):
             source_installation_uid = UNSET
         else:

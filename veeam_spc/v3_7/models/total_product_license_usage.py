@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.total_product_license_usage_product_type import TotalProductLicenseUsageProductType
+from ..models.total_product_license_usage_product_type import (
+    TotalProductLicenseUsageProductType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -63,7 +65,7 @@ class TotalProductLicenseUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.workload_license_usage import WorkloadLicenseUsage
 
         d = dict(src_dict)
@@ -83,7 +85,9 @@ class TotalProductLicenseUsage:
         if _workload_usage is not UNSET:
             workload_usage = []
             for workload_usage_item_data in _workload_usage:
-                workload_usage_item = WorkloadLicenseUsage.from_dict(workload_usage_item_data)
+                workload_usage_item = WorkloadLicenseUsage.from_dict(
+                    workload_usage_item_data
+                )
 
                 workload_usage.append(workload_usage_item)
 

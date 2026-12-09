@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +12,9 @@ from ..models.windows_personal_files_backup_advanced_settings_exclusions_item im
 from ..models.windows_personal_files_backup_advanced_settings_inclusions_item import (
     WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem,
 )
-from ..models.windows_personal_files_backup_advanced_settings_mode import WindowsPersonalFilesBackupAdvancedSettingsMode
+from ..models.windows_personal_files_backup_advanced_settings_mode import (
+    WindowsPersonalFilesBackupAdvancedSettingsMode,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsPersonalFilesBackupAdvancedSettings")
@@ -20,34 +24,38 @@ T = TypeVar("T", bound="WindowsPersonalFilesBackupAdvancedSettings")
 class WindowsPersonalFilesBackupAdvancedSettings:
     """
     Attributes:
-        mode (Union[Unset, WindowsPersonalFilesBackupAdvancedSettingsMode]): Type of personal file protection. Default:
+        mode (WindowsPersonalFilesBackupAdvancedSettingsMode | Unset): Type of personal file protection. Default:
             WindowsPersonalFilesBackupAdvancedSettingsMode.ALL.
-        inclusions (Union[Unset, list[WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem]]): Profile folders that
-            must be included in the backup scope.
-        exclusions (Union[Unset, list[WindowsPersonalFilesBackupAdvancedSettingsExclusionsItem]]): Exclusions configured
-            for personal file backup.
+        inclusions (list[WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem] | Unset): Profile folders that must
+            be included in the backup scope.
+        exclusions (list[WindowsPersonalFilesBackupAdvancedSettingsExclusionsItem] | Unset): Exclusions configured for
+            personal file backup.
     """
 
-    mode: Union[Unset, WindowsPersonalFilesBackupAdvancedSettingsMode] = (
+    mode: WindowsPersonalFilesBackupAdvancedSettingsMode | Unset = (
         WindowsPersonalFilesBackupAdvancedSettingsMode.ALL
     )
-    inclusions: Union[Unset, list[WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem]] = UNSET
-    exclusions: Union[Unset, list[WindowsPersonalFilesBackupAdvancedSettingsExclusionsItem]] = UNSET
+    inclusions: (
+        list[WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem] | Unset
+    ) = UNSET
+    exclusions: (
+        list[WindowsPersonalFilesBackupAdvancedSettingsExclusionsItem] | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        mode: Union[Unset, str] = UNSET
+        mode: str | Unset = UNSET
         if not isinstance(self.mode, Unset):
             mode = self.mode.value
 
-        inclusions: Union[Unset, list[str]] = UNSET
+        inclusions: list[str] | Unset = UNSET
         if not isinstance(self.inclusions, Unset):
             inclusions = []
             for inclusions_item_data in self.inclusions:
                 inclusions_item = inclusions_item_data.value
                 inclusions.append(inclusions_item)
 
-        exclusions: Union[Unset, list[str]] = UNSET
+        exclusions: list[str] | Unset = UNSET
         if not isinstance(self.exclusions, Unset):
             exclusions = []
             for exclusions_item_data in self.exclusions:
@@ -67,28 +75,44 @@ class WindowsPersonalFilesBackupAdvancedSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _mode = d.pop("mode", UNSET)
-        mode: Union[Unset, WindowsPersonalFilesBackupAdvancedSettingsMode]
+        mode: WindowsPersonalFilesBackupAdvancedSettingsMode | Unset
         if isinstance(_mode, Unset):
             mode = UNSET
         else:
             mode = WindowsPersonalFilesBackupAdvancedSettingsMode(_mode)
 
-        inclusions = []
         _inclusions = d.pop("inclusions", UNSET)
-        for inclusions_item_data in _inclusions or []:
-            inclusions_item = WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem(inclusions_item_data)
+        inclusions: (
+            list[WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem] | Unset
+        ) = UNSET
+        if _inclusions is not UNSET:
+            inclusions = []
+            for inclusions_item_data in _inclusions:
+                inclusions_item = (
+                    WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem(
+                        inclusions_item_data
+                    )
+                )
 
-            inclusions.append(inclusions_item)
+                inclusions.append(inclusions_item)
 
-        exclusions = []
         _exclusions = d.pop("exclusions", UNSET)
-        for exclusions_item_data in _exclusions or []:
-            exclusions_item = WindowsPersonalFilesBackupAdvancedSettingsExclusionsItem(exclusions_item_data)
+        exclusions: (
+            list[WindowsPersonalFilesBackupAdvancedSettingsExclusionsItem] | Unset
+        ) = UNSET
+        if _exclusions is not UNSET:
+            exclusions = []
+            for exclusions_item_data in _exclusions:
+                exclusions_item = (
+                    WindowsPersonalFilesBackupAdvancedSettingsExclusionsItem(
+                        exclusions_item_data
+                    )
+                )
 
-            exclusions.append(exclusions_item)
+                exclusions.append(exclusions_item)
 
         windows_personal_files_backup_advanced_settings = cls(
             mode=mode,

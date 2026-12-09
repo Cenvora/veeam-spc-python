@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -16,38 +17,38 @@ T = TypeVar("T", bound="DeploymentLogEntry")
 class DeploymentLogEntry:
     """
     Attributes:
-        task_uid (Union[Unset, UUID]): UID assigned to a deployment task.
-        event (Union[Unset, int]): Event represented by the log entry.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a deployed management agent.
-        bios_uuid (Union[Unset, UUID]): UUID in Win32_ComputerSystem WMI class.
-        host_name (Union[Unset, str]): Hostname of a target computer.
-        task_name (Union[Unset, str]): Name of a deployment task.
-        message (Union[Unset, str]): Message.
-        time (Union[Unset, datetime.datetime]): Date and time of an event.
+        task_uid (UUID | Unset): UID assigned to a deployment task.
+        event (int | Unset): Event represented by the log entry.
+        management_agent_uid (UUID | Unset): UID assigned to a deployed management agent.
+        bios_uuid (UUID | Unset): UUID in Win32_ComputerSystem WMI class.
+        host_name (str | Unset): Hostname of a target computer.
+        task_name (str | Unset): Name of a deployment task.
+        message (str | Unset): Message.
+        time (datetime.datetime | Unset): Date and time of an event.
     """
 
-    task_uid: Union[Unset, UUID] = UNSET
-    event: Union[Unset, int] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    bios_uuid: Union[Unset, UUID] = UNSET
-    host_name: Union[Unset, str] = UNSET
-    task_name: Union[Unset, str] = UNSET
-    message: Union[Unset, str] = UNSET
-    time: Union[Unset, datetime.datetime] = UNSET
+    task_uid: UUID | Unset = UNSET
+    event: int | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    bios_uuid: UUID | Unset = UNSET
+    host_name: str | Unset = UNSET
+    task_name: str | Unset = UNSET
+    message: str | Unset = UNSET
+    time: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        task_uid: Union[Unset, str] = UNSET
+        task_uid: str | Unset = UNSET
         if not isinstance(self.task_uid, Unset):
             task_uid = str(self.task_uid)
 
         event = self.event
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
-        bios_uuid: Union[Unset, str] = UNSET
+        bios_uuid: str | Unset = UNSET
         if not isinstance(self.bios_uuid, Unset):
             bios_uuid = str(self.bios_uuid)
 
@@ -57,7 +58,7 @@ class DeploymentLogEntry:
 
         message = self.message
 
-        time: Union[Unset, str] = UNSET
+        time: str | Unset = UNSET
         if not isinstance(self.time, Unset):
             time = self.time.isoformat()
 
@@ -84,10 +85,10 @@ class DeploymentLogEntry:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _task_uid = d.pop("taskUid", UNSET)
-        task_uid: Union[Unset, UUID]
+        task_uid: UUID | Unset
         if isinstance(_task_uid, Unset):
             task_uid = UNSET
         else:
@@ -96,14 +97,14 @@ class DeploymentLogEntry:
         event = d.pop("event", UNSET)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
             management_agent_uid = UUID(_management_agent_uid)
 
         _bios_uuid = d.pop("biosUuid", UNSET)
-        bios_uuid: Union[Unset, UUID]
+        bios_uuid: UUID | Unset
         if isinstance(_bios_uuid, Unset):
             bios_uuid = UNSET
         else:
@@ -116,11 +117,11 @@ class DeploymentLogEntry:
         message = d.pop("message", UNSET)
 
         _time = d.pop("time", UNSET)
-        time: Union[Unset, datetime.datetime]
+        time: datetime.datetime | Unset
         if isinstance(_time, Unset):
             time = UNSET
         else:
-            time = isoparse(_time)
+            time = datetime.datetime.fromisoformat(_time)
 
         deployment_log_entry = cls(
             task_uid=task_uid,

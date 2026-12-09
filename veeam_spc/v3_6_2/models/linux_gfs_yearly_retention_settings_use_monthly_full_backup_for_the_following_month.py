@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth(str, Enum):
+class LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth(StrEnum):
     APR = "Apr"
     AUG = "Aug"
     DEC = "Dec"

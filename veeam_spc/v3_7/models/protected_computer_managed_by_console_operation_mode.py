@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedComputerManagedByConsoleOperationMode(str, Enum):
+class ProtectedComputerManagedByConsoleOperationMode(StrEnum):
     SERVER = "Server"
     UNKNOWN = "Unknown"
     WORKSTATION = "Workstation"

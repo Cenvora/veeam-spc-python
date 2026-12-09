@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.windows_volume_level_backup_source_mode import WindowsVolumeLevelBackupSourceMode
+from ..models.windows_volume_level_backup_source_mode import (
+    WindowsVolumeLevelBackupSourceMode,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsVolumeLevelBackupSource")
@@ -14,7 +16,7 @@ T = TypeVar("T", bound="WindowsVolumeLevelBackupSource")
 
 @_attrs_define
 class WindowsVolumeLevelBackupSource:
-    r"""
+    """
     Attributes:
         mode (WindowsVolumeLevelBackupSourceMode | Unset): Filter type. Default:
             WindowsVolumeLevelBackupSourceMode.INCLUSIONMODE.
@@ -23,13 +25,15 @@ class WindowsVolumeLevelBackupSource:
              Default: False.
         inclusions (list[str] | None | Unset): Array of drive letters of volumes that must be included in the backup
             scope.
-            > Drive letters must be specified in the following format: `C:\`.
+            > Drive letters must be specified in the following format: `C:\\`.
         exclusions (list[str] | None | Unset): Array of drive letters of volumes that must be excluded from the backup
             scope.
-            > Drive letters must be specified in the following format: `C:\`.
+            > Drive letters must be specified in the following format: `C:\\`.
     """
 
-    mode: WindowsVolumeLevelBackupSourceMode | Unset = WindowsVolumeLevelBackupSourceMode.INCLUSIONMODE
+    mode: WindowsVolumeLevelBackupSourceMode | Unset = (
+        WindowsVolumeLevelBackupSourceMode.INCLUSIONMODE
+    )
     backup_operating_system: bool | Unset = False
     inclusions: list[str] | None | Unset = UNSET
     exclusions: list[str] | None | Unset = UNSET
@@ -75,7 +79,7 @@ class WindowsVolumeLevelBackupSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _mode = d.pop("mode", UNSET)
         mode: WindowsVolumeLevelBackupSourceMode | Unset

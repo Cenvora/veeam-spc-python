@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class InvoiceChargeMeasure(str, Enum):
+class InvoiceChargeMeasure(StrEnum):
     BYTES = "Bytes"
     DAYS = "Days"
     GB = "GB"

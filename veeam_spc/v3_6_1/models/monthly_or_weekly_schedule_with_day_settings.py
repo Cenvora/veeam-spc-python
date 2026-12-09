@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,22 +24,38 @@ T = TypeVar("T", bound="MonthlyOrWeeklyScheduleWithDaySettings")
 class MonthlyOrWeeklyScheduleWithDaySettings:
     """
     Attributes:
-        monthly_settings (Union[Unset, WindowsMonthlyScheduleCalendarWithDaySettings]):
-        weekly_on_days (Union[None, Unset, list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysType0Item]]):
-            Scheduling settings for weekly full backup creation.
+        monthly_settings (None | Unset | WindowsMonthlyScheduleCalendarWithDaySettings): Scheduling settings for monthly
+            full backup creation.
+            > If the `weeklyOnDays` property is also provided, monthly schedule is ignored.
+        weekly_on_days (list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysType0Item] | None | Unset): Scheduling
+            settings for weekly full backup creation.
             > If the `monthlySettings` property is also provided, it is ignored.
     """
 
-    monthly_settings: Union[Unset, "WindowsMonthlyScheduleCalendarWithDaySettings"] = UNSET
-    weekly_on_days: Union[None, Unset, list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysType0Item]] = UNSET
+    monthly_settings: None | Unset | WindowsMonthlyScheduleCalendarWithDaySettings = (
+        UNSET
+    )
+    weekly_on_days: (
+        list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysType0Item] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        monthly_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.monthly_settings, Unset):
-            monthly_settings = self.monthly_settings.to_dict()
+        from ..models.windows_monthly_schedule_calendar_with_day_settings import (
+            WindowsMonthlyScheduleCalendarWithDaySettings,
+        )
 
-        weekly_on_days: Union[None, Unset, list[str]]
+        monthly_settings: dict[str, Any] | None | Unset
+        if isinstance(self.monthly_settings, Unset):
+            monthly_settings = UNSET
+        elif isinstance(
+            self.monthly_settings, WindowsMonthlyScheduleCalendarWithDaySettings
+        ):
+            monthly_settings = self.monthly_settings.to_dict()
+        else:
+            monthly_settings = self.monthly_settings
+
+        weekly_on_days: list[str] | None | Unset
         if isinstance(self.weekly_on_days, Unset):
             weekly_on_days = UNSET
         elif isinstance(self.weekly_on_days, list):
@@ -60,22 +78,43 @@ class MonthlyOrWeeklyScheduleWithDaySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.windows_monthly_schedule_calendar_with_day_settings import (
             WindowsMonthlyScheduleCalendarWithDaySettings,
         )
 
         d = dict(src_dict)
-        _monthly_settings = d.pop("monthlySettings", UNSET)
-        monthly_settings: Union[Unset, WindowsMonthlyScheduleCalendarWithDaySettings]
-        if isinstance(_monthly_settings, Unset):
-            monthly_settings = UNSET
-        else:
-            monthly_settings = WindowsMonthlyScheduleCalendarWithDaySettings.from_dict(_monthly_settings)
+
+        def _parse_monthly_settings(
+            data: object,
+        ) -> None | Unset | WindowsMonthlyScheduleCalendarWithDaySettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                monthly_settings_type_0 = (
+                    WindowsMonthlyScheduleCalendarWithDaySettings.from_dict(data)
+                )
+
+                return monthly_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None | Unset | WindowsMonthlyScheduleCalendarWithDaySettings, data
+            )
+
+        monthly_settings = _parse_monthly_settings(d.pop("monthlySettings", UNSET))
 
         def _parse_weekly_on_days(
             data: object,
-        ) -> Union[None, Unset, list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysType0Item]]:
+        ) -> (
+            list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysType0Item]
+            | None
+            | Unset
+        ):
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -86,16 +125,23 @@ class MonthlyOrWeeklyScheduleWithDaySettings:
                 weekly_on_days_type_0 = []
                 _weekly_on_days_type_0 = data
                 for weekly_on_days_type_0_item_data in _weekly_on_days_type_0:
-                    weekly_on_days_type_0_item = MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysType0Item(
-                        weekly_on_days_type_0_item_data
+                    weekly_on_days_type_0_item = (
+                        MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysType0Item(
+                            weekly_on_days_type_0_item_data
+                        )
                     )
 
                     weekly_on_days_type_0.append(weekly_on_days_type_0_item)
 
                 return weekly_on_days_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysType0Item]], data)
+            return cast(
+                list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysType0Item]
+                | None
+                | Unset,
+                data,
+            )
 
         weekly_on_days = _parse_weekly_on_days(d.pop("weeklyOnDays", UNSET))
 

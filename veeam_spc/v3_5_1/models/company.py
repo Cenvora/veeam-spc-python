@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +13,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.company_services import CompanyServices
-    from ..models.embedded_for_organization_children import EmbeddedForOrganizationChildren
+    from ..models.embedded_for_organization_children import (
+        EmbeddedForOrganizationChildren,
+    )
 
 
 T = TypeVar("T", bound="Company")
@@ -22,57 +26,57 @@ class Company:
     """
     Attributes:
         company_services (CompanyServices):
-        instance_uid (Union[Unset, UUID]): UID assigned to a company.
-        name (Union[Unset, str]): Name of a company.
+        instance_uid (UUID | Unset): UID assigned to a company.
+        name (str | Unset): Name of a company.
             > Can be changed using the `PatchOrganization` operation.
-        status (Union[Unset, CompanyStatus]): Status of a service provider. You can set the `Active` or `Disabled` value
-            using the PATCH method. Default: CompanyStatus.ACTIVE.
-        reseller_uid (Union[Unset, UUID]): UID assigned to a reseller that manages the company.
-        subscription_plan_uid (Union[Unset, UUID]): UID assigned to a company subscription plan.
-        permissions (Union[Unset, list[CompanyPermissionsItem]]): Array of the Veeam Service Provider Console components
-            that a company can access.
-        is_alarm_detect_enabled (Union[Unset, bool]): Indicates whether a company must receive notifications about
-            alarms that were triggered for this company. Default: False.
-        login_url (Union[Unset, str]): Company portal URL.
+        status (CompanyStatus | Unset): Status of a service provider. You can set the `Active` or `Disabled` value using
+            the PATCH method. Default: CompanyStatus.ACTIVE.
+        reseller_uid (UUID | Unset): UID assigned to a reseller that manages the company.
+        subscription_plan_uid (UUID | Unset): UID assigned to a company subscription plan.
+        permissions (list[CompanyPermissionsItem] | Unset): Array of the Veeam Service Provider Console components that
+            a company can access.
+        is_alarm_detect_enabled (bool | Unset): Indicates whether a company must receive notifications about alarms that
+            were triggered for this company. Default: False.
+        login_url (str | Unset): Company portal URL.
             > Can be configured by performing the `ReplaceCompanyLoginUrl` operation.'
-        field_embedded (Union[Unset, EmbeddedForOrganizationChildren]): Resource representation of the related
-            organization entity.
+        field_embedded (EmbeddedForOrganizationChildren | Unset): Resource representation of the related organization
+            entity.
     """
 
-    company_services: "CompanyServices"
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    status: Union[Unset, CompanyStatus] = CompanyStatus.ACTIVE
-    reseller_uid: Union[Unset, UUID] = UNSET
-    subscription_plan_uid: Union[Unset, UUID] = UNSET
-    permissions: Union[Unset, list[CompanyPermissionsItem]] = UNSET
-    is_alarm_detect_enabled: Union[Unset, bool] = False
-    login_url: Union[Unset, str] = UNSET
-    field_embedded: Union[Unset, "EmbeddedForOrganizationChildren"] = UNSET
+    company_services: CompanyServices
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    status: CompanyStatus | Unset = CompanyStatus.ACTIVE
+    reseller_uid: UUID | Unset = UNSET
+    subscription_plan_uid: UUID | Unset = UNSET
+    permissions: list[CompanyPermissionsItem] | Unset = UNSET
+    is_alarm_detect_enabled: bool | Unset = False
+    login_url: str | Unset = UNSET
+    field_embedded: EmbeddedForOrganizationChildren | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         company_services = self.company_services.to_dict()
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        reseller_uid: Union[Unset, str] = UNSET
+        reseller_uid: str | Unset = UNSET
         if not isinstance(self.reseller_uid, Unset):
             reseller_uid = str(self.reseller_uid)
 
-        subscription_plan_uid: Union[Unset, str] = UNSET
+        subscription_plan_uid: str | Unset = UNSET
         if not isinstance(self.subscription_plan_uid, Unset):
             subscription_plan_uid = str(self.subscription_plan_uid)
 
-        permissions: Union[Unset, list[str]] = UNSET
+        permissions: list[str] | Unset = UNSET
         if not isinstance(self.permissions, Unset):
             permissions = []
             for permissions_item_data in self.permissions:
@@ -83,7 +87,7 @@ class Company:
 
         login_url = self.login_url
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -116,15 +120,17 @@ class Company:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.company_services import CompanyServices
-        from ..models.embedded_for_organization_children import EmbeddedForOrganizationChildren
+        from ..models.embedded_for_organization_children import (
+            EmbeddedForOrganizationChildren,
+        )
 
         d = dict(src_dict)
         company_services = CompanyServices.from_dict(d.pop("companyServices"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -133,39 +139,41 @@ class Company:
         name = d.pop("name", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, CompanyStatus]
+        status: CompanyStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = CompanyStatus(_status)
 
         _reseller_uid = d.pop("resellerUid", UNSET)
-        reseller_uid: Union[Unset, UUID]
+        reseller_uid: UUID | Unset
         if isinstance(_reseller_uid, Unset):
             reseller_uid = UNSET
         else:
             reseller_uid = UUID(_reseller_uid)
 
         _subscription_plan_uid = d.pop("subscriptionPlanUid", UNSET)
-        subscription_plan_uid: Union[Unset, UUID]
+        subscription_plan_uid: UUID | Unset
         if isinstance(_subscription_plan_uid, Unset):
             subscription_plan_uid = UNSET
         else:
             subscription_plan_uid = UUID(_subscription_plan_uid)
 
-        permissions = []
         _permissions = d.pop("permissions", UNSET)
-        for permissions_item_data in _permissions or []:
-            permissions_item = CompanyPermissionsItem(permissions_item_data)
+        permissions: list[CompanyPermissionsItem] | Unset = UNSET
+        if _permissions is not UNSET:
+            permissions = []
+            for permissions_item_data in _permissions:
+                permissions_item = CompanyPermissionsItem(permissions_item_data)
 
-            permissions.append(permissions_item)
+                permissions.append(permissions_item)
 
         is_alarm_detect_enabled = d.pop("isAlarmDetectEnabled", UNSET)
 
         login_url = d.pop("loginUrl", UNSET)
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, EmbeddedForOrganizationChildren]
+        field_embedded: EmbeddedForOrganizationChildren | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:

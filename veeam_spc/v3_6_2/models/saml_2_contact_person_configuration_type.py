@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Saml2ContactPersonConfigurationType(str, Enum):
+class Saml2ContactPersonConfigurationType(StrEnum):
     ADMINISTRATIVE = "Administrative"
     BILLING = "Billing"
     OTHER = "Other"

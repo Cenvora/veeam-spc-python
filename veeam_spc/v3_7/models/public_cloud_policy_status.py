@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudPolicyStatus(str, Enum):
+class PublicCloudPolicyStatus(StrEnum):
     DELETING = "Deleting"
     IDLE = "Idle"
     RUNNING = "Running"

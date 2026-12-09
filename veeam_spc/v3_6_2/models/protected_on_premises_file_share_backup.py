@@ -2,17 +2,18 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.protected_on_premises_file_share_source import ProtectedOnPremisesFileShareSource
+    from ..models.protected_on_premises_file_share_source import (
+        ProtectedOnPremisesFileShareSource,
+    )
 
 
 T = TypeVar("T", bound="ProtectedOnPremisesFileShareBackup")
@@ -147,8 +148,10 @@ class ProtectedOnPremisesFileShareBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.protected_on_premises_file_share_source import ProtectedOnPremisesFileShareSource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.protected_on_premises_file_share_source import (
+            ProtectedOnPremisesFileShareSource,
+        )
 
         d = dict(src_dict)
         _file_share_uid = d.pop("fileShareUid", UNSET)
@@ -221,7 +224,9 @@ class ProtectedOnPremisesFileShareBackup:
                 pass
             return cast(None | Unset | UUID, data)
 
-        archive_repository_uid = _parse_archive_repository_uid(d.pop("archiveRepositoryUid", UNSET))
+        archive_repository_uid = _parse_archive_repository_uid(
+            d.pop("archiveRepositoryUid", UNSET)
+        )
 
         archive_size = d.pop("archiveSize", UNSET)
 
@@ -236,7 +241,9 @@ class ProtectedOnPremisesFileShareBackup:
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         def _parse_source_size(data: object) -> int | None | Unset:
             if data is None:
@@ -252,7 +259,9 @@ class ProtectedOnPremisesFileShareBackup:
         if _sources is not UNSET:
             sources = []
             for sources_item_data in _sources:
-                sources_item = ProtectedOnPremisesFileShareSource.from_dict(sources_item_data)
+                sources_item = ProtectedOnPremisesFileShareSource.from_dict(
+                    sources_item_data
+                )
 
                 sources.append(sources_item)
 

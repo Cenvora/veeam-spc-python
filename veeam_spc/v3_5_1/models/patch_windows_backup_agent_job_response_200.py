@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,38 +19,38 @@ T = TypeVar("T", bound="PatchWindowsBackupAgentJobResponse200")
 
 @_attrs_define
 class PatchWindowsBackupAgentJobResponse200:
-    r"""
+    """
     Attributes:
-        meta (Union[Unset, ResponseMetadata]):
-        data (Union[Unset, WindowsBackupAgentJob]):  Example: {'backupAgentUid': 'CCEB5975-B409-49B5-8ECE-FFFECB13494F',
+        meta (ResponseMetadata | Unset):
+        data (WindowsBackupAgentJob | Unset):  Example: {'backupAgentUid': 'CCEB5975-B409-49B5-8ECE-FFFECB13494F',
             'name': 'VAW job 2 Cloud', 'configUid': 'AF097BD3-4AE9-4841-8152-8FF5CC703EAB', 'status': 'Success',
-            'operationMode': 'Server', 'backupMode': 'File', 'destination': '\\\\share\\backup\\test', 'restorePoints': 4,
-            'lastRun': datetime.datetime(2018, 11, 1, 11, 35, tzinfo=datetime.timezone(datetime.timedelta(seconds=3600),
-            '+01:00')), 'lastEndTime': datetime.datetime(2018, 11, 1, 11, 45,
-            tzinfo=datetime.timezone(datetime.timedelta(seconds=3600), '+01:00')), 'lastDuration': 600, 'nextRun':
-            datetime.datetime(2018, 12, 1, 11, 35, tzinfo=datetime.timezone(datetime.timedelta(seconds=3600), '+01:00')),
-            'avgDuration': 575, 'targetType': 'Local', 'isEnabled': True, 'schedulingType': 'Periodically',
+            'operationMode': 'Server', 'backupMode': 'File', 'destination': '\\\\\\\\share\\\\backup\\\\test',
+            'restorePoints': 4, 'lastRun': datetime.datetime(2018, 11, 1, 11, 35,
+            tzinfo=datetime.timezone(datetime.timedelta(seconds=3600), '+01:00')), 'lastEndTime': datetime.datetime(2018,
+            11, 1, 11, 45, tzinfo=datetime.timezone(datetime.timedelta(seconds=3600), '+01:00')), 'lastDuration': 600,
+            'nextRun': datetime.datetime(2018, 12, 1, 11, 35, tzinfo=datetime.timezone(datetime.timedelta(seconds=3600),
+            '+01:00')), 'avgDuration': 575, 'targetType': 'Local', 'isEnabled': True, 'schedulingType': 'Periodically',
             'failureMessage': '', 'lastModifiedDate': datetime.datetime(2018, 11, 1, 11, 45,
             tzinfo=datetime.timezone(datetime.timedelta(seconds=3600), '+01:00')), 'lastModifiedBy': 'someuser',
             'backedUpSize': 12550788}.
-        errors (Union[Unset, list['ResponseError']]):
+        errors (list[ResponseError] | Unset):
     """
 
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    data: Union[Unset, "WindowsBackupAgentJob"] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    meta: ResponseMetadata | Unset = UNSET
+    data: WindowsBackupAgentJob | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        data: Union[Unset, dict[str, Any]] = UNSET
+        data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -68,32 +70,34 @@ class PatchWindowsBackupAgentJobResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
         from ..models.windows_backup_agent_job import WindowsBackupAgentJob
 
         d = dict(src_dict)
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
         _data = d.pop("data", UNSET)
-        data: Union[Unset, WindowsBackupAgentJob]
+        data: WindowsBackupAgentJob | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
             data = WindowsBackupAgentJob.from_dict(_data)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         patch_windows_backup_agent_job_response_200 = cls(
             meta=meta,

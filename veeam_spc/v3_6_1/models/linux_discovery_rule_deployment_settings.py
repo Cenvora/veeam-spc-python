@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,22 +16,22 @@ T = TypeVar("T", bound="LinuxDiscoveryRuleDeploymentSettings")
 class LinuxDiscoveryRuleDeploymentSettings:
     """
     Attributes:
-        is_enabled (Union[Unset, bool]): Indicates whether Veeam backup agent is automatically installed on computers as
-            part of discovery. Default: False.
-        backup_policy_uid (Union[None, UUID, Unset]): UID of a discovery rule that must be assigned after installation.
-        set_read_only_access (Union[Unset, bool]): Indicates whether the read-only access mode is enabled for Veeam
-            Agent for Linux. Default: True.
+        is_enabled (bool | Unset): Indicates whether Veeam backup agent is automatically installed on computers as part
+            of discovery. Default: False.
+        backup_policy_uid (None | Unset | UUID): UID of a discovery rule that must be assigned after installation.
+        set_read_only_access (bool | Unset): Indicates whether the read-only access mode is enabled for Veeam Agent for
+            Linux. Default: True.
     """
 
-    is_enabled: Union[Unset, bool] = False
-    backup_policy_uid: Union[None, UUID, Unset] = UNSET
-    set_read_only_access: Union[Unset, bool] = True
+    is_enabled: bool | Unset = False
+    backup_policy_uid: None | Unset | UUID = UNSET
+    set_read_only_access: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        backup_policy_uid: Union[None, Unset, str]
+        backup_policy_uid: None | str | Unset
         if isinstance(self.backup_policy_uid, Unset):
             backup_policy_uid = UNSET
         elif isinstance(self.backup_policy_uid, UUID):
@@ -52,11 +54,11 @@ class LinuxDiscoveryRuleDeploymentSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled", UNSET)
 
-        def _parse_backup_policy_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_backup_policy_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -67,9 +69,9 @@ class LinuxDiscoveryRuleDeploymentSettings:
                 backup_policy_uid_type_0 = UUID(data)
 
                 return backup_policy_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         backup_policy_uid = _parse_backup_policy_uid(d.pop("backupPolicyUid", UNSET))
 

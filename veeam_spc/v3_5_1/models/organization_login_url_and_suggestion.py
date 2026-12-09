@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,18 +15,18 @@ T = TypeVar("T", bound="OrganizationLoginUrlAndSuggestion")
 class OrganizationLoginUrlAndSuggestion:
     """
     Attributes:
-        login_url (Union[Unset, str]): Current portal URL of a company.
+        login_url (str | Unset): Current portal URL of a company.
             > Has the `null` value if the URL is not configured.
-        login_url_is_inherited (Union[Unset, bool]): Indicates whether an portal URL is inherited from the manager
+        login_url_is_inherited (bool | Unset): Indicates whether an portal URL is inherited from the manager
             organization.
-        login_url_suggestion (Union[Unset, str]): Suggested portal URL based on the organization alias and the current
-            request URL.
+        login_url_suggestion (str | Unset): Suggested portal URL based on the organization alias and the current request
+            URL.
             > Has the `null` value if the URL is already configured.
     """
 
-    login_url: Union[Unset, str] = UNSET
-    login_url_is_inherited: Union[Unset, bool] = UNSET
-    login_url_suggestion: Union[Unset, str] = UNSET
+    login_url: str | Unset = UNSET
+    login_url_is_inherited: bool | Unset = UNSET
+    login_url_suggestion: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -47,7 +49,7 @@ class OrganizationLoginUrlAndSuggestion:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         login_url = d.pop("loginUrl", UNSET)
 

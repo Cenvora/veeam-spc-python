@@ -1,12 +1,18 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.discovery_rule_filter_applications_item import DiscoveryRuleFilterApplicationsItem
+from ..models.discovery_rule_filter_applications_item import (
+    DiscoveryRuleFilterApplicationsItem,
+)
 from ..models.discovery_rule_filter_os_types_item import DiscoveryRuleFilterOsTypesItem
-from ..models.discovery_rule_filter_platforms_item import DiscoveryRuleFilterPlatformsItem
+from ..models.discovery_rule_filter_platforms_item import (
+    DiscoveryRuleFilterPlatformsItem,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="DiscoveryRuleFilter")
@@ -16,42 +22,41 @@ T = TypeVar("T", bound="DiscoveryRuleFilter")
 class DiscoveryRuleFilter:
     """
     Attributes:
-        exclusion_mask (Union[Unset, list[str]]): Array of applied exclusion masks. For custom discovery rules this
-            property is ignored.
-        ignore_inaccessible_machine (Union[Unset, bool]): Indicates whether discovery is performed among accessible
-            computers only. Default: False.
-        os_types (Union[Unset, list[DiscoveryRuleFilterOsTypesItem]]): Type of operating system.
-        applications (Union[Unset, list[DiscoveryRuleFilterApplicationsItem]]): Applications that must run on discovered
+        exclusion_mask (list[str] | Unset): Array of applied exclusion masks. For custom discovery rules this property
+            is ignored.
+        ignore_inaccessible_machine (bool | Unset): Indicates whether discovery is performed among accessible computers
+            only. Default: False.
+        os_types (list[DiscoveryRuleFilterOsTypesItem] | Unset): Type of operating system.
+        applications (list[DiscoveryRuleFilterApplicationsItem] | Unset): Applications that must run on discovered
             computers.
-        custom_application (Union[Unset, str]): Name of an application required for the `OtherApp` application type.
+        custom_application (str | Unset): Name of an application required for the `OtherApp` application type.
             > Available only for Linux computers.
-        platforms (Union[Unset, list[DiscoveryRuleFilterPlatformsItem]]): Platforms on which discovered computers must
-            run.
+        platforms (list[DiscoveryRuleFilterPlatformsItem] | Unset): Platforms on which discovered computers must run.
     """
 
-    exclusion_mask: Union[Unset, list[str]] = UNSET
-    ignore_inaccessible_machine: Union[Unset, bool] = False
-    os_types: Union[Unset, list[DiscoveryRuleFilterOsTypesItem]] = UNSET
-    applications: Union[Unset, list[DiscoveryRuleFilterApplicationsItem]] = UNSET
-    custom_application: Union[Unset, str] = UNSET
-    platforms: Union[Unset, list[DiscoveryRuleFilterPlatformsItem]] = UNSET
+    exclusion_mask: list[str] | Unset = UNSET
+    ignore_inaccessible_machine: bool | Unset = False
+    os_types: list[DiscoveryRuleFilterOsTypesItem] | Unset = UNSET
+    applications: list[DiscoveryRuleFilterApplicationsItem] | Unset = UNSET
+    custom_application: str | Unset = UNSET
+    platforms: list[DiscoveryRuleFilterPlatformsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        exclusion_mask: Union[Unset, list[str]] = UNSET
+        exclusion_mask: list[str] | Unset = UNSET
         if not isinstance(self.exclusion_mask, Unset):
             exclusion_mask = self.exclusion_mask
 
         ignore_inaccessible_machine = self.ignore_inaccessible_machine
 
-        os_types: Union[Unset, list[str]] = UNSET
+        os_types: list[str] | Unset = UNSET
         if not isinstance(self.os_types, Unset):
             os_types = []
             for os_types_item_data in self.os_types:
                 os_types_item = os_types_item_data.value
                 os_types.append(os_types_item)
 
-        applications: Union[Unset, list[str]] = UNSET
+        applications: list[str] | Unset = UNSET
         if not isinstance(self.applications, Unset):
             applications = []
             for applications_item_data in self.applications:
@@ -60,7 +65,7 @@ class DiscoveryRuleFilter:
 
         custom_application = self.custom_application
 
-        platforms: Union[Unset, list[str]] = UNSET
+        platforms: list[str] | Unset = UNSET
         if not isinstance(self.platforms, Unset):
             platforms = []
             for platforms_item_data in self.platforms:
@@ -86,34 +91,42 @@ class DiscoveryRuleFilter:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         exclusion_mask = cast(list[str], d.pop("exclusionMask", UNSET))
 
         ignore_inaccessible_machine = d.pop("ignoreInaccessibleMachine", UNSET)
 
-        os_types = []
         _os_types = d.pop("osTypes", UNSET)
-        for os_types_item_data in _os_types or []:
-            os_types_item = DiscoveryRuleFilterOsTypesItem(os_types_item_data)
+        os_types: list[DiscoveryRuleFilterOsTypesItem] | Unset = UNSET
+        if _os_types is not UNSET:
+            os_types = []
+            for os_types_item_data in _os_types:
+                os_types_item = DiscoveryRuleFilterOsTypesItem(os_types_item_data)
 
-            os_types.append(os_types_item)
+                os_types.append(os_types_item)
 
-        applications = []
         _applications = d.pop("applications", UNSET)
-        for applications_item_data in _applications or []:
-            applications_item = DiscoveryRuleFilterApplicationsItem(applications_item_data)
+        applications: list[DiscoveryRuleFilterApplicationsItem] | Unset = UNSET
+        if _applications is not UNSET:
+            applications = []
+            for applications_item_data in _applications:
+                applications_item = DiscoveryRuleFilterApplicationsItem(
+                    applications_item_data
+                )
 
-            applications.append(applications_item)
+                applications.append(applications_item)
 
         custom_application = d.pop("customApplication", UNSET)
 
-        platforms = []
         _platforms = d.pop("platforms", UNSET)
-        for platforms_item_data in _platforms or []:
-            platforms_item = DiscoveryRuleFilterPlatformsItem(platforms_item_data)
+        platforms: list[DiscoveryRuleFilterPlatformsItem] | Unset = UNSET
+        if _platforms is not UNSET:
+            platforms = []
+            for platforms_item_data in _platforms:
+                platforms_item = DiscoveryRuleFilterPlatformsItem(platforms_item_data)
 
-            platforms.append(platforms_item)
+                platforms.append(platforms_item)
 
         discovery_rule_filter = cls(
             exclusion_mask=exclusion_mask,

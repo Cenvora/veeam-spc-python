@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,10 +11,10 @@ T = TypeVar("T", bound="VbrIsoPredownloadInput")
 
 @_attrs_define
 class VbrIsoPredownloadInput:
-    r"""Setup file predownload configuration.
+    """Setup file predownload configuration.
 
     Example:
-        {'path': 'C:\\ProgramData\\Veeam\\Veeam Availability Console'}
+        {'path': 'C:\\\\ProgramData\\\\Veeam\\\\Veeam Availability Console'}
 
     Attributes:
         path (str): Path to a folder on a target machine where the Veeam Backup & Replication setup file must be
@@ -38,7 +38,7 @@ class VbrIsoPredownloadInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         path = d.pop("path")
 

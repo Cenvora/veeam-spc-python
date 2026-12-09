@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VOneServerLicenseUnitType(str, Enum):
+class VOneServerLicenseUnitType(StrEnum):
     INSTANCES = "Instances"
     POINTS = "Points"
     UNKNOWN = "Unknown"

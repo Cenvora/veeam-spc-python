@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_retention_policy_type import BackupServerBackupJobRetentionPolicyType
+from ..models.backup_server_backup_job_retention_policy_type import (
+    BackupServerBackupJobRetentionPolicyType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerBackupJobRetentionPolicySettings")
@@ -15,16 +19,16 @@ class BackupServerBackupJobRetentionPolicySettings:
     """Retention policy settings.
 
     Attributes:
-        type_ (Union[Unset, BackupServerBackupJobRetentionPolicyType]): Type of a retention policy.
-        quantity (Union[Unset, int]): Number of restore points or days that must must be stored. Default: 7.
+        type_ (BackupServerBackupJobRetentionPolicyType | Unset): Type of a retention policy.
+        quantity (int | Unset): Number of restore points or days that must must be stored. Default: 7.
     """
 
-    type_: Union[Unset, BackupServerBackupJobRetentionPolicyType] = UNSET
-    quantity: Union[Unset, int] = 7
+    type_: BackupServerBackupJobRetentionPolicyType | Unset = UNSET
+    quantity: int | Unset = 7
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -41,10 +45,10 @@ class BackupServerBackupJobRetentionPolicySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, BackupServerBackupJobRetentionPolicyType]
+        type_: BackupServerBackupJobRetentionPolicyType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

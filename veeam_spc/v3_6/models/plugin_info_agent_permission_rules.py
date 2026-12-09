@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,18 +20,17 @@ class PluginInfoAgentPermissionRules:
     """Plugin access rules configured for management agents.
 
     Attributes:
-        rules (Union[Unset, list['PluginPermissionRule']]): Array of plugin access rules configured for management
-            agents.
-        agents_are_allowed_by_default (Union[Unset, bool]): Indicates whether all other management agents are permitted
-            to access plugin by default.
+        rules (list[PluginPermissionRule] | Unset): Array of plugin access rules configured for management agents.
+        agents_are_allowed_by_default (bool | Unset): Indicates whether all other management agents are permitted to
+            access plugin by default.
     """
 
-    rules: Union[Unset, list["PluginPermissionRule"]] = UNSET
-    agents_are_allowed_by_default: Union[Unset, bool] = UNSET
+    rules: list[PluginPermissionRule] | Unset = UNSET
+    agents_are_allowed_by_default: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        rules: Union[Unset, list[dict[str, Any]]] = UNSET
+        rules: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.rules, Unset):
             rules = []
             for rules_item_data in self.rules:
@@ -49,16 +50,18 @@ class PluginInfoAgentPermissionRules:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.plugin_permission_rule import PluginPermissionRule
 
         d = dict(src_dict)
-        rules = []
         _rules = d.pop("rules", UNSET)
-        for rules_item_data in _rules or []:
-            rules_item = PluginPermissionRule.from_dict(rules_item_data)
+        rules: list[PluginPermissionRule] | Unset = UNSET
+        if _rules is not UNSET:
+            rules = []
+            for rules_item_data in _rules:
+                rules_item = PluginPermissionRule.from_dict(rules_item_data)
 
-            rules.append(rules_item)
+                rules.append(rules_item)
 
         agents_are_allowed_by_default = d.pop("agentsAreAllowedByDefault", UNSET)
 

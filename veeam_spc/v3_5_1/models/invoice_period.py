@@ -1,10 +1,11 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -16,20 +17,20 @@ class InvoicePeriod:
     """Period for which information about services consumed by each company is included in an invoice.
 
     Attributes:
-        from_date (Union[Unset, datetime.datetime]): Start date and time.
-        to_date (Union[Unset, datetime.datetime]): End date and time.
+        from_date (datetime.datetime | Unset): Start date and time.
+        to_date (datetime.datetime | Unset): End date and time.
     """
 
-    from_date: Union[Unset, datetime.datetime] = UNSET
-    to_date: Union[Unset, datetime.datetime] = UNSET
+    from_date: datetime.datetime | Unset = UNSET
+    to_date: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from_date: Union[Unset, str] = UNSET
+        from_date: str | Unset = UNSET
         if not isinstance(self.from_date, Unset):
             from_date = self.from_date.isoformat()
 
-        to_date: Union[Unset, str] = UNSET
+        to_date: str | Unset = UNSET
         if not isinstance(self.to_date, Unset):
             to_date = self.to_date.isoformat()
 
@@ -44,21 +45,21 @@ class InvoicePeriod:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _from_date = d.pop("fromDate", UNSET)
-        from_date: Union[Unset, datetime.datetime]
+        from_date: datetime.datetime | Unset
         if isinstance(_from_date, Unset):
             from_date = UNSET
         else:
-            from_date = isoparse(_from_date)
+            from_date = datetime.datetime.fromisoformat(_from_date)
 
         _to_date = d.pop("toDate", UNSET)
-        to_date: Union[Unset, datetime.datetime]
+        to_date: datetime.datetime | Unset
         if isinstance(_to_date, Unset):
             to_date = UNSET
         else:
-            to_date = isoparse(_to_date)
+            to_date = datetime.datetime.fromisoformat(_to_date)
 
         invoice_period = cls(
             from_date=from_date,

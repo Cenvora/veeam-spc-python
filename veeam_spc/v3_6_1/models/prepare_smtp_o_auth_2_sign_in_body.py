@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,13 +22,13 @@ class PrepareSmtpOAuth2SignInBody:
         client_settings (OAuth2ClientSettings):
         redirect_url (str): Redirect URI. For details, see
             [RFC6749](https://datatracker.ietf.org/doc/html/rfc6749#section-3.1.2).
-        state (Union[None, Unset, str]): Request state returned to a client. For details, see
+        state (None | str | Unset): Request state returned to a client. For details, see
             [RFC6749](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.1).
     """
 
-    client_settings: "OAuth2ClientSettings"
+    client_settings: OAuth2ClientSettings
     redirect_url: str
-    state: Union[None, Unset, str] = UNSET
+    state: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,7 +36,7 @@ class PrepareSmtpOAuth2SignInBody:
 
         redirect_url = self.redirect_url
 
-        state: Union[None, Unset, str]
+        state: None | str | Unset
         if isinstance(self.state, Unset):
             state = UNSET
         else:
@@ -54,7 +56,7 @@ class PrepareSmtpOAuth2SignInBody:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.o_auth_2_client_settings import OAuth2ClientSettings
 
         d = dict(src_dict)
@@ -62,12 +64,12 @@ class PrepareSmtpOAuth2SignInBody:
 
         redirect_url = d.pop("redirectUrl")
 
-        def _parse_state(data: object) -> Union[None, Unset, str]:
+        def _parse_state(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         state = _parse_state(d.pop("state", UNSET))
 

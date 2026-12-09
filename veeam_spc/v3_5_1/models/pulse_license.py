@@ -1,15 +1,20 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.pulse_license_assign_status import PulseLicenseAssignStatus
-from ..models.pulse_license_automatic_extension_status import PulseLicenseAutomaticExtensionStatus
-from ..models.pulse_license_automatic_reporting_status import PulseLicenseAutomaticReportingStatus
+from ..models.pulse_license_automatic_extension_status import (
+    PulseLicenseAutomaticExtensionStatus,
+)
+from ..models.pulse_license_automatic_reporting_status import (
+    PulseLicenseAutomaticReportingStatus,
+)
 from ..models.pulse_license_type import PulseLicenseType
 from ..models.pulse_license_usage_type import PulseLicenseUsageType
 from ..types import UNSET, Unset
@@ -33,15 +38,15 @@ class PulseLicense:
         product_id (str): ID asigned to a Veeam product that requires a license.
         points (float): Number of license points.
         automatic_reporting_status (PulseLicenseAutomaticReportingStatus): Status of the automatic license reporting.
-        workloads (list['PulseLicenseWorkload']): Array of licensed workloads.
-        license_id (Union[Unset, UUID]): ID assigned to a VCSP Pulse license in SalesForce.
-        created_by (Union[Unset, str]): Name of an organization that created VCSP Pulse license.
-        description (Union[Unset, str]): Description of a VCSP Pulse license.
-        expiration_date (Union[Unset, datetime.datetime]): Date of the VCSP Pulse license expiration.
-        automatic_extension_status (Union[Unset, PulseLicenseAutomaticExtensionStatus]): Status of the VCSP Pulse
-            license automatic update.
-        assigned_company_uid (Union[Unset, UUID]): UID of a company to which a VCSP Pulse license is assigned.
-        assigned_reseller_uid (Union[Unset, UUID]): UID of a reseller to which a VCSP Pulse license is assigned.
+        workloads (list[PulseLicenseWorkload]): Array of licensed workloads.
+        license_id (UUID | Unset): ID assigned to a VCSP Pulse license in SalesForce.
+        created_by (str | Unset): Name of an organization that created VCSP Pulse license.
+        description (str | Unset): Description of a VCSP Pulse license.
+        expiration_date (datetime.datetime | Unset): Date of the VCSP Pulse license expiration.
+        automatic_extension_status (PulseLicenseAutomaticExtensionStatus | Unset): Status of the VCSP Pulse license
+            automatic update.
+        assigned_company_uid (UUID | Unset): UID of a company to which a VCSP Pulse license is assigned.
+        assigned_reseller_uid (UUID | Unset): UID of a reseller to which a VCSP Pulse license is assigned.
     """
 
     instance_uid: UUID
@@ -52,14 +57,14 @@ class PulseLicense:
     product_id: str
     points: float
     automatic_reporting_status: PulseLicenseAutomaticReportingStatus
-    workloads: list["PulseLicenseWorkload"]
-    license_id: Union[Unset, UUID] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    expiration_date: Union[Unset, datetime.datetime] = UNSET
-    automatic_extension_status: Union[Unset, PulseLicenseAutomaticExtensionStatus] = UNSET
-    assigned_company_uid: Union[Unset, UUID] = UNSET
-    assigned_reseller_uid: Union[Unset, UUID] = UNSET
+    workloads: list[PulseLicenseWorkload]
+    license_id: UUID | Unset = UNSET
+    created_by: str | Unset = UNSET
+    description: str | Unset = UNSET
+    expiration_date: datetime.datetime | Unset = UNSET
+    automatic_extension_status: PulseLicenseAutomaticExtensionStatus | Unset = UNSET
+    assigned_company_uid: UUID | Unset = UNSET
+    assigned_reseller_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -84,7 +89,7 @@ class PulseLicense:
             workloads_item = workloads_item_data.to_dict()
             workloads.append(workloads_item)
 
-        license_id: Union[Unset, str] = UNSET
+        license_id: str | Unset = UNSET
         if not isinstance(self.license_id, Unset):
             license_id = str(self.license_id)
 
@@ -92,19 +97,19 @@ class PulseLicense:
 
         description = self.description
 
-        expiration_date: Union[Unset, str] = UNSET
+        expiration_date: str | Unset = UNSET
         if not isinstance(self.expiration_date, Unset):
             expiration_date = self.expiration_date.isoformat()
 
-        automatic_extension_status: Union[Unset, str] = UNSET
+        automatic_extension_status: str | Unset = UNSET
         if not isinstance(self.automatic_extension_status, Unset):
             automatic_extension_status = self.automatic_extension_status.value
 
-        assigned_company_uid: Union[Unset, str] = UNSET
+        assigned_company_uid: str | Unset = UNSET
         if not isinstance(self.assigned_company_uid, Unset):
             assigned_company_uid = str(self.assigned_company_uid)
 
-        assigned_reseller_uid: Union[Unset, str] = UNSET
+        assigned_reseller_uid: str | Unset = UNSET
         if not isinstance(self.assigned_reseller_uid, Unset):
             assigned_reseller_uid = str(self.assigned_reseller_uid)
 
@@ -141,7 +146,7 @@ class PulseLicense:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pulse_license_workload import PulseLicenseWorkload
 
         d = dict(src_dict)
@@ -159,7 +164,9 @@ class PulseLicense:
 
         points = d.pop("points")
 
-        automatic_reporting_status = PulseLicenseAutomaticReportingStatus(d.pop("automaticReportingStatus"))
+        automatic_reporting_status = PulseLicenseAutomaticReportingStatus(
+            d.pop("automaticReportingStatus")
+        )
 
         workloads = []
         _workloads = d.pop("workloads")
@@ -169,7 +176,7 @@ class PulseLicense:
             workloads.append(workloads_item)
 
         _license_id = d.pop("licenseId", UNSET)
-        license_id: Union[Unset, UUID]
+        license_id: UUID | Unset
         if isinstance(_license_id, Unset):
             license_id = UNSET
         else:
@@ -180,28 +187,30 @@ class PulseLicense:
         description = d.pop("description", UNSET)
 
         _expiration_date = d.pop("expirationDate", UNSET)
-        expiration_date: Union[Unset, datetime.datetime]
+        expiration_date: datetime.datetime | Unset
         if isinstance(_expiration_date, Unset):
             expiration_date = UNSET
         else:
-            expiration_date = isoparse(_expiration_date)
+            expiration_date = datetime.datetime.fromisoformat(_expiration_date)
 
         _automatic_extension_status = d.pop("automaticExtensionStatus", UNSET)
-        automatic_extension_status: Union[Unset, PulseLicenseAutomaticExtensionStatus]
+        automatic_extension_status: PulseLicenseAutomaticExtensionStatus | Unset
         if isinstance(_automatic_extension_status, Unset):
             automatic_extension_status = UNSET
         else:
-            automatic_extension_status = PulseLicenseAutomaticExtensionStatus(_automatic_extension_status)
+            automatic_extension_status = PulseLicenseAutomaticExtensionStatus(
+                _automatic_extension_status
+            )
 
         _assigned_company_uid = d.pop("assignedCompanyUid", UNSET)
-        assigned_company_uid: Union[Unset, UUID]
+        assigned_company_uid: UUID | Unset
         if isinstance(_assigned_company_uid, Unset):
             assigned_company_uid = UNSET
         else:
             assigned_company_uid = UUID(_assigned_company_uid)
 
         _assigned_reseller_uid = d.pop("assignedResellerUid", UNSET)
-        assigned_reseller_uid: Union[Unset, UUID]
+        assigned_reseller_uid: UUID | Unset
         if isinstance(_assigned_reseller_uid, Unset):
             assigned_reseller_uid = UNSET
         else:

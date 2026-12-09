@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveryRuleFilterOsTypesItem(str, Enum):
+class DiscoveryRuleFilterOsTypesItem(StrEnum):
     ALMALINUX = "AlmaLinux"
     AMAZONLINUX = "AmazonLinux"
     CENTOS = "CentOS"

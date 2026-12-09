@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,25 +18,25 @@ class ResellerSiteResource:
     Attributes:
         site_uid (UUID): UID assigned to a Veeam Cloud Connect site.
             > The property value cannot be changed after creation.
-        reseller_uid (Union[Unset, UUID]): UID assigned to a reseller.
-        tenants_quota (Union[Unset, int]): Maximum number of tenants that a reseller can manage on a Veeam Cloud Connect
-            site. Default: 20.
-        used_tenants_quota (Union[Unset, int]): Number of tenants that a reseller manages on a Veeam Cloud Connect site.
-        is_tenants_quota_unlimited (Union[Unset, bool]): Indicates whether a reseller can manage an unlimited number of
+        reseller_uid (UUID | Unset): UID assigned to a reseller.
+        tenants_quota (int | Unset): Maximum number of tenants that a reseller can manage on a Veeam Cloud Connect site.
+            Default: 20.
+        used_tenants_quota (int | Unset): Number of tenants that a reseller manages on a Veeam Cloud Connect site.
+        is_tenants_quota_unlimited (bool | Unset): Indicates whether a reseller can manage an unlimited number of
             tenants. Default: False.
     """
 
     site_uid: UUID
-    reseller_uid: Union[Unset, UUID] = UNSET
-    tenants_quota: Union[Unset, int] = 20
-    used_tenants_quota: Union[Unset, int] = UNSET
-    is_tenants_quota_unlimited: Union[Unset, bool] = False
+    reseller_uid: UUID | Unset = UNSET
+    tenants_quota: int | Unset = 20
+    used_tenants_quota: int | Unset = UNSET
+    is_tenants_quota_unlimited: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         site_uid = str(self.site_uid)
 
-        reseller_uid: Union[Unset, str] = UNSET
+        reseller_uid: str | Unset = UNSET
         if not isinstance(self.reseller_uid, Unset):
             reseller_uid = str(self.reseller_uid)
 
@@ -63,12 +65,12 @@ class ResellerSiteResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         site_uid = UUID(d.pop("siteUid"))
 
         _reseller_uid = d.pop("resellerUid", UNSET)
-        reseller_uid: Union[Unset, UUID]
+        reseller_uid: UUID | Unset
         if isinstance(_reseller_uid, Unset):
             reseller_uid = UNSET
         else:

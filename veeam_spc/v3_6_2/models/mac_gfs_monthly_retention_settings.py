@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -28,7 +28,8 @@ class MacGfsMonthlyRetentionSettings:
 
     keep_monthly_backups_for_months: int = 1
     use_weekly_full_backup_for_the_following_week_of_month: (
-        MacGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth | Unset
+        MacGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth
+        | Unset
     ) = MacGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth.FIRST
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -36,7 +37,9 @@ class MacGfsMonthlyRetentionSettings:
         keep_monthly_backups_for_months = self.keep_monthly_backups_for_months
 
         use_weekly_full_backup_for_the_following_week_of_month: str | Unset = UNSET
-        if not isinstance(self.use_weekly_full_backup_for_the_following_week_of_month, Unset):
+        if not isinstance(
+            self.use_weekly_full_backup_for_the_following_week_of_month, Unset
+        ):
             use_weekly_full_backup_for_the_following_week_of_month = (
                 self.use_weekly_full_backup_for_the_following_week_of_month.value
             )
@@ -56,7 +59,7 @@ class MacGfsMonthlyRetentionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         keep_monthly_backups_for_months = d.pop("keepMonthlyBackupsForMonths")
 
@@ -64,15 +67,14 @@ class MacGfsMonthlyRetentionSettings:
             "useWeeklyFullBackupForTheFollowingWeekOfMonth", UNSET
         )
         use_weekly_full_backup_for_the_following_week_of_month: (
-            MacGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth | Unset
+            MacGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth
+            | Unset
         )
         if isinstance(_use_weekly_full_backup_for_the_following_week_of_month, Unset):
             use_weekly_full_backup_for_the_following_week_of_month = UNSET
         else:
-            use_weekly_full_backup_for_the_following_week_of_month = (
-                MacGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth(
-                    _use_weekly_full_backup_for_the_following_week_of_month
-                )
+            use_weekly_full_backup_for_the_following_week_of_month = MacGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth(
+                _use_weekly_full_backup_for_the_following_week_of_month
             )
 
         mac_gfs_monthly_retention_settings = cls(

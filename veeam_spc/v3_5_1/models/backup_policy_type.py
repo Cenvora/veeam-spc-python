@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupPolicyType(str, Enum):
+class BackupPolicyType(StrEnum):
     CLIENT = "Client"
     PREDEFINED = "Predefined"
     PROVIDER = "Provider"

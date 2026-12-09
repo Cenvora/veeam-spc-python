@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerPublicCloudAppliancePlatformInput(str, Enum):
+class BackupServerPublicCloudAppliancePlatformInput(StrEnum):
     AMAZON = "Amazon"
     AZURE = "Azure"
     GOOGLE = "Google"

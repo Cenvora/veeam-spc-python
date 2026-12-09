@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CompanyExpand(str, Enum):
+class CompanyExpand(StrEnum):
     ORGANIZATION = "Organization"
 
     def __str__(self) -> str:

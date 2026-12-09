@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_email_notification_type import BackupServerEmailNotificationType
+from ..models.backup_server_email_notification_type import (
+    BackupServerEmailNotificationType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -22,17 +26,19 @@ class BackupServerEmailNotificationSettingsType0:
 
     Attributes:
         is_enabled (bool): Indicates whether email notifications are enabled.
-        recipients (Union[None, Unset, list[str]]): Array of email addresses of notification recipients.
-        notification_type (Union[Unset, BackupServerEmailNotificationType]): Type of email notification settings applied
-            to a current job.
-        custom_notification_settings (Union['BackupServerEmailCustomNotificationTypeType0', None, Unset]): Custom
-            notification settings.
+        recipients (list[str] | None | Unset): Array of email addresses of notification recipients.
+        notification_type (BackupServerEmailNotificationType | Unset): Type of email notification settings applied to a
+            current job.
+        custom_notification_settings (BackupServerEmailCustomNotificationTypeType0 | None | Unset): Custom notification
+            settings.
     """
 
     is_enabled: bool
-    recipients: Union[None, Unset, list[str]] = UNSET
-    notification_type: Union[Unset, BackupServerEmailNotificationType] = UNSET
-    custom_notification_settings: Union["BackupServerEmailCustomNotificationTypeType0", None, Unset] = UNSET
+    recipients: list[str] | None | Unset = UNSET
+    notification_type: BackupServerEmailNotificationType | Unset = UNSET
+    custom_notification_settings: (
+        BackupServerEmailCustomNotificationTypeType0 | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,7 +48,7 @@ class BackupServerEmailNotificationSettingsType0:
 
         is_enabled = self.is_enabled
 
-        recipients: Union[None, Unset, list[str]]
+        recipients: list[str] | None | Unset
         if isinstance(self.recipients, Unset):
             recipients = UNSET
         elif isinstance(self.recipients, list):
@@ -51,14 +57,17 @@ class BackupServerEmailNotificationSettingsType0:
         else:
             recipients = self.recipients
 
-        notification_type: Union[Unset, str] = UNSET
+        notification_type: str | Unset = UNSET
         if not isinstance(self.notification_type, Unset):
             notification_type = self.notification_type.value
 
-        custom_notification_settings: Union[None, Unset, dict[str, Any]]
+        custom_notification_settings: dict[str, Any] | None | Unset
         if isinstance(self.custom_notification_settings, Unset):
             custom_notification_settings = UNSET
-        elif isinstance(self.custom_notification_settings, BackupServerEmailCustomNotificationTypeType0):
+        elif isinstance(
+            self.custom_notification_settings,
+            BackupServerEmailCustomNotificationTypeType0,
+        ):
             custom_notification_settings = self.custom_notification_settings.to_dict()
         else:
             custom_notification_settings = self.custom_notification_settings
@@ -80,7 +89,7 @@ class BackupServerEmailNotificationSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_email_custom_notification_type_type_0 import (
             BackupServerEmailCustomNotificationTypeType0,
         )
@@ -88,7 +97,7 @@ class BackupServerEmailNotificationSettingsType0:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
-        def _parse_recipients(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_recipients(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -99,14 +108,14 @@ class BackupServerEmailNotificationSettingsType0:
                 recipients_type_0 = cast(list[str], data)
 
                 return recipients_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
         recipients = _parse_recipients(d.pop("recipients", UNSET))
 
         _notification_type = d.pop("notificationType", UNSET)
-        notification_type: Union[Unset, BackupServerEmailNotificationType]
+        notification_type: BackupServerEmailNotificationType | Unset
         if isinstance(_notification_type, Unset):
             notification_type = UNSET
         else:
@@ -114,7 +123,7 @@ class BackupServerEmailNotificationSettingsType0:
 
         def _parse_custom_notification_settings(
             data: object,
-        ) -> Union["BackupServerEmailCustomNotificationTypeType0", None, Unset]:
+        ) -> BackupServerEmailCustomNotificationTypeType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -122,16 +131,20 @@ class BackupServerEmailNotificationSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_email_custom_notification_type_type_0 = (
-                    BackupServerEmailCustomNotificationTypeType0.from_dict(data)
+                componentsschemas_backup_server_email_custom_notification_type_type_0 = BackupServerEmailCustomNotificationTypeType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_email_custom_notification_type_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerEmailCustomNotificationTypeType0", None, Unset], data)
+            return cast(
+                BackupServerEmailCustomNotificationTypeType0 | None | Unset, data
+            )
 
-        custom_notification_settings = _parse_custom_notification_settings(d.pop("customNotificationSettings", UNSET))
+        custom_notification_settings = _parse_custom_notification_settings(
+            d.pop("customNotificationSettings", UNSET)
+        )
 
         backup_server_email_notification_settings_type_0 = cls(
             is_enabled=is_enabled,

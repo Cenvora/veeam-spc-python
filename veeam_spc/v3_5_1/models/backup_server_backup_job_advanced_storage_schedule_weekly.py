@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,17 +18,17 @@ class BackupServerBackupJobAdvancedStorageScheduleWeekly:
 
     Attributes:
         is_enabled (bool): Indicates whether the weekly schedule is enabled. Default: False.
-        days (Union[Unset, list[DaysOfWeek]]): Array of week days when the operation is performed.
+        days (list[DaysOfWeek] | Unset): Array of week days when the operation is performed.
     """
 
     is_enabled: bool = False
-    days: Union[Unset, list[DaysOfWeek]] = UNSET
+    days: list[DaysOfWeek] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        days: Union[Unset, list[str]] = UNSET
+        days: list[str] | Unset = UNSET
         if not isinstance(self.days, Unset):
             days = []
             for days_item_data in self.days:
@@ -46,16 +48,18 @@ class BackupServerBackupJobAdvancedStorageScheduleWeekly:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
-        days = []
         _days = d.pop("days", UNSET)
-        for days_item_data in _days or []:
-            days_item = DaysOfWeek(days_item_data)
+        days: list[DaysOfWeek] | Unset = UNSET
+        if _days is not UNSET:
+            days = []
+            for days_item_data in _days:
+                days_item = DaysOfWeek(days_item_data)
 
-            days.append(days_item)
+                days.append(days_item)
 
         backup_server_backup_job_advanced_storage_schedule_weekly = cls(
             is_enabled=is_enabled,

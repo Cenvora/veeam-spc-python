@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_file_tape_job_object_source_type import BackupServerFileTapeJobObjectSourceType
+from ..models.backup_server_file_tape_job_object_source_type import (
+    BackupServerFileTapeJobObjectSourceType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerFileTapeJobObjectSource")
@@ -14,18 +18,18 @@ T = TypeVar("T", bound="BackupServerFileTapeJobObjectSource")
 class BackupServerFileTapeJobObjectSource:
     """
     Attributes:
-        path (Union[Unset, str]): Path to a location where protected files and folders reside.
-        type_ (Union[Unset, BackupServerFileTapeJobObjectSourceType]): Type of a protected unit.
+        path (str | Unset): Path to a location where protected files and folders reside.
+        type_ (BackupServerFileTapeJobObjectSourceType | Unset): Type of a protected unit.
     """
 
-    path: Union[Unset, str] = UNSET
-    type_: Union[Unset, BackupServerFileTapeJobObjectSourceType] = UNSET
+    path: str | Unset = UNSET
+    type_: BackupServerFileTapeJobObjectSourceType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         path = self.path
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -40,12 +44,12 @@ class BackupServerFileTapeJobObjectSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         path = d.pop("path", UNSET)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, BackupServerFileTapeJobObjectSourceType]
+        type_: BackupServerFileTapeJobObjectSourceType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,27 +20,28 @@ class BackupServerBackupJobGFSPolicySettingsMonthlyType0:
 
     Attributes:
         is_enabled (bool): Indicates whether the monthly GFS retention policy is enabled.
-        keep_for_number_of_months (Union[None, Unset, int]): Number of months during which restore points must be
-            stored.
-        desired_time (Union[Unset, BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime]): Week of the month
-            when the monthly restore point must be created.
+        keep_for_number_of_months (int | None | Unset): Number of months during which restore points must be stored.
+        desired_time (BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime | Unset): Week of the month when the
+            monthly restore point must be created.
     """
 
     is_enabled: bool
-    keep_for_number_of_months: Union[None, Unset, int] = UNSET
-    desired_time: Union[Unset, BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime] = UNSET
+    keep_for_number_of_months: int | None | Unset = UNSET
+    desired_time: (
+        BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        keep_for_number_of_months: Union[None, Unset, int]
+        keep_for_number_of_months: int | None | Unset
         if isinstance(self.keep_for_number_of_months, Unset):
             keep_for_number_of_months = UNSET
         else:
             keep_for_number_of_months = self.keep_for_number_of_months
 
-        desired_time: Union[Unset, str] = UNSET
+        desired_time: str | Unset = UNSET
         if not isinstance(self.desired_time, Unset):
             desired_time = self.desired_time.value
 
@@ -57,25 +60,33 @@ class BackupServerBackupJobGFSPolicySettingsMonthlyType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
-        def _parse_keep_for_number_of_months(data: object) -> Union[None, Unset, int]:
+        def _parse_keep_for_number_of_months(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        keep_for_number_of_months = _parse_keep_for_number_of_months(d.pop("keepForNumberOfMonths", UNSET))
+        keep_for_number_of_months = _parse_keep_for_number_of_months(
+            d.pop("keepForNumberOfMonths", UNSET)
+        )
 
         _desired_time = d.pop("desiredTime", UNSET)
-        desired_time: Union[Unset, BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime]
+        desired_time: (
+            BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime | Unset
+        )
         if isinstance(_desired_time, Unset):
             desired_time = UNSET
         else:
-            desired_time = BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime(_desired_time)
+            desired_time = (
+                BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime(
+                    _desired_time
+                )
+            )
 
         backup_server_backup_job_gfs_policy_settings_monthly_type_0 = cls(
             is_enabled=is_enabled,

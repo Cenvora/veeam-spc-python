@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.windows_job_script import WindowsJobScript
-    from ..models.windows_job_script_execution_account import WindowsJobScriptExecutionAccount
+    from ..models.windows_job_script_execution_account import (
+        WindowsJobScriptExecutionAccount,
+    )
 
 
 T = TypeVar("T", bound="WindowsJobScriptSettings")
@@ -19,35 +23,53 @@ T = TypeVar("T", bound="WindowsJobScriptSettings")
 class WindowsJobScriptSettings:
     """
     Attributes:
-        mode (Union[Unset, WindowsJobScriptSettingsMode]): Script processing mode. Default:
+        mode (WindowsJobScriptSettingsMode | Unset): Script processing mode. Default:
             WindowsJobScriptSettingsMode.DISABLED.
-        pre_freeze_script (Union[Unset, WindowsJobScript]):
-        post_thaw_script (Union[Unset, WindowsJobScript]):
-        credentials (Union[Unset, WindowsJobScriptExecutionAccount]):
+        pre_freeze_script (None | Unset | WindowsJobScript): Path to a pre-freeze script file.
+        post_thaw_script (None | Unset | WindowsJobScript): Path to a post-thaw script file.
+        credentials (None | Unset | WindowsJobScriptExecutionAccount): Credentials of a user account with permissions to
+            run scripts.
     """
 
-    mode: Union[Unset, WindowsJobScriptSettingsMode] = WindowsJobScriptSettingsMode.DISABLED
-    pre_freeze_script: Union[Unset, "WindowsJobScript"] = UNSET
-    post_thaw_script: Union[Unset, "WindowsJobScript"] = UNSET
-    credentials: Union[Unset, "WindowsJobScriptExecutionAccount"] = UNSET
+    mode: WindowsJobScriptSettingsMode | Unset = WindowsJobScriptSettingsMode.DISABLED
+    pre_freeze_script: None | Unset | WindowsJobScript = UNSET
+    post_thaw_script: None | Unset | WindowsJobScript = UNSET
+    credentials: None | Unset | WindowsJobScriptExecutionAccount = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        mode: Union[Unset, str] = UNSET
+        from ..models.windows_job_script import WindowsJobScript
+        from ..models.windows_job_script_execution_account import (
+            WindowsJobScriptExecutionAccount,
+        )
+
+        mode: str | Unset = UNSET
         if not isinstance(self.mode, Unset):
             mode = self.mode.value
 
-        pre_freeze_script: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.pre_freeze_script, Unset):
+        pre_freeze_script: dict[str, Any] | None | Unset
+        if isinstance(self.pre_freeze_script, Unset):
+            pre_freeze_script = UNSET
+        elif isinstance(self.pre_freeze_script, WindowsJobScript):
             pre_freeze_script = self.pre_freeze_script.to_dict()
+        else:
+            pre_freeze_script = self.pre_freeze_script
 
-        post_thaw_script: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.post_thaw_script, Unset):
+        post_thaw_script: dict[str, Any] | None | Unset
+        if isinstance(self.post_thaw_script, Unset):
+            post_thaw_script = UNSET
+        elif isinstance(self.post_thaw_script, WindowsJobScript):
             post_thaw_script = self.post_thaw_script.to_dict()
+        else:
+            post_thaw_script = self.post_thaw_script
 
-        credentials: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.credentials, Unset):
+        credentials: dict[str, Any] | None | Unset
+        if isinstance(self.credentials, Unset):
+            credentials = UNSET
+        elif isinstance(self.credentials, WindowsJobScriptExecutionAccount):
             credentials = self.credentials.to_dict()
+        else:
+            credentials = self.credentials
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -64,38 +86,72 @@ class WindowsJobScriptSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.windows_job_script import WindowsJobScript
-        from ..models.windows_job_script_execution_account import WindowsJobScriptExecutionAccount
+        from ..models.windows_job_script_execution_account import (
+            WindowsJobScriptExecutionAccount,
+        )
 
         d = dict(src_dict)
         _mode = d.pop("mode", UNSET)
-        mode: Union[Unset, WindowsJobScriptSettingsMode]
+        mode: WindowsJobScriptSettingsMode | Unset
         if isinstance(_mode, Unset):
             mode = UNSET
         else:
             mode = WindowsJobScriptSettingsMode(_mode)
 
-        _pre_freeze_script = d.pop("preFreezeScript", UNSET)
-        pre_freeze_script: Union[Unset, WindowsJobScript]
-        if isinstance(_pre_freeze_script, Unset):
-            pre_freeze_script = UNSET
-        else:
-            pre_freeze_script = WindowsJobScript.from_dict(_pre_freeze_script)
+        def _parse_pre_freeze_script(data: object) -> None | Unset | WindowsJobScript:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                pre_freeze_script_type_0 = WindowsJobScript.from_dict(data)
 
-        _post_thaw_script = d.pop("postThawScript", UNSET)
-        post_thaw_script: Union[Unset, WindowsJobScript]
-        if isinstance(_post_thaw_script, Unset):
-            post_thaw_script = UNSET
-        else:
-            post_thaw_script = WindowsJobScript.from_dict(_post_thaw_script)
+                return pre_freeze_script_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsJobScript, data)
 
-        _credentials = d.pop("credentials", UNSET)
-        credentials: Union[Unset, WindowsJobScriptExecutionAccount]
-        if isinstance(_credentials, Unset):
-            credentials = UNSET
-        else:
-            credentials = WindowsJobScriptExecutionAccount.from_dict(_credentials)
+        pre_freeze_script = _parse_pre_freeze_script(d.pop("preFreezeScript", UNSET))
+
+        def _parse_post_thaw_script(data: object) -> None | Unset | WindowsJobScript:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                post_thaw_script_type_0 = WindowsJobScript.from_dict(data)
+
+                return post_thaw_script_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsJobScript, data)
+
+        post_thaw_script = _parse_post_thaw_script(d.pop("postThawScript", UNSET))
+
+        def _parse_credentials(
+            data: object,
+        ) -> None | Unset | WindowsJobScriptExecutionAccount:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                credentials_type_0 = WindowsJobScriptExecutionAccount.from_dict(data)
+
+                return credentials_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsJobScriptExecutionAccount, data)
+
+        credentials = _parse_credentials(d.pop("credentials", UNSET))
 
         windows_job_script_settings = cls(
             mode=mode,

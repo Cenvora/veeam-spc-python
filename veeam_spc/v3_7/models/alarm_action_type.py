@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AlarmActionType(str, Enum):
+class AlarmActionType(StrEnum):
     EXECUTELOCALSCRIPT = "ExecuteLocalScript"
     EXECUTEREMOTESCRIPT = "ExecuteRemoteScript"
     SENDCUSTOMEMAIL = "SendCustomEmail"

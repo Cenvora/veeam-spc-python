@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,16 +25,20 @@ class BackupServerBackupJobFullBackupMaintenanceType0:
     """Maintenance settings for full backup files.
 
     Attributes:
-        remove_data (Union['BackupServerBackupJobFullBackupMaintenanceRemoveDataType0', None, Unset]): Backup data
-            settings for deleted VMs.
-        defragment_and_compact (Union['BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0', None,
-            Unset]): Compact operation settings.
+        remove_data (BackupServerBackupJobFullBackupMaintenanceRemoveDataType0 | None | Unset): Backup data settings for
+            deleted VMs.
+        defragment_and_compact (BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0 | None | Unset):
+            Compact operation settings.
     """
 
-    remove_data: Union["BackupServerBackupJobFullBackupMaintenanceRemoveDataType0", None, Unset] = UNSET
-    defragment_and_compact: Union[
-        "BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0", None, Unset
-    ] = UNSET
+    remove_data: (
+        BackupServerBackupJobFullBackupMaintenanceRemoveDataType0 | None | Unset
+    ) = UNSET
+    defragment_and_compact: (
+        BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0
+        | None
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,19 +49,22 @@ class BackupServerBackupJobFullBackupMaintenanceType0:
             BackupServerBackupJobFullBackupMaintenanceRemoveDataType0,
         )
 
-        remove_data: Union[None, Unset, dict[str, Any]]
+        remove_data: dict[str, Any] | None | Unset
         if isinstance(self.remove_data, Unset):
             remove_data = UNSET
-        elif isinstance(self.remove_data, BackupServerBackupJobFullBackupMaintenanceRemoveDataType0):
+        elif isinstance(
+            self.remove_data, BackupServerBackupJobFullBackupMaintenanceRemoveDataType0
+        ):
             remove_data = self.remove_data.to_dict()
         else:
             remove_data = self.remove_data
 
-        defragment_and_compact: Union[None, Unset, dict[str, Any]]
+        defragment_and_compact: dict[str, Any] | None | Unset
         if isinstance(self.defragment_and_compact, Unset):
             defragment_and_compact = UNSET
         elif isinstance(
-            self.defragment_and_compact, BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0
+            self.defragment_and_compact,
+            BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0,
         ):
             defragment_and_compact = self.defragment_and_compact.to_dict()
         else:
@@ -72,7 +81,7 @@ class BackupServerBackupJobFullBackupMaintenanceType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_full_backup_maintenance_defragment_and_compact_type_0 import (
             BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0,
         )
@@ -84,7 +93,7 @@ class BackupServerBackupJobFullBackupMaintenanceType0:
 
         def _parse_remove_data(
             data: object,
-        ) -> Union["BackupServerBackupJobFullBackupMaintenanceRemoveDataType0", None, Unset]:
+        ) -> BackupServerBackupJobFullBackupMaintenanceRemoveDataType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -92,20 +101,29 @@ class BackupServerBackupJobFullBackupMaintenanceType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_full_backup_maintenance_remove_data_type_0 = (
-                    BackupServerBackupJobFullBackupMaintenanceRemoveDataType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_full_backup_maintenance_remove_data_type_0 = BackupServerBackupJobFullBackupMaintenanceRemoveDataType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_full_backup_maintenance_remove_data_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobFullBackupMaintenanceRemoveDataType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobFullBackupMaintenanceRemoveDataType0
+                | None
+                | Unset,
+                data,
+            )
 
         remove_data = _parse_remove_data(d.pop("removeData", UNSET))
 
         def _parse_defragment_and_compact(
             data: object,
-        ) -> Union["BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0", None, Unset]:
+        ) -> (
+            BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0
+            | None
+            | Unset
+        ):
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -113,16 +131,23 @@ class BackupServerBackupJobFullBackupMaintenanceType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_full_backup_maintenance_defragment_and_compact_type_0 = (
-                    BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_full_backup_maintenance_defragment_and_compact_type_0 = BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_full_backup_maintenance_defragment_and_compact_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobFullBackupMaintenanceDefragmentAndCompactType0
+                | None
+                | Unset,
+                data,
+            )
 
-        defragment_and_compact = _parse_defragment_and_compact(d.pop("defragmentAndCompact", UNSET))
+        defragment_and_compact = _parse_defragment_and_compact(
+            d.pop("defragmentAndCompact", UNSET)
+        )
 
         backup_server_backup_job_full_backup_maintenance_type_0 = cls(
             remove_data=remove_data,

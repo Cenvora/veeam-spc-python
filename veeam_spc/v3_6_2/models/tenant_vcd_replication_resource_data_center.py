@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -54,7 +54,7 @@ class TenantVcdReplicationResourceDataCenter:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         data_center_uid = UUID(d.pop("dataCenterUid"))
 
@@ -75,7 +75,9 @@ class TenantVcdReplicationResourceDataCenter:
                 pass
             return cast(None | Unset | UUID, data)
 
-        wan_accelerator_uid = _parse_wan_accelerator_uid(d.pop("wanAcceleratorUid", UNSET))
+        wan_accelerator_uid = _parse_wan_accelerator_uid(
+            d.pop("wanAcceleratorUid", UNSET)
+        )
 
         tenant_vcd_replication_resource_data_center = cls(
             data_center_uid=data_center_uid,

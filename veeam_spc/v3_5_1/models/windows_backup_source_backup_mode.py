@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsBackupSourceBackupMode(str, Enum):
+class WindowsBackupSourceBackupMode(StrEnum):
     ENTIRECOMPUTER = "EntireComputer"
     FILESFOLDERS = "FilesFolders"
     UNKNOWN = "Unknown"

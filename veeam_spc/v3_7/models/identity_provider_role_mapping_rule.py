@@ -1,22 +1,30 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.identity_provider_role_mapping_rule_role import IdentityProviderRoleMappingRuleRole
+from ..models.identity_provider_role_mapping_rule_role import (
+    IdentityProviderRoleMappingRuleRole,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.identity_provider_attribute_mapping import IdentityProviderAttributeMapping
-    from ..models.identity_provider_claim_match_rule import IdentityProviderClaimMatchRule
+    from ..models.identity_provider_attribute_mapping import (
+        IdentityProviderAttributeMapping,
+    )
+    from ..models.identity_provider_claim_match_rule import (
+        IdentityProviderClaimMatchRule,
+    )
     from ..models.identity_provider_company_tenant_mapping_parameters_type_0 import (
         IdentityProviderCompanyTenantMappingParametersType0,
     )
-    from ..models.identity_provider_role_mapping_rule_embedded import IdentityProviderRoleMappingRuleEmbedded
+    from ..models.identity_provider_role_mapping_rule_embedded import (
+        IdentityProviderRoleMappingRuleEmbedded,
+    )
 
 
 T = TypeVar("T", bound="IdentityProviderRoleMappingRule")
@@ -73,7 +81,9 @@ class IdentityProviderRoleMappingRule:
     manage_all_companies: bool | Unset = True
     has_access_to_provider: bool | None | Unset = UNSET
     locations_mapping_source_claim_type: None | str | Unset = UNSET
-    company_tenant_mapping_claims: IdentityProviderCompanyTenantMappingParametersType0 | None | Unset = UNSET
+    company_tenant_mapping_claims: (
+        IdentityProviderCompanyTenantMappingParametersType0 | None | Unset
+    ) = UNSET
     additional_mappings: list[IdentityProviderClaimMatchRule] | None | Unset = UNSET
     attribute_mappings: list[IdentityProviderAttributeMapping] | None | Unset = UNSET
     field_embedded: IdentityProviderRoleMappingRuleEmbedded | Unset = UNSET
@@ -88,7 +98,9 @@ class IdentityProviderRoleMappingRule:
 
         role = self.role.value
 
-        organization_mapping_source_claim_type = self.organization_mapping_source_claim_type
+        organization_mapping_source_claim_type = (
+            self.organization_mapping_source_claim_type
+        )
 
         instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
@@ -110,7 +122,9 @@ class IdentityProviderRoleMappingRule:
         elif isinstance(self.managed_companies_uids, list):
             managed_companies_uids = []
             for managed_companies_uids_type_0_item_data in self.managed_companies_uids:
-                managed_companies_uids_type_0_item = str(managed_companies_uids_type_0_item_data)
+                managed_companies_uids_type_0_item = str(
+                    managed_companies_uids_type_0_item_data
+                )
                 managed_companies_uids.append(managed_companies_uids_type_0_item)
 
         else:
@@ -128,12 +142,17 @@ class IdentityProviderRoleMappingRule:
         if isinstance(self.locations_mapping_source_claim_type, Unset):
             locations_mapping_source_claim_type = UNSET
         else:
-            locations_mapping_source_claim_type = self.locations_mapping_source_claim_type
+            locations_mapping_source_claim_type = (
+                self.locations_mapping_source_claim_type
+            )
 
         company_tenant_mapping_claims: dict[str, Any] | None | Unset
         if isinstance(self.company_tenant_mapping_claims, Unset):
             company_tenant_mapping_claims = UNSET
-        elif isinstance(self.company_tenant_mapping_claims, IdentityProviderCompanyTenantMappingParametersType0):
+        elif isinstance(
+            self.company_tenant_mapping_claims,
+            IdentityProviderCompanyTenantMappingParametersType0,
+        ):
             company_tenant_mapping_claims = self.company_tenant_mapping_claims.to_dict()
         else:
             company_tenant_mapping_claims = self.company_tenant_mapping_claims
@@ -144,7 +163,9 @@ class IdentityProviderRoleMappingRule:
         elif isinstance(self.additional_mappings, list):
             additional_mappings = []
             for additional_mappings_type_0_item_data in self.additional_mappings:
-                additional_mappings_type_0_item = additional_mappings_type_0_item_data.to_dict()
+                additional_mappings_type_0_item = (
+                    additional_mappings_type_0_item_data.to_dict()
+                )
                 additional_mappings.append(additional_mappings_type_0_item)
 
         else:
@@ -156,7 +177,9 @@ class IdentityProviderRoleMappingRule:
         elif isinstance(self.attribute_mappings, list):
             attribute_mappings = []
             for attribute_mappings_type_0_item_data in self.attribute_mappings:
-                attribute_mappings_type_0_item = attribute_mappings_type_0_item_data.to_dict()
+                attribute_mappings_type_0_item = (
+                    attribute_mappings_type_0_item_data.to_dict()
+                )
                 attribute_mappings.append(attribute_mappings_type_0_item)
 
         else:
@@ -190,7 +213,9 @@ class IdentityProviderRoleMappingRule:
         if has_access_to_provider is not UNSET:
             field_dict["hasAccessToProvider"] = has_access_to_provider
         if locations_mapping_source_claim_type is not UNSET:
-            field_dict["locationsMappingSourceClaimType"] = locations_mapping_source_claim_type
+            field_dict["locationsMappingSourceClaimType"] = (
+                locations_mapping_source_claim_type
+            )
         if company_tenant_mapping_claims is not UNSET:
             field_dict["companyTenantMappingClaims"] = company_tenant_mapping_claims
         if additional_mappings is not UNSET:
@@ -203,20 +228,28 @@ class IdentityProviderRoleMappingRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.identity_provider_attribute_mapping import IdentityProviderAttributeMapping
-        from ..models.identity_provider_claim_match_rule import IdentityProviderClaimMatchRule
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.identity_provider_attribute_mapping import (
+            IdentityProviderAttributeMapping,
+        )
+        from ..models.identity_provider_claim_match_rule import (
+            IdentityProviderClaimMatchRule,
+        )
         from ..models.identity_provider_company_tenant_mapping_parameters_type_0 import (
             IdentityProviderCompanyTenantMappingParametersType0,
         )
-        from ..models.identity_provider_role_mapping_rule_embedded import IdentityProviderRoleMappingRuleEmbedded
+        from ..models.identity_provider_role_mapping_rule_embedded import (
+            IdentityProviderRoleMappingRuleEmbedded,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
 
         role = IdentityProviderRoleMappingRuleRole(d.pop("role"))
 
-        organization_mapping_source_claim_type = d.pop("organizationMappingSourceClaimType")
+        organization_mapping_source_claim_type = d.pop(
+            "organizationMappingSourceClaimType"
+        )
 
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -248,17 +281,25 @@ class IdentityProviderRoleMappingRule:
                     raise TypeError()
                 managed_companies_uids_type_0 = []
                 _managed_companies_uids_type_0 = data
-                for managed_companies_uids_type_0_item_data in _managed_companies_uids_type_0:
-                    managed_companies_uids_type_0_item = UUID(managed_companies_uids_type_0_item_data)
+                for (
+                    managed_companies_uids_type_0_item_data
+                ) in _managed_companies_uids_type_0:
+                    managed_companies_uids_type_0_item = UUID(
+                        managed_companies_uids_type_0_item_data
+                    )
 
-                    managed_companies_uids_type_0.append(managed_companies_uids_type_0_item)
+                    managed_companies_uids_type_0.append(
+                        managed_companies_uids_type_0_item
+                    )
 
                 return managed_companies_uids_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[UUID] | None | Unset, data)
 
-        managed_companies_uids = _parse_managed_companies_uids(d.pop("managedCompaniesUids", UNSET))
+        managed_companies_uids = _parse_managed_companies_uids(
+            d.pop("managedCompaniesUids", UNSET)
+        )
 
         manage_all_companies = d.pop("manageAllCompanies", UNSET)
 
@@ -269,17 +310,23 @@ class IdentityProviderRoleMappingRule:
                 return data
             return cast(bool | None | Unset, data)
 
-        has_access_to_provider = _parse_has_access_to_provider(d.pop("hasAccessToProvider", UNSET))
+        has_access_to_provider = _parse_has_access_to_provider(
+            d.pop("hasAccessToProvider", UNSET)
+        )
 
-        def _parse_locations_mapping_source_claim_type(data: object) -> None | str | Unset:
+        def _parse_locations_mapping_source_claim_type(
+            data: object,
+        ) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        locations_mapping_source_claim_type = _parse_locations_mapping_source_claim_type(
-            d.pop("locationsMappingSourceClaimType", UNSET)
+        locations_mapping_source_claim_type = (
+            _parse_locations_mapping_source_claim_type(
+                d.pop("locationsMappingSourceClaimType", UNSET)
+            )
         )
 
         def _parse_company_tenant_mapping_claims(
@@ -292,18 +339,24 @@ class IdentityProviderRoleMappingRule:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_identity_provider_company_tenant_mapping_parameters_type_0 = (
-                    IdentityProviderCompanyTenantMappingParametersType0.from_dict(data)
+                componentsschemas_identity_provider_company_tenant_mapping_parameters_type_0 = IdentityProviderCompanyTenantMappingParametersType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_identity_provider_company_tenant_mapping_parameters_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(IdentityProviderCompanyTenantMappingParametersType0 | None | Unset, data)
+            return cast(
+                IdentityProviderCompanyTenantMappingParametersType0 | None | Unset, data
+            )
 
-        company_tenant_mapping_claims = _parse_company_tenant_mapping_claims(d.pop("companyTenantMappingClaims", UNSET))
+        company_tenant_mapping_claims = _parse_company_tenant_mapping_claims(
+            d.pop("companyTenantMappingClaims", UNSET)
+        )
 
-        def _parse_additional_mappings(data: object) -> list[IdentityProviderClaimMatchRule] | None | Unset:
+        def _parse_additional_mappings(
+            data: object,
+        ) -> list[IdentityProviderClaimMatchRule] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -314,8 +367,10 @@ class IdentityProviderRoleMappingRule:
                 additional_mappings_type_0 = []
                 _additional_mappings_type_0 = data
                 for additional_mappings_type_0_item_data in _additional_mappings_type_0:
-                    additional_mappings_type_0_item = IdentityProviderClaimMatchRule.from_dict(
-                        additional_mappings_type_0_item_data
+                    additional_mappings_type_0_item = (
+                        IdentityProviderClaimMatchRule.from_dict(
+                            additional_mappings_type_0_item_data
+                        )
                     )
 
                     additional_mappings_type_0.append(additional_mappings_type_0_item)
@@ -325,9 +380,13 @@ class IdentityProviderRoleMappingRule:
                 pass
             return cast(list[IdentityProviderClaimMatchRule] | None | Unset, data)
 
-        additional_mappings = _parse_additional_mappings(d.pop("additionalMappings", UNSET))
+        additional_mappings = _parse_additional_mappings(
+            d.pop("additionalMappings", UNSET)
+        )
 
-        def _parse_attribute_mappings(data: object) -> list[IdentityProviderAttributeMapping] | None | Unset:
+        def _parse_attribute_mappings(
+            data: object,
+        ) -> list[IdentityProviderAttributeMapping] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -338,8 +397,10 @@ class IdentityProviderRoleMappingRule:
                 attribute_mappings_type_0 = []
                 _attribute_mappings_type_0 = data
                 for attribute_mappings_type_0_item_data in _attribute_mappings_type_0:
-                    attribute_mappings_type_0_item = IdentityProviderAttributeMapping.from_dict(
-                        attribute_mappings_type_0_item_data
+                    attribute_mappings_type_0_item = (
+                        IdentityProviderAttributeMapping.from_dict(
+                            attribute_mappings_type_0_item_data
+                        )
                     )
 
                     attribute_mappings_type_0.append(attribute_mappings_type_0_item)
@@ -349,14 +410,18 @@ class IdentityProviderRoleMappingRule:
                 pass
             return cast(list[IdentityProviderAttributeMapping] | None | Unset, data)
 
-        attribute_mappings = _parse_attribute_mappings(d.pop("attributeMappings", UNSET))
+        attribute_mappings = _parse_attribute_mappings(
+            d.pop("attributeMappings", UNSET)
+        )
 
         _field_embedded = d.pop("_embedded", UNSET)
         field_embedded: IdentityProviderRoleMappingRuleEmbedded | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:
-            field_embedded = IdentityProviderRoleMappingRuleEmbedded.from_dict(_field_embedded)
+            field_embedded = IdentityProviderRoleMappingRuleEmbedded.from_dict(
+                _field_embedded
+            )
 
         identity_provider_role_mapping_rule = cls(
             name=name,

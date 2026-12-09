@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -36,7 +36,9 @@ class BackupServerBackupJobLogShippingServersType0:
         elif isinstance(self.shipping_server_ids, list):
             shipping_server_ids = []
             for shipping_server_ids_type_0_item_data in self.shipping_server_ids:
-                shipping_server_ids_type_0_item = str(shipping_server_ids_type_0_item_data)
+                shipping_server_ids_type_0_item = str(
+                    shipping_server_ids_type_0_item_data
+                )
                 shipping_server_ids.append(shipping_server_ids_type_0_item)
 
         else:
@@ -55,7 +57,7 @@ class BackupServerBackupJobLogShippingServersType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         auto_selection = d.pop("autoSelection")
 
@@ -70,7 +72,9 @@ class BackupServerBackupJobLogShippingServersType0:
                 shipping_server_ids_type_0 = []
                 _shipping_server_ids_type_0 = data
                 for shipping_server_ids_type_0_item_data in _shipping_server_ids_type_0:
-                    shipping_server_ids_type_0_item = UUID(shipping_server_ids_type_0_item_data)
+                    shipping_server_ids_type_0_item = UUID(
+                        shipping_server_ids_type_0_item_data
+                    )
 
                     shipping_server_ids_type_0.append(shipping_server_ids_type_0_item)
 
@@ -79,7 +83,9 @@ class BackupServerBackupJobLogShippingServersType0:
                 pass
             return cast(list[UUID] | None | Unset, data)
 
-        shipping_server_ids = _parse_shipping_server_ids(d.pop("shippingServerIds", UNSET))
+        shipping_server_ids = _parse_shipping_server_ids(
+            d.pop("shippingServerIds", UNSET)
+        )
 
         backup_server_backup_job_log_shipping_servers_type_0 = cls(
             auto_selection=auto_selection,

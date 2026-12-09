@@ -1,15 +1,20 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.pulse_license_assign_status import PulseLicenseAssignStatus
-from ..models.pulse_license_automatic_extension_status import PulseLicenseAutomaticExtensionStatus
-from ..models.pulse_license_automatic_reporting_status import PulseLicenseAutomaticReportingStatus
+from ..models.pulse_license_automatic_extension_status import (
+    PulseLicenseAutomaticExtensionStatus,
+)
+from ..models.pulse_license_automatic_reporting_status import (
+    PulseLicenseAutomaticReportingStatus,
+)
 from ..models.pulse_license_type import PulseLicenseType
 from ..models.pulse_license_usage_type import PulseLicenseUsageType
 from ..types import UNSET, Unset
@@ -29,37 +34,37 @@ class PulseLicense:
         type_ (PulseLicenseType): Type of a VCSP Pulse license.
         assign_status (PulseLicenseAssignStatus): Status of VCSP Pulse license assignement.
         usage_type (PulseLicenseUsageType): Type of VCSP Pulse license usage.
-        contract_id (Union[None, str]): ID assigned to a rental agreement contract.
+        contract_id (None | str): ID assigned to a rental agreement contract.
         product_id (str): ID asigned to a Veeam product that requires a license.
         points (float): Number of license points.
         automatic_reporting_status (PulseLicenseAutomaticReportingStatus): Status of the automatic license reporting.
-        workloads (list['PulseLicenseWorkload']): Array of licensed workloads.
-        license_id (Union[None, UUID, Unset]): ID assigned to a VCSP Pulse license in SalesForce.
-        created_by (Union[None, Unset, str]): Name of an organization that created VCSP Pulse license.
-        description (Union[None, Unset, str]): Description of a VCSP Pulse license.
-        expiration_date (Union[None, Unset, datetime.datetime]): Date of the VCSP Pulse license expiration.
-        automatic_extension_status (Union[Unset, PulseLicenseAutomaticExtensionStatus]): Status of the VCSP Pulse
-            license automatic update.
-        assigned_company_uid (Union[None, UUID, Unset]): UID of a company to which a VCSP Pulse license is assigned.
-        assigned_reseller_uid (Union[None, UUID, Unset]): UID of a reseller to which a VCSP Pulse license is assigned.
+        workloads (list[PulseLicenseWorkload]): Array of licensed workloads.
+        license_id (None | Unset | UUID): ID assigned to a VCSP Pulse license in SalesForce.
+        created_by (None | str | Unset): Name of an organization that created VCSP Pulse license.
+        description (None | str | Unset): Description of a VCSP Pulse license.
+        expiration_date (datetime.datetime | None | Unset): Date of the VCSP Pulse license expiration.
+        automatic_extension_status (PulseLicenseAutomaticExtensionStatus | Unset): Status of the VCSP Pulse license
+            automatic update.
+        assigned_company_uid (None | Unset | UUID): UID of a company to which a VCSP Pulse license is assigned.
+        assigned_reseller_uid (None | Unset | UUID): UID of a reseller to which a VCSP Pulse license is assigned.
     """
 
     instance_uid: UUID
     type_: PulseLicenseType
     assign_status: PulseLicenseAssignStatus
     usage_type: PulseLicenseUsageType
-    contract_id: Union[None, str]
+    contract_id: None | str
     product_id: str
     points: float
     automatic_reporting_status: PulseLicenseAutomaticReportingStatus
-    workloads: list["PulseLicenseWorkload"]
-    license_id: Union[None, UUID, Unset] = UNSET
-    created_by: Union[None, Unset, str] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    expiration_date: Union[None, Unset, datetime.datetime] = UNSET
-    automatic_extension_status: Union[Unset, PulseLicenseAutomaticExtensionStatus] = UNSET
-    assigned_company_uid: Union[None, UUID, Unset] = UNSET
-    assigned_reseller_uid: Union[None, UUID, Unset] = UNSET
+    workloads: list[PulseLicenseWorkload]
+    license_id: None | Unset | UUID = UNSET
+    created_by: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
+    expiration_date: datetime.datetime | None | Unset = UNSET
+    automatic_extension_status: PulseLicenseAutomaticExtensionStatus | Unset = UNSET
+    assigned_company_uid: None | Unset | UUID = UNSET
+    assigned_reseller_uid: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -71,7 +76,7 @@ class PulseLicense:
 
         usage_type = self.usage_type.value
 
-        contract_id: Union[None, str]
+        contract_id: None | str
         contract_id = self.contract_id
 
         product_id = self.product_id
@@ -85,7 +90,7 @@ class PulseLicense:
             workloads_item = workloads_item_data.to_dict()
             workloads.append(workloads_item)
 
-        license_id: Union[None, Unset, str]
+        license_id: None | str | Unset
         if isinstance(self.license_id, Unset):
             license_id = UNSET
         elif isinstance(self.license_id, UUID):
@@ -93,19 +98,19 @@ class PulseLicense:
         else:
             license_id = self.license_id
 
-        created_by: Union[None, Unset, str]
+        created_by: None | str | Unset
         if isinstance(self.created_by, Unset):
             created_by = UNSET
         else:
             created_by = self.created_by
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        expiration_date: Union[None, Unset, str]
+        expiration_date: None | str | Unset
         if isinstance(self.expiration_date, Unset):
             expiration_date = UNSET
         elif isinstance(self.expiration_date, datetime.datetime):
@@ -113,11 +118,11 @@ class PulseLicense:
         else:
             expiration_date = self.expiration_date
 
-        automatic_extension_status: Union[Unset, str] = UNSET
+        automatic_extension_status: str | Unset = UNSET
         if not isinstance(self.automatic_extension_status, Unset):
             automatic_extension_status = self.automatic_extension_status.value
 
-        assigned_company_uid: Union[None, Unset, str]
+        assigned_company_uid: None | str | Unset
         if isinstance(self.assigned_company_uid, Unset):
             assigned_company_uid = UNSET
         elif isinstance(self.assigned_company_uid, UUID):
@@ -125,7 +130,7 @@ class PulseLicense:
         else:
             assigned_company_uid = self.assigned_company_uid
 
-        assigned_reseller_uid: Union[None, Unset, str]
+        assigned_reseller_uid: None | str | Unset
         if isinstance(self.assigned_reseller_uid, Unset):
             assigned_reseller_uid = UNSET
         elif isinstance(self.assigned_reseller_uid, UUID):
@@ -166,7 +171,7 @@ class PulseLicense:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pulse_license_workload import PulseLicenseWorkload
 
         d = dict(src_dict)
@@ -178,10 +183,10 @@ class PulseLicense:
 
         usage_type = PulseLicenseUsageType(d.pop("usageType"))
 
-        def _parse_contract_id(data: object) -> Union[None, str]:
+        def _parse_contract_id(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         contract_id = _parse_contract_id(d.pop("contractId"))
 
@@ -189,7 +194,9 @@ class PulseLicense:
 
         points = d.pop("points")
 
-        automatic_reporting_status = PulseLicenseAutomaticReportingStatus(d.pop("automaticReportingStatus"))
+        automatic_reporting_status = PulseLicenseAutomaticReportingStatus(
+            d.pop("automaticReportingStatus")
+        )
 
         workloads = []
         _workloads = d.pop("workloads")
@@ -198,7 +205,7 @@ class PulseLicense:
 
             workloads.append(workloads_item)
 
-        def _parse_license_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_license_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -209,31 +216,31 @@ class PulseLicense:
                 license_id_type_0 = UUID(data)
 
                 return license_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         license_id = _parse_license_id(d.pop("licenseId", UNSET))
 
-        def _parse_created_by(data: object) -> Union[None, Unset, str]:
+        def _parse_created_by(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         created_by = _parse_created_by(d.pop("createdBy", UNSET))
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_expiration_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_expiration_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -241,23 +248,25 @@ class PulseLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expiration_date_type_0 = isoparse(data)
+                expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expiration_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         expiration_date = _parse_expiration_date(d.pop("expirationDate", UNSET))
 
         _automatic_extension_status = d.pop("automaticExtensionStatus", UNSET)
-        automatic_extension_status: Union[Unset, PulseLicenseAutomaticExtensionStatus]
+        automatic_extension_status: PulseLicenseAutomaticExtensionStatus | Unset
         if isinstance(_automatic_extension_status, Unset):
             automatic_extension_status = UNSET
         else:
-            automatic_extension_status = PulseLicenseAutomaticExtensionStatus(_automatic_extension_status)
+            automatic_extension_status = PulseLicenseAutomaticExtensionStatus(
+                _automatic_extension_status
+            )
 
-        def _parse_assigned_company_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_assigned_company_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -268,13 +277,15 @@ class PulseLicense:
                 assigned_company_uid_type_0 = UUID(data)
 
                 return assigned_company_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        assigned_company_uid = _parse_assigned_company_uid(d.pop("assignedCompanyUid", UNSET))
+        assigned_company_uid = _parse_assigned_company_uid(
+            d.pop("assignedCompanyUid", UNSET)
+        )
 
-        def _parse_assigned_reseller_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_assigned_reseller_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -285,11 +296,13 @@ class PulseLicense:
                 assigned_reseller_uid_type_0 = UUID(data)
 
                 return assigned_reseller_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        assigned_reseller_uid = _parse_assigned_reseller_uid(d.pop("assignedResellerUid", UNSET))
+        assigned_reseller_uid = _parse_assigned_reseller_uid(
+            d.pop("assignedResellerUid", UNSET)
+        )
 
         pulse_license = cls(
             instance_uid=instance_uid,

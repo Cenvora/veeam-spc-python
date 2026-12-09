@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,21 +16,21 @@ T = TypeVar("T", bound="BackupServerJobTimePeriod")
 class BackupServerJobTimePeriod:
     """
     Attributes:
-        day (Union[Unset, BackupServerJobTimePeriodDay]): Name of the week day.
-        hours (Union[None, Unset, list[int]]): Array which contains 24 digits that correspond to hours of the day. `0`
-            means that job is permitted to run during the hour. `1` means that job is not permitted to run during the hour.
+        day (BackupServerJobTimePeriodDay | Unset): Name of the week day.
+        hours (list[int] | None | Unset): Array which contains 24 digits that correspond to hours of the day. `0` means
+            that job is permitted to run during the hour. `1` means that job is not permitted to run during the hour.
     """
 
-    day: Union[Unset, BackupServerJobTimePeriodDay] = UNSET
-    hours: Union[None, Unset, list[int]] = UNSET
+    day: BackupServerJobTimePeriodDay | Unset = UNSET
+    hours: list[int] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        day: Union[Unset, str] = UNSET
+        day: str | Unset = UNSET
         if not isinstance(self.day, Unset):
             day = self.day.value
 
-        hours: Union[None, Unset, list[int]]
+        hours: list[int] | None | Unset
         if isinstance(self.hours, Unset):
             hours = UNSET
         elif isinstance(self.hours, list):
@@ -48,16 +50,16 @@ class BackupServerJobTimePeriod:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _day = d.pop("day", UNSET)
-        day: Union[Unset, BackupServerJobTimePeriodDay]
+        day: BackupServerJobTimePeriodDay | Unset
         if isinstance(_day, Unset):
             day = UNSET
         else:
             day = BackupServerJobTimePeriodDay(_day)
 
-        def _parse_hours(data: object) -> Union[None, Unset, list[int]]:
+        def _parse_hours(data: object) -> list[int] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -68,9 +70,9 @@ class BackupServerJobTimePeriod:
                 hours_type_0 = cast(list[int], data)
 
                 return hours_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[int]], data)
+            return cast(list[int] | None | Unset, data)
 
         hours = _parse_hours(d.pop("hours", UNSET))
 

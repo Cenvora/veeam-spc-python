@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,21 +20,20 @@ T = TypeVar("T", bound="VOneServerMultipartPatchInfo")
 class VOneServerMultipartPatchInfo:
     """
     Attributes:
-        upload_uid (Union[Unset, UUID]): UID assigned to a Veeam ONE server patch upload.
-        files (Union[Unset, list['VOneServerMultipartPatchFile']]): Array of files included in a Veeam ONE server patch
-            upload.
+        upload_uid (UUID | Unset): UID assigned to a Veeam ONE server patch upload.
+        files (list[VOneServerMultipartPatchFile] | Unset): Array of files included in a Veeam ONE server patch upload.
     """
 
-    upload_uid: Union[Unset, UUID] = UNSET
-    files: Union[Unset, list["VOneServerMultipartPatchFile"]] = UNSET
+    upload_uid: UUID | Unset = UNSET
+    files: list[VOneServerMultipartPatchFile] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        upload_uid: Union[Unset, str] = UNSET
+        upload_uid: str | Unset = UNSET
         if not isinstance(self.upload_uid, Unset):
             upload_uid = str(self.upload_uid)
 
-        files: Union[Unset, list[dict[str, Any]]] = UNSET
+        files: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.files, Unset):
             files = []
             for files_item_data in self.files:
@@ -50,23 +51,27 @@ class VOneServerMultipartPatchInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.v_one_server_multipart_patch_file import VOneServerMultipartPatchFile
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.v_one_server_multipart_patch_file import (
+            VOneServerMultipartPatchFile,
+        )
 
         d = dict(src_dict)
         _upload_uid = d.pop("uploadUid", UNSET)
-        upload_uid: Union[Unset, UUID]
+        upload_uid: UUID | Unset
         if isinstance(_upload_uid, Unset):
             upload_uid = UNSET
         else:
             upload_uid = UUID(_upload_uid)
 
-        files = []
         _files = d.pop("files", UNSET)
-        for files_item_data in _files or []:
-            files_item = VOneServerMultipartPatchFile.from_dict(files_item_data)
+        files: list[VOneServerMultipartPatchFile] | Unset = UNSET
+        if _files is not UNSET:
+            files = []
+            for files_item_data in _files:
+                files_item = VOneServerMultipartPatchFile.from_dict(files_item_data)
 
-            files.append(files_item)
+                files.append(files_item)
 
         v_one_server_multipart_patch_info = cls(
             upload_uid=upload_uid,

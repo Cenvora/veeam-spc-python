@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_agent_job_source_backup_mode import BackupServerAgentJobSourceBackupMode
+from ..models.backup_server_agent_job_source_backup_mode import (
+    BackupServerAgentJobSourceBackupMode,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -32,7 +34,9 @@ class BackupServerAgentJobSource:
     backup_mode: BackupServerAgentJobSourceBackupMode | Unset = UNSET
     backup_user_folders: bool | Unset = UNSET
     backup_operating_system: bool | Unset = UNSET
-    file_system_items: BackupServerAgentJobSourceFileSystemItemsType0 | None | Unset = UNSET
+    file_system_items: BackupServerAgentJobSourceFileSystemItemsType0 | None | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,7 +55,9 @@ class BackupServerAgentJobSource:
         file_system_items: dict[str, Any] | None | Unset
         if isinstance(self.file_system_items, Unset):
             file_system_items = UNSET
-        elif isinstance(self.file_system_items, BackupServerAgentJobSourceFileSystemItemsType0):
+        elif isinstance(
+            self.file_system_items, BackupServerAgentJobSourceFileSystemItemsType0
+        ):
             file_system_items = self.file_system_items.to_dict()
         else:
             file_system_items = self.file_system_items
@@ -71,7 +77,7 @@ class BackupServerAgentJobSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_agent_job_source_file_system_items_type_0 import (
             BackupServerAgentJobSourceFileSystemItemsType0,
         )
@@ -88,7 +94,9 @@ class BackupServerAgentJobSource:
 
         backup_operating_system = d.pop("backupOperatingSystem", UNSET)
 
-        def _parse_file_system_items(data: object) -> BackupServerAgentJobSourceFileSystemItemsType0 | None | Unset:
+        def _parse_file_system_items(
+            data: object,
+        ) -> BackupServerAgentJobSourceFileSystemItemsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -96,12 +104,16 @@ class BackupServerAgentJobSource:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                file_system_items_type_0 = BackupServerAgentJobSourceFileSystemItemsType0.from_dict(data)
+                file_system_items_type_0 = (
+                    BackupServerAgentJobSourceFileSystemItemsType0.from_dict(data)
+                )
 
                 return file_system_items_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerAgentJobSourceFileSystemItemsType0 | None | Unset, data)
+            return cast(
+                BackupServerAgentJobSourceFileSystemItemsType0 | None | Unset, data
+            )
 
         file_system_items = _parse_file_system_items(d.pop("fileSystemItems", UNSET))
 

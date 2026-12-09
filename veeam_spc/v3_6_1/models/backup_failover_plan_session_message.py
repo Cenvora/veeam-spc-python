@@ -1,12 +1,15 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_failover_plan_session_message_severity import BackupFailoverPlanSessionMessageSeverity
+from ..models.backup_failover_plan_session_message_severity import (
+    BackupFailoverPlanSessionMessageSeverity,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupFailoverPlanSessionMessage")
@@ -16,18 +19,18 @@ T = TypeVar("T", bound="BackupFailoverPlanSessionMessage")
 class BackupFailoverPlanSessionMessage:
     """
     Attributes:
-        title (Union[Unset, str]): Title of a message.
-        description (Union[Unset, str]): Description of a process.
-        severity (Union[Unset, BackupFailoverPlanSessionMessageSeverity]): Severity of a failover plan session message.
-        start_time (Union[None, Unset, datetime.datetime]): Start date and time of a process.
-        end_time (Union[None, Unset, datetime.datetime]): End date and time of a process.
+        title (str | Unset): Title of a message.
+        description (str | Unset): Description of a process.
+        severity (BackupFailoverPlanSessionMessageSeverity | Unset): Severity of a failover plan session message.
+        start_time (datetime.datetime | None | Unset): Start date and time of a process.
+        end_time (datetime.datetime | None | Unset): End date and time of a process.
     """
 
-    title: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    severity: Union[Unset, BackupFailoverPlanSessionMessageSeverity] = UNSET
-    start_time: Union[None, Unset, datetime.datetime] = UNSET
-    end_time: Union[None, Unset, datetime.datetime] = UNSET
+    title: str | Unset = UNSET
+    description: str | Unset = UNSET
+    severity: BackupFailoverPlanSessionMessageSeverity | Unset = UNSET
+    start_time: datetime.datetime | None | Unset = UNSET
+    end_time: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,11 +38,11 @@ class BackupFailoverPlanSessionMessage:
 
         description = self.description
 
-        severity: Union[Unset, str] = UNSET
+        severity: str | Unset = UNSET
         if not isinstance(self.severity, Unset):
             severity = self.severity.value
 
-        start_time: Union[None, Unset, str]
+        start_time: None | str | Unset
         if isinstance(self.start_time, Unset):
             start_time = UNSET
         elif isinstance(self.start_time, datetime.datetime):
@@ -47,7 +50,7 @@ class BackupFailoverPlanSessionMessage:
         else:
             start_time = self.start_time
 
-        end_time: Union[None, Unset, str]
+        end_time: None | str | Unset
         if isinstance(self.end_time, Unset):
             end_time = UNSET
         elif isinstance(self.end_time, datetime.datetime):
@@ -72,20 +75,20 @@ class BackupFailoverPlanSessionMessage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         title = d.pop("title", UNSET)
 
         description = d.pop("description", UNSET)
 
         _severity = d.pop("severity", UNSET)
-        severity: Union[Unset, BackupFailoverPlanSessionMessageSeverity]
+        severity: BackupFailoverPlanSessionMessageSeverity | Unset
         if isinstance(_severity, Unset):
             severity = UNSET
         else:
             severity = BackupFailoverPlanSessionMessageSeverity(_severity)
 
-        def _parse_start_time(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_start_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -93,16 +96,16 @@ class BackupFailoverPlanSessionMessage:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                start_time_type_0 = isoparse(data)
+                start_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return start_time_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         start_time = _parse_start_time(d.pop("startTime", UNSET))
 
-        def _parse_end_time(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_end_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -110,12 +113,12 @@ class BackupFailoverPlanSessionMessage:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                end_time_type_0 = isoparse(data)
+                end_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return end_time_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         end_time = _parse_end_time(d.pop("endTime", UNSET))
 

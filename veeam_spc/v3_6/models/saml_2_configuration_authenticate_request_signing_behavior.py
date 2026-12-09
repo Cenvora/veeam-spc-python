@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Saml2ConfigurationAuthenticateRequestSigningBehavior(str, Enum):
+class Saml2ConfigurationAuthenticateRequestSigningBehavior(StrEnum):
     ALWAYS = "Always"
     IFIDPWANTAUTHNREQUESTSSIGNED = "IfIdpWantAuthnRequestsSigned"
     NEVER = "Never"

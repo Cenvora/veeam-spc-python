@@ -1,10 +1,11 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -19,20 +20,20 @@ T = TypeVar("T", bound="JobSessionHeatmapDailyData")
 class JobSessionHeatmapDailyData:
     """
     Attributes:
-        date (Union[Unset, datetime.date]): Date.
-        sessions (Union[Unset, list['JobSessionHeatmapSession']]): Array of job sessions.
+        date (datetime.date | Unset): Date.
+        sessions (list[JobSessionHeatmapSession] | Unset): Array of job sessions.
     """
 
-    date: Union[Unset, datetime.date] = UNSET
-    sessions: Union[Unset, list["JobSessionHeatmapSession"]] = UNSET
+    date: datetime.date | Unset = UNSET
+    sessions: list[JobSessionHeatmapSession] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        date: Union[Unset, str] = UNSET
+        date: str | Unset = UNSET
         if not isinstance(self.date, Unset):
             date = self.date.isoformat()
 
-        sessions: Union[Unset, list[dict[str, Any]]] = UNSET
+        sessions: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sessions, Unset):
             sessions = []
             for sessions_item_data in self.sessions:
@@ -50,23 +51,25 @@ class JobSessionHeatmapDailyData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.job_session_heatmap_session import JobSessionHeatmapSession
 
         d = dict(src_dict)
         _date = d.pop("date", UNSET)
-        date: Union[Unset, datetime.date]
+        date: datetime.date | Unset
         if isinstance(_date, Unset):
             date = UNSET
         else:
-            date = isoparse(_date).date()
+            date = datetime.date.fromisoformat(_date)
 
-        sessions = []
         _sessions = d.pop("sessions", UNSET)
-        for sessions_item_data in _sessions or []:
-            sessions_item = JobSessionHeatmapSession.from_dict(sessions_item_data)
+        sessions: list[JobSessionHeatmapSession] | Unset = UNSET
+        if _sessions is not UNSET:
+            sessions = []
+            for sessions_item_data in _sessions:
+                sessions_item = JobSessionHeatmapSession.from_dict(sessions_item_data)
 
-            sessions.append(sessions_item)
+                sessions.append(sessions_item)
 
         job_session_heatmap_daily_data = cls(
             date=date,

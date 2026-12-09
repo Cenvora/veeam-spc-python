@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -66,9 +66,11 @@ class WindowsMonthlyScheduleCalendarSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        week_day_number = WindowsMonthlyScheduleCalendarSettingsWeekDayNumber(d.pop("weekDayNumber"))
+        week_day_number = WindowsMonthlyScheduleCalendarSettingsWeekDayNumber(
+            d.pop("weekDayNumber")
+        )
 
         _day_of_week = d.pop("dayOfWeek", UNSET)
         day_of_week: WindowsMonthlyScheduleCalendarSettingsDayOfWeek | Unset
@@ -82,7 +84,9 @@ class WindowsMonthlyScheduleCalendarSettings:
         if _months is not UNSET:
             months = []
             for months_item_data in _months:
-                months_item = WindowsMonthlyScheduleCalendarSettingsMonthsItem(months_item_data)
+                months_item = WindowsMonthlyScheduleCalendarSettingsMonthsItem(
+                    months_item_data
+                )
 
                 months.append(months_item)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupPolicyAccessMode(str, Enum):
+class BackupPolicyAccessMode(StrEnum):
     PRIVATE = "Private"
     PUBLIC = "Public"
 

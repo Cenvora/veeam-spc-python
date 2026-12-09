@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode(str, Enum):
+class WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode(StrEnum):
     KEEPLASTDAYS = "KeepLastDays"
     UNTILBACKUPISDELETED = "UntilBackupIsDeleted"
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,7 +12,9 @@ from ..models.mac_backup_health_check_schedule_settings_weekly_on_days_type_0_it
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.mac_backup_health_check_monthly_schedule import MacBackupHealthCheckMonthlySchedule
+    from ..models.mac_backup_health_check_monthly_schedule import (
+        MacBackupHealthCheckMonthlySchedule,
+    )
 
 
 T = TypeVar("T", bound="MacBackupHealthCheckScheduleSettings")
@@ -22,20 +24,32 @@ T = TypeVar("T", bound="MacBackupHealthCheckScheduleSettings")
 class MacBackupHealthCheckScheduleSettings:
     """
     Attributes:
-        monthly_settings (MacBackupHealthCheckMonthlySchedule | Unset):
+        monthly_settings (MacBackupHealthCheckMonthlySchedule | None | Unset): Scheduling settings for monthly full
+            backup creation.
+            > If the `weeklyOnDays` property is also provided, monthly schedule is ignored.'
         weekly_on_days (list[MacBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item] | None | Unset): Scheduling
             settings for weekly full backup creation.
             > If the `monthlySettings` property is also provided, it is ignored.
     """
 
-    monthly_settings: MacBackupHealthCheckMonthlySchedule | Unset = UNSET
-    weekly_on_days: list[MacBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item] | None | Unset = UNSET
+    monthly_settings: MacBackupHealthCheckMonthlySchedule | None | Unset = UNSET
+    weekly_on_days: (
+        list[MacBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        monthly_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.monthly_settings, Unset):
+        from ..models.mac_backup_health_check_monthly_schedule import (
+            MacBackupHealthCheckMonthlySchedule,
+        )
+
+        monthly_settings: dict[str, Any] | None | Unset
+        if isinstance(self.monthly_settings, Unset):
+            monthly_settings = UNSET
+        elif isinstance(self.monthly_settings, MacBackupHealthCheckMonthlySchedule):
             monthly_settings = self.monthly_settings.to_dict()
+        else:
+            monthly_settings = self.monthly_settings
 
         weekly_on_days: list[str] | None | Unset
         if isinstance(self.weekly_on_days, Unset):
@@ -60,20 +74,41 @@ class MacBackupHealthCheckScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.mac_backup_health_check_monthly_schedule import MacBackupHealthCheckMonthlySchedule
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.mac_backup_health_check_monthly_schedule import (
+            MacBackupHealthCheckMonthlySchedule,
+        )
 
         d = dict(src_dict)
-        _monthly_settings = d.pop("monthlySettings", UNSET)
-        monthly_settings: MacBackupHealthCheckMonthlySchedule | Unset
-        if isinstance(_monthly_settings, Unset):
-            monthly_settings = UNSET
-        else:
-            monthly_settings = MacBackupHealthCheckMonthlySchedule.from_dict(_monthly_settings)
+
+        def _parse_monthly_settings(
+            data: object,
+        ) -> MacBackupHealthCheckMonthlySchedule | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                monthly_settings_type_0 = MacBackupHealthCheckMonthlySchedule.from_dict(
+                    data
+                )
+
+                return monthly_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MacBackupHealthCheckMonthlySchedule | None | Unset, data)
+
+        monthly_settings = _parse_monthly_settings(d.pop("monthlySettings", UNSET))
 
         def _parse_weekly_on_days(
             data: object,
-        ) -> list[MacBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item] | None | Unset:
+        ) -> (
+            list[MacBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item]
+            | None
+            | Unset
+        ):
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -84,8 +119,10 @@ class MacBackupHealthCheckScheduleSettings:
                 weekly_on_days_type_0 = []
                 _weekly_on_days_type_0 = data
                 for weekly_on_days_type_0_item_data in _weekly_on_days_type_0:
-                    weekly_on_days_type_0_item = MacBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item(
-                        weekly_on_days_type_0_item_data
+                    weekly_on_days_type_0_item = (
+                        MacBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item(
+                            weekly_on_days_type_0_item_data
+                        )
                     )
 
                     weekly_on_days_type_0.append(weekly_on_days_type_0_item)
@@ -93,7 +130,12 @@ class MacBackupHealthCheckScheduleSettings:
                 return weekly_on_days_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[MacBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item] | None | Unset, data)
+            return cast(
+                list[MacBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item]
+                | None
+                | Unset,
+                data,
+            )
 
         weekly_on_days = _parse_weekly_on_days(d.pop("weeklyOnDays", UNSET))
 

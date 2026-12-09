@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AlarmCategory(str, Enum):
+class AlarmCategory(StrEnum):
     BACKUPAGENT = "BackupAgent"
     BACKUPAGENTJOB = "BackupAgentJob"
     BACKUPAPPLIANCE = "BackupAppliance"

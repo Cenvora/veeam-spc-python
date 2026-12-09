@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,34 +19,34 @@ class TenantBackupResourceInput:
         repository_uid (UUID): UID assigned to a cloud repository.
         cloud_repository_name (str): Name of a cloud backup repository.
         storage_quota (int): Amount of space allocated to a company on a cloud repository, in bytes.
-        servers_quota (Union[Unset, int]): Maximum number of Veeam backup agents in the Server mode that a company is
-            allowed to store on a cloud repository.
-        is_servers_quota_unlimited (Union[Unset, bool]): Indicates whether a company is allowed to store an unlimited
-            number of Veeam backup agents in the Server mode on a cloud repository. Default: True.
-        workstations_quota (Union[Unset, int]): Maximum number of Veeam backup agents in the Workstation mode that a
-            company is allowed to store on a cloud repository.
-        is_workstations_quota_unlimited (Union[Unset, bool]): Indicates whether a company is allowed to store an
-            unlimited number of Veeam backup agents in the Workstation mode on a cloud repository. Default: True.
-        vms_quota (Union[Unset, int]): Maximum number of VMs that a company is allowed to store on a cloud repository.
-        is_vms_quota_unlimited (Union[Unset, bool]): Indicates whether a company is allowed to store an unlimited number
-            of VMs on a cloud repository. Default: True.
-        is_wan_acceleration_enabled (Union[Unset, bool]): Indicates whether WAN acceleration is enabled. Default: False.
-        wan_accelerator_uid (Union[Unset, UUID]): UID assigned to a WAN accelerator.
-        is_default (Union[Unset, bool]): Defines whether a cloud repository is set by default. Default: False.
+        servers_quota (int | Unset): Maximum number of Veeam backup agents in the Server mode that a company is allowed
+            to store on a cloud repository.
+        is_servers_quota_unlimited (bool | Unset): Indicates whether a company is allowed to store an unlimited number
+            of Veeam backup agents in the Server mode on a cloud repository. Default: True.
+        workstations_quota (int | Unset): Maximum number of Veeam backup agents in the Workstation mode that a company
+            is allowed to store on a cloud repository.
+        is_workstations_quota_unlimited (bool | Unset): Indicates whether a company is allowed to store an unlimited
+            number of Veeam backup agents in the Workstation mode on a cloud repository. Default: True.
+        vms_quota (int | Unset): Maximum number of VMs that a company is allowed to store on a cloud repository.
+        is_vms_quota_unlimited (bool | Unset): Indicates whether a company is allowed to store an unlimited number of
+            VMs on a cloud repository. Default: True.
+        is_wan_acceleration_enabled (bool | Unset): Indicates whether WAN acceleration is enabled. Default: False.
+        wan_accelerator_uid (UUID | Unset): UID assigned to a WAN accelerator.
+        is_default (bool | Unset): Defines whether a cloud repository is set by default. Default: False.
     """
 
     repository_uid: UUID
     cloud_repository_name: str
     storage_quota: int
-    servers_quota: Union[Unset, int] = UNSET
-    is_servers_quota_unlimited: Union[Unset, bool] = True
-    workstations_quota: Union[Unset, int] = UNSET
-    is_workstations_quota_unlimited: Union[Unset, bool] = True
-    vms_quota: Union[Unset, int] = UNSET
-    is_vms_quota_unlimited: Union[Unset, bool] = True
-    is_wan_acceleration_enabled: Union[Unset, bool] = False
-    wan_accelerator_uid: Union[Unset, UUID] = UNSET
-    is_default: Union[Unset, bool] = False
+    servers_quota: int | Unset = UNSET
+    is_servers_quota_unlimited: bool | Unset = True
+    workstations_quota: int | Unset = UNSET
+    is_workstations_quota_unlimited: bool | Unset = True
+    vms_quota: int | Unset = UNSET
+    is_vms_quota_unlimited: bool | Unset = True
+    is_wan_acceleration_enabled: bool | Unset = False
+    wan_accelerator_uid: UUID | Unset = UNSET
+    is_default: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -68,7 +70,7 @@ class TenantBackupResourceInput:
 
         is_wan_acceleration_enabled = self.is_wan_acceleration_enabled
 
-        wan_accelerator_uid: Union[Unset, str] = UNSET
+        wan_accelerator_uid: str | Unset = UNSET
         if not isinstance(self.wan_accelerator_uid, Unset):
             wan_accelerator_uid = str(self.wan_accelerator_uid)
 
@@ -105,7 +107,7 @@ class TenantBackupResourceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         repository_uid = UUID(d.pop("repositoryUid"))
 
@@ -128,7 +130,7 @@ class TenantBackupResourceInput:
         is_wan_acceleration_enabled = d.pop("isWanAccelerationEnabled", UNSET)
 
         _wan_accelerator_uid = d.pop("wanAcceleratorUid", UNSET)
-        wan_accelerator_uid: Union[Unset, UUID]
+        wan_accelerator_uid: UUID | Unset
         if isinstance(_wan_accelerator_uid, Unset):
             wan_accelerator_uid = UNSET
         else:

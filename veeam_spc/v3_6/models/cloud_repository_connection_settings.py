@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,12 +19,12 @@ class CloudRepositoryConnectionSettings:
     Attributes:
         backup_resource_uid (UUID): UID assigned to a cloud repository.'
         username (str): User name.
-        password (Union[Unset, str]): Password.
+        password (str | Unset): Password.
     """
 
     backup_resource_uid: UUID
     username: str
-    password: Union[Unset, str] = UNSET
+    password: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,7 +48,7 @@ class CloudRepositoryConnectionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backup_resource_uid = UUID(d.pop("backupResourceUid"))
 

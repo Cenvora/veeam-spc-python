@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class OrgContainerType(str, Enum):
+class OrgContainerType(StrEnum):
     CUSTOM = "Custom"
     DEFAULTCOMPANIES = "DefaultCompanies"
     DEFAULTRESELLERS = "DefaultResellers"

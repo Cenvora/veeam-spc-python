@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedComputerManagedByBackupServerBackupJobKind(str, Enum):
+class ProtectedComputerManagedByBackupServerBackupJobKind(StrEnum):
     BACKUP = "Backup"
     COPY = "Copy"
     UNKNOWN = "Unknown"

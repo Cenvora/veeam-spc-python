@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,17 +17,17 @@ class HostedAgentLinuxSaveParams:
     """
     Attributes:
         description (str): [Internal].
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a hosted management agent.
+        management_agent_uid (UUID | Unset): UID assigned to a hosted management agent.
     """
 
     description: str
-    management_agent_uid: Union[Unset, UUID] = UNSET
+    management_agent_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         description = self.description
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
@@ -42,12 +44,12 @@ class HostedAgentLinuxSaveParams:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         description = d.pop("description")
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:

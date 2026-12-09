@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MacBackupStorageCompressionLevel(str, Enum):
+class MacBackupStorageCompressionLevel(StrEnum):
     DEDUPE = "Dedupe"
     EXTREME = "Extreme"
     HIGH = "High"

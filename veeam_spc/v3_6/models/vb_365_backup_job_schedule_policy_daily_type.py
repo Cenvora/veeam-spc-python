@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365BackupJobSchedulePolicyDailyType(str, Enum):
+class Vb365BackupJobSchedulePolicyDailyType(StrEnum):
     EVERYDAY = "Everyday"
     FRIDAY = "Friday"
     MONDAY = "Monday"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,17 +18,17 @@ class LocalUserRuleObject:
     """
     Attributes:
         type_ (LocalUserRuleObjectType): Type of an account.
-        object_uid (Union[Unset, UUID]): UID assigned to a Company/CloudConnectAgent. Reference is depended on type
+        object_uid (UUID | Unset): UID assigned to a Company/CloudConnectAgent. Reference is depended on type
     """
 
     type_: LocalUserRuleObjectType
-    object_uid: Union[Unset, UUID] = UNSET
+    object_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         type_ = self.type_.value
 
-        object_uid: Union[Unset, str] = UNSET
+        object_uid: str | Unset = UNSET
         if not isinstance(self.object_uid, Unset):
             object_uid = str(self.object_uid)
 
@@ -43,12 +45,12 @@ class LocalUserRuleObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         type_ = LocalUserRuleObjectType(d.pop("type"))
 
         _object_uid = d.pop("objectUid", UNSET)
-        object_uid: Union[Unset, UUID]
+        object_uid: UUID | Unset
         if isinstance(_object_uid, Unset):
             object_uid = UNSET
         else:

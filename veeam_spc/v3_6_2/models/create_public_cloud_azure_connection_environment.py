@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CreatePublicCloudAzureConnectionEnvironment(str, Enum):
+class CreatePublicCloudAzureConnectionEnvironment(StrEnum):
     CHINA = "China"
     GERMANY = "Germany"
     GLOBAL = "Global"

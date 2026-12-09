@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerVmCopyJobExpand(str, Enum):
+class BackupServerVmCopyJobExpand(StrEnum):
     BACKUPSERVERJOB = "BackupServerJob"
 
     def __str__(self) -> str:

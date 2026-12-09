@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,11 +19,11 @@ T = TypeVar("T", bound="GetWindowsBackupAgentJobResponse200")
 
 @_attrs_define
 class GetWindowsBackupAgentJobResponse200:
-    r"""
+    """
     Attributes:
         data (WindowsBackupAgentJob):  Example: {'backupAgentUid': 'CCEB5975-B409-49B5-8ECE-FFFECB13494F', 'name': 'VAW
             job 2 Cloud', 'configUid': 'AF097BD3-4AE9-4841-8152-8FF5CC703EAB', 'status': 'Success', 'operationMode':
-            'Server', 'backupMode': 'File', 'destination': '\\\\share\\backup\\test', 'restorePoints': 4, 'lastRun':
+            'Server', 'backupMode': 'File', 'destination': '\\\\\\\\share\\\\backup\\\\test', 'restorePoints': 4, 'lastRun':
             '2018-11-01T10:35:00.0000000+00:00', 'lastEndTime': '2018-11-01T10:45:00.0000000+00:00', 'lastDuration': 600,
             'nextRun': '2018-12-01T10:35:00.0000000+00:00', 'avgDuration': 575, 'targetType': 'Local', 'isEnabled': True,
             'schedulingType': 'Periodically', 'failureMessage': '', 'lastModifiedDate': '2018-11-01T10:45:00.0000000+00:00',
@@ -77,7 +77,7 @@ class GetWindowsBackupAgentJobResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
         from ..models.response_metadata_type_0 import ResponseMetadataType0
         from ..models.windows_backup_agent_job import WindowsBackupAgentJob
@@ -93,7 +93,9 @@ class GetWindowsBackupAgentJobResponse200:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_response_metadata_type_0 = ResponseMetadataType0.from_dict(data)
+                componentsschemas_response_metadata_type_0 = (
+                    ResponseMetadataType0.from_dict(data)
+                )
 
                 return componentsschemas_response_metadata_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -113,7 +115,9 @@ class GetWindowsBackupAgentJobResponse200:
                 errors_type_0 = []
                 _errors_type_0 = data
                 for errors_type_0_item_data in _errors_type_0:
-                    errors_type_0_item = ResponseError.from_dict(errors_type_0_item_data)
+                    errors_type_0_item = ResponseError.from_dict(
+                        errors_type_0_item_data
+                    )
 
                     errors_type_0.append(errors_type_0_item)
 

@@ -1,10 +1,11 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.pulse_configuration_status import PulseConfigurationStatus
 from ..types import UNSET, Unset
@@ -20,22 +21,22 @@ class PulseConfiguration:
         is_license_management_enabled (bool): Indicates whether license management in VCSP Pulse is enabled.
         is_pushing_new_companies_to_pulse_enabled (bool): Indicates whether a VCSP Pulse tenant must be created for each
             new company.
-        token (Union[None, Unset, str]): VCSP Pulse authentication token.
-        status (Union[Unset, PulseConfigurationStatus]): Status of VCSP Pulse configuration.
-        status_message (Union[Unset, str]): Status message.
-        last_update_date (Union[None, Unset, datetime.datetime]): Date of the last VCSP Pulse integration update.
-        token_expiration_date (Union[None, Unset, datetime.datetime]): Date when the VCSP Pulse Portal connection token
+        token (None | str | Unset): VCSP Pulse authentication token.
+        status (PulseConfigurationStatus | Unset): Status of VCSP Pulse configuration.
+        status_message (str | Unset): Status message.
+        last_update_date (datetime.datetime | None | Unset): Date of the last VCSP Pulse integration update.
+        token_expiration_date (datetime.datetime | None | Unset): Date when the VCSP Pulse Portal connection token
             expires.
     """
 
     is_company_mapping_enabled: bool
     is_license_management_enabled: bool
     is_pushing_new_companies_to_pulse_enabled: bool
-    token: Union[None, Unset, str] = UNSET
-    status: Union[Unset, PulseConfigurationStatus] = UNSET
-    status_message: Union[Unset, str] = UNSET
-    last_update_date: Union[None, Unset, datetime.datetime] = UNSET
-    token_expiration_date: Union[None, Unset, datetime.datetime] = UNSET
+    token: None | str | Unset = UNSET
+    status: PulseConfigurationStatus | Unset = UNSET
+    status_message: str | Unset = UNSET
+    last_update_date: datetime.datetime | None | Unset = UNSET
+    token_expiration_date: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,21 +44,23 @@ class PulseConfiguration:
 
         is_license_management_enabled = self.is_license_management_enabled
 
-        is_pushing_new_companies_to_pulse_enabled = self.is_pushing_new_companies_to_pulse_enabled
+        is_pushing_new_companies_to_pulse_enabled = (
+            self.is_pushing_new_companies_to_pulse_enabled
+        )
 
-        token: Union[None, Unset, str]
+        token: None | str | Unset
         if isinstance(self.token, Unset):
             token = UNSET
         else:
             token = self.token
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
         status_message = self.status_message
 
-        last_update_date: Union[None, Unset, str]
+        last_update_date: None | str | Unset
         if isinstance(self.last_update_date, Unset):
             last_update_date = UNSET
         elif isinstance(self.last_update_date, datetime.datetime):
@@ -65,7 +68,7 @@ class PulseConfiguration:
         else:
             last_update_date = self.last_update_date
 
-        token_expiration_date: Union[None, Unset, str]
+        token_expiration_date: None | str | Unset
         if isinstance(self.token_expiration_date, Unset):
             token_expiration_date = UNSET
         elif isinstance(self.token_expiration_date, datetime.datetime):
@@ -96,25 +99,27 @@ class PulseConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_company_mapping_enabled = d.pop("isCompanyMappingEnabled")
 
         is_license_management_enabled = d.pop("isLicenseManagementEnabled")
 
-        is_pushing_new_companies_to_pulse_enabled = d.pop("isPushingNewCompaniesToPulseEnabled")
+        is_pushing_new_companies_to_pulse_enabled = d.pop(
+            "isPushingNewCompaniesToPulseEnabled"
+        )
 
-        def _parse_token(data: object) -> Union[None, Unset, str]:
+        def _parse_token(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         token = _parse_token(d.pop("token", UNSET))
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, PulseConfigurationStatus]
+        status: PulseConfigurationStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -122,7 +127,7 @@ class PulseConfiguration:
 
         status_message = d.pop("statusMessage", UNSET)
 
-        def _parse_last_update_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_update_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -130,16 +135,18 @@ class PulseConfiguration:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_update_date_type_0 = isoparse(data)
+                last_update_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_update_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         last_update_date = _parse_last_update_date(d.pop("lastUpdateDate", UNSET))
 
-        def _parse_token_expiration_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_token_expiration_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -147,14 +154,16 @@ class PulseConfiguration:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                token_expiration_date_type_0 = isoparse(data)
+                token_expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return token_expiration_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        token_expiration_date = _parse_token_expiration_date(d.pop("tokenExpirationDate", UNSET))
+        token_expiration_date = _parse_token_expiration_date(
+            d.pop("tokenExpirationDate", UNSET)
+        )
 
         pulse_configuration = cls(
             is_company_mapping_enabled=is_company_mapping_enabled,

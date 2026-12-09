@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365JobItemGroupGroupType(str, Enum):
+class Vb365JobItemGroupGroupType(StrEnum):
     DISTRIBUTION = "Distribution"
     DYNAMICDISTRIBUTION = "DynamicDistribution"
     OFFICE365 = "Office365"

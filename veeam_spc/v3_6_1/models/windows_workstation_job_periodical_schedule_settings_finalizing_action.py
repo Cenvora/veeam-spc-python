@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsWorkstationJobPeriodicalScheduleSettingsFinalizingAction(str, Enum):
+class WindowsWorkstationJobPeriodicalScheduleSettingsFinalizingAction(StrEnum):
     HIBERNATE = "Hibernate"
     KEEPRUNNING = "KeepRunning"
     SHUTDOWN = "Shutdown"

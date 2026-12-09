@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -23,35 +25,36 @@ T = TypeVar("T", bound="Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSe
 class Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings:
     """
     Attributes:
-        configure_application (Union[Unset, bool]): Indicates whether Veeam Backup for Microsoft 365 can automatically
-            assign the certificate and required permissions to the specified Azure AD application.
+        configure_application (bool | Unset): Indicates whether Veeam Backup for Microsoft 365 can automatically assign
+            the certificate and required permissions to the specified Azure AD application.
             > Required only for existing Azure AD application.
              Default: False.
-        user_code (Union[Unset, str]): Device code.
-        new_application_name (Union[Unset, str]): Name of an Azure AD application.
+        user_code (str | Unset): Device code.
+        new_application_name (str | Unset): Name of an Azure AD application.
             > Required only when registering a new Azure AD applications.
-        application_id (Union[Unset, UUID]): UID assigned to the application in Azure AD.
+        application_id (UUID | Unset): UID assigned to the application in Azure AD.
             > Required only for an existing Azure AD application.
-        application_certificate (Union[Unset, str]): SSL certificate for Azure AD application access in the Base64
-            format.
-        application_certificate_password (Union[Unset, str]): Password for the SSL certificate.
-        application_certificate_thumbprint (Union[Unset, str]): Application certificate thumbprint for a Microsoft 365
+        application_certificate (str | Unset): SSL certificate for Azure AD application access in the Base64 format.
+        application_certificate_password (str | Unset): Password for the SSL certificate.
+        application_certificate_thumbprint (str | Unset): Application certificate thumbprint for a Microsoft 365
             organization.
-        share_point_settings (Union[Unset, Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings]):
-        exchange_settings (Union[Unset, Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings]):
+        share_point_settings (Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings | Unset):
+        exchange_settings (Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings | Unset):
     """
 
-    configure_application: Union[Unset, bool] = False
-    user_code: Union[Unset, str] = UNSET
-    new_application_name: Union[Unset, str] = UNSET
-    application_id: Union[Unset, UUID] = UNSET
-    application_certificate: Union[Unset, str] = UNSET
-    application_certificate_password: Union[Unset, str] = UNSET
-    application_certificate_thumbprint: Union[Unset, str] = UNSET
-    share_point_settings: Union[Unset, "Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings"] = (
-        UNSET
-    )
-    exchange_settings: Union[Unset, "Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings"] = UNSET
+    configure_application: bool | Unset = False
+    user_code: str | Unset = UNSET
+    new_application_name: str | Unset = UNSET
+    application_id: UUID | Unset = UNSET
+    application_certificate: str | Unset = UNSET
+    application_certificate_password: str | Unset = UNSET
+    application_certificate_thumbprint: str | Unset = UNSET
+    share_point_settings: (
+        Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings | Unset
+    ) = UNSET
+    exchange_settings: (
+        Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -61,7 +64,7 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings:
 
         new_application_name = self.new_application_name
 
-        application_id: Union[Unset, str] = UNSET
+        application_id: str | Unset = UNSET
         if not isinstance(self.application_id, Unset):
             application_id = str(self.application_id)
 
@@ -71,11 +74,11 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings:
 
         application_certificate_thumbprint = self.application_certificate_thumbprint
 
-        share_point_settings: Union[Unset, dict[str, Any]] = UNSET
+        share_point_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.share_point_settings, Unset):
             share_point_settings = self.share_point_settings.to_dict()
 
-        exchange_settings: Union[Unset, dict[str, Any]] = UNSET
+        exchange_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.exchange_settings, Unset):
             exchange_settings = self.exchange_settings.to_dict()
 
@@ -93,9 +96,13 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings:
         if application_certificate is not UNSET:
             field_dict["applicationCertificate"] = application_certificate
         if application_certificate_password is not UNSET:
-            field_dict["applicationCertificatePassword"] = application_certificate_password
+            field_dict["applicationCertificatePassword"] = (
+                application_certificate_password
+            )
         if application_certificate_thumbprint is not UNSET:
-            field_dict["applicationCertificateThumbprint"] = application_certificate_thumbprint
+            field_dict["applicationCertificateThumbprint"] = (
+                application_certificate_thumbprint
+            )
         if share_point_settings is not UNSET:
             field_dict["sharePointSettings"] = share_point_settings
         if exchange_settings is not UNSET:
@@ -104,7 +111,7 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_microsoft_365_modern_app_only_authentication_exchange_connection_settings import (
             Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings,
         )
@@ -120,7 +127,7 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings:
         new_application_name = d.pop("newApplicationName", UNSET)
 
         _application_id = d.pop("applicationId", UNSET)
-        application_id: Union[Unset, UUID]
+        application_id: UUID | Unset
         if isinstance(_application_id, Unset):
             application_id = UNSET
         else:
@@ -128,12 +135,19 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings:
 
         application_certificate = d.pop("applicationCertificate", UNSET)
 
-        application_certificate_password = d.pop("applicationCertificatePassword", UNSET)
+        application_certificate_password = d.pop(
+            "applicationCertificatePassword", UNSET
+        )
 
-        application_certificate_thumbprint = d.pop("applicationCertificateThumbprint", UNSET)
+        application_certificate_thumbprint = d.pop(
+            "applicationCertificateThumbprint", UNSET
+        )
 
         _share_point_settings = d.pop("sharePointSettings", UNSET)
-        share_point_settings: Union[Unset, Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings]
+        share_point_settings: (
+            Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings
+            | Unset
+        )
         if isinstance(_share_point_settings, Unset):
             share_point_settings = UNSET
         else:
@@ -142,7 +156,10 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings:
             )
 
         _exchange_settings = d.pop("exchangeSettings", UNSET)
-        exchange_settings: Union[Unset, Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings]
+        exchange_settings: (
+            Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings
+            | Unset
+        )
         if isinstance(_exchange_settings, Unset):
             exchange_settings = UNSET
         else:

@@ -1,22 +1,25 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.backup_server_backup_vm_job_expand import BackupServerBackupVmJobExpand
 from ...models.error_response import ErrorResponse
-from ...models.get_backup_server_backup_vm_job_response_200 import GetBackupServerBackupVmJobResponse200
+from ...models.get_backup_server_backup_vm_job_response_200 import (
+    GetBackupServerBackupVmJobResponse200,
+)
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     job_uid: UUID,
     *,
-    expand: Union[Unset, list[BackupServerBackupVmJobExpand]] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    expand: list[BackupServerBackupVmJobExpand] | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -27,7 +30,7 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_expand: Union[Unset, list[str]] = UNSET
+    json_expand: list[str] | Unset = UNSET
     if not isinstance(expand, Unset):
         json_expand = []
         for expand_item_data in expand:
@@ -40,7 +43,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/infrastructure/backupServers/jobs/backupVmJobs/{job_uid}",
+        "url": "/infrastructure/backupServers/jobs/backupVmJobs/{job_uid}".format(
+            job_uid=quote(str(job_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -49,8 +54,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetBackupServerBackupVmJobResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetBackupServerBackupVmJobResponse200:
     if response.status_code == 200:
         response_200 = GetBackupServerBackupVmJobResponse200.from_dict(response.json())
 
@@ -66,8 +71,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetBackupServerBackupVmJobResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetBackupServerBackupVmJobResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -79,27 +84,27 @@ def _build_response(
 def sync_detailed(
     job_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[BackupServerBackupVmJobExpand]] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetBackupServerBackupVmJobResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[BackupServerBackupVmJobExpand] | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetBackupServerBackupVmJobResponse200]:
     """Get VM Backup Job
 
      Returns a resource representation of a backup job with the specified UID that protects VMs.
 
     Args:
         job_uid (UUID):
-        expand (Union[Unset, list[BackupServerBackupVmJobExpand]]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[BackupServerBackupVmJobExpand] | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetBackupServerBackupVmJobResponse200]]
+        Response[Any | ErrorResponse | GetBackupServerBackupVmJobResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -119,27 +124,27 @@ def sync_detailed(
 def sync(
     job_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[BackupServerBackupVmJobExpand]] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetBackupServerBackupVmJobResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[BackupServerBackupVmJobExpand] | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetBackupServerBackupVmJobResponse200 | None:
     """Get VM Backup Job
 
      Returns a resource representation of a backup job with the specified UID that protects VMs.
 
     Args:
         job_uid (UUID):
-        expand (Union[Unset, list[BackupServerBackupVmJobExpand]]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[BackupServerBackupVmJobExpand] | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetBackupServerBackupVmJobResponse200]
+        Any | ErrorResponse | GetBackupServerBackupVmJobResponse200
     """
 
     return sync_detailed(
@@ -154,27 +159,27 @@ def sync(
 async def asyncio_detailed(
     job_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[BackupServerBackupVmJobExpand]] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetBackupServerBackupVmJobResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[BackupServerBackupVmJobExpand] | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetBackupServerBackupVmJobResponse200]:
     """Get VM Backup Job
 
      Returns a resource representation of a backup job with the specified UID that protects VMs.
 
     Args:
         job_uid (UUID):
-        expand (Union[Unset, list[BackupServerBackupVmJobExpand]]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[BackupServerBackupVmJobExpand] | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetBackupServerBackupVmJobResponse200]]
+        Response[Any | ErrorResponse | GetBackupServerBackupVmJobResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -192,27 +197,27 @@ async def asyncio_detailed(
 async def asyncio(
     job_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[BackupServerBackupVmJobExpand]] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetBackupServerBackupVmJobResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[BackupServerBackupVmJobExpand] | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetBackupServerBackupVmJobResponse200 | None:
     """Get VM Backup Job
 
      Returns a resource representation of a backup job with the specified UID that protects VMs.
 
     Args:
         job_uid (UUID):
-        expand (Union[Unset, list[BackupServerBackupVmJobExpand]]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[BackupServerBackupVmJobExpand] | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetBackupServerBackupVmJobResponse200]
+        Any | ErrorResponse | GetBackupServerBackupVmJobResponse200
     """
 
     return (

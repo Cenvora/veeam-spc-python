@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,12 +9,18 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.public_cloud_aws_new_appliance_input_account import PublicCloudAwsNewApplianceInputAccount
+    from ..models.public_cloud_aws_new_appliance_input_account import (
+        PublicCloudAwsNewApplianceInputAccount,
+    )
     from ..models.public_cloud_aws_new_appliance_input_guest_os_credentials import (
         PublicCloudAwsNewApplianceInputGuestOsCredentials,
     )
-    from ..models.public_cloud_aws_new_appliance_input_ip_address import PublicCloudAwsNewApplianceInputIpAddress
-    from ..models.public_cloud_aws_new_appliance_input_network import PublicCloudAwsNewApplianceInputNetwork
+    from ..models.public_cloud_aws_new_appliance_input_ip_address import (
+        PublicCloudAwsNewApplianceInputIpAddress,
+    )
+    from ..models.public_cloud_aws_new_appliance_input_network import (
+        PublicCloudAwsNewApplianceInputNetwork,
+    )
     from ..models.public_cloud_aws_new_appliance_input_virtual_machine import (
         PublicCloudAwsNewApplianceInputVirtualMachine,
     )
@@ -29,16 +37,16 @@ class PublicCloudAwsNewApplianceInput:
         virtual_machine (PublicCloudAwsNewApplianceInputVirtualMachine):
         ip_address (PublicCloudAwsNewApplianceInputIpAddress):
         guest_os_credentials (PublicCloudAwsNewApplianceInputGuestOsCredentials):
-        network (Union[Unset, PublicCloudAwsNewApplianceInputNetwork]): Veeam Backup for Public Clouds appliance network
+        network (PublicCloudAwsNewApplianceInputNetwork | Unset): Veeam Backup for Public Clouds appliance network
             resources.
             >If you send the `null` value, all required resources will be created automatically.'
     """
 
-    account: "PublicCloudAwsNewApplianceInputAccount"
-    virtual_machine: "PublicCloudAwsNewApplianceInputVirtualMachine"
-    ip_address: "PublicCloudAwsNewApplianceInputIpAddress"
-    guest_os_credentials: "PublicCloudAwsNewApplianceInputGuestOsCredentials"
-    network: Union[Unset, "PublicCloudAwsNewApplianceInputNetwork"] = UNSET
+    account: PublicCloudAwsNewApplianceInputAccount
+    virtual_machine: PublicCloudAwsNewApplianceInputVirtualMachine
+    ip_address: PublicCloudAwsNewApplianceInputIpAddress
+    guest_os_credentials: PublicCloudAwsNewApplianceInputGuestOsCredentials
+    network: PublicCloudAwsNewApplianceInputNetwork | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,7 +58,7 @@ class PublicCloudAwsNewApplianceInput:
 
         guest_os_credentials = self.guest_os_credentials.to_dict()
 
-        network: Union[Unset, dict[str, Any]] = UNSET
+        network: dict[str, Any] | Unset = UNSET
         if not isinstance(self.network, Unset):
             network = self.network.to_dict()
 
@@ -70,13 +78,19 @@ class PublicCloudAwsNewApplianceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.public_cloud_aws_new_appliance_input_account import PublicCloudAwsNewApplianceInputAccount
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.public_cloud_aws_new_appliance_input_account import (
+            PublicCloudAwsNewApplianceInputAccount,
+        )
         from ..models.public_cloud_aws_new_appliance_input_guest_os_credentials import (
             PublicCloudAwsNewApplianceInputGuestOsCredentials,
         )
-        from ..models.public_cloud_aws_new_appliance_input_ip_address import PublicCloudAwsNewApplianceInputIpAddress
-        from ..models.public_cloud_aws_new_appliance_input_network import PublicCloudAwsNewApplianceInputNetwork
+        from ..models.public_cloud_aws_new_appliance_input_ip_address import (
+            PublicCloudAwsNewApplianceInputIpAddress,
+        )
+        from ..models.public_cloud_aws_new_appliance_input_network import (
+            PublicCloudAwsNewApplianceInputNetwork,
+        )
         from ..models.public_cloud_aws_new_appliance_input_virtual_machine import (
             PublicCloudAwsNewApplianceInputVirtualMachine,
         )
@@ -84,14 +98,22 @@ class PublicCloudAwsNewApplianceInput:
         d = dict(src_dict)
         account = PublicCloudAwsNewApplianceInputAccount.from_dict(d.pop("account"))
 
-        virtual_machine = PublicCloudAwsNewApplianceInputVirtualMachine.from_dict(d.pop("virtualMachine"))
+        virtual_machine = PublicCloudAwsNewApplianceInputVirtualMachine.from_dict(
+            d.pop("virtualMachine")
+        )
 
-        ip_address = PublicCloudAwsNewApplianceInputIpAddress.from_dict(d.pop("ipAddress"))
+        ip_address = PublicCloudAwsNewApplianceInputIpAddress.from_dict(
+            d.pop("ipAddress")
+        )
 
-        guest_os_credentials = PublicCloudAwsNewApplianceInputGuestOsCredentials.from_dict(d.pop("guestOsCredentials"))
+        guest_os_credentials = (
+            PublicCloudAwsNewApplianceInputGuestOsCredentials.from_dict(
+                d.pop("guestOsCredentials")
+            )
+        )
 
         _network = d.pop("network", UNSET)
-        network: Union[Unset, PublicCloudAwsNewApplianceInputNetwork]
+        network: PublicCloudAwsNewApplianceInputNetwork | Unset
         if isinstance(_network, Unset):
             network = UNSET
         else:

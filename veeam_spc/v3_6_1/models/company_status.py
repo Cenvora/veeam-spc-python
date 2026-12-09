@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CompanyStatus(str, Enum):
+class CompanyStatus(StrEnum):
     ACTIVE = "Active"
     DISABLED = "Disabled"
     REMOVED_CREATING = "REMOVED_Creating"

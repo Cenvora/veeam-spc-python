@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoverObjectsForLocalUserRuleType(str, Enum):
+class DiscoverObjectsForLocalUserRuleType(StrEnum):
     WINNTGROUP = "winNTGroup"
     WINNTUSER = "winNTUser"
 

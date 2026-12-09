@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_daily_kinds import BackupServerBackupJobDailyKinds
+from ..models.backup_server_backup_job_daily_kinds import (
+    BackupServerBackupJobDailyKinds,
+)
 from ..models.days_of_week_nullable import DaysOfWeekNullable
 from ..types import UNSET, Unset
 
@@ -17,31 +21,31 @@ class BackupServerBackupJobScheduleDailyType0:
 
     Attributes:
         is_enabled (bool): Indicates whether daily schedule is enabled. Default: False.
-        local_time (Union[None, Unset, str]): Local time when a job must start.
-        daily_kind (Union[Unset, BackupServerBackupJobDailyKinds]): Type of daily job scheduling.
-        days (Union[None, Unset, list[DaysOfWeekNullable]]): Days of the week when the job must start.
+        local_time (None | str | Unset): Local time when a job must start.
+        daily_kind (BackupServerBackupJobDailyKinds | Unset): Type of daily job scheduling.
+        days (list[DaysOfWeekNullable] | None | Unset): Days of the week when the job must start.
     """
 
     is_enabled: bool = False
-    local_time: Union[None, Unset, str] = UNSET
-    daily_kind: Union[Unset, BackupServerBackupJobDailyKinds] = UNSET
-    days: Union[None, Unset, list[DaysOfWeekNullable]] = UNSET
+    local_time: None | str | Unset = UNSET
+    daily_kind: BackupServerBackupJobDailyKinds | Unset = UNSET
+    days: list[DaysOfWeekNullable] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        local_time: Union[None, Unset, str]
+        local_time: None | str | Unset
         if isinstance(self.local_time, Unset):
             local_time = UNSET
         else:
             local_time = self.local_time
 
-        daily_kind: Union[Unset, str] = UNSET
+        daily_kind: str | Unset = UNSET
         if not isinstance(self.daily_kind, Unset):
             daily_kind = self.daily_kind.value
 
-        days: Union[None, Unset, list[str]]
+        days: list[str] | None | Unset
         if isinstance(self.days, Unset):
             days = UNSET
         elif isinstance(self.days, list):
@@ -70,27 +74,27 @@ class BackupServerBackupJobScheduleDailyType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
-        def _parse_local_time(data: object) -> Union[None, Unset, str]:
+        def _parse_local_time(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         local_time = _parse_local_time(d.pop("localTime", UNSET))
 
         _daily_kind = d.pop("dailyKind", UNSET)
-        daily_kind: Union[Unset, BackupServerBackupJobDailyKinds]
+        daily_kind: BackupServerBackupJobDailyKinds | Unset
         if isinstance(_daily_kind, Unset):
             daily_kind = UNSET
         else:
             daily_kind = BackupServerBackupJobDailyKinds(_daily_kind)
 
-        def _parse_days(data: object) -> Union[None, Unset, list[DaysOfWeekNullable]]:
+        def _parse_days(data: object) -> list[DaysOfWeekNullable] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -106,9 +110,9 @@ class BackupServerBackupJobScheduleDailyType0:
                     days_type_0.append(days_type_0_item)
 
                 return days_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[DaysOfWeekNullable]], data)
+            return cast(list[DaysOfWeekNullable] | None | Unset, data)
 
         days = _parse_days(d.pop("days", UNSET))
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,22 +16,22 @@ class BackupServerBackupJobLinuxScriptType0:
     """Paths to pre-freeze and post-thaw scripts for Linux VMs.
 
     Attributes:
-        pre_freeze_script (Union[None, Unset, str]): Path to a pre-freeze script.
-        post_thaw_script (Union[None, Unset, str]): Path to a post-thaw script.
+        pre_freeze_script (None | str | Unset): Path to a pre-freeze script.
+        post_thaw_script (None | str | Unset): Path to a post-thaw script.
     """
 
-    pre_freeze_script: Union[None, Unset, str] = UNSET
-    post_thaw_script: Union[None, Unset, str] = UNSET
+    pre_freeze_script: None | str | Unset = UNSET
+    post_thaw_script: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        pre_freeze_script: Union[None, Unset, str]
+        pre_freeze_script: None | str | Unset
         if isinstance(self.pre_freeze_script, Unset):
             pre_freeze_script = UNSET
         else:
             pre_freeze_script = self.pre_freeze_script
 
-        post_thaw_script: Union[None, Unset, str]
+        post_thaw_script: None | str | Unset
         if isinstance(self.post_thaw_script, Unset):
             post_thaw_script = UNSET
         else:
@@ -46,24 +48,24 @@ class BackupServerBackupJobLinuxScriptType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_pre_freeze_script(data: object) -> Union[None, Unset, str]:
+        def _parse_pre_freeze_script(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         pre_freeze_script = _parse_pre_freeze_script(d.pop("preFreezeScript", UNSET))
 
-        def _parse_post_thaw_script(data: object) -> Union[None, Unset, str]:
+        def _parse_post_thaw_script(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         post_thaw_script = _parse_post_thaw_script(d.pop("postThawScript", UNSET))
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentJobTargetType(str, Enum):
+class BackupAgentJobTargetType(StrEnum):
     BACKUPREPOSITORY = "BackupRepository"
     CLOUDREPOSITORY = "CloudRepository"
     LOCALFOLDER = "LocalFolder"

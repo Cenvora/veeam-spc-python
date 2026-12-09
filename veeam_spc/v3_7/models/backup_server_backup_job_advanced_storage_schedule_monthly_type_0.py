@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_day_number_in_month_nullable import BackupServerBackupJobDayNumberInMonthNullable
+from ..models.backup_server_backup_job_day_number_in_month_nullable import (
+    BackupServerBackupJobDayNumberInMonthNullable,
+)
 from ..models.days_of_week_nullable import DaysOfWeekNullable
 from ..models.month import Month
 from ..types import UNSET, Unset
@@ -82,7 +84,7 @@ class BackupServerBackupJobAdvancedStorageScheduleMonthlyType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
@@ -98,7 +100,9 @@ class BackupServerBackupJobAdvancedStorageScheduleMonthlyType0:
         if isinstance(_day_number_in_month, Unset):
             day_number_in_month = UNSET
         else:
-            day_number_in_month = BackupServerBackupJobDayNumberInMonthNullable(_day_number_in_month)
+            day_number_in_month = BackupServerBackupJobDayNumberInMonthNullable(
+                _day_number_in_month
+            )
 
         def _parse_day_of_months(data: object) -> int | None | Unset:
             if data is None:

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -105,7 +105,7 @@ class CompanyInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.company_services import CompanyServices
         from ..models.organization_input import OrganizationInput
         from ..models.owner_credentials import OwnerCredentials
@@ -147,7 +147,9 @@ class CompanyInput:
                 pass
             return cast(None | Unset | UUID, data)
 
-        subscription_plan_uid = _parse_subscription_plan_uid(d.pop("subscriptionPlanUid", UNSET))
+        subscription_plan_uid = _parse_subscription_plan_uid(
+            d.pop("subscriptionPlanUid", UNSET)
+        )
 
         is_rest_access_enabled = d.pop("isRestAccessEnabled", UNSET)
 

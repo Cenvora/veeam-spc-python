@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentJobScheduleType(str, Enum):
+class BackupAgentJobScheduleType(StrEnum):
     CONTINUOUSLY = "Continuously"
     DAILY = "Daily"
     MONTHLY = "Monthly"

@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.saml_2_contact_person_configuration_type import Saml2ContactPersonConfigurationType
+from ..models.saml_2_contact_person_configuration_type import (
+    Saml2ContactPersonConfigurationType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Saml2ContactPersonConfiguration")
@@ -17,26 +21,28 @@ class Saml2ContactPersonConfiguration:
     Attributes:
         email (str): Email address of a contact person.
             > This property is required.
-        type_ (Union[Unset, Saml2ContactPersonConfigurationType]): Type of contact. Common values include `Technical`,
+        type_ (Saml2ContactPersonConfigurationType | Unset): Type of contact. Common values include `Technical`,
             `Support`, or `Other`. Default: Saml2ContactPersonConfigurationType.OTHER.
-        company (Union[Unset, str]): Name of a contact person company.
-        given_name (Union[Unset, str]): First name of a contact person
-        surname (Union[Unset, str]): Last name of a contact person.
-        phone_number (Union[Unset, str]): Telephone number of a contact person.
+        company (str | Unset): Name of a contact person company.
+        given_name (str | Unset): First name of a contact person
+        surname (str | Unset): Last name of a contact person.
+        phone_number (str | Unset): Telephone number of a contact person.
     """
 
     email: str
-    type_: Union[Unset, Saml2ContactPersonConfigurationType] = Saml2ContactPersonConfigurationType.OTHER
-    company: Union[Unset, str] = UNSET
-    given_name: Union[Unset, str] = UNSET
-    surname: Union[Unset, str] = UNSET
-    phone_number: Union[Unset, str] = UNSET
+    type_: Saml2ContactPersonConfigurationType | Unset = (
+        Saml2ContactPersonConfigurationType.OTHER
+    )
+    company: str | Unset = UNSET
+    given_name: str | Unset = UNSET
+    surname: str | Unset = UNSET
+    phone_number: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         email = self.email
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -69,12 +75,12 @@ class Saml2ContactPersonConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         email = d.pop("email")
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, Saml2ContactPersonConfigurationType]
+        type_: Saml2ContactPersonConfigurationType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

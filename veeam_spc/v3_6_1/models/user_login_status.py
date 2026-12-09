@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserLoginStatus(str, Enum):
+class UserLoginStatus(StrEnum):
     DISABLED = "disabled"
     DISABLEDDUESYSTEMCOMPONENTSRESTRICTIONS = "disabledDueSystemComponentsRestrictions"
     DISABLEDDUETOCOMPANY = "disabledDueToCompany"

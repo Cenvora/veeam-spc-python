@@ -1,13 +1,16 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.protected_cloud_database_engine_type import ProtectedCloudDatabaseEngineType
+from ..models.protected_cloud_database_engine_type import (
+    ProtectedCloudDatabaseEngineType,
+)
 from ..models.protected_cloud_database_platform import ProtectedCloudDatabasePlatform
 from ..models.public_cloud_database_type import PublicCloudDatabaseType
 from ..types import UNSET, Unset
@@ -19,72 +22,72 @@ T = TypeVar("T", bound="ProtectedCloudDatabase")
 class ProtectedCloudDatabase:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a protected public cloud database.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a backup server.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        name (Union[Unset, str]): Name of a protected public cloud database.
-        appliance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Public Clouds appliance.
-        region (Union[Unset, str]): Region where protected public cloud database is located.
-        resource_id (Union[Unset, str]): Resource ID assigned to a database server in public cloud.
-        hierarchy_root_name (Union[Unset, str]): Name of a Veeam Backup for Microsoft 365 appliance.
-        latest_backup_date (Union[Unset, datetime.datetime]): Date and time of the latest successful backup job run
-            protecting a public cloud database.
-        latest_archive_date (Union[Unset, datetime.datetime]): Date and time of the latest successful archiving job run
+        instance_uid (UUID | Unset): UID assigned to a protected public cloud database.
+        backup_server_uid (UUID | Unset): UID assigned to a backup server.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        name (str | Unset): Name of a protected public cloud database.
+        appliance_uid (UUID | Unset): UID assigned to a Veeam Backup for Public Clouds appliance.
+        region (str | Unset): Region where protected public cloud database is located.
+        resource_id (str | Unset): Resource ID assigned to a database server in public cloud.
+        hierarchy_root_name (str | Unset): Name of a Veeam Backup for Microsoft 365 appliance.
+        latest_backup_date (datetime.datetime | Unset): Date and time of the latest successful backup job run protecting
+            a public cloud database.
+        latest_archive_date (datetime.datetime | Unset): Date and time of the latest successful archiving job run
             protecting public cloud database backups.
-        latest_snapshot_date (Union[Unset, datetime.datetime]): Data and time when the latest public cloud database
-            snapshot was created.
-        latest_replica_snapshot_date (Union[Unset, datetime.datetime]): Date and time when the latest replica snapshot
-            of a public cloud database was created.
-        backup_count (Union[Unset, int]): Number of backup files.
-        archive_count (Union[Unset, int]): Number of archived backup files.
-        snapshot_count (Union[Unset, int]): Number of snapshots.
-        replica_snapshot_count (Union[Unset, int]): Number of replica snapshots.
-        instance_size (Union[Unset, int]): Size of a public cloud database.
-        total_size (Union[Unset, int]): Size of all backups and snapshots of a public cloud database.
-        platform (Union[Unset, ProtectedCloudDatabasePlatform]): Public cloud platform.
-        database_type (Union[Unset, PublicCloudDatabaseType]): Type of a cloud database included in a policy.
-        engine_type (Union[Unset, ProtectedCloudDatabaseEngineType]): Database platform.
+        latest_snapshot_date (datetime.datetime | Unset): Data and time when the latest public cloud database snapshot
+            was created.
+        latest_replica_snapshot_date (datetime.datetime | Unset): Date and time when the latest replica snapshot of a
+            public cloud database was created.
+        backup_count (int | Unset): Number of backup files.
+        archive_count (int | Unset): Number of archived backup files.
+        snapshot_count (int | Unset): Number of snapshots.
+        replica_snapshot_count (int | Unset): Number of replica snapshots.
+        instance_size (int | Unset): Size of a public cloud database.
+        total_size (int | Unset): Size of all backups and snapshots of a public cloud database.
+        platform (ProtectedCloudDatabasePlatform | Unset): Public cloud platform.
+        database_type (PublicCloudDatabaseType | Unset): Type of a cloud database included in a policy.
+        engine_type (ProtectedCloudDatabaseEngineType | Unset): Database platform.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    appliance_uid: Union[Unset, UUID] = UNSET
-    region: Union[Unset, str] = UNSET
-    resource_id: Union[Unset, str] = UNSET
-    hierarchy_root_name: Union[Unset, str] = UNSET
-    latest_backup_date: Union[Unset, datetime.datetime] = UNSET
-    latest_archive_date: Union[Unset, datetime.datetime] = UNSET
-    latest_snapshot_date: Union[Unset, datetime.datetime] = UNSET
-    latest_replica_snapshot_date: Union[Unset, datetime.datetime] = UNSET
-    backup_count: Union[Unset, int] = UNSET
-    archive_count: Union[Unset, int] = UNSET
-    snapshot_count: Union[Unset, int] = UNSET
-    replica_snapshot_count: Union[Unset, int] = UNSET
-    instance_size: Union[Unset, int] = UNSET
-    total_size: Union[Unset, int] = UNSET
-    platform: Union[Unset, ProtectedCloudDatabasePlatform] = UNSET
-    database_type: Union[Unset, PublicCloudDatabaseType] = UNSET
-    engine_type: Union[Unset, ProtectedCloudDatabaseEngineType] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    appliance_uid: UUID | Unset = UNSET
+    region: str | Unset = UNSET
+    resource_id: str | Unset = UNSET
+    hierarchy_root_name: str | Unset = UNSET
+    latest_backup_date: datetime.datetime | Unset = UNSET
+    latest_archive_date: datetime.datetime | Unset = UNSET
+    latest_snapshot_date: datetime.datetime | Unset = UNSET
+    latest_replica_snapshot_date: datetime.datetime | Unset = UNSET
+    backup_count: int | Unset = UNSET
+    archive_count: int | Unset = UNSET
+    snapshot_count: int | Unset = UNSET
+    replica_snapshot_count: int | Unset = UNSET
+    instance_size: int | Unset = UNSET
+    total_size: int | Unset = UNSET
+    platform: ProtectedCloudDatabasePlatform | Unset = UNSET
+    database_type: PublicCloudDatabaseType | Unset = UNSET
+    engine_type: ProtectedCloudDatabaseEngineType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
         name = self.name
 
-        appliance_uid: Union[Unset, str] = UNSET
+        appliance_uid: str | Unset = UNSET
         if not isinstance(self.appliance_uid, Unset):
             appliance_uid = str(self.appliance_uid)
 
@@ -94,19 +97,19 @@ class ProtectedCloudDatabase:
 
         hierarchy_root_name = self.hierarchy_root_name
 
-        latest_backup_date: Union[Unset, str] = UNSET
+        latest_backup_date: str | Unset = UNSET
         if not isinstance(self.latest_backup_date, Unset):
             latest_backup_date = self.latest_backup_date.isoformat()
 
-        latest_archive_date: Union[Unset, str] = UNSET
+        latest_archive_date: str | Unset = UNSET
         if not isinstance(self.latest_archive_date, Unset):
             latest_archive_date = self.latest_archive_date.isoformat()
 
-        latest_snapshot_date: Union[Unset, str] = UNSET
+        latest_snapshot_date: str | Unset = UNSET
         if not isinstance(self.latest_snapshot_date, Unset):
             latest_snapshot_date = self.latest_snapshot_date.isoformat()
 
-        latest_replica_snapshot_date: Union[Unset, str] = UNSET
+        latest_replica_snapshot_date: str | Unset = UNSET
         if not isinstance(self.latest_replica_snapshot_date, Unset):
             latest_replica_snapshot_date = self.latest_replica_snapshot_date.isoformat()
 
@@ -122,15 +125,15 @@ class ProtectedCloudDatabase:
 
         total_size = self.total_size
 
-        platform: Union[Unset, str] = UNSET
+        platform: str | Unset = UNSET
         if not isinstance(self.platform, Unset):
             platform = self.platform.value
 
-        database_type: Union[Unset, str] = UNSET
+        database_type: str | Unset = UNSET
         if not isinstance(self.database_type, Unset):
             database_type = self.database_type.value
 
-        engine_type: Union[Unset, str] = UNSET
+        engine_type: str | Unset = UNSET
         if not isinstance(self.engine_type, Unset):
             engine_type = self.engine_type.value
 
@@ -183,24 +186,24 @@ class ProtectedCloudDatabase:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -209,7 +212,7 @@ class ProtectedCloudDatabase:
         name = d.pop("name", UNSET)
 
         _appliance_uid = d.pop("applianceUid", UNSET)
-        appliance_uid: Union[Unset, UUID]
+        appliance_uid: UUID | Unset
         if isinstance(_appliance_uid, Unset):
             appliance_uid = UNSET
         else:
@@ -222,32 +225,36 @@ class ProtectedCloudDatabase:
         hierarchy_root_name = d.pop("hierarchyRootName", UNSET)
 
         _latest_backup_date = d.pop("latestBackupDate", UNSET)
-        latest_backup_date: Union[Unset, datetime.datetime]
+        latest_backup_date: datetime.datetime | Unset
         if isinstance(_latest_backup_date, Unset):
             latest_backup_date = UNSET
         else:
-            latest_backup_date = isoparse(_latest_backup_date)
+            latest_backup_date = datetime.datetime.fromisoformat(_latest_backup_date)
 
         _latest_archive_date = d.pop("latestArchiveDate", UNSET)
-        latest_archive_date: Union[Unset, datetime.datetime]
+        latest_archive_date: datetime.datetime | Unset
         if isinstance(_latest_archive_date, Unset):
             latest_archive_date = UNSET
         else:
-            latest_archive_date = isoparse(_latest_archive_date)
+            latest_archive_date = datetime.datetime.fromisoformat(_latest_archive_date)
 
         _latest_snapshot_date = d.pop("latestSnapshotDate", UNSET)
-        latest_snapshot_date: Union[Unset, datetime.datetime]
+        latest_snapshot_date: datetime.datetime | Unset
         if isinstance(_latest_snapshot_date, Unset):
             latest_snapshot_date = UNSET
         else:
-            latest_snapshot_date = isoparse(_latest_snapshot_date)
+            latest_snapshot_date = datetime.datetime.fromisoformat(
+                _latest_snapshot_date
+            )
 
         _latest_replica_snapshot_date = d.pop("latestReplicaSnapshotDate", UNSET)
-        latest_replica_snapshot_date: Union[Unset, datetime.datetime]
+        latest_replica_snapshot_date: datetime.datetime | Unset
         if isinstance(_latest_replica_snapshot_date, Unset):
             latest_replica_snapshot_date = UNSET
         else:
-            latest_replica_snapshot_date = isoparse(_latest_replica_snapshot_date)
+            latest_replica_snapshot_date = datetime.datetime.fromisoformat(
+                _latest_replica_snapshot_date
+            )
 
         backup_count = d.pop("backupCount", UNSET)
 
@@ -262,21 +269,21 @@ class ProtectedCloudDatabase:
         total_size = d.pop("totalSize", UNSET)
 
         _platform = d.pop("platform", UNSET)
-        platform: Union[Unset, ProtectedCloudDatabasePlatform]
+        platform: ProtectedCloudDatabasePlatform | Unset
         if isinstance(_platform, Unset):
             platform = UNSET
         else:
             platform = ProtectedCloudDatabasePlatform(_platform)
 
         _database_type = d.pop("databaseType", UNSET)
-        database_type: Union[Unset, PublicCloudDatabaseType]
+        database_type: PublicCloudDatabaseType | Unset
         if isinstance(_database_type, Unset):
             database_type = UNSET
         else:
             database_type = PublicCloudDatabaseType(_database_type)
 
         _engine_type = d.pop("engineType", UNSET)
-        engine_type: Union[Unset, ProtectedCloudDatabaseEngineType]
+        engine_type: ProtectedCloudDatabaseEngineType | Unset
         if isinstance(_engine_type, Unset):
             engine_type = UNSET
         else:

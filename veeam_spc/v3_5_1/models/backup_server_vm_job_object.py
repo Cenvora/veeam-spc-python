@@ -1,15 +1,21 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_vm_job_object_platform import BackupServerVmJobObjectPlatform
+from ..models.backup_server_vm_job_object_platform import (
+    BackupServerVmJobObjectPlatform,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_job_object_last_session import BackupServerJobObjectLastSession
+    from ..models.backup_server_job_object_last_session import (
+        BackupServerJobObjectLastSession,
+    )
 
 
 T = TypeVar("T", bound="BackupServerVmJobObject")
@@ -19,42 +25,42 @@ T = TypeVar("T", bound="BackupServerVmJobObject")
 class BackupServerVmJobObject:
     """
     Attributes:
-        job_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Backup & Replication.
-        unique_job_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Service Provider Console.
-        instance_uid (Union[Unset, UUID]): UID assigned to a protected VM.
-        name (Union[Unset, str]): Name of a VM.
-        platform (Union[Unset, BackupServerVmJobObjectPlatform]): VM platform.
-        hierarchy_ref (Union[Unset, str]): Reference ID of a VM.
-        is_excluded (Union[Unset, bool]): Indicates whether the VM is excluded from a job.
-        last_session (Union[Unset, BackupServerJobObjectLastSession]):
+        job_uid (UUID | Unset): UID assigned to a job in Veeam Backup & Replication.
+        unique_job_uid (UUID | Unset): UID assigned to a job in Veeam Service Provider Console.
+        instance_uid (UUID | Unset): UID assigned to a protected VM.
+        name (str | Unset): Name of a VM.
+        platform (BackupServerVmJobObjectPlatform | Unset): VM platform.
+        hierarchy_ref (str | Unset): Reference ID of a VM.
+        is_excluded (bool | Unset): Indicates whether the VM is excluded from a job.
+        last_session (BackupServerJobObjectLastSession | Unset):
     """
 
-    job_uid: Union[Unset, UUID] = UNSET
-    unique_job_uid: Union[Unset, UUID] = UNSET
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    platform: Union[Unset, BackupServerVmJobObjectPlatform] = UNSET
-    hierarchy_ref: Union[Unset, str] = UNSET
-    is_excluded: Union[Unset, bool] = UNSET
-    last_session: Union[Unset, "BackupServerJobObjectLastSession"] = UNSET
+    job_uid: UUID | Unset = UNSET
+    unique_job_uid: UUID | Unset = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    platform: BackupServerVmJobObjectPlatform | Unset = UNSET
+    hierarchy_ref: str | Unset = UNSET
+    is_excluded: bool | Unset = UNSET
+    last_session: BackupServerJobObjectLastSession | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
-        unique_job_uid: Union[Unset, str] = UNSET
+        unique_job_uid: str | Unset = UNSET
         if not isinstance(self.unique_job_uid, Unset):
             unique_job_uid = str(self.unique_job_uid)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        platform: Union[Unset, str] = UNSET
+        platform: str | Unset = UNSET
         if not isinstance(self.platform, Unset):
             platform = self.platform.value
 
@@ -62,7 +68,7 @@ class BackupServerVmJobObject:
 
         is_excluded = self.is_excluded
 
-        last_session: Union[Unset, dict[str, Any]] = UNSET
+        last_session: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_session, Unset):
             last_session = self.last_session.to_dict()
 
@@ -89,26 +95,28 @@ class BackupServerVmJobObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_job_object_last_session import BackupServerJobObjectLastSession
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_job_object_last_session import (
+            BackupServerJobObjectLastSession,
+        )
 
         d = dict(src_dict)
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
             job_uid = UUID(_job_uid)
 
         _unique_job_uid = d.pop("uniqueJobUid", UNSET)
-        unique_job_uid: Union[Unset, UUID]
+        unique_job_uid: UUID | Unset
         if isinstance(_unique_job_uid, Unset):
             unique_job_uid = UNSET
         else:
             unique_job_uid = UUID(_unique_job_uid)
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -117,7 +125,7 @@ class BackupServerVmJobObject:
         name = d.pop("name", UNSET)
 
         _platform = d.pop("platform", UNSET)
-        platform: Union[Unset, BackupServerVmJobObjectPlatform]
+        platform: BackupServerVmJobObjectPlatform | Unset
         if isinstance(_platform, Unset):
             platform = UNSET
         else:
@@ -128,7 +136,7 @@ class BackupServerVmJobObject:
         is_excluded = d.pop("isExcluded", UNSET)
 
         _last_session = d.pop("lastSession", UNSET)
-        last_session: Union[Unset, BackupServerJobObjectLastSession]
+        last_session: BackupServerJobObjectLastSession | Unset
         if isinstance(_last_session, Unset):
             last_session = UNSET
         else:

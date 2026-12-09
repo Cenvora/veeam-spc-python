@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.malware_state import MalwareState
 from ..types import UNSET, Unset
@@ -169,7 +168,7 @@ class ProtectedVirtualMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -235,7 +234,9 @@ class ProtectedVirtualMachine:
                 return data
             return cast(int | None | Unset, data)
 
-        total_restore_point_size = _parse_total_restore_point_size(d.pop("totalRestorePointSize", UNSET))
+        total_restore_point_size = _parse_total_restore_point_size(
+            d.pop("totalRestorePointSize", UNSET)
+        )
 
         def _parse_latest_restore_point_size(data: object) -> int | None | Unset:
             if data is None:
@@ -244,7 +245,9 @@ class ProtectedVirtualMachine:
                 return data
             return cast(int | None | Unset, data)
 
-        latest_restore_point_size = _parse_latest_restore_point_size(d.pop("latestRestorePointSize", UNSET))
+        latest_restore_point_size = _parse_latest_restore_point_size(
+            d.pop("latestRestorePointSize", UNSET)
+        )
 
         restore_points = d.pop("restorePoints", UNSET)
 
@@ -253,7 +256,9 @@ class ProtectedVirtualMachine:
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         def _parse_job_uid(data: object) -> None | Unset | UUID:
             if data is None:

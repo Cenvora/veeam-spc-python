@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,8 +11,12 @@ from ..models.plugin_feature import PluginFeature
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.plugin_info_agent_permission_rules import PluginInfoAgentPermissionRules
-    from ..models.plugin_info_organization_permission_rules import PluginInfoOrganizationPermissionRules
+    from ..models.plugin_info_agent_permission_rules import (
+        PluginInfoAgentPermissionRules,
+    )
+    from ..models.plugin_info_organization_permission_rules import (
+        PluginInfoOrganizationPermissionRules,
+    )
 
 
 T = TypeVar("T", bound="PluginInfo")
@@ -20,36 +26,36 @@ T = TypeVar("T", bound="PluginInfo")
 class PluginInfo:
     """
     Attributes:
-        plugin_id (Union[Unset, UUID]): ID assigned to a plugin.
-        name (Union[Unset, str]): Name of a plugin.
-        icon (Union[Unset, str]): Path to a plugin icon file.
-        description (Union[Unset, str]): Description of a plugin.
-        version (Union[Unset, str]): Version of a plugin.
-        available_versions (Union[Unset, list[str]]): Array of available plugin versions.
-        enabled (Union[Unset, bool]): Indicates whether a plugin is enabled.
-        has_api_key (Union[Unset, bool]): Indicates whether API key is assigned to a plugin.
-        supported_features (Union[Unset, list[PluginFeature]]): Array of supported plugin features.
-        agent_permission_rules (Union[Unset, PluginInfoAgentPermissionRules]): Plugin access rules configured for
-            management agents.
-        organization_permission_rules (Union[Unset, PluginInfoOrganizationPermissionRules]): Plugin access rules
-            configured for organizations.
+        plugin_id (UUID | Unset): ID assigned to a plugin.
+        name (str | Unset): Name of a plugin.
+        icon (str | Unset): Path to a plugin icon file.
+        description (str | Unset): Description of a plugin.
+        version (str | Unset): Version of a plugin.
+        available_versions (list[str] | Unset): Array of available plugin versions.
+        enabled (bool | Unset): Indicates whether a plugin is enabled.
+        has_api_key (bool | Unset): Indicates whether API key is assigned to a plugin.
+        supported_features (list[PluginFeature] | Unset): Array of supported plugin features.
+        agent_permission_rules (PluginInfoAgentPermissionRules | Unset): Plugin access rules configured for management
+            agents.
+        organization_permission_rules (PluginInfoOrganizationPermissionRules | Unset): Plugin access rules configured
+            for organizations.
     """
 
-    plugin_id: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    icon: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    version: Union[Unset, str] = UNSET
-    available_versions: Union[Unset, list[str]] = UNSET
-    enabled: Union[Unset, bool] = UNSET
-    has_api_key: Union[Unset, bool] = UNSET
-    supported_features: Union[Unset, list[PluginFeature]] = UNSET
-    agent_permission_rules: Union[Unset, "PluginInfoAgentPermissionRules"] = UNSET
-    organization_permission_rules: Union[Unset, "PluginInfoOrganizationPermissionRules"] = UNSET
+    plugin_id: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    icon: str | Unset = UNSET
+    description: str | Unset = UNSET
+    version: str | Unset = UNSET
+    available_versions: list[str] | Unset = UNSET
+    enabled: bool | Unset = UNSET
+    has_api_key: bool | Unset = UNSET
+    supported_features: list[PluginFeature] | Unset = UNSET
+    agent_permission_rules: PluginInfoAgentPermissionRules | Unset = UNSET
+    organization_permission_rules: PluginInfoOrganizationPermissionRules | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        plugin_id: Union[Unset, str] = UNSET
+        plugin_id: str | Unset = UNSET
         if not isinstance(self.plugin_id, Unset):
             plugin_id = str(self.plugin_id)
 
@@ -61,7 +67,7 @@ class PluginInfo:
 
         version = self.version
 
-        available_versions: Union[Unset, list[str]] = UNSET
+        available_versions: list[str] | Unset = UNSET
         if not isinstance(self.available_versions, Unset):
             available_versions = self.available_versions
 
@@ -69,18 +75,18 @@ class PluginInfo:
 
         has_api_key = self.has_api_key
 
-        supported_features: Union[Unset, list[str]] = UNSET
+        supported_features: list[str] | Unset = UNSET
         if not isinstance(self.supported_features, Unset):
             supported_features = []
             for supported_features_item_data in self.supported_features:
                 supported_features_item = supported_features_item_data.value
                 supported_features.append(supported_features_item)
 
-        agent_permission_rules: Union[Unset, dict[str, Any]] = UNSET
+        agent_permission_rules: dict[str, Any] | Unset = UNSET
         if not isinstance(self.agent_permission_rules, Unset):
             agent_permission_rules = self.agent_permission_rules.to_dict()
 
-        organization_permission_rules: Union[Unset, dict[str, Any]] = UNSET
+        organization_permission_rules: dict[str, Any] | Unset = UNSET
         if not isinstance(self.organization_permission_rules, Unset):
             organization_permission_rules = self.organization_permission_rules.to_dict()
 
@@ -113,13 +119,17 @@ class PluginInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.plugin_info_agent_permission_rules import PluginInfoAgentPermissionRules
-        from ..models.plugin_info_organization_permission_rules import PluginInfoOrganizationPermissionRules
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.plugin_info_agent_permission_rules import (
+            PluginInfoAgentPermissionRules,
+        )
+        from ..models.plugin_info_organization_permission_rules import (
+            PluginInfoOrganizationPermissionRules,
+        )
 
         d = dict(src_dict)
         _plugin_id = d.pop("pluginId", UNSET)
-        plugin_id: Union[Unset, UUID]
+        plugin_id: UUID | Unset
         if isinstance(_plugin_id, Unset):
             plugin_id = UNSET
         else:
@@ -139,27 +149,33 @@ class PluginInfo:
 
         has_api_key = d.pop("hasApiKey", UNSET)
 
-        supported_features = []
         _supported_features = d.pop("supportedFeatures", UNSET)
-        for supported_features_item_data in _supported_features or []:
-            supported_features_item = PluginFeature(supported_features_item_data)
+        supported_features: list[PluginFeature] | Unset = UNSET
+        if _supported_features is not UNSET:
+            supported_features = []
+            for supported_features_item_data in _supported_features:
+                supported_features_item = PluginFeature(supported_features_item_data)
 
-            supported_features.append(supported_features_item)
+                supported_features.append(supported_features_item)
 
         _agent_permission_rules = d.pop("agentPermissionRules", UNSET)
-        agent_permission_rules: Union[Unset, PluginInfoAgentPermissionRules]
+        agent_permission_rules: PluginInfoAgentPermissionRules | Unset
         if isinstance(_agent_permission_rules, Unset):
             agent_permission_rules = UNSET
         else:
-            agent_permission_rules = PluginInfoAgentPermissionRules.from_dict(_agent_permission_rules)
+            agent_permission_rules = PluginInfoAgentPermissionRules.from_dict(
+                _agent_permission_rules
+            )
 
         _organization_permission_rules = d.pop("organizationPermissionRules", UNSET)
-        organization_permission_rules: Union[Unset, PluginInfoOrganizationPermissionRules]
+        organization_permission_rules: PluginInfoOrganizationPermissionRules | Unset
         if isinstance(_organization_permission_rules, Unset):
             organization_permission_rules = UNSET
         else:
-            organization_permission_rules = PluginInfoOrganizationPermissionRules.from_dict(
-                _organization_permission_rules
+            organization_permission_rules = (
+                PluginInfoOrganizationPermissionRules.from_dict(
+                    _organization_permission_rules
+                )
             )
 
         plugin_info = cls(

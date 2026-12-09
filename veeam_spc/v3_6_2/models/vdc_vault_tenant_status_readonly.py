@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VdcVaultTenantStatusReadonly(str, Enum):
+class VdcVaultTenantStatusReadonly(StrEnum):
     ERROR = "Error"
     HEALTHY = "Healthy"
     UNKNOWN = "Unknown"

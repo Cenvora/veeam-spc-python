@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,12 +22,12 @@ class MacBackupServerSettings:
     Attributes:
         connection (MacConnectionSettings):
         credentials (MacCommonCredentials):
-        remote_repository_name (Union[Unset, str]): Name of a remote backup repository.
+        remote_repository_name (str | Unset): Name of a remote backup repository.
     """
 
-    connection: "MacConnectionSettings"
-    credentials: "MacCommonCredentials"
-    remote_repository_name: Union[Unset, str] = UNSET
+    connection: MacConnectionSettings
+    credentials: MacCommonCredentials
+    remote_repository_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,7 +51,7 @@ class MacBackupServerSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mac_common_credentials import MacCommonCredentials
         from ..models.mac_connection_settings import MacConnectionSettings
 

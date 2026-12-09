@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VdcVaultConfigurationStatus(str, Enum):
+class VdcVaultConfigurationStatus(StrEnum):
     CONFIGURED = "Configured"
     ERROR = "Error"
     NOTCONFIGURED = "NotConfigured"

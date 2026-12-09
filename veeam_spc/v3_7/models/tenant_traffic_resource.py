@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -73,12 +73,14 @@ class TenantTrafficResource:
         if data_transfer_out_quota is not UNSET:
             field_dict["dataTransferOutQuota"] = data_transfer_out_quota
         if is_data_transfer_out_quota_unlimited is not UNSET:
-            field_dict["isDataTransferOutQuotaUnlimited"] = is_data_transfer_out_quota_unlimited
+            field_dict["isDataTransferOutQuotaUnlimited"] = (
+                is_data_transfer_out_quota_unlimited
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _site_uid = d.pop("siteUid", UNSET)
         site_uid: UUID | Unset
@@ -118,9 +120,13 @@ class TenantTrafficResource:
                 return data
             return cast(int | None | Unset, data)
 
-        data_transfer_out_quota = _parse_data_transfer_out_quota(d.pop("dataTransferOutQuota", UNSET))
+        data_transfer_out_quota = _parse_data_transfer_out_quota(
+            d.pop("dataTransferOutQuota", UNSET)
+        )
 
-        is_data_transfer_out_quota_unlimited = d.pop("isDataTransferOutQuotaUnlimited", UNSET)
+        is_data_transfer_out_quota_unlimited = d.pop(
+            "isDataTransferOutQuotaUnlimited", UNSET
+        )
 
         tenant_traffic_resource = cls(
             site_uid=site_uid,

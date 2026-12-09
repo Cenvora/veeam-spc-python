@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,7 +13,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.windows_ms_sql_account_settings import WindowsMsSqlAccountSettings
-    from ..models.windows_policy_periodically_log_backup_settings import WindowsPolicyPeriodicallyLogBackupSettings
+    from ..models.windows_policy_periodically_log_backup_settings import (
+        WindowsPolicyPeriodicallyLogBackupSettings,
+    )
 
 
 T = TypeVar("T", bound="WindowsSqlServerTransactionLogHandlingSettings")
@@ -21,32 +25,50 @@ T = TypeVar("T", bound="WindowsSqlServerTransactionLogHandlingSettings")
 class WindowsSqlServerTransactionLogHandlingSettings:
     """
     Attributes:
-        credentials (Union[Unset, WindowsMsSqlAccountSettings]):
-        logs_processing_mode (Union[Unset, WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode]):
-            Transaction log processing mode. Default:
-            WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode.TRUNCATELOGS.
-        periodically_backup_setting (Union[Unset, WindowsPolicyPeriodicallyLogBackupSettings]):
+        credentials (None | Unset | WindowsMsSqlAccountSettings): Credentials of a user account that Veeam Agent for
+            Microsoft Windows must use to connect to the Microsoft SQL Server.
+        logs_processing_mode (WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode | Unset): Transaction log
+            processing mode. Default: WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode.TRUNCATELOGS.
+        periodically_backup_setting (None | Unset | WindowsPolicyPeriodicallyLogBackupSettings): Settings for periodic
+            transaction log backup.
     """
 
-    credentials: Union[Unset, "WindowsMsSqlAccountSettings"] = UNSET
-    logs_processing_mode: Union[Unset, WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode] = (
-        WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode.TRUNCATELOGS
-    )
-    periodically_backup_setting: Union[Unset, "WindowsPolicyPeriodicallyLogBackupSettings"] = UNSET
+    credentials: None | Unset | WindowsMsSqlAccountSettings = UNSET
+    logs_processing_mode: (
+        WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode | Unset
+    ) = WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode.TRUNCATELOGS
+    periodically_backup_setting: (
+        None | Unset | WindowsPolicyPeriodicallyLogBackupSettings
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        credentials: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.credentials, Unset):
-            credentials = self.credentials.to_dict()
+        from ..models.windows_ms_sql_account_settings import WindowsMsSqlAccountSettings
+        from ..models.windows_policy_periodically_log_backup_settings import (
+            WindowsPolicyPeriodicallyLogBackupSettings,
+        )
 
-        logs_processing_mode: Union[Unset, str] = UNSET
+        credentials: dict[str, Any] | None | Unset
+        if isinstance(self.credentials, Unset):
+            credentials = UNSET
+        elif isinstance(self.credentials, WindowsMsSqlAccountSettings):
+            credentials = self.credentials.to_dict()
+        else:
+            credentials = self.credentials
+
+        logs_processing_mode: str | Unset = UNSET
         if not isinstance(self.logs_processing_mode, Unset):
             logs_processing_mode = self.logs_processing_mode.value
 
-        periodically_backup_setting: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.periodically_backup_setting, Unset):
+        periodically_backup_setting: dict[str, Any] | None | Unset
+        if isinstance(self.periodically_backup_setting, Unset):
+            periodically_backup_setting = UNSET
+        elif isinstance(
+            self.periodically_backup_setting, WindowsPolicyPeriodicallyLogBackupSettings
+        ):
             periodically_backup_setting = self.periodically_backup_setting.to_dict()
+        else:
+            periodically_backup_setting = self.periodically_backup_setting
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -61,35 +83,68 @@ class WindowsSqlServerTransactionLogHandlingSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.windows_ms_sql_account_settings import WindowsMsSqlAccountSettings
-        from ..models.windows_policy_periodically_log_backup_settings import WindowsPolicyPeriodicallyLogBackupSettings
+        from ..models.windows_policy_periodically_log_backup_settings import (
+            WindowsPolicyPeriodicallyLogBackupSettings,
+        )
 
         d = dict(src_dict)
-        _credentials = d.pop("credentials", UNSET)
-        credentials: Union[Unset, WindowsMsSqlAccountSettings]
-        if isinstance(_credentials, Unset):
-            credentials = UNSET
-        else:
-            credentials = WindowsMsSqlAccountSettings.from_dict(_credentials)
+
+        def _parse_credentials(
+            data: object,
+        ) -> None | Unset | WindowsMsSqlAccountSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                credentials_type_0 = WindowsMsSqlAccountSettings.from_dict(data)
+
+                return credentials_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsMsSqlAccountSettings, data)
+
+        credentials = _parse_credentials(d.pop("credentials", UNSET))
 
         _logs_processing_mode = d.pop("logsProcessingMode", UNSET)
-        logs_processing_mode: Union[Unset, WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode]
+        logs_processing_mode: (
+            WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode | Unset
+        )
         if isinstance(_logs_processing_mode, Unset):
             logs_processing_mode = UNSET
         else:
-            logs_processing_mode = WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode(
-                _logs_processing_mode
+            logs_processing_mode = (
+                WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode(
+                    _logs_processing_mode
+                )
             )
 
-        _periodically_backup_setting = d.pop("periodicallyBackupSetting", UNSET)
-        periodically_backup_setting: Union[Unset, WindowsPolicyPeriodicallyLogBackupSettings]
-        if isinstance(_periodically_backup_setting, Unset):
-            periodically_backup_setting = UNSET
-        else:
-            periodically_backup_setting = WindowsPolicyPeriodicallyLogBackupSettings.from_dict(
-                _periodically_backup_setting
-            )
+        def _parse_periodically_backup_setting(
+            data: object,
+        ) -> None | Unset | WindowsPolicyPeriodicallyLogBackupSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                periodically_backup_setting_type_0 = (
+                    WindowsPolicyPeriodicallyLogBackupSettings.from_dict(data)
+                )
+
+                return periodically_backup_setting_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsPolicyPeriodicallyLogBackupSettings, data)
+
+        periodically_backup_setting = _parse_periodically_backup_setting(
+            d.pop("periodicallyBackupSetting", UNSET)
+        )
 
         windows_sql_server_transaction_log_handling_settings = cls(
             credentials=credentials,

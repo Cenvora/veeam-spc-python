@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,8 +12,12 @@ if TYPE_CHECKING:
     from ..models.backup_server_backup_job_exclusions_templates_type_0 import (
         BackupServerBackupJobExclusionsTemplatesType0,
     )
-    from ..models.backup_server_cloud_director_backup_job_disk import BackupServerCloudDirectorBackupJobDisk
-    from ..models.backup_server_cloud_director_object import BackupServerCloudDirectorObject
+    from ..models.backup_server_cloud_director_backup_job_disk import (
+        BackupServerCloudDirectorBackupJobDisk,
+    )
+    from ..models.backup_server_cloud_director_object import (
+        BackupServerCloudDirectorObject,
+    )
 
 
 T = TypeVar("T", bound="BackupServerCloudDirectorBackupJobExclusionsType0")
@@ -22,15 +28,15 @@ class BackupServerCloudDirectorBackupJobExclusionsType0:
     """Array of objects excluded from a backup job.
 
     Attributes:
-        vms (Union[None, Unset, list['BackupServerCloudDirectorObject']]): Array of VMs excluded from a backup job.'
-        disks (Union[None, Unset, list['BackupServerCloudDirectorBackupJobDisk']]): Array of VM disks excluded from a
-            backup job.
-        templates (Union['BackupServerBackupJobExclusionsTemplatesType0', None, Unset]): Excluded VM templates.
+        vms (list[BackupServerCloudDirectorObject] | None | Unset): Array of VMs excluded from a backup job.'
+        disks (list[BackupServerCloudDirectorBackupJobDisk] | None | Unset): Array of VM disks excluded from a backup
+            job.
+        templates (BackupServerBackupJobExclusionsTemplatesType0 | None | Unset): Excluded VM templates.
     """
 
-    vms: Union[None, Unset, list["BackupServerCloudDirectorObject"]] = UNSET
-    disks: Union[None, Unset, list["BackupServerCloudDirectorBackupJobDisk"]] = UNSET
-    templates: Union["BackupServerBackupJobExclusionsTemplatesType0", None, Unset] = UNSET
+    vms: list[BackupServerCloudDirectorObject] | None | Unset = UNSET
+    disks: list[BackupServerCloudDirectorBackupJobDisk] | None | Unset = UNSET
+    templates: BackupServerBackupJobExclusionsTemplatesType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,7 +44,7 @@ class BackupServerCloudDirectorBackupJobExclusionsType0:
             BackupServerBackupJobExclusionsTemplatesType0,
         )
 
-        vms: Union[None, Unset, list[dict[str, Any]]]
+        vms: list[dict[str, Any]] | None | Unset
         if isinstance(self.vms, Unset):
             vms = UNSET
         elif isinstance(self.vms, list):
@@ -50,7 +56,7 @@ class BackupServerCloudDirectorBackupJobExclusionsType0:
         else:
             vms = self.vms
 
-        disks: Union[None, Unset, list[dict[str, Any]]]
+        disks: list[dict[str, Any]] | None | Unset
         if isinstance(self.disks, Unset):
             disks = UNSET
         elif isinstance(self.disks, list):
@@ -62,7 +68,7 @@ class BackupServerCloudDirectorBackupJobExclusionsType0:
         else:
             disks = self.disks
 
-        templates: Union[None, Unset, dict[str, Any]]
+        templates: dict[str, Any] | None | Unset
         if isinstance(self.templates, Unset):
             templates = UNSET
         elif isinstance(self.templates, BackupServerBackupJobExclusionsTemplatesType0):
@@ -83,16 +89,22 @@ class BackupServerCloudDirectorBackupJobExclusionsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_exclusions_templates_type_0 import (
             BackupServerBackupJobExclusionsTemplatesType0,
         )
-        from ..models.backup_server_cloud_director_backup_job_disk import BackupServerCloudDirectorBackupJobDisk
-        from ..models.backup_server_cloud_director_object import BackupServerCloudDirectorObject
+        from ..models.backup_server_cloud_director_backup_job_disk import (
+            BackupServerCloudDirectorBackupJobDisk,
+        )
+        from ..models.backup_server_cloud_director_object import (
+            BackupServerCloudDirectorObject,
+        )
 
         d = dict(src_dict)
 
-        def _parse_vms(data: object) -> Union[None, Unset, list["BackupServerCloudDirectorObject"]]:
+        def _parse_vms(
+            data: object,
+        ) -> list[BackupServerCloudDirectorObject] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -103,18 +115,22 @@ class BackupServerCloudDirectorBackupJobExclusionsType0:
                 vms_type_0 = []
                 _vms_type_0 = data
                 for vms_type_0_item_data in _vms_type_0:
-                    vms_type_0_item = BackupServerCloudDirectorObject.from_dict(vms_type_0_item_data)
+                    vms_type_0_item = BackupServerCloudDirectorObject.from_dict(
+                        vms_type_0_item_data
+                    )
 
                     vms_type_0.append(vms_type_0_item)
 
                 return vms_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list["BackupServerCloudDirectorObject"]], data)
+            return cast(list[BackupServerCloudDirectorObject] | None | Unset, data)
 
         vms = _parse_vms(d.pop("vms", UNSET))
 
-        def _parse_disks(data: object) -> Union[None, Unset, list["BackupServerCloudDirectorBackupJobDisk"]]:
+        def _parse_disks(
+            data: object,
+        ) -> list[BackupServerCloudDirectorBackupJobDisk] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -125,18 +141,26 @@ class BackupServerCloudDirectorBackupJobExclusionsType0:
                 disks_type_0 = []
                 _disks_type_0 = data
                 for disks_type_0_item_data in _disks_type_0:
-                    disks_type_0_item = BackupServerCloudDirectorBackupJobDisk.from_dict(disks_type_0_item_data)
+                    disks_type_0_item = (
+                        BackupServerCloudDirectorBackupJobDisk.from_dict(
+                            disks_type_0_item_data
+                        )
+                    )
 
                     disks_type_0.append(disks_type_0_item)
 
                 return disks_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list["BackupServerCloudDirectorBackupJobDisk"]], data)
+            return cast(
+                list[BackupServerCloudDirectorBackupJobDisk] | None | Unset, data
+            )
 
         disks = _parse_disks(d.pop("disks", UNSET))
 
-        def _parse_templates(data: object) -> Union["BackupServerBackupJobExclusionsTemplatesType0", None, Unset]:
+        def _parse_templates(
+            data: object,
+        ) -> BackupServerBackupJobExclusionsTemplatesType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -144,14 +168,16 @@ class BackupServerCloudDirectorBackupJobExclusionsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_exclusions_templates_type_0 = (
-                    BackupServerBackupJobExclusionsTemplatesType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_exclusions_templates_type_0 = BackupServerBackupJobExclusionsTemplatesType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_exclusions_templates_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobExclusionsTemplatesType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobExclusionsTemplatesType0 | None | Unset, data
+            )
 
         templates = _parse_templates(d.pop("templates", UNSET))
 

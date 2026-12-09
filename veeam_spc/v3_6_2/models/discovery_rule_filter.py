@@ -1,14 +1,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.discovery_rule_filter_applications_type_0_item import DiscoveryRuleFilterApplicationsType0Item
-from ..models.discovery_rule_filter_os_types_type_0_item import DiscoveryRuleFilterOsTypesType0Item
-from ..models.discovery_rule_filter_platforms_type_0_item import DiscoveryRuleFilterPlatformsType0Item
+from ..models.discovery_rule_filter_applications_type_0_item import (
+    DiscoveryRuleFilterApplicationsType0Item,
+)
+from ..models.discovery_rule_filter_os_types_type_0_item import (
+    DiscoveryRuleFilterOsTypesType0Item,
+)
+from ..models.discovery_rule_filter_platforms_type_0_item import (
+    DiscoveryRuleFilterPlatformsType0Item,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="DiscoveryRuleFilter")
@@ -112,7 +118,7 @@ class DiscoveryRuleFilter:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_exclusion_mask(data: object) -> list[str] | None | Unset:
@@ -134,7 +140,9 @@ class DiscoveryRuleFilter:
 
         ignore_inaccessible_machine = d.pop("ignoreInaccessibleMachine", UNSET)
 
-        def _parse_os_types(data: object) -> list[DiscoveryRuleFilterOsTypesType0Item] | None | Unset:
+        def _parse_os_types(
+            data: object,
+        ) -> list[DiscoveryRuleFilterOsTypesType0Item] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -145,7 +153,9 @@ class DiscoveryRuleFilter:
                 os_types_type_0 = []
                 _os_types_type_0 = data
                 for os_types_type_0_item_data in _os_types_type_0:
-                    os_types_type_0_item = DiscoveryRuleFilterOsTypesType0Item(os_types_type_0_item_data)
+                    os_types_type_0_item = DiscoveryRuleFilterOsTypesType0Item(
+                        os_types_type_0_item_data
+                    )
 
                     os_types_type_0.append(os_types_type_0_item)
 
@@ -156,7 +166,9 @@ class DiscoveryRuleFilter:
 
         os_types = _parse_os_types(d.pop("osTypes", UNSET))
 
-        def _parse_applications(data: object) -> list[DiscoveryRuleFilterApplicationsType0Item] | None | Unset:
+        def _parse_applications(
+            data: object,
+        ) -> list[DiscoveryRuleFilterApplicationsType0Item] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -167,14 +179,18 @@ class DiscoveryRuleFilter:
                 applications_type_0 = []
                 _applications_type_0 = data
                 for applications_type_0_item_data in _applications_type_0:
-                    applications_type_0_item = DiscoveryRuleFilterApplicationsType0Item(applications_type_0_item_data)
+                    applications_type_0_item = DiscoveryRuleFilterApplicationsType0Item(
+                        applications_type_0_item_data
+                    )
 
                     applications_type_0.append(applications_type_0_item)
 
                 return applications_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[DiscoveryRuleFilterApplicationsType0Item] | None | Unset, data)
+            return cast(
+                list[DiscoveryRuleFilterApplicationsType0Item] | None | Unset, data
+            )
 
         applications = _parse_applications(d.pop("applications", UNSET))
 
@@ -185,9 +201,13 @@ class DiscoveryRuleFilter:
                 return data
             return cast(None | str | Unset, data)
 
-        custom_application = _parse_custom_application(d.pop("customApplication", UNSET))
+        custom_application = _parse_custom_application(
+            d.pop("customApplication", UNSET)
+        )
 
-        def _parse_platforms(data: object) -> list[DiscoveryRuleFilterPlatformsType0Item] | None | Unset:
+        def _parse_platforms(
+            data: object,
+        ) -> list[DiscoveryRuleFilterPlatformsType0Item] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -198,14 +218,18 @@ class DiscoveryRuleFilter:
                 platforms_type_0 = []
                 _platforms_type_0 = data
                 for platforms_type_0_item_data in _platforms_type_0:
-                    platforms_type_0_item = DiscoveryRuleFilterPlatformsType0Item(platforms_type_0_item_data)
+                    platforms_type_0_item = DiscoveryRuleFilterPlatformsType0Item(
+                        platforms_type_0_item_data
+                    )
 
                     platforms_type_0.append(platforms_type_0_item)
 
                 return platforms_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[DiscoveryRuleFilterPlatformsType0Item] | None | Unset, data)
+            return cast(
+                list[DiscoveryRuleFilterPlatformsType0Item] | None | Unset, data
+            )
 
         platforms = _parse_platforms(d.pop("platforms", UNSET))
 

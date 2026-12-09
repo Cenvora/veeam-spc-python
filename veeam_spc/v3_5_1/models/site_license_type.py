@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SiteLicenseType(str, Enum):
+class SiteLicenseType(StrEnum):
     COMMUNITY = "Community"
     EVALUATION = "Evaluation"
     NFR = "NFR"

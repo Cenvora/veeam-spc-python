@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.user_login_scopes_item import UserLoginScopesItem
 from ..models.user_login_status import UserLoginStatus
@@ -116,7 +115,7 @@ class UserLogin:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -159,7 +158,7 @@ class UserLogin:
         if isinstance(_creation_date, Unset):
             creation_date = UNSET
         else:
-            creation_date = isoparse(_creation_date)
+            creation_date = datetime.datetime.fromisoformat(_creation_date)
 
         user_login = cls(
             id=id,

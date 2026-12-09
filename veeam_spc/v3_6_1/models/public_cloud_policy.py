@@ -1,12 +1,18 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_public_cloud_appliance_management_type import BackupServerPublicCloudApplianceManagementType
-from ..models.backup_server_public_cloud_appliance_platform import BackupServerPublicCloudAppliancePlatform
+from ..models.backup_server_public_cloud_appliance_management_type import (
+    BackupServerPublicCloudApplianceManagementType,
+)
+from ..models.backup_server_public_cloud_appliance_platform import (
+    BackupServerPublicCloudAppliancePlatform,
+)
 from ..models.public_cloud_policy_state import PublicCloudPolicyState
 from ..models.public_cloud_policy_status import PublicCloudPolicyStatus
 from ..models.public_cloud_policy_type_readonly import PublicCloudPolicyTypeReadonly
@@ -19,40 +25,42 @@ T = TypeVar("T", bound="PublicCloudPolicy")
 class PublicCloudPolicy:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Public Clouds policy.
-        name (Union[Unset, str]): Name of a Veeam Backup for Public Clouds policy.
-        appliance_uid (Union[None, UUID, Unset]): UID assigned to a Veeam Backup for Public Clouds appliance.
-        status (Union[Unset, PublicCloudPolicyStatus]): Status of a Veeam Backup for Public Clouds policy.
-        state (Union[Unset, PublicCloudPolicyState]): State of a Veeam Backup for Public Clouds policy.
-        appliance_management_type (Union[Unset, BackupServerPublicCloudApplianceManagementType]): Management type of a
-            Veeam Backup for Public Clouds appliance.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        organization_uid (Union[None, UUID, Unset]): UID assigned to a mapped organization.
-        platform_type (Union[Unset, BackupServerPublicCloudAppliancePlatform]): Platform of a Veeam Backup for Public
-            Clouds appliance.
-        policy_type (Union[Unset, PublicCloudPolicyTypeReadonly]): Type of a Veeam Backup for Public Clouds policy.
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup for Public Clouds policy.
+        name (str | Unset): Name of a Veeam Backup for Public Clouds policy.
+        appliance_uid (None | Unset | UUID): UID assigned to a Veeam Backup for Public Clouds appliance.
+        status (PublicCloudPolicyStatus | Unset): Status of a Veeam Backup for Public Clouds policy.
+        state (PublicCloudPolicyState | Unset): State of a Veeam Backup for Public Clouds policy.
+        appliance_management_type (BackupServerPublicCloudApplianceManagementType | Unset): Management type of a Veeam
+            Backup for Public Clouds appliance.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        organization_uid (None | Unset | UUID): UID assigned to a mapped organization.
+        platform_type (BackupServerPublicCloudAppliancePlatform | Unset): Platform of a Veeam Backup for Public Clouds
+            appliance.
+        policy_type (PublicCloudPolicyTypeReadonly | Unset): Type of a Veeam Backup for Public Clouds policy.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    appliance_uid: Union[None, UUID, Unset] = UNSET
-    status: Union[Unset, PublicCloudPolicyStatus] = UNSET
-    state: Union[Unset, PublicCloudPolicyState] = UNSET
-    appliance_management_type: Union[Unset, BackupServerPublicCloudApplianceManagementType] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[None, UUID, Unset] = UNSET
-    platform_type: Union[Unset, BackupServerPublicCloudAppliancePlatform] = UNSET
-    policy_type: Union[Unset, PublicCloudPolicyTypeReadonly] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    appliance_uid: None | Unset | UUID = UNSET
+    status: PublicCloudPolicyStatus | Unset = UNSET
+    state: PublicCloudPolicyState | Unset = UNSET
+    appliance_management_type: (
+        BackupServerPublicCloudApplianceManagementType | Unset
+    ) = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    organization_uid: None | Unset | UUID = UNSET
+    platform_type: BackupServerPublicCloudAppliancePlatform | Unset = UNSET
+    policy_type: PublicCloudPolicyTypeReadonly | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        appliance_uid: Union[None, Unset, str]
+        appliance_uid: None | str | Unset
         if isinstance(self.appliance_uid, Unset):
             appliance_uid = UNSET
         elif isinstance(self.appliance_uid, UUID):
@@ -60,23 +68,23 @@ class PublicCloudPolicy:
         else:
             appliance_uid = self.appliance_uid
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state.value
 
-        appliance_management_type: Union[Unset, str] = UNSET
+        appliance_management_type: str | Unset = UNSET
         if not isinstance(self.appliance_management_type, Unset):
             appliance_management_type = self.appliance_management_type.value
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        organization_uid: Union[None, Unset, str]
+        organization_uid: None | str | Unset
         if isinstance(self.organization_uid, Unset):
             organization_uid = UNSET
         elif isinstance(self.organization_uid, UUID):
@@ -84,11 +92,11 @@ class PublicCloudPolicy:
         else:
             organization_uid = self.organization_uid
 
-        platform_type: Union[Unset, str] = UNSET
+        platform_type: str | Unset = UNSET
         if not isinstance(self.platform_type, Unset):
             platform_type = self.platform_type.value
 
-        policy_type: Union[Unset, str] = UNSET
+        policy_type: str | Unset = UNSET
         if not isinstance(self.policy_type, Unset):
             policy_type = self.policy_type.value
 
@@ -119,10 +127,10 @@ class PublicCloudPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -130,7 +138,7 @@ class PublicCloudPolicy:
 
         name = d.pop("name", UNSET)
 
-        def _parse_appliance_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_appliance_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -141,41 +149,45 @@ class PublicCloudPolicy:
                 appliance_uid_type_0 = UUID(data)
 
                 return appliance_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         appliance_uid = _parse_appliance_uid(d.pop("applianceUid", UNSET))
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, PublicCloudPolicyStatus]
+        status: PublicCloudPolicyStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = PublicCloudPolicyStatus(_status)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, PublicCloudPolicyState]
+        state: PublicCloudPolicyState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
             state = PublicCloudPolicyState(_state)
 
         _appliance_management_type = d.pop("applianceManagementType", UNSET)
-        appliance_management_type: Union[Unset, BackupServerPublicCloudApplianceManagementType]
+        appliance_management_type: (
+            BackupServerPublicCloudApplianceManagementType | Unset
+        )
         if isinstance(_appliance_management_type, Unset):
             appliance_management_type = UNSET
         else:
-            appliance_management_type = BackupServerPublicCloudApplianceManagementType(_appliance_management_type)
+            appliance_management_type = BackupServerPublicCloudApplianceManagementType(
+                _appliance_management_type
+            )
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
-        def _parse_organization_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_organization_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -186,21 +198,21 @@ class PublicCloudPolicy:
                 organization_uid_type_0 = UUID(data)
 
                 return organization_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         organization_uid = _parse_organization_uid(d.pop("organizationUid", UNSET))
 
         _platform_type = d.pop("platformType", UNSET)
-        platform_type: Union[Unset, BackupServerPublicCloudAppliancePlatform]
+        platform_type: BackupServerPublicCloudAppliancePlatform | Unset
         if isinstance(_platform_type, Unset):
             platform_type = UNSET
         else:
             platform_type = BackupServerPublicCloudAppliancePlatform(_platform_type)
 
         _policy_type = d.pop("policyType", UNSET)
-        policy_type: Union[Unset, PublicCloudPolicyTypeReadonly]
+        policy_type: PublicCloudPolicyTypeReadonly | Unset
         if isinstance(_policy_type, Unset):
             policy_type = UNSET
         else:

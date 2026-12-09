@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,28 +17,28 @@ T = TypeVar("T", bound="UnactivatedVb365Server")
 class UnactivatedVb365Server:
     """
     Attributes:
-        unique_uid (Union[None, UUID, Unset]): Temporary UID assigned to an unactivated Veeam Backup for Microsoft 365
+        unique_uid (None | Unset | UUID): Temporary UID assigned to an unactivated Veeam Backup for Microsoft 365
             server.
-        location_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 server location.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent installed on a Veeam Backup for
+        location_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 server location.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent installed on a Veeam Backup for
             Microsoft 365 Server.
-        name (Union[Unset, str]): Host name of a Veeam Backup for Microsoft 365 server.
-        version (Union[Unset, str]): Veeam Backup for Microsoft 365 version installed on a server.
-        status (Union[Unset, UnactivatedVb365ServerStatus]): Veeam Backup for Microsoft 365 server status.
+        name (str | Unset): Host name of a Veeam Backup for Microsoft 365 server.
+        version (str | Unset): Veeam Backup for Microsoft 365 version installed on a server.
+        status (UnactivatedVb365ServerStatus | Unset): Veeam Backup for Microsoft 365 server status.
     """
 
-    unique_uid: Union[None, UUID, Unset] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    version: Union[Unset, str] = UNSET
-    status: Union[Unset, UnactivatedVb365ServerStatus] = UNSET
+    unique_uid: None | Unset | UUID = UNSET
+    location_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    version: str | Unset = UNSET
+    status: UnactivatedVb365ServerStatus | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        unique_uid: Union[None, Unset, str]
+        unique_uid: None | str | Unset
         if isinstance(self.unique_uid, Unset):
             unique_uid = UNSET
         elif isinstance(self.unique_uid, UUID):
@@ -44,15 +46,15 @@ class UnactivatedVb365Server:
         else:
             unique_uid = self.unique_uid
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
@@ -60,7 +62,7 @@ class UnactivatedVb365Server:
 
         version = self.version
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -85,10 +87,10 @@ class UnactivatedVb365Server:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_unique_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_unique_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -99,28 +101,28 @@ class UnactivatedVb365Server:
                 unique_uid_type_0 = UUID(data)
 
                 return unique_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         unique_uid = _parse_unique_uid(d.pop("uniqueUid", UNSET))
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:
             location_uid = UUID(_location_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
@@ -131,7 +133,7 @@ class UnactivatedVb365Server:
         version = d.pop("version", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, UnactivatedVb365ServerStatus]
+        status: UnactivatedVb365ServerStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:

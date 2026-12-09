@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedComputerManagedByBackupServerRestorePointTargetType(str, Enum):
+class ProtectedComputerManagedByBackupServerRestorePointTargetType(StrEnum):
     CLOUD = "Cloud"
     LOCAL = "Local"
     UNKNOWN = "Unknown"

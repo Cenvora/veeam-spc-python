@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,18 +18,17 @@ class LocalUserRuleObject:
     """
     Attributes:
         type_ (LocalUserRuleObjectType): Type of an account.
-        object_uid (Union[None, UUID, Unset]): UID assigned to a Company/CloudConnectAgent. Reference is depended on
-            type
+        object_uid (None | Unset | UUID): UID assigned to a Company/CloudConnectAgent. Reference is depended on type
     """
 
     type_: LocalUserRuleObjectType
-    object_uid: Union[None, UUID, Unset] = UNSET
+    object_uid: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         type_ = self.type_.value
 
-        object_uid: Union[None, Unset, str]
+        object_uid: None | str | Unset
         if isinstance(self.object_uid, Unset):
             object_uid = UNSET
         elif isinstance(self.object_uid, UUID):
@@ -48,11 +49,11 @@ class LocalUserRuleObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         type_ = LocalUserRuleObjectType(d.pop("type"))
 
-        def _parse_object_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_object_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -63,9 +64,9 @@ class LocalUserRuleObject:
                 object_uid_type_0 = UUID(data)
 
                 return object_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         object_uid = _parse_object_uid(d.pop("objectUid", UNSET))
 

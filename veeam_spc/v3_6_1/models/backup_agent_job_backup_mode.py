@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentJobBackupMode(str, Enum):
+class BackupAgentJobBackupMode(StrEnum):
     ENTIRECOMPUTER = "EntireComputer"
     FILE = "File"
     UNKNOWN = "Unknown"

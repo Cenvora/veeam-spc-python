@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.tenant_replication_resource_hardware_plan import TenantReplicationResourceHardwarePlan
+    from ..models.tenant_replication_resource_hardware_plan import (
+        TenantReplicationResourceHardwarePlan,
+    )
 
 
 T = TypeVar("T", bound="TenantReplicationResourceInput")
@@ -17,22 +21,22 @@ T = TypeVar("T", bound="TenantReplicationResourceInput")
 class TenantReplicationResourceInput:
     """
     Attributes:
-        hardware_plans (Union[Unset, list['TenantReplicationResourceHardwarePlan']]): Array of hardware plans.
-        is_failover_capabilities_enabled (Union[Unset, bool]): Indicates whether performing failover is available to a
+        hardware_plans (list[TenantReplicationResourceHardwarePlan] | Unset): Array of hardware plans.
+        is_failover_capabilities_enabled (bool | Unset): Indicates whether performing failover is available to a
             company. Default: False.
-        is_public_allocation_enabled (Union[Unset, bool]): Indicates whether public IP addresses are allocated to a
-            company. Default: False.
-        number_of_public_ips (Union[Unset, int]): Number of allocated public IP addresses. Default: 0.
+        is_public_allocation_enabled (bool | Unset): Indicates whether public IP addresses are allocated to a company.
+            Default: False.
+        number_of_public_ips (int | Unset): Number of allocated public IP addresses. Default: 0.
     """
 
-    hardware_plans: Union[Unset, list["TenantReplicationResourceHardwarePlan"]] = UNSET
-    is_failover_capabilities_enabled: Union[Unset, bool] = False
-    is_public_allocation_enabled: Union[Unset, bool] = False
-    number_of_public_ips: Union[Unset, int] = 0
+    hardware_plans: list[TenantReplicationResourceHardwarePlan] | Unset = UNSET
+    is_failover_capabilities_enabled: bool | Unset = False
+    is_public_allocation_enabled: bool | Unset = False
+    number_of_public_ips: int | Unset = 0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        hardware_plans: Union[Unset, list[dict[str, Any]]] = UNSET
+        hardware_plans: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.hardware_plans, Unset):
             hardware_plans = []
             for hardware_plans_item_data in self.hardware_plans:
@@ -51,7 +55,9 @@ class TenantReplicationResourceInput:
         if hardware_plans is not UNSET:
             field_dict["hardwarePlans"] = hardware_plans
         if is_failover_capabilities_enabled is not UNSET:
-            field_dict["isFailoverCapabilitiesEnabled"] = is_failover_capabilities_enabled
+            field_dict["isFailoverCapabilitiesEnabled"] = (
+                is_failover_capabilities_enabled
+            )
         if is_public_allocation_enabled is not UNSET:
             field_dict["isPublicAllocationEnabled"] = is_public_allocation_enabled
         if number_of_public_ips is not UNSET:
@@ -60,16 +66,22 @@ class TenantReplicationResourceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.tenant_replication_resource_hardware_plan import TenantReplicationResourceHardwarePlan
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.tenant_replication_resource_hardware_plan import (
+            TenantReplicationResourceHardwarePlan,
+        )
 
         d = dict(src_dict)
-        hardware_plans = []
         _hardware_plans = d.pop("hardwarePlans", UNSET)
-        for hardware_plans_item_data in _hardware_plans or []:
-            hardware_plans_item = TenantReplicationResourceHardwarePlan.from_dict(hardware_plans_item_data)
+        hardware_plans: list[TenantReplicationResourceHardwarePlan] | Unset = UNSET
+        if _hardware_plans is not UNSET:
+            hardware_plans = []
+            for hardware_plans_item_data in _hardware_plans:
+                hardware_plans_item = TenantReplicationResourceHardwarePlan.from_dict(
+                    hardware_plans_item_data
+                )
 
-            hardware_plans.append(hardware_plans_item)
+                hardware_plans.append(hardware_plans_item)
 
         is_failover_capabilities_enabled = d.pop("isFailoverCapabilitiesEnabled", UNSET)
 

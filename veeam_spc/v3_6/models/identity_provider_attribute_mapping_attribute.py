@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class IdentityProviderAttributeMappingAttribute(str, Enum):
+class IdentityProviderAttributeMappingAttribute(StrEnum):
     ADDRESS = "Address"
     FIRSTNAME = "FirstName"
     LASTNAME = "LastName"

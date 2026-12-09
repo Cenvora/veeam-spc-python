@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -32,32 +34,31 @@ class BackupServerCloudDirectorBackupJobConfiguration:
         virtual_machines (BackupServerCloudDirectorBackupJobVirtualMachines): Backup scope of a VMware Cloud Director
             backup job.
         storage (BackupServerBackupJobStorage): Backup repository settings.
-        instance_uid (Union[Unset, UUID]): UID assigned to a backup job.
-        original_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Backup & Replication.
-        is_disabled (Union[Unset, bool]): Indicates whether a backup job is disabled.
-        mapped_organization_uid (Union[None, UUID, Unset]): UID assigned to an organization to which a backup job
-            belongs.
-        mapped_organization_name (Union[None, Unset, str]): Name of an organization to which a backup job belongs.
-        backup_server_uid (Union[Unset, UUID]): UID of a Veeam Backup & Replication server.
-        backup_server_name (Union[Unset, str]): Name of a Veeam Backup & Replication server.
-        guest_processing (Union[Unset, BackupServerCloudDirectorBackupJobGuestProcessing]): Guest processing settings.
-        schedule (Union[Unset, BackupServerBackupJobSchedule]): Job scheduling settings.
+        instance_uid (UUID | Unset): UID assigned to a backup job.
+        original_uid (UUID | Unset): UID assigned to a job in Veeam Backup & Replication.
+        is_disabled (bool | Unset): Indicates whether a backup job is disabled.
+        mapped_organization_uid (None | Unset | UUID): UID assigned to an organization to which a backup job belongs.
+        mapped_organization_name (None | str | Unset): Name of an organization to which a backup job belongs.
+        backup_server_uid (UUID | Unset): UID of a Veeam Backup & Replication server.
+        backup_server_name (str | Unset): Name of a Veeam Backup & Replication server.
+        guest_processing (BackupServerCloudDirectorBackupJobGuestProcessing | Unset): Guest processing settings.
+        schedule (BackupServerBackupJobSchedule | Unset): Job scheduling settings.
     """
 
     name: str
     description: str
     is_high_priority: bool
-    virtual_machines: "BackupServerCloudDirectorBackupJobVirtualMachines"
-    storage: "BackupServerBackupJobStorage"
-    instance_uid: Union[Unset, UUID] = UNSET
-    original_uid: Union[Unset, UUID] = UNSET
-    is_disabled: Union[Unset, bool] = UNSET
-    mapped_organization_uid: Union[None, UUID, Unset] = UNSET
-    mapped_organization_name: Union[None, Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    backup_server_name: Union[Unset, str] = UNSET
-    guest_processing: Union[Unset, "BackupServerCloudDirectorBackupJobGuestProcessing"] = UNSET
-    schedule: Union[Unset, "BackupServerBackupJobSchedule"] = UNSET
+    virtual_machines: BackupServerCloudDirectorBackupJobVirtualMachines
+    storage: BackupServerBackupJobStorage
+    instance_uid: UUID | Unset = UNSET
+    original_uid: UUID | Unset = UNSET
+    is_disabled: bool | Unset = UNSET
+    mapped_organization_uid: None | Unset | UUID = UNSET
+    mapped_organization_name: None | str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    backup_server_name: str | Unset = UNSET
+    guest_processing: BackupServerCloudDirectorBackupJobGuestProcessing | Unset = UNSET
+    schedule: BackupServerBackupJobSchedule | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -71,17 +72,17 @@ class BackupServerCloudDirectorBackupJobConfiguration:
 
         storage = self.storage.to_dict()
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        original_uid: Union[Unset, str] = UNSET
+        original_uid: str | Unset = UNSET
         if not isinstance(self.original_uid, Unset):
             original_uid = str(self.original_uid)
 
         is_disabled = self.is_disabled
 
-        mapped_organization_uid: Union[None, Unset, str]
+        mapped_organization_uid: None | str | Unset
         if isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         elif isinstance(self.mapped_organization_uid, UUID):
@@ -89,23 +90,23 @@ class BackupServerCloudDirectorBackupJobConfiguration:
         else:
             mapped_organization_uid = self.mapped_organization_uid
 
-        mapped_organization_name: Union[None, Unset, str]
+        mapped_organization_name: None | str | Unset
         if isinstance(self.mapped_organization_name, Unset):
             mapped_organization_name = UNSET
         else:
             mapped_organization_name = self.mapped_organization_name
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
         backup_server_name = self.backup_server_name
 
-        guest_processing: Union[Unset, dict[str, Any]] = UNSET
+        guest_processing: dict[str, Any] | Unset = UNSET
         if not isinstance(self.guest_processing, Unset):
             guest_processing = self.guest_processing.to_dict()
 
-        schedule: Union[Unset, dict[str, Any]] = UNSET
+        schedule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.schedule, Unset):
             schedule = self.schedule.to_dict()
 
@@ -142,9 +143,13 @@ class BackupServerCloudDirectorBackupJobConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_schedule import BackupServerBackupJobSchedule
-        from ..models.backup_server_backup_job_storage import BackupServerBackupJobStorage
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_schedule import (
+            BackupServerBackupJobSchedule,
+        )
+        from ..models.backup_server_backup_job_storage import (
+            BackupServerBackupJobStorage,
+        )
         from ..models.backup_server_cloud_director_backup_job_guest_processing import (
             BackupServerCloudDirectorBackupJobGuestProcessing,
         )
@@ -159,19 +164,21 @@ class BackupServerCloudDirectorBackupJobConfiguration:
 
         is_high_priority = d.pop("isHighPriority")
 
-        virtual_machines = BackupServerCloudDirectorBackupJobVirtualMachines.from_dict(d.pop("virtualMachines"))
+        virtual_machines = BackupServerCloudDirectorBackupJobVirtualMachines.from_dict(
+            d.pop("virtualMachines")
+        )
 
         storage = BackupServerBackupJobStorage.from_dict(d.pop("storage"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _original_uid = d.pop("originalUid", UNSET)
-        original_uid: Union[Unset, UUID]
+        original_uid: UUID | Unset
         if isinstance(_original_uid, Unset):
             original_uid = UNSET
         else:
@@ -179,7 +186,7 @@ class BackupServerCloudDirectorBackupJobConfiguration:
 
         is_disabled = d.pop("isDisabled", UNSET)
 
-        def _parse_mapped_organization_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_mapped_organization_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -190,23 +197,27 @@ class BackupServerCloudDirectorBackupJobConfiguration:
                 mapped_organization_uid_type_0 = UUID(data)
 
                 return mapped_organization_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
-        def _parse_mapped_organization_name(data: object) -> Union[None, Unset, str]:
+        def _parse_mapped_organization_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        mapped_organization_name = _parse_mapped_organization_name(d.pop("mappedOrganizationName", UNSET))
+        mapped_organization_name = _parse_mapped_organization_name(
+            d.pop("mappedOrganizationName", UNSET)
+        )
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
@@ -215,14 +226,18 @@ class BackupServerCloudDirectorBackupJobConfiguration:
         backup_server_name = d.pop("backupServerName", UNSET)
 
         _guest_processing = d.pop("guestProcessing", UNSET)
-        guest_processing: Union[Unset, BackupServerCloudDirectorBackupJobGuestProcessing]
+        guest_processing: BackupServerCloudDirectorBackupJobGuestProcessing | Unset
         if isinstance(_guest_processing, Unset):
             guest_processing = UNSET
         else:
-            guest_processing = BackupServerCloudDirectorBackupJobGuestProcessing.from_dict(_guest_processing)
+            guest_processing = (
+                BackupServerCloudDirectorBackupJobGuestProcessing.from_dict(
+                    _guest_processing
+                )
+            )
 
         _schedule = d.pop("schedule", UNSET)
-        schedule: Union[Unset, BackupServerBackupJobSchedule]
+        schedule: BackupServerBackupJobSchedule | Unset
         if isinstance(_schedule, Unset):
             schedule = UNSET
         else:

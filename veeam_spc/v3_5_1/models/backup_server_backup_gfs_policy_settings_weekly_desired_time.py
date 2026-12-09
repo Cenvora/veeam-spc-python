@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupGFSPolicySettingsWeeklyDesiredTime(str, Enum):
+class BackupServerBackupGFSPolicySettingsWeeklyDesiredTime(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

@@ -1,32 +1,33 @@
 import datetime
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.activity_log_kind import ActivityLogKind
 from ...models.error_response import ErrorResponse
-from ...models.get_activity_logs_date_sorting_direction import GetActivityLogsDateSortingDirection
+from ...models.get_activity_logs_date_sorting_direction import (
+    GetActivityLogsDateSortingDirection,
+)
 from ...models.get_activity_logs_response_200 import GetActivityLogsResponse200
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-    organization_uid: Union[Unset, UUID] = UNSET,
-    user_uid: Union[Unset, UUID] = UNSET,
-    activity_log_kind: Union[Unset, ActivityLogKind] = UNSET,
-    date_sorting_direction: Union[
-        Unset, GetActivityLogsDateSortingDirection
-    ] = GetActivityLogsDateSortingDirection.DESCENDING,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+    organization_uid: UUID | Unset = UNSET,
+    user_uid: UUID | Unset = UNSET,
+    activity_log_kind: ActivityLogKind | Unset = UNSET,
+    date_sorting_direction: GetActivityLogsDateSortingDirection
+    | Unset = GetActivityLogsDateSortingDirection.DESCENDING,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -37,33 +38,33 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_from_: Union[Unset, str] = UNSET
+    json_from_: str | Unset = UNSET
     if not isinstance(from_, Unset):
         json_from_ = from_.isoformat()
     params["from"] = json_from_
 
-    json_to: Union[Unset, str] = UNSET
+    json_to: str | Unset = UNSET
     if not isinstance(to, Unset):
         json_to = to.isoformat()
     params["to"] = json_to
 
-    json_organization_uid: Union[Unset, str] = UNSET
+    json_organization_uid: str | Unset = UNSET
     if not isinstance(organization_uid, Unset):
         json_organization_uid = str(organization_uid)
     params["organizationUid"] = json_organization_uid
 
-    json_user_uid: Union[Unset, str] = UNSET
+    json_user_uid: str | Unset = UNSET
     if not isinstance(user_uid, Unset):
         json_user_uid = str(user_uid)
     params["userUid"] = json_user_uid
 
-    json_activity_log_kind: Union[Unset, str] = UNSET
+    json_activity_log_kind: str | Unset = UNSET
     if not isinstance(activity_log_kind, Unset):
         json_activity_log_kind = activity_log_kind.value
 
     params["activityLogKind"] = json_activity_log_kind
 
-    json_date_sorting_direction: Union[Unset, str] = UNSET
+    json_date_sorting_direction: str | Unset = UNSET
     if not isinstance(date_sorting_direction, Unset):
         json_date_sorting_direction = date_sorting_direction.value
 
@@ -86,8 +87,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetActivityLogsResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetActivityLogsResponse200:
     if response.status_code == 200:
         response_200 = GetActivityLogsResponse200.from_dict(response.json())
 
@@ -103,8 +104,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetActivityLogsResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetActivityLogsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -115,43 +116,42 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-    organization_uid: Union[Unset, UUID] = UNSET,
-    user_uid: Union[Unset, UUID] = UNSET,
-    activity_log_kind: Union[Unset, ActivityLogKind] = UNSET,
-    date_sorting_direction: Union[
-        Unset, GetActivityLogsDateSortingDirection
-    ] = GetActivityLogsDateSortingDirection.DESCENDING,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetActivityLogsResponse200]]:
+    client: AuthenticatedClient | Client,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+    organization_uid: UUID | Unset = UNSET,
+    user_uid: UUID | Unset = UNSET,
+    activity_log_kind: ActivityLogKind | Unset = UNSET,
+    date_sorting_direction: GetActivityLogsDateSortingDirection
+    | Unset = GetActivityLogsDateSortingDirection.DESCENDING,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetActivityLogsResponse200]:
     """Get All Activity Log Records
 
      Returns a collection resource representation of all activity log records.
 
     Args:
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
-        organization_uid (Union[Unset, UUID]):
-        user_uid (Union[Unset, UUID]):
-        activity_log_kind (Union[Unset, ActivityLogKind]): Type of an activity.
-        date_sorting_direction (Union[Unset, GetActivityLogsDateSortingDirection]):  Default:
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
+        organization_uid (UUID | Unset):
+        user_uid (UUID | Unset):
+        activity_log_kind (ActivityLogKind | Unset): Type of an activity.
+        date_sorting_direction (GetActivityLogsDateSortingDirection | Unset):  Default:
             GetActivityLogsDateSortingDirection.DESCENDING.
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetActivityLogsResponse200]]
+        Response[Any | ErrorResponse | GetActivityLogsResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -176,43 +176,42 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-    organization_uid: Union[Unset, UUID] = UNSET,
-    user_uid: Union[Unset, UUID] = UNSET,
-    activity_log_kind: Union[Unset, ActivityLogKind] = UNSET,
-    date_sorting_direction: Union[
-        Unset, GetActivityLogsDateSortingDirection
-    ] = GetActivityLogsDateSortingDirection.DESCENDING,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetActivityLogsResponse200]]:
+    client: AuthenticatedClient | Client,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+    organization_uid: UUID | Unset = UNSET,
+    user_uid: UUID | Unset = UNSET,
+    activity_log_kind: ActivityLogKind | Unset = UNSET,
+    date_sorting_direction: GetActivityLogsDateSortingDirection
+    | Unset = GetActivityLogsDateSortingDirection.DESCENDING,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetActivityLogsResponse200 | None:
     """Get All Activity Log Records
 
      Returns a collection resource representation of all activity log records.
 
     Args:
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
-        organization_uid (Union[Unset, UUID]):
-        user_uid (Union[Unset, UUID]):
-        activity_log_kind (Union[Unset, ActivityLogKind]): Type of an activity.
-        date_sorting_direction (Union[Unset, GetActivityLogsDateSortingDirection]):  Default:
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
+        organization_uid (UUID | Unset):
+        user_uid (UUID | Unset):
+        activity_log_kind (ActivityLogKind | Unset): Type of an activity.
+        date_sorting_direction (GetActivityLogsDateSortingDirection | Unset):  Default:
             GetActivityLogsDateSortingDirection.DESCENDING.
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetActivityLogsResponse200]
+        Any | ErrorResponse | GetActivityLogsResponse200
     """
 
     return sync_detailed(
@@ -232,43 +231,42 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-    organization_uid: Union[Unset, UUID] = UNSET,
-    user_uid: Union[Unset, UUID] = UNSET,
-    activity_log_kind: Union[Unset, ActivityLogKind] = UNSET,
-    date_sorting_direction: Union[
-        Unset, GetActivityLogsDateSortingDirection
-    ] = GetActivityLogsDateSortingDirection.DESCENDING,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetActivityLogsResponse200]]:
+    client: AuthenticatedClient | Client,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+    organization_uid: UUID | Unset = UNSET,
+    user_uid: UUID | Unset = UNSET,
+    activity_log_kind: ActivityLogKind | Unset = UNSET,
+    date_sorting_direction: GetActivityLogsDateSortingDirection
+    | Unset = GetActivityLogsDateSortingDirection.DESCENDING,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetActivityLogsResponse200]:
     """Get All Activity Log Records
 
      Returns a collection resource representation of all activity log records.
 
     Args:
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
-        organization_uid (Union[Unset, UUID]):
-        user_uid (Union[Unset, UUID]):
-        activity_log_kind (Union[Unset, ActivityLogKind]): Type of an activity.
-        date_sorting_direction (Union[Unset, GetActivityLogsDateSortingDirection]):  Default:
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
+        organization_uid (UUID | Unset):
+        user_uid (UUID | Unset):
+        activity_log_kind (ActivityLogKind | Unset): Type of an activity.
+        date_sorting_direction (GetActivityLogsDateSortingDirection | Unset):  Default:
             GetActivityLogsDateSortingDirection.DESCENDING.
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetActivityLogsResponse200]]
+        Response[Any | ErrorResponse | GetActivityLogsResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -291,43 +289,42 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    from_: Union[Unset, datetime.datetime] = UNSET,
-    to: Union[Unset, datetime.datetime] = UNSET,
-    organization_uid: Union[Unset, UUID] = UNSET,
-    user_uid: Union[Unset, UUID] = UNSET,
-    activity_log_kind: Union[Unset, ActivityLogKind] = UNSET,
-    date_sorting_direction: Union[
-        Unset, GetActivityLogsDateSortingDirection
-    ] = GetActivityLogsDateSortingDirection.DESCENDING,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetActivityLogsResponse200]]:
+    client: AuthenticatedClient | Client,
+    from_: datetime.datetime | Unset = UNSET,
+    to: datetime.datetime | Unset = UNSET,
+    organization_uid: UUID | Unset = UNSET,
+    user_uid: UUID | Unset = UNSET,
+    activity_log_kind: ActivityLogKind | Unset = UNSET,
+    date_sorting_direction: GetActivityLogsDateSortingDirection
+    | Unset = GetActivityLogsDateSortingDirection.DESCENDING,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetActivityLogsResponse200 | None:
     """Get All Activity Log Records
 
      Returns a collection resource representation of all activity log records.
 
     Args:
-        from_ (Union[Unset, datetime.datetime]):
-        to (Union[Unset, datetime.datetime]):
-        organization_uid (Union[Unset, UUID]):
-        user_uid (Union[Unset, UUID]):
-        activity_log_kind (Union[Unset, ActivityLogKind]): Type of an activity.
-        date_sorting_direction (Union[Unset, GetActivityLogsDateSortingDirection]):  Default:
+        from_ (datetime.datetime | Unset):
+        to (datetime.datetime | Unset):
+        organization_uid (UUID | Unset):
+        user_uid (UUID | Unset):
+        activity_log_kind (ActivityLogKind | Unset): Type of an activity.
+        date_sorting_direction (GetActivityLogsDateSortingDirection | Unset):  Default:
             GetActivityLogsDateSortingDirection.DESCENDING.
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetActivityLogsResponse200]
+        Any | ErrorResponse | GetActivityLogsResponse200
     """
 
     return (

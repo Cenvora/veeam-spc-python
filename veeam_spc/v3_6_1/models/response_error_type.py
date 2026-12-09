@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ResponseErrorType(str, Enum):
+class ResponseErrorType(StrEnum):
     LOGICAL = "logical"
     RETRYABLELOGICAL = "retryableLogical"
     SECURITY = "security"

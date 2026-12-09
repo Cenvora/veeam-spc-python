@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,7 +14,9 @@ if TYPE_CHECKING:
     from ..models.windows_backup_target import WindowsBackupTarget
     from ..models.windows_gfs_retention_settings import WindowsGfsRetentionSettings
     from ..models.windows_server_mode_job_settings import WindowsServerModeJobSettings
-    from ..models.windows_workstation_mode_job_settings import WindowsWorkstationModeJobSettings
+    from ..models.windows_workstation_mode_job_settings import (
+        WindowsWorkstationModeJobSettings,
+    )
 
 
 T = TypeVar("T", bound="WindowsBackupJobConfiguration")
@@ -24,18 +28,18 @@ class WindowsBackupJobConfiguration:
     Attributes:
         backup_source (WindowsBackupSource):
         backup_target (WindowsBackupTarget):
-        server_mode_settings (Union[Unset, WindowsServerModeJobSettings]):
-        workstation_mode_settings (Union[Unset, WindowsWorkstationModeJobSettings]):
-        advanced_settings (Union[Unset, WindowsAdvancedJobSettings]):
-        gfs_retention_settings (Union[Unset, WindowsGfsRetentionSettings]):
+        server_mode_settings (WindowsServerModeJobSettings | Unset):
+        workstation_mode_settings (WindowsWorkstationModeJobSettings | Unset):
+        advanced_settings (WindowsAdvancedJobSettings | Unset):
+        gfs_retention_settings (WindowsGfsRetentionSettings | Unset):
     """
 
-    backup_source: "WindowsBackupSource"
-    backup_target: "WindowsBackupTarget"
-    server_mode_settings: Union[Unset, "WindowsServerModeJobSettings"] = UNSET
-    workstation_mode_settings: Union[Unset, "WindowsWorkstationModeJobSettings"] = UNSET
-    advanced_settings: Union[Unset, "WindowsAdvancedJobSettings"] = UNSET
-    gfs_retention_settings: Union[Unset, "WindowsGfsRetentionSettings"] = UNSET
+    backup_source: WindowsBackupSource
+    backup_target: WindowsBackupTarget
+    server_mode_settings: WindowsServerModeJobSettings | Unset = UNSET
+    workstation_mode_settings: WindowsWorkstationModeJobSettings | Unset = UNSET
+    advanced_settings: WindowsAdvancedJobSettings | Unset = UNSET
+    gfs_retention_settings: WindowsGfsRetentionSettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,19 +47,19 @@ class WindowsBackupJobConfiguration:
 
         backup_target = self.backup_target.to_dict()
 
-        server_mode_settings: Union[Unset, dict[str, Any]] = UNSET
+        server_mode_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.server_mode_settings, Unset):
             server_mode_settings = self.server_mode_settings.to_dict()
 
-        workstation_mode_settings: Union[Unset, dict[str, Any]] = UNSET
+        workstation_mode_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.workstation_mode_settings, Unset):
             workstation_mode_settings = self.workstation_mode_settings.to_dict()
 
-        advanced_settings: Union[Unset, dict[str, Any]] = UNSET
+        advanced_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.advanced_settings, Unset):
             advanced_settings = self.advanced_settings.to_dict()
 
-        gfs_retention_settings: Union[Unset, dict[str, Any]] = UNSET
+        gfs_retention_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.gfs_retention_settings, Unset):
             gfs_retention_settings = self.gfs_retention_settings.to_dict()
 
@@ -79,13 +83,17 @@ class WindowsBackupJobConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.windows_advanced_job_settings import WindowsAdvancedJobSettings
         from ..models.windows_backup_source import WindowsBackupSource
         from ..models.windows_backup_target import WindowsBackupTarget
         from ..models.windows_gfs_retention_settings import WindowsGfsRetentionSettings
-        from ..models.windows_server_mode_job_settings import WindowsServerModeJobSettings
-        from ..models.windows_workstation_mode_job_settings import WindowsWorkstationModeJobSettings
+        from ..models.windows_server_mode_job_settings import (
+            WindowsServerModeJobSettings,
+        )
+        from ..models.windows_workstation_mode_job_settings import (
+            WindowsWorkstationModeJobSettings,
+        )
 
         d = dict(src_dict)
         backup_source = WindowsBackupSource.from_dict(d.pop("backupSource"))
@@ -93,32 +101,38 @@ class WindowsBackupJobConfiguration:
         backup_target = WindowsBackupTarget.from_dict(d.pop("backupTarget"))
 
         _server_mode_settings = d.pop("serverModeSettings", UNSET)
-        server_mode_settings: Union[Unset, WindowsServerModeJobSettings]
+        server_mode_settings: WindowsServerModeJobSettings | Unset
         if isinstance(_server_mode_settings, Unset):
             server_mode_settings = UNSET
         else:
-            server_mode_settings = WindowsServerModeJobSettings.from_dict(_server_mode_settings)
+            server_mode_settings = WindowsServerModeJobSettings.from_dict(
+                _server_mode_settings
+            )
 
         _workstation_mode_settings = d.pop("workstationModeSettings", UNSET)
-        workstation_mode_settings: Union[Unset, WindowsWorkstationModeJobSettings]
+        workstation_mode_settings: WindowsWorkstationModeJobSettings | Unset
         if isinstance(_workstation_mode_settings, Unset):
             workstation_mode_settings = UNSET
         else:
-            workstation_mode_settings = WindowsWorkstationModeJobSettings.from_dict(_workstation_mode_settings)
+            workstation_mode_settings = WindowsWorkstationModeJobSettings.from_dict(
+                _workstation_mode_settings
+            )
 
         _advanced_settings = d.pop("advancedSettings", UNSET)
-        advanced_settings: Union[Unset, WindowsAdvancedJobSettings]
+        advanced_settings: WindowsAdvancedJobSettings | Unset
         if isinstance(_advanced_settings, Unset):
             advanced_settings = UNSET
         else:
             advanced_settings = WindowsAdvancedJobSettings.from_dict(_advanced_settings)
 
         _gfs_retention_settings = d.pop("gfsRetentionSettings", UNSET)
-        gfs_retention_settings: Union[Unset, WindowsGfsRetentionSettings]
+        gfs_retention_settings: WindowsGfsRetentionSettings | Unset
         if isinstance(_gfs_retention_settings, Unset):
             gfs_retention_settings = UNSET
         else:
-            gfs_retention_settings = WindowsGfsRetentionSettings.from_dict(_gfs_retention_settings)
+            gfs_retention_settings = WindowsGfsRetentionSettings.from_dict(
+                _gfs_retention_settings
+            )
 
         windows_backup_job_configuration = cls(
             backup_source=backup_source,

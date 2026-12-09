@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -25,42 +27,89 @@ T = TypeVar("T", bound="Vb365Microsoft365ConnectionSettings")
 class Vb365Microsoft365ConnectionSettings:
     """
     Attributes:
-        modern_app_only_authentication_settings (Union[Unset,
-            Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings]):
-        modern_authentication_with_legacy_protocols_settings (Union[Unset,
-            Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings]):
-        basic_authentication_settings (Union[Unset, Vb365Microsoft365BasicAuthenticationConnectionSettings]):
+        modern_app_only_authentication_settings (None | Unset |
+            Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings): Settings for modern app-only authentication.
+        modern_authentication_with_legacy_protocols_settings (None | Unset |
+            Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings): Settings for modern authentication
+            and MFA-enabled service account with enabled legacy protocol.
+        basic_authentication_settings (None | Unset | Vb365Microsoft365BasicAuthenticationConnectionSettings): Settings
+            for basic authentication.
     """
 
-    modern_app_only_authentication_settings: Union[
-        Unset, "Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings"
-    ] = UNSET
-    modern_authentication_with_legacy_protocols_settings: Union[
-        Unset, "Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings"
-    ] = UNSET
-    basic_authentication_settings: Union[Unset, "Vb365Microsoft365BasicAuthenticationConnectionSettings"] = UNSET
+    modern_app_only_authentication_settings: (
+        None | Unset | Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings
+    ) = UNSET
+    modern_authentication_with_legacy_protocols_settings: (
+        None
+        | Unset
+        | Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings
+    ) = UNSET
+    basic_authentication_settings: (
+        None | Unset | Vb365Microsoft365BasicAuthenticationConnectionSettings
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        modern_app_only_authentication_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.modern_app_only_authentication_settings, Unset):
-            modern_app_only_authentication_settings = self.modern_app_only_authentication_settings.to_dict()
+        from ..models.vb_365_microsoft_365_basic_authentication_connection_settings import (
+            Vb365Microsoft365BasicAuthenticationConnectionSettings,
+        )
+        from ..models.vb_365_microsoft_365_modern_app_only_authentication_connection_settings import (
+            Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings,
+        )
+        from ..models.vb_365_microsoft_365_modern_authentication_with_legacy_protocols_connection_settings import (
+            Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings,
+        )
 
-        modern_authentication_with_legacy_protocols_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.modern_authentication_with_legacy_protocols_settings, Unset):
+        modern_app_only_authentication_settings: dict[str, Any] | None | Unset
+        if isinstance(self.modern_app_only_authentication_settings, Unset):
+            modern_app_only_authentication_settings = UNSET
+        elif isinstance(
+            self.modern_app_only_authentication_settings,
+            Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings,
+        ):
+            modern_app_only_authentication_settings = (
+                self.modern_app_only_authentication_settings.to_dict()
+            )
+        else:
+            modern_app_only_authentication_settings = (
+                self.modern_app_only_authentication_settings
+            )
+
+        modern_authentication_with_legacy_protocols_settings: (
+            dict[str, Any] | None | Unset
+        )
+        if isinstance(self.modern_authentication_with_legacy_protocols_settings, Unset):
+            modern_authentication_with_legacy_protocols_settings = UNSET
+        elif isinstance(
+            self.modern_authentication_with_legacy_protocols_settings,
+            Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings,
+        ):
             modern_authentication_with_legacy_protocols_settings = (
                 self.modern_authentication_with_legacy_protocols_settings.to_dict()
             )
+        else:
+            modern_authentication_with_legacy_protocols_settings = (
+                self.modern_authentication_with_legacy_protocols_settings
+            )
 
-        basic_authentication_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.basic_authentication_settings, Unset):
+        basic_authentication_settings: dict[str, Any] | None | Unset
+        if isinstance(self.basic_authentication_settings, Unset):
+            basic_authentication_settings = UNSET
+        elif isinstance(
+            self.basic_authentication_settings,
+            Vb365Microsoft365BasicAuthenticationConnectionSettings,
+        ):
             basic_authentication_settings = self.basic_authentication_settings.to_dict()
+        else:
+            basic_authentication_settings = self.basic_authentication_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if modern_app_only_authentication_settings is not UNSET:
-            field_dict["modernAppOnlyAuthenticationSettings"] = modern_app_only_authentication_settings
+            field_dict["modernAppOnlyAuthenticationSettings"] = (
+                modern_app_only_authentication_settings
+            )
         if modern_authentication_with_legacy_protocols_settings is not UNSET:
             field_dict["modernAuthenticationWithLegacyProtocolsSettings"] = (
                 modern_authentication_with_legacy_protocols_settings
@@ -71,7 +120,7 @@ class Vb365Microsoft365ConnectionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_microsoft_365_basic_authentication_connection_settings import (
             Vb365Microsoft365BasicAuthenticationConnectionSettings,
         )
@@ -83,42 +132,102 @@ class Vb365Microsoft365ConnectionSettings:
         )
 
         d = dict(src_dict)
-        _modern_app_only_authentication_settings = d.pop("modernAppOnlyAuthenticationSettings", UNSET)
-        modern_app_only_authentication_settings: Union[
-            Unset, Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings
-        ]
-        if isinstance(_modern_app_only_authentication_settings, Unset):
-            modern_app_only_authentication_settings = UNSET
-        else:
-            modern_app_only_authentication_settings = (
-                Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings.from_dict(
-                    _modern_app_only_authentication_settings
+
+        def _parse_modern_app_only_authentication_settings(
+            data: object,
+        ) -> (
+            None
+            | Unset
+            | Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                modern_app_only_authentication_settings_type_0 = Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings.from_dict(
+                    data
                 )
+
+                return modern_app_only_authentication_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | Unset
+                | Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings,
+                data,
             )
 
-        _modern_authentication_with_legacy_protocols_settings = d.pop(
-            "modernAuthenticationWithLegacyProtocolsSettings", UNSET
+        modern_app_only_authentication_settings = (
+            _parse_modern_app_only_authentication_settings(
+                d.pop("modernAppOnlyAuthenticationSettings", UNSET)
+            )
         )
-        modern_authentication_with_legacy_protocols_settings: Union[
-            Unset, Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings
-        ]
-        if isinstance(_modern_authentication_with_legacy_protocols_settings, Unset):
-            modern_authentication_with_legacy_protocols_settings = UNSET
-        else:
-            modern_authentication_with_legacy_protocols_settings = (
-                Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings.from_dict(
-                    _modern_authentication_with_legacy_protocols_settings
+
+        def _parse_modern_authentication_with_legacy_protocols_settings(
+            data: object,
+        ) -> (
+            None
+            | Unset
+            | Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                modern_authentication_with_legacy_protocols_settings_type_0 = Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings.from_dict(
+                    data
                 )
+
+                return modern_authentication_with_legacy_protocols_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | Unset
+                | Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings,
+                data,
             )
 
-        _basic_authentication_settings = d.pop("basicAuthenticationSettings", UNSET)
-        basic_authentication_settings: Union[Unset, Vb365Microsoft365BasicAuthenticationConnectionSettings]
-        if isinstance(_basic_authentication_settings, Unset):
-            basic_authentication_settings = UNSET
-        else:
-            basic_authentication_settings = Vb365Microsoft365BasicAuthenticationConnectionSettings.from_dict(
-                _basic_authentication_settings
+        modern_authentication_with_legacy_protocols_settings = (
+            _parse_modern_authentication_with_legacy_protocols_settings(
+                d.pop("modernAuthenticationWithLegacyProtocolsSettings", UNSET)
             )
+        )
+
+        def _parse_basic_authentication_settings(
+            data: object,
+        ) -> None | Unset | Vb365Microsoft365BasicAuthenticationConnectionSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                basic_authentication_settings_type_0 = (
+                    Vb365Microsoft365BasicAuthenticationConnectionSettings.from_dict(
+                        data
+                    )
+                )
+
+                return basic_authentication_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None | Unset | Vb365Microsoft365BasicAuthenticationConnectionSettings,
+                data,
+            )
+
+        basic_authentication_settings = _parse_basic_authentication_settings(
+            d.pop("basicAuthenticationSettings", UNSET)
+        )
 
         vb_365_microsoft_365_connection_settings = cls(
             modern_app_only_authentication_settings=modern_app_only_authentication_settings,

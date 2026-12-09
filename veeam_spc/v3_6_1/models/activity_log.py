@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.activity_log_kind import ActivityLogKind
 from ..models.activity_log_type import ActivityLogType
@@ -18,38 +19,38 @@ T = TypeVar("T", bound="ActivityLog")
 class ActivityLog:
     """
     Attributes:
-        message (Union[Unset, str]): Description of an activity.
-        activity_log_type (Union[Unset, ActivityLogType]): Activity variation.
-        activity_kind (Union[Unset, ActivityLogKind]): Type of an activity.
-        date (Union[Unset, datetime.datetime]): Date and time when an activity was performed.
-        user_uid (Union[None, UUID, Unset]): UID assigned to a user that initiated an activity.
-        organization_uid (Union[None, UUID, Unset]): UID assigned to an organization.
+        message (str | Unset): Description of an activity.
+        activity_log_type (ActivityLogType | Unset): Activity variation.
+        activity_kind (ActivityLogKind | Unset): Type of an activity.
+        date (datetime.datetime | Unset): Date and time when an activity was performed.
+        user_uid (None | Unset | UUID): UID assigned to a user that initiated an activity.
+        organization_uid (None | Unset | UUID): UID assigned to an organization.
     """
 
-    message: Union[Unset, str] = UNSET
-    activity_log_type: Union[Unset, ActivityLogType] = UNSET
-    activity_kind: Union[Unset, ActivityLogKind] = UNSET
-    date: Union[Unset, datetime.datetime] = UNSET
-    user_uid: Union[None, UUID, Unset] = UNSET
-    organization_uid: Union[None, UUID, Unset] = UNSET
+    message: str | Unset = UNSET
+    activity_log_type: ActivityLogType | Unset = UNSET
+    activity_kind: ActivityLogKind | Unset = UNSET
+    date: datetime.datetime | Unset = UNSET
+    user_uid: None | Unset | UUID = UNSET
+    organization_uid: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         message = self.message
 
-        activity_log_type: Union[Unset, str] = UNSET
+        activity_log_type: str | Unset = UNSET
         if not isinstance(self.activity_log_type, Unset):
             activity_log_type = self.activity_log_type.value
 
-        activity_kind: Union[Unset, str] = UNSET
+        activity_kind: str | Unset = UNSET
         if not isinstance(self.activity_kind, Unset):
             activity_kind = self.activity_kind.value
 
-        date: Union[Unset, str] = UNSET
+        date: str | Unset = UNSET
         if not isinstance(self.date, Unset):
             date = self.date.isoformat()
 
-        user_uid: Union[None, Unset, str]
+        user_uid: None | str | Unset
         if isinstance(self.user_uid, Unset):
             user_uid = UNSET
         elif isinstance(self.user_uid, UUID):
@@ -57,7 +58,7 @@ class ActivityLog:
         else:
             user_uid = self.user_uid
 
-        organization_uid: Union[None, Unset, str]
+        organization_uid: None | str | Unset
         if isinstance(self.organization_uid, Unset):
             organization_uid = UNSET
         elif isinstance(self.organization_uid, UUID):
@@ -84,32 +85,32 @@ class ActivityLog:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         message = d.pop("message", UNSET)
 
         _activity_log_type = d.pop("activityLogType", UNSET)
-        activity_log_type: Union[Unset, ActivityLogType]
+        activity_log_type: ActivityLogType | Unset
         if isinstance(_activity_log_type, Unset):
             activity_log_type = UNSET
         else:
             activity_log_type = ActivityLogType(_activity_log_type)
 
         _activity_kind = d.pop("activityKind", UNSET)
-        activity_kind: Union[Unset, ActivityLogKind]
+        activity_kind: ActivityLogKind | Unset
         if isinstance(_activity_kind, Unset):
             activity_kind = UNSET
         else:
             activity_kind = ActivityLogKind(_activity_kind)
 
         _date = d.pop("date", UNSET)
-        date: Union[Unset, datetime.datetime]
+        date: datetime.datetime | Unset
         if isinstance(_date, Unset):
             date = UNSET
         else:
-            date = isoparse(_date)
+            date = datetime.datetime.fromisoformat(_date)
 
-        def _parse_user_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_user_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -120,13 +121,13 @@ class ActivityLog:
                 user_uid_type_0 = UUID(data)
 
                 return user_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         user_uid = _parse_user_uid(d.pop("userUid", UNSET))
 
-        def _parse_organization_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_organization_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -137,9 +138,9 @@ class ActivityLog:
                 organization_uid_type_0 = UUID(data)
 
                 return organization_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         organization_uid = _parse_organization_uid(d.pop("organizationUid", UNSET))
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,34 +21,34 @@ T = TypeVar("T", bound="InstallConsoleLicenseResponse200")
 class InstallConsoleLicenseResponse200:
     """
     Attributes:
-        meta (Union[Unset, ResponseMetadata]):
-        data (Union[Unset, ConsoleLicense]):  Example: {'licenseId': '514c45eb-9543-4799-8003-1e59385b774c',
-            'contactPerson': 'John Smith', 'edition': 'Enterprise Plus', 'package': 'Suite', 'licenseeCompany': 'Veeam',
-            'licenseeEmail': 'John.Smith@veeam.com', 'licenseeAdministratorEmail': 'Adam.Jang@veeam.com', 'instances': 1000,
-            'status': 'Valid', 'type': 'Rental', 'cloudConnect': 'Yes', 'supportId': 987412365, 'expirationDate':
+        meta (ResponseMetadata | Unset):
+        data (ConsoleLicense | Unset):  Example: {'licenseId': '514c45eb-9543-4799-8003-1e59385b774c', 'contactPerson':
+            'John Smith', 'edition': 'Enterprise Plus', 'package': 'Suite', 'licenseeCompany': 'Veeam', 'licenseeEmail':
+            'John.Smith@veeam.com', 'licenseeAdministratorEmail': 'Adam.Jang@veeam.com', 'instances': 1000, 'status':
+            'Valid', 'type': 'Rental', 'cloudConnect': 'Yes', 'supportId': 987412365, 'expirationDate':
             datetime.datetime(2018, 10, 24, 23, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=7200), '+02:00')),
             'supportExpirationDate': datetime.datetime(2018, 10, 24, 23, 0,
             tzinfo=datetime.timezone(datetime.timedelta(seconds=7200), '+02:00')), 'lastUpdateDate': datetime.datetime(2019,
             10, 24, 23, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=7200), '+02:00')), 'lastUpdateMessage': '',
             'lastUpdateState': 'Unknown'}.
-        errors (Union[Unset, list['ResponseError']]):
+        errors (list[ResponseError] | Unset):
     """
 
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    data: Union[Unset, "ConsoleLicense"] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    meta: ResponseMetadata | Unset = UNSET
+    data: ConsoleLicense | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        data: Union[Unset, dict[str, Any]] = UNSET
+        data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -66,32 +68,34 @@ class InstallConsoleLicenseResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.console_license import ConsoleLicense
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
 
         d = dict(src_dict)
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
         _data = d.pop("data", UNSET)
-        data: Union[Unset, ConsoleLicense]
+        data: ConsoleLicense | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
             data = ConsoleLicense.from_dict(_data)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         install_console_license_response_200 = cls(
             meta=meta,

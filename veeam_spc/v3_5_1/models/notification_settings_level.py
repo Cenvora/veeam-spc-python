@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class NotificationSettingsLevel(str, Enum):
+class NotificationSettingsLevel(StrEnum):
     ALL = "all"
     DISABLED = "disabled"
     SUMMARY = "summary"

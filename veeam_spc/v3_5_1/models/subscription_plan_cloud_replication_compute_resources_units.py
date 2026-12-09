@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionPlanCloudReplicationComputeResourcesUnits(str, Enum):
+class SubscriptionPlanCloudReplicationComputeResourcesUnits(StrEnum):
     DAYS = "Days"
     HOURS = "Hours"
     MINUTES = "Minutes"

@@ -1,13 +1,16 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_server_public_cloud_appliance_platform import BackupServerPublicCloudAppliancePlatform
+from ..models.backup_server_public_cloud_appliance_platform import (
+    BackupServerPublicCloudAppliancePlatform,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ProtectedCloudNetwork")
@@ -17,49 +20,49 @@ T = TypeVar("T", bound="ProtectedCloudNetwork")
 class ProtectedCloudNetwork:
     """
     Attributes:
-        instance_id (Union[Unset, str]): ID assigned to a cloud network.
-        account_uid (Union[None, UUID, Unset]): UID assigned to a public cloud account.
-        account_name (Union[Unset, str]): Name of a public cloud account.
-        subscription_uid (Union[None, UUID, Unset]): UID assigned to a cloud subscription.
-        subscription_name (Union[Unset, str]): Name of a cloud subscription.
-        region_tag (Union[Unset, str]): Tag of a cloud network region.
-        region_name (Union[Unset, str]): Name of a cloud network region.
-        policy_uid (Union[Unset, UUID]): UID assigned to a cloud network policy.
-        policy_name (Union[Unset, str]): Name of a cloud network policy.
-        appliance_uid (Union[None, UUID, Unset]): UID assigned to a Veeam Backup for Public Clouds appliance.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        backup_server_name (Union[Unset, str]): Name of a Veeam Backup & Replication server.
-        restore_points_count (Union[Unset, int]): Number of restore points.
-        platform_type (Union[Unset, BackupServerPublicCloudAppliancePlatform]): Platform of a Veeam Backup for Public
-            Clouds appliance.
-        last_backup (Union[Unset, datetime.datetime]): Date and time when the latest backup was created.
-        location_uid (Union[Unset, UUID]): UID assigned to a cloud network location.
-        organization_uid (Union[Unset, UUID]): UID assigned to a mapped organization.
+        instance_id (str | Unset): ID assigned to a cloud network.
+        account_uid (None | Unset | UUID): UID assigned to a public cloud account.
+        account_name (str | Unset): Name of a public cloud account.
+        subscription_uid (None | Unset | UUID): UID assigned to a cloud subscription.
+        subscription_name (str | Unset): Name of a cloud subscription.
+        region_tag (str | Unset): Tag of a cloud network region.
+        region_name (str | Unset): Name of a cloud network region.
+        policy_uid (UUID | Unset): UID assigned to a cloud network policy.
+        policy_name (str | Unset): Name of a cloud network policy.
+        appliance_uid (None | Unset | UUID): UID assigned to a Veeam Backup for Public Clouds appliance.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        backup_server_name (str | Unset): Name of a Veeam Backup & Replication server.
+        restore_points_count (int | Unset): Number of restore points.
+        platform_type (BackupServerPublicCloudAppliancePlatform | Unset): Platform of a Veeam Backup for Public Clouds
+            appliance.
+        last_backup (datetime.datetime | Unset): Date and time when the latest backup was created.
+        location_uid (UUID | Unset): UID assigned to a cloud network location.
+        organization_uid (UUID | Unset): UID assigned to a mapped organization.
     """
 
-    instance_id: Union[Unset, str] = UNSET
-    account_uid: Union[None, UUID, Unset] = UNSET
-    account_name: Union[Unset, str] = UNSET
-    subscription_uid: Union[None, UUID, Unset] = UNSET
-    subscription_name: Union[Unset, str] = UNSET
-    region_tag: Union[Unset, str] = UNSET
-    region_name: Union[Unset, str] = UNSET
-    policy_uid: Union[Unset, UUID] = UNSET
-    policy_name: Union[Unset, str] = UNSET
-    appliance_uid: Union[None, UUID, Unset] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    backup_server_name: Union[Unset, str] = UNSET
-    restore_points_count: Union[Unset, int] = UNSET
-    platform_type: Union[Unset, BackupServerPublicCloudAppliancePlatform] = UNSET
-    last_backup: Union[Unset, datetime.datetime] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
+    instance_id: str | Unset = UNSET
+    account_uid: None | Unset | UUID = UNSET
+    account_name: str | Unset = UNSET
+    subscription_uid: None | Unset | UUID = UNSET
+    subscription_name: str | Unset = UNSET
+    region_tag: str | Unset = UNSET
+    region_name: str | Unset = UNSET
+    policy_uid: UUID | Unset = UNSET
+    policy_name: str | Unset = UNSET
+    appliance_uid: None | Unset | UUID = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    backup_server_name: str | Unset = UNSET
+    restore_points_count: int | Unset = UNSET
+    platform_type: BackupServerPublicCloudAppliancePlatform | Unset = UNSET
+    last_backup: datetime.datetime | Unset = UNSET
+    location_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         instance_id = self.instance_id
 
-        account_uid: Union[None, Unset, str]
+        account_uid: None | str | Unset
         if isinstance(self.account_uid, Unset):
             account_uid = UNSET
         elif isinstance(self.account_uid, UUID):
@@ -69,7 +72,7 @@ class ProtectedCloudNetwork:
 
         account_name = self.account_name
 
-        subscription_uid: Union[None, Unset, str]
+        subscription_uid: None | str | Unset
         if isinstance(self.subscription_uid, Unset):
             subscription_uid = UNSET
         elif isinstance(self.subscription_uid, UUID):
@@ -83,13 +86,13 @@ class ProtectedCloudNetwork:
 
         region_name = self.region_name
 
-        policy_uid: Union[Unset, str] = UNSET
+        policy_uid: str | Unset = UNSET
         if not isinstance(self.policy_uid, Unset):
             policy_uid = str(self.policy_uid)
 
         policy_name = self.policy_name
 
-        appliance_uid: Union[None, Unset, str]
+        appliance_uid: None | str | Unset
         if isinstance(self.appliance_uid, Unset):
             appliance_uid = UNSET
         elif isinstance(self.appliance_uid, UUID):
@@ -97,7 +100,7 @@ class ProtectedCloudNetwork:
         else:
             appliance_uid = self.appliance_uid
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
@@ -105,19 +108,19 @@ class ProtectedCloudNetwork:
 
         restore_points_count = self.restore_points_count
 
-        platform_type: Union[Unset, str] = UNSET
+        platform_type: str | Unset = UNSET
         if not isinstance(self.platform_type, Unset):
             platform_type = self.platform_type.value
 
-        last_backup: Union[Unset, str] = UNSET
+        last_backup: str | Unset = UNSET
         if not isinstance(self.last_backup, Unset):
             last_backup = self.last_backup.isoformat()
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
@@ -162,11 +165,11 @@ class ProtectedCloudNetwork:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         instance_id = d.pop("instanceId", UNSET)
 
-        def _parse_account_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_account_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -177,15 +180,15 @@ class ProtectedCloudNetwork:
                 account_uid_type_0 = UUID(data)
 
                 return account_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         account_uid = _parse_account_uid(d.pop("accountUid", UNSET))
 
         account_name = d.pop("accountName", UNSET)
 
-        def _parse_subscription_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_subscription_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -196,9 +199,9 @@ class ProtectedCloudNetwork:
                 subscription_uid_type_0 = UUID(data)
 
                 return subscription_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         subscription_uid = _parse_subscription_uid(d.pop("subscriptionUid", UNSET))
 
@@ -209,7 +212,7 @@ class ProtectedCloudNetwork:
         region_name = d.pop("regionName", UNSET)
 
         _policy_uid = d.pop("policyUid", UNSET)
-        policy_uid: Union[Unset, UUID]
+        policy_uid: UUID | Unset
         if isinstance(_policy_uid, Unset):
             policy_uid = UNSET
         else:
@@ -217,7 +220,7 @@ class ProtectedCloudNetwork:
 
         policy_name = d.pop("policyName", UNSET)
 
-        def _parse_appliance_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_appliance_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -228,14 +231,14 @@ class ProtectedCloudNetwork:
                 appliance_uid_type_0 = UUID(data)
 
                 return appliance_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         appliance_uid = _parse_appliance_uid(d.pop("applianceUid", UNSET))
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
@@ -246,28 +249,28 @@ class ProtectedCloudNetwork:
         restore_points_count = d.pop("restorePointsCount", UNSET)
 
         _platform_type = d.pop("platformType", UNSET)
-        platform_type: Union[Unset, BackupServerPublicCloudAppliancePlatform]
+        platform_type: BackupServerPublicCloudAppliancePlatform | Unset
         if isinstance(_platform_type, Unset):
             platform_type = UNSET
         else:
             platform_type = BackupServerPublicCloudAppliancePlatform(_platform_type)
 
         _last_backup = d.pop("lastBackup", UNSET)
-        last_backup: Union[Unset, datetime.datetime]
+        last_backup: datetime.datetime | Unset
         if isinstance(_last_backup, Unset):
             last_backup = UNSET
         else:
-            last_backup = isoparse(_last_backup)
+            last_backup = datetime.datetime.fromisoformat(_last_backup)
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:
             location_uid = UUID(_location_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,19 +15,19 @@ T = TypeVar("T", bound="WorkloadLicenseUsageByWeight")
 class WorkloadLicenseUsageByWeight:
     """
     Attributes:
-        weight (Union[Unset, float]): Number of license units consumed by a single workload.
-        initial_count (Union[Unset, int]): Number of managed Veeam backup agents.
-        reported_count (Union[Unset, int]): Number of managed Veeam backup agents in a finalized report.
-        new_count (Union[Unset, int]): Number of managed Veeam backup agents that were activated within the current
-            calendar month.
-        used_points (Union[Unset, float]): Number of license units consumed by all workloads.
+        weight (float | Unset): Number of license units consumed by a single workload.
+        initial_count (int | Unset): Number of managed Veeam backup agents.
+        reported_count (int | Unset): Number of managed Veeam backup agents in a finalized report.
+        new_count (int | Unset): Number of managed Veeam backup agents that were activated within the current calendar
+            month.
+        used_points (float | Unset): Number of license units consumed by all workloads.
     """
 
-    weight: Union[Unset, float] = UNSET
-    initial_count: Union[Unset, int] = UNSET
-    reported_count: Union[Unset, int] = UNSET
-    new_count: Union[Unset, int] = UNSET
-    used_points: Union[Unset, float] = UNSET
+    weight: float | Unset = UNSET
+    initial_count: int | Unset = UNSET
+    reported_count: int | Unset = UNSET
+    new_count: int | Unset = UNSET
+    used_points: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -56,7 +58,7 @@ class WorkloadLicenseUsageByWeight:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         weight = d.pop("weight", UNSET)
 

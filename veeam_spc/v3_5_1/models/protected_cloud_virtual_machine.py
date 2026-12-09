@@ -1,13 +1,16 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_server_public_cloud_appliance_platform import BackupServerPublicCloudAppliancePlatform
+from ..models.backup_server_public_cloud_appliance_platform import (
+    BackupServerPublicCloudAppliancePlatform,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ProtectedCloudVirtualMachine")
@@ -17,59 +20,59 @@ T = TypeVar("T", bound="ProtectedCloudVirtualMachine")
 class ProtectedCloudVirtualMachine:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a protected cloud VM.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a backup server.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        name (Union[Unset, str]): VM hostname.
-        appliance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Public Clouds appliance.
-        platform_type (Union[Unset, BackupServerPublicCloudAppliancePlatform]): Platform of a Veeam Backup for Public
-            Clouds appliance.
-        resource_id (Union[Unset, str]): Resource ID of a cloud VM.
-        destinations (Union[Unset, list[str]]): Array of locations where backup files for a cloud VM reside.
-        latest_backup_date (Union[Unset, datetime.datetime]): Date and time of the latest backup restore point creation.
+        instance_uid (UUID | Unset): UID assigned to a protected cloud VM.
+        backup_server_uid (UUID | Unset): UID assigned to a backup server.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        name (str | Unset): VM hostname.
+        appliance_uid (UUID | Unset): UID assigned to a Veeam Backup for Public Clouds appliance.
+        platform_type (BackupServerPublicCloudAppliancePlatform | Unset): Platform of a Veeam Backup for Public Clouds
+            appliance.
+        resource_id (str | Unset): Resource ID of a cloud VM.
+        destinations (list[str] | Unset): Array of locations where backup files for a cloud VM reside.
+        latest_backup_date (datetime.datetime | Unset): Date and time of the latest backup restore point creation.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    appliance_uid: Union[Unset, UUID] = UNSET
-    platform_type: Union[Unset, BackupServerPublicCloudAppliancePlatform] = UNSET
-    resource_id: Union[Unset, str] = UNSET
-    destinations: Union[Unset, list[str]] = UNSET
-    latest_backup_date: Union[Unset, datetime.datetime] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    appliance_uid: UUID | Unset = UNSET
+    platform_type: BackupServerPublicCloudAppliancePlatform | Unset = UNSET
+    resource_id: str | Unset = UNSET
+    destinations: list[str] | Unset = UNSET
+    latest_backup_date: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
         name = self.name
 
-        appliance_uid: Union[Unset, str] = UNSET
+        appliance_uid: str | Unset = UNSET
         if not isinstance(self.appliance_uid, Unset):
             appliance_uid = str(self.appliance_uid)
 
-        platform_type: Union[Unset, str] = UNSET
+        platform_type: str | Unset = UNSET
         if not isinstance(self.platform_type, Unset):
             platform_type = self.platform_type.value
 
         resource_id = self.resource_id
 
-        destinations: Union[Unset, list[str]] = UNSET
+        destinations: list[str] | Unset = UNSET
         if not isinstance(self.destinations, Unset):
             destinations = self.destinations
 
-        latest_backup_date: Union[Unset, str] = UNSET
+        latest_backup_date: str | Unset = UNSET
         if not isinstance(self.latest_backup_date, Unset):
             latest_backup_date = self.latest_backup_date.isoformat()
 
@@ -98,24 +101,24 @@ class ProtectedCloudVirtualMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -124,14 +127,14 @@ class ProtectedCloudVirtualMachine:
         name = d.pop("name", UNSET)
 
         _appliance_uid = d.pop("applianceUid", UNSET)
-        appliance_uid: Union[Unset, UUID]
+        appliance_uid: UUID | Unset
         if isinstance(_appliance_uid, Unset):
             appliance_uid = UNSET
         else:
             appliance_uid = UUID(_appliance_uid)
 
         _platform_type = d.pop("platformType", UNSET)
-        platform_type: Union[Unset, BackupServerPublicCloudAppliancePlatform]
+        platform_type: BackupServerPublicCloudAppliancePlatform | Unset
         if isinstance(_platform_type, Unset):
             platform_type = UNSET
         else:
@@ -142,11 +145,11 @@ class ProtectedCloudVirtualMachine:
         destinations = cast(list[str], d.pop("destinations", UNSET))
 
         _latest_backup_date = d.pop("latestBackupDate", UNSET)
-        latest_backup_date: Union[Unset, datetime.datetime]
+        latest_backup_date: datetime.datetime | Unset
         if isinstance(_latest_backup_date, Unset):
             latest_backup_date = UNSET
         else:
-            latest_backup_date = isoparse(_latest_backup_date)
+            latest_backup_date = datetime.datetime.fromisoformat(_latest_backup_date)
 
         protected_cloud_virtual_machine = cls(
             instance_uid=instance_uid,

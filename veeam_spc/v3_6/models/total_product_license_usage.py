@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.total_product_license_usage_product_type import TotalProductLicenseUsageProductType
+from ..models.total_product_license_usage_product_type import (
+    TotalProductLicenseUsageProductType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -18,20 +22,20 @@ T = TypeVar("T", bound="TotalProductLicenseUsage")
 class TotalProductLicenseUsage:
     """
     Attributes:
-        product_type (Union[Unset, TotalProductLicenseUsageProductType]): Product type.
-        total_points (Union[Unset, float]): Number of used license points.
-        license_edition (Union[Unset, str]): License edition.
-        workload_usage (Union[Unset, list['WorkloadLicenseUsage']]): License usage for each workload type.
+        product_type (TotalProductLicenseUsageProductType | Unset): Product type.
+        total_points (float | Unset): Number of used license points.
+        license_edition (str | Unset): License edition.
+        workload_usage (list[WorkloadLicenseUsage] | Unset): License usage for each workload type.
     """
 
-    product_type: Union[Unset, TotalProductLicenseUsageProductType] = UNSET
-    total_points: Union[Unset, float] = UNSET
-    license_edition: Union[Unset, str] = UNSET
-    workload_usage: Union[Unset, list["WorkloadLicenseUsage"]] = UNSET
+    product_type: TotalProductLicenseUsageProductType | Unset = UNSET
+    total_points: float | Unset = UNSET
+    license_edition: str | Unset = UNSET
+    workload_usage: list[WorkloadLicenseUsage] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        product_type: Union[Unset, str] = UNSET
+        product_type: str | Unset = UNSET
         if not isinstance(self.product_type, Unset):
             product_type = self.product_type.value
 
@@ -39,7 +43,7 @@ class TotalProductLicenseUsage:
 
         license_edition = self.license_edition
 
-        workload_usage: Union[Unset, list[dict[str, Any]]] = UNSET
+        workload_usage: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.workload_usage, Unset):
             workload_usage = []
             for workload_usage_item_data in self.workload_usage:
@@ -61,12 +65,12 @@ class TotalProductLicenseUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.workload_license_usage import WorkloadLicenseUsage
 
         d = dict(src_dict)
         _product_type = d.pop("productType", UNSET)
-        product_type: Union[Unset, TotalProductLicenseUsageProductType]
+        product_type: TotalProductLicenseUsageProductType | Unset
         if isinstance(_product_type, Unset):
             product_type = UNSET
         else:
@@ -76,12 +80,16 @@ class TotalProductLicenseUsage:
 
         license_edition = d.pop("licenseEdition", UNSET)
 
-        workload_usage = []
         _workload_usage = d.pop("workloadUsage", UNSET)
-        for workload_usage_item_data in _workload_usage or []:
-            workload_usage_item = WorkloadLicenseUsage.from_dict(workload_usage_item_data)
+        workload_usage: list[WorkloadLicenseUsage] | Unset = UNSET
+        if _workload_usage is not UNSET:
+            workload_usage = []
+            for workload_usage_item_data in _workload_usage:
+                workload_usage_item = WorkloadLicenseUsage.from_dict(
+                    workload_usage_item_data
+                )
 
-            workload_usage.append(workload_usage_item)
+                workload_usage.append(workload_usage_item)
 
         total_product_license_usage = cls(
             product_type=product_type,

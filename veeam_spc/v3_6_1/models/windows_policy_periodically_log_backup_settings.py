@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,24 +18,24 @@ T = TypeVar("T", bound="WindowsPolicyPeriodicallyLogBackupSettings")
 class WindowsPolicyPeriodicallyLogBackupSettings:
     """
     Attributes:
-        backup_logs_every_min (Union[Unset, int]): Frequency for archived logs backup, in minutes. Default: 15.
-        backup_retention_mode (Union[Unset, WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode]): Type of a
+        backup_logs_every_min (int | Unset): Frequency for archived logs backup, in minutes. Default: 15.
+        backup_retention_mode (WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode | Unset): Type of a
             retention policy for archived logs. Default:
             WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode.UNTILBACKUPISDELETED.
-        keep_backups_only_last_days (Union[Unset, int]): Number of days for which archived logs are kept. Default: 15.
+        keep_backups_only_last_days (int | Unset): Number of days for which archived logs are kept. Default: 15.
     """
 
-    backup_logs_every_min: Union[Unset, int] = 15
-    backup_retention_mode: Union[Unset, WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode] = (
-        WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode.UNTILBACKUPISDELETED
-    )
-    keep_backups_only_last_days: Union[Unset, int] = 15
+    backup_logs_every_min: int | Unset = 15
+    backup_retention_mode: (
+        WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode | Unset
+    ) = WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode.UNTILBACKUPISDELETED
+    keep_backups_only_last_days: int | Unset = 15
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         backup_logs_every_min = self.backup_logs_every_min
 
-        backup_retention_mode: Union[Unset, str] = UNSET
+        backup_retention_mode: str | Unset = UNSET
         if not isinstance(self.backup_retention_mode, Unset):
             backup_retention_mode = self.backup_retention_mode.value
 
@@ -52,17 +54,21 @@ class WindowsPolicyPeriodicallyLogBackupSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backup_logs_every_min = d.pop("backupLogsEveryMin", UNSET)
 
         _backup_retention_mode = d.pop("backupRetentionMode", UNSET)
-        backup_retention_mode: Union[Unset, WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode]
+        backup_retention_mode: (
+            WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode | Unset
+        )
         if isinstance(_backup_retention_mode, Unset):
             backup_retention_mode = UNSET
         else:
-            backup_retention_mode = WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode(
-                _backup_retention_mode
+            backup_retention_mode = (
+                WindowsPolicyPeriodicallyLogBackupSettingsBackupRetentionMode(
+                    _backup_retention_mode
+                )
             )
 
         keep_backups_only_last_days = d.pop("keepBackupsOnlyLastDays", UNSET)

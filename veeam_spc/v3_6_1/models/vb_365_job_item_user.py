@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,18 +21,18 @@ class Vb365JobItemUser:
         user_type (Vb365JobItemUserUserType): Type of a user.
         name (str): Name of a user.
         display_name (str): Display name of a user.
-        on_premises_sid (Union[None, Unset, str]): SID assigned to a user of an on-premises organization.
-        office_name (Union[Unset, str]): Microsoft 365 Online name of an organization to which a user belongs.
-        location_type (Union[Unset, Vb365JobItemUserLocationType]): Type of a user location.
+        on_premises_sid (None | str | Unset): SID assigned to a user of an on-premises organization.
+        office_name (str | Unset): Microsoft 365 Online name of an organization to which a user belongs.
+        location_type (Vb365JobItemUserLocationType | Unset): Type of a user location.
     """
 
     id: str
     user_type: Vb365JobItemUserUserType
     name: str
     display_name: str
-    on_premises_sid: Union[None, Unset, str] = UNSET
-    office_name: Union[Unset, str] = UNSET
-    location_type: Union[Unset, Vb365JobItemUserLocationType] = UNSET
+    on_premises_sid: None | str | Unset = UNSET
+    office_name: str | Unset = UNSET
+    location_type: Vb365JobItemUserLocationType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,7 +44,7 @@ class Vb365JobItemUser:
 
         display_name = self.display_name
 
-        on_premises_sid: Union[None, Unset, str]
+        on_premises_sid: None | str | Unset
         if isinstance(self.on_premises_sid, Unset):
             on_premises_sid = UNSET
         else:
@@ -50,7 +52,7 @@ class Vb365JobItemUser:
 
         office_name = self.office_name
 
-        location_type: Union[Unset, str] = UNSET
+        location_type: str | Unset = UNSET
         if not isinstance(self.location_type, Unset):
             location_type = self.location_type.value
 
@@ -74,7 +76,7 @@ class Vb365JobItemUser:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -84,19 +86,19 @@ class Vb365JobItemUser:
 
         display_name = d.pop("displayName")
 
-        def _parse_on_premises_sid(data: object) -> Union[None, Unset, str]:
+        def _parse_on_premises_sid(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         on_premises_sid = _parse_on_premises_sid(d.pop("onPremisesSid", UNSET))
 
         office_name = d.pop("officeName", UNSET)
 
         _location_type = d.pop("locationType", UNSET)
-        location_type: Union[Unset, Vb365JobItemUserLocationType]
+        location_type: Vb365JobItemUserLocationType | Unset
         if isinstance(_location_type, Unset):
             location_type = UNSET
         else:

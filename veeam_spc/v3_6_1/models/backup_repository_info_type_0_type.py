@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupRepositoryInfoType0Type(str, Enum):
+class BackupRepositoryInfoType0Type(StrEnum):
     AMAZONS3 = "AmazonS3"
     AMAZONS3COMPATIBLE = "AmazonS3Compatible"
     AMAZONS3EXTERNAL = "AmazonS3External"

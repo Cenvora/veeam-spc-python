@@ -1,11 +1,14 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.create_reseller_vb_365_resource_response_200 import CreateResellerVb365ResourceResponse200
+from ...models.create_reseller_vb_365_resource_response_200 import (
+    CreateResellerVb365ResourceResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...models.reseller_vb_365_resource_input import ResellerVb365ResourceInput
 from ...types import UNSET, Response, Unset
@@ -15,8 +18,8 @@ def _get_kwargs(
     reseller_uid: UUID,
     *,
     body: ResellerVb365ResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -27,7 +30,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/organizations/resellers/{reseller_uid}/hostedResources/vb365",
+        "url": "/organizations/resellers/{reseller_uid}/hostedResources/vb365".format(
+            reseller_uid=quote(str(reseller_uid), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -39,8 +44,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CreateResellerVb365ResourceResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CreateResellerVb365ResourceResponse200 | ErrorResponse:
     if response.status_code == 200:
         response_200 = CreateResellerVb365ResourceResponse200.from_dict(response.json())
 
@@ -56,8 +61,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CreateResellerVb365ResourceResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CreateResellerVb365ResourceResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,27 +74,27 @@ def _build_response(
 def sync_detailed(
     reseller_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ResellerVb365ResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateResellerVb365ResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateResellerVb365ResourceResponse200 | ErrorResponse]:
     """Create Reseller Veeam Backup for Microsoft 365 Resource.
 
      Allocates a Veeam Backup for Microsoft 365 resource to a reseller with the specified UID.
 
     Args:
         reseller_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (ResellerVb365ResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateResellerVb365ResourceResponse200, ErrorResponse]]
+        Response[Any | CreateResellerVb365ResourceResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -109,27 +114,27 @@ def sync_detailed(
 def sync(
     reseller_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ResellerVb365ResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateResellerVb365ResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateResellerVb365ResourceResponse200 | ErrorResponse | None:
     """Create Reseller Veeam Backup for Microsoft 365 Resource.
 
      Allocates a Veeam Backup for Microsoft 365 resource to a reseller with the specified UID.
 
     Args:
         reseller_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (ResellerVb365ResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateResellerVb365ResourceResponse200, ErrorResponse]
+        Any | CreateResellerVb365ResourceResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -144,27 +149,27 @@ def sync(
 async def asyncio_detailed(
     reseller_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ResellerVb365ResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateResellerVb365ResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateResellerVb365ResourceResponse200 | ErrorResponse]:
     """Create Reseller Veeam Backup for Microsoft 365 Resource.
 
      Allocates a Veeam Backup for Microsoft 365 resource to a reseller with the specified UID.
 
     Args:
         reseller_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (ResellerVb365ResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateResellerVb365ResourceResponse200, ErrorResponse]]
+        Response[Any | CreateResellerVb365ResourceResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -182,27 +187,27 @@ async def asyncio_detailed(
 async def asyncio(
     reseller_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: ResellerVb365ResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateResellerVb365ResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateResellerVb365ResourceResponse200 | ErrorResponse | None:
     """Create Reseller Veeam Backup for Microsoft 365 Resource.
 
      Allocates a Veeam Backup for Microsoft 365 resource to a reseller with the specified UID.
 
     Args:
         reseller_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (ResellerVb365ResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateResellerVb365ResourceResponse200, ErrorResponse]
+        Any | CreateResellerVb365ResourceResponse200 | ErrorResponse
     """
 
     return (

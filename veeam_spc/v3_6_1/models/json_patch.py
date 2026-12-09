@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,13 +19,13 @@ class JsonPatch:
         op (JsonPatchOp): Performed operation.
         value (str): Value that is added, replaced, tested or removed by the PATCH operation.
         path (str): JSON Pointer containing path to a target location where the PATCH operation is performed.
-        from_ (Union[None, Unset, str]): JSON Pointer containing path to a location from which data is moved or copied.
+        from_ (None | str | Unset): JSON Pointer containing path to a location from which data is moved or copied.
     """
 
     op: JsonPatchOp
     value: str
     path: str
-    from_: Union[None, Unset, str] = UNSET
+    from_: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,7 +35,7 @@ class JsonPatch:
 
         path = self.path
 
-        from_: Union[None, Unset, str]
+        from_: None | str | Unset
         if isinstance(self.from_, Unset):
             from_ = UNSET
         else:
@@ -54,7 +56,7 @@ class JsonPatch:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         op = JsonPatchOp(d.pop("op"))
 
@@ -62,12 +64,12 @@ class JsonPatch:
 
         path = d.pop("path")
 
-        def _parse_from_(data: object) -> Union[None, Unset, str]:
+        def _parse_from_(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         from_ = _parse_from_(d.pop("from", UNSET))
 

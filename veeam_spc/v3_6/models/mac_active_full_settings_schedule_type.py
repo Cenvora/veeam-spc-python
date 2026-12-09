@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MacActiveFullSettingsScheduleType(str, Enum):
+class MacActiveFullSettingsScheduleType(StrEnum):
     MONTHLY = "Monthly"
     NOTSCHEDULED = "NotScheduled"
     UNKNOWN = "Unknown"

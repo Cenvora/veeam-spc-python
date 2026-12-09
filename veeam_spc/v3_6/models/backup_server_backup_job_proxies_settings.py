@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,17 +18,17 @@ class BackupServerBackupJobProxiesSettings:
 
     Attributes:
         auto_selection (bool): Indicates whether backup proxies are detected and assigned automatically. Default: True.
-        proxy_ids (Union[Unset, list[UUID]]): Array of UIDs assigned to a backup proxy.
+        proxy_ids (list[UUID] | Unset): Array of UIDs assigned to a backup proxy.
     """
 
     auto_selection: bool = True
-    proxy_ids: Union[Unset, list[UUID]] = UNSET
+    proxy_ids: list[UUID] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         auto_selection = self.auto_selection
 
-        proxy_ids: Union[Unset, list[str]] = UNSET
+        proxy_ids: list[str] | Unset = UNSET
         if not isinstance(self.proxy_ids, Unset):
             proxy_ids = []
             for proxy_ids_item_data in self.proxy_ids:
@@ -46,16 +48,18 @@ class BackupServerBackupJobProxiesSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         auto_selection = d.pop("autoSelection")
 
-        proxy_ids = []
         _proxy_ids = d.pop("proxyIds", UNSET)
-        for proxy_ids_item_data in _proxy_ids or []:
-            proxy_ids_item = UUID(proxy_ids_item_data)
+        proxy_ids: list[UUID] | Unset = UNSET
+        if _proxy_ids is not UNSET:
+            proxy_ids = []
+            for proxy_ids_item_data in _proxy_ids:
+                proxy_ids_item = UUID(proxy_ids_item_data)
 
-            proxy_ids.append(proxy_ids_item)
+                proxy_ids.append(proxy_ids_item)
 
         backup_server_backup_job_proxies_settings = cls(
             auto_selection=auto_selection,

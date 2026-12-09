@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserProfileTitle(str, Enum):
+class UserProfileTitle(StrEnum):
     MISS = "Miss"
     MR = "Mr"
     MRS = "Mrs"

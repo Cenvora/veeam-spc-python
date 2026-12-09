@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UnverifiedAgentType(str, Enum):
+class UnverifiedAgentType(StrEnum):
     CLIENT = "Client"
     CLOUDCONNECT = "CloudConnect"
     HOSTED = "Hosted"

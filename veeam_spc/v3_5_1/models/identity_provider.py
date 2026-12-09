@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -24,16 +26,16 @@ class IdentityProvider:
         display_name (str): Display name of an identity provider.
         template (IdentityProviderTemplate): Identity provider template.
         type_ (IdentityProviderType): Type of an identity provider.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        enabled (Union[Unset, bool]): Indicates whether an identity provider is enabled. Default: True.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        enabled (bool | Unset): Indicates whether an identity provider is enabled. Default: True.
     """
 
     name: str
     display_name: str
     template: IdentityProviderTemplate
     type_: IdentityProviderType
-    organization_uid: Union[Unset, UUID] = UNSET
-    enabled: Union[Unset, bool] = True
+    organization_uid: UUID | Unset = UNSET
+    enabled: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,7 +47,7 @@ class IdentityProvider:
 
         type_ = self.type_.value
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
@@ -69,7 +71,7 @@ class IdentityProvider:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
@@ -80,7 +82,7 @@ class IdentityProvider:
         type_ = IdentityProviderType(d.pop("type"))
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:

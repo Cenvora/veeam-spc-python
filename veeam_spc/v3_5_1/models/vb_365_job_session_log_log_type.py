@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365JobSessionLogLogType(str, Enum):
+class Vb365JobSessionLogLogType(StrEnum):
     ERROR = "Error"
     SUCCESS = "Success"
     UNKNOWN = "Unknown"

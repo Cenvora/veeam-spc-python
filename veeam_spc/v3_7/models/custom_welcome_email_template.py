@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.custom_welcome_email_template_organization_scope import CustomWelcomeEmailTemplateOrganizationScope
-from ..models.custom_welcome_email_template_organization_type import CustomWelcomeEmailTemplateOrganizationType
+from ..models.custom_welcome_email_template_organization_scope import (
+    CustomWelcomeEmailTemplateOrganizationScope,
+)
+from ..models.custom_welcome_email_template_organization_type import (
+    CustomWelcomeEmailTemplateOrganizationType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="CustomWelcomeEmailTemplate")
@@ -80,7 +84,7 @@ class CustomWelcomeEmailTemplate:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _organization_uid = d.pop("organizationUid", UNSET)
         organization_uid: UUID | Unset
@@ -94,14 +98,18 @@ class CustomWelcomeEmailTemplate:
         if isinstance(_organization_type, Unset):
             organization_type = UNSET
         else:
-            organization_type = CustomWelcomeEmailTemplateOrganizationType(_organization_type)
+            organization_type = CustomWelcomeEmailTemplateOrganizationType(
+                _organization_type
+            )
 
         _organization_scope = d.pop("organizationScope", UNSET)
         organization_scope: CustomWelcomeEmailTemplateOrganizationScope | Unset
         if isinstance(_organization_scope, Unset):
             organization_scope = UNSET
         else:
-            organization_scope = CustomWelcomeEmailTemplateOrganizationScope(_organization_scope)
+            organization_scope = CustomWelcomeEmailTemplateOrganizationScope(
+                _organization_scope
+            )
 
         def _parse_email_content(data: object) -> None | str | Unset:
             if data is None:

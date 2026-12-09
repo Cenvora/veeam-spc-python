@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,32 +16,32 @@ T = TypeVar("T", bound="CompanyHostedVbrTagResource")
 class CompanyHostedVbrTagResource:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a company tag resource.
-        company_uid (Union[Unset, UUID]): UID assigned to a company.
-        hosted_resource_uid (Union[Unset, UUID]): UID assigned to a company hosted resource.
-        tag_urn (Union[Unset, str]): URN assigned to a tag.
-        tag_name (Union[Unset, str]): Name of a tag.
-        virtual_center_uid (Union[Unset, UUID]): UID assigned to a vCenter Server.
+        instance_uid (UUID | Unset): UID assigned to a company tag resource.
+        company_uid (UUID | Unset): UID assigned to a company.
+        hosted_resource_uid (UUID | Unset): UID assigned to a company hosted resource.
+        tag_urn (str | Unset): URN assigned to a tag.
+        tag_name (str | Unset): Name of a tag.
+        virtual_center_uid (UUID | Unset): UID assigned to a vCenter Server.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    company_uid: Union[Unset, UUID] = UNSET
-    hosted_resource_uid: Union[Unset, UUID] = UNSET
-    tag_urn: Union[Unset, str] = UNSET
-    tag_name: Union[Unset, str] = UNSET
-    virtual_center_uid: Union[Unset, UUID] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    company_uid: UUID | Unset = UNSET
+    hosted_resource_uid: UUID | Unset = UNSET
+    tag_urn: str | Unset = UNSET
+    tag_name: str | Unset = UNSET
+    virtual_center_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        company_uid: Union[Unset, str] = UNSET
+        company_uid: str | Unset = UNSET
         if not isinstance(self.company_uid, Unset):
             company_uid = str(self.company_uid)
 
-        hosted_resource_uid: Union[Unset, str] = UNSET
+        hosted_resource_uid: str | Unset = UNSET
         if not isinstance(self.hosted_resource_uid, Unset):
             hosted_resource_uid = str(self.hosted_resource_uid)
 
@@ -47,7 +49,7 @@ class CompanyHostedVbrTagResource:
 
         tag_name = self.tag_name
 
-        virtual_center_uid: Union[Unset, str] = UNSET
+        virtual_center_uid: str | Unset = UNSET
         if not isinstance(self.virtual_center_uid, Unset):
             virtual_center_uid = str(self.virtual_center_uid)
 
@@ -70,24 +72,24 @@ class CompanyHostedVbrTagResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _company_uid = d.pop("companyUid", UNSET)
-        company_uid: Union[Unset, UUID]
+        company_uid: UUID | Unset
         if isinstance(_company_uid, Unset):
             company_uid = UNSET
         else:
             company_uid = UUID(_company_uid)
 
         _hosted_resource_uid = d.pop("hostedResourceUid", UNSET)
-        hosted_resource_uid: Union[Unset, UUID]
+        hosted_resource_uid: UUID | Unset
         if isinstance(_hosted_resource_uid, Unset):
             hosted_resource_uid = UNSET
         else:
@@ -98,7 +100,7 @@ class CompanyHostedVbrTagResource:
         tag_name = d.pop("tagName", UNSET)
 
         _virtual_center_uid = d.pop("virtualCenterUid", UNSET)
-        virtual_center_uid: Union[Unset, UUID]
+        virtual_center_uid: UUID | Unset
         if isinstance(_virtual_center_uid, Unset):
             virtual_center_uid = UNSET
         else:

@@ -3,7 +3,7 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.backup_server_win_local_repository import BackupServerWinLocalRepository
@@ -55,10 +55,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateBackupServerWinLocalRepositoryResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateBackupServerWinLocalRepositoryResponse200.from_dict(response.json())
+        response_200 = CreateBackupServerWinLocalRepositoryResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -72,7 +74,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | CreateBackupServerWinLocalRepositoryResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -92,7 +94,7 @@ def sync_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateBackupServerWinLocalRepositoryResponse200 | ErrorResponse]:
-    r"""Create Windows Local Backup Repository Connected to Backup Server
+    """Create Windows Local Backup Repository Connected to Backup Server
 
      Creates a Windows local backup repository connected to a Veeam Backup & Replication server with the
     specified UID.
@@ -106,19 +108,20 @@ def sync_detailed(
         body (BackupServerWinLocalRepository):  Example: {'description': 'Created by MyCompany
             admin', 'name': 'LocalRepo2', 'hostId': '6d18e5fe-20e5-4248-a87f-29a109a44b80',
             'importBackup': False, 'importIndex': False, 'repository': {'maxTaskCount': 10, 'path':
-            '\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0, 'taskLimitEnabled':
+            '\\\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0, 'taskLimitEnabled':
             False, 'advancedSettings': {'alignDataBlocks': False, 'decompressBeforeStoring': False,
             'perVmBackup': False, 'rotatedDriveCleanupMode': 'Disabled', 'rotatedDrives': False}},
             'mountServer': {'type': 'Windows', 'windows': {'mountServerId':
             'b3f66f04-5524-4eaa-9219-d73e9427f30d', 'vPowerNFSEnabled': True, 'writeCacheFolder':
-            'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': {'mountPort': 443,
-            'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-be90-19642626ceb4',
-            'vPowerNFSEnabled': True, 'writeCacheFolder': 'C:\\ProgramData\\Veeam\\Backup\\IRCache\\',
-            'vPowerNFSPortSettings': {'mountPort': 443, 'vPowerNFSPort': 443}}}}.
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings':
+            {'mountPort': 443, 'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-
+            be90-19642626ceb4', 'vPowerNFSEnabled': True, 'writeCacheFolder':
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings':
+            {'mountPort': 443, 'vPowerNFSPort': 443}}}}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateBackupServerWinLocalRepositoryResponse200 | ErrorResponse]
@@ -150,7 +153,7 @@ def sync(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateBackupServerWinLocalRepositoryResponse200 | ErrorResponse | None:
-    r"""Create Windows Local Backup Repository Connected to Backup Server
+    """Create Windows Local Backup Repository Connected to Backup Server
 
      Creates a Windows local backup repository connected to a Veeam Backup & Replication server with the
     specified UID.
@@ -164,19 +167,20 @@ def sync(
         body (BackupServerWinLocalRepository):  Example: {'description': 'Created by MyCompany
             admin', 'name': 'LocalRepo2', 'hostId': '6d18e5fe-20e5-4248-a87f-29a109a44b80',
             'importBackup': False, 'importIndex': False, 'repository': {'maxTaskCount': 10, 'path':
-            '\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0, 'taskLimitEnabled':
+            '\\\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0, 'taskLimitEnabled':
             False, 'advancedSettings': {'alignDataBlocks': False, 'decompressBeforeStoring': False,
             'perVmBackup': False, 'rotatedDriveCleanupMode': 'Disabled', 'rotatedDrives': False}},
             'mountServer': {'type': 'Windows', 'windows': {'mountServerId':
             'b3f66f04-5524-4eaa-9219-d73e9427f30d', 'vPowerNFSEnabled': True, 'writeCacheFolder':
-            'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': {'mountPort': 443,
-            'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-be90-19642626ceb4',
-            'vPowerNFSEnabled': True, 'writeCacheFolder': 'C:\\ProgramData\\Veeam\\Backup\\IRCache\\',
-            'vPowerNFSPortSettings': {'mountPort': 443, 'vPowerNFSPort': 443}}}}.
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings':
+            {'mountPort': 443, 'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-
+            be90-19642626ceb4', 'vPowerNFSEnabled': True, 'writeCacheFolder':
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings':
+            {'mountPort': 443, 'vPowerNFSPort': 443}}}}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateBackupServerWinLocalRepositoryResponse200 | ErrorResponse
@@ -203,7 +207,7 @@ async def asyncio_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateBackupServerWinLocalRepositoryResponse200 | ErrorResponse]:
-    r"""Create Windows Local Backup Repository Connected to Backup Server
+    """Create Windows Local Backup Repository Connected to Backup Server
 
      Creates a Windows local backup repository connected to a Veeam Backup & Replication server with the
     specified UID.
@@ -217,19 +221,20 @@ async def asyncio_detailed(
         body (BackupServerWinLocalRepository):  Example: {'description': 'Created by MyCompany
             admin', 'name': 'LocalRepo2', 'hostId': '6d18e5fe-20e5-4248-a87f-29a109a44b80',
             'importBackup': False, 'importIndex': False, 'repository': {'maxTaskCount': 10, 'path':
-            '\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0, 'taskLimitEnabled':
+            '\\\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0, 'taskLimitEnabled':
             False, 'advancedSettings': {'alignDataBlocks': False, 'decompressBeforeStoring': False,
             'perVmBackup': False, 'rotatedDriveCleanupMode': 'Disabled', 'rotatedDrives': False}},
             'mountServer': {'type': 'Windows', 'windows': {'mountServerId':
             'b3f66f04-5524-4eaa-9219-d73e9427f30d', 'vPowerNFSEnabled': True, 'writeCacheFolder':
-            'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': {'mountPort': 443,
-            'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-be90-19642626ceb4',
-            'vPowerNFSEnabled': True, 'writeCacheFolder': 'C:\\ProgramData\\Veeam\\Backup\\IRCache\\',
-            'vPowerNFSPortSettings': {'mountPort': 443, 'vPowerNFSPort': 443}}}}.
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings':
+            {'mountPort': 443, 'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-
+            be90-19642626ceb4', 'vPowerNFSEnabled': True, 'writeCacheFolder':
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings':
+            {'mountPort': 443, 'vPowerNFSPort': 443}}}}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateBackupServerWinLocalRepositoryResponse200 | ErrorResponse]
@@ -259,7 +264,7 @@ async def asyncio(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateBackupServerWinLocalRepositoryResponse200 | ErrorResponse | None:
-    r"""Create Windows Local Backup Repository Connected to Backup Server
+    """Create Windows Local Backup Repository Connected to Backup Server
 
      Creates a Windows local backup repository connected to a Veeam Backup & Replication server with the
     specified UID.
@@ -273,19 +278,20 @@ async def asyncio(
         body (BackupServerWinLocalRepository):  Example: {'description': 'Created by MyCompany
             admin', 'name': 'LocalRepo2', 'hostId': '6d18e5fe-20e5-4248-a87f-29a109a44b80',
             'importBackup': False, 'importIndex': False, 'repository': {'maxTaskCount': 10, 'path':
-            '\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0, 'taskLimitEnabled':
+            '\\\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0, 'taskLimitEnabled':
             False, 'advancedSettings': {'alignDataBlocks': False, 'decompressBeforeStoring': False,
             'perVmBackup': False, 'rotatedDriveCleanupMode': 'Disabled', 'rotatedDrives': False}},
             'mountServer': {'type': 'Windows', 'windows': {'mountServerId':
             'b3f66f04-5524-4eaa-9219-d73e9427f30d', 'vPowerNFSEnabled': True, 'writeCacheFolder':
-            'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': {'mountPort': 443,
-            'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-be90-19642626ceb4',
-            'vPowerNFSEnabled': True, 'writeCacheFolder': 'C:\\ProgramData\\Veeam\\Backup\\IRCache\\',
-            'vPowerNFSPortSettings': {'mountPort': 443, 'vPowerNFSPort': 443}}}}.
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings':
+            {'mountPort': 443, 'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-
+            be90-19642626ceb4', 'vPowerNFSEnabled': True, 'writeCacheFolder':
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings':
+            {'mountPort': 443, 'vPowerNFSPort': 443}}}}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateBackupServerWinLocalRepositoryResponse200 | ErrorResponse

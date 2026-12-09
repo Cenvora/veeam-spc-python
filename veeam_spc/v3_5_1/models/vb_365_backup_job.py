@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.vb_365_backup_job_backup_type import Vb365BackupJobBackupType
 from ..models.vb_365_backup_job_last_status import Vb365BackupJobLastStatus
@@ -28,50 +29,49 @@ class Vb365BackupJob:
         repository_uid (UUID): UID assigned to a backup repository.
             >When patching job target repository, you can use the `GetVb365BackupJobAvailableBackupRepositories` operation
             to retrieve a list of available repositories.
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 backup job.
-        description (Union[Unset, str]): Description of a Veeam Backup for Microsoft 365 backup job.
-        repository_name (Union[Unset, str]): Name of a backup repository.
-        vb_365_organization_uid (Union[Unset, UUID]): UID assigned to a Microsoft organization.
-        vspc_organization_uid (Union[Unset, UUID]): UID assigned to a Veeam Service Provider Console organization.
-        vspc_organization_name (Union[Unset, str]): Name of a Veeam Service Provider Console organization.
-        vb_365_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 server.
-        vb_365_server_name (Union[Unset, str]): Name Of a Veeam Backup for Microsoft 365 server.
-        last_run (Union[Unset, datetime.datetime]): Date and time of the latest job run.
-        next_run (Union[Unset, datetime.datetime]): Date and time of the next scheduled job run.
-        is_enabled (Union[Unset, bool]): Indicates whether a Veeam Backup for Microsoft backup job is enabled. Default:
-            False.
-        is_copy_job_available (Union[Unset, bool]): Indicates whether a backup copy job can be created for the Veeam
-            Backup for Microsoft 365 backup job.
-        backup_type (Union[Unset, Vb365BackupJobBackupType]): Type of a Veeam Backup for Microsoft 365 backup job.
-        last_status (Union[Unset, Vb365BackupJobLastStatus]): Status of the latest job run.
-        last_status_details (Union[Unset, str]): Details on the latest job run.
-        last_error_log_records (Union[Unset, list['Vb365JobSessionLog']]): The list of last job session logs.
-        selected_items (Union[Unset, list['Vb365JobItemComposed']]): Array of backup job items.
-        excluded_items (Union[Unset, list['Vb365JobItemComposed']]): Array of items excluded from the backup job.
-        schedule_policy (Union[Unset, Vb365BackupJobSchedulePolicy]):
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 backup job.
+        description (str | Unset): Description of a Veeam Backup for Microsoft 365 backup job.
+        repository_name (str | Unset): Name of a backup repository.
+        vb_365_organization_uid (UUID | Unset): UID assigned to a Microsoft organization.
+        vspc_organization_uid (UUID | Unset): UID assigned to a Veeam Service Provider Console organization.
+        vspc_organization_name (str | Unset): Name of a Veeam Service Provider Console organization.
+        vb_365_server_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 server.
+        vb_365_server_name (str | Unset): Name Of a Veeam Backup for Microsoft 365 server.
+        last_run (datetime.datetime | Unset): Date and time of the latest job run.
+        next_run (datetime.datetime | Unset): Date and time of the next scheduled job run.
+        is_enabled (bool | Unset): Indicates whether a Veeam Backup for Microsoft backup job is enabled. Default: False.
+        is_copy_job_available (bool | Unset): Indicates whether a backup copy job can be created for the Veeam Backup
+            for Microsoft 365 backup job.
+        backup_type (Vb365BackupJobBackupType | Unset): Type of a Veeam Backup for Microsoft 365 backup job.
+        last_status (Vb365BackupJobLastStatus | Unset): Status of the latest job run.
+        last_status_details (str | Unset): Details on the latest job run.
+        last_error_log_records (list[Vb365JobSessionLog] | Unset): The list of last job session logs.
+        selected_items (list[Vb365JobItemComposed] | Unset): Array of backup job items.
+        excluded_items (list[Vb365JobItemComposed] | Unset): Array of items excluded from the backup job.
+        schedule_policy (Vb365BackupJobSchedulePolicy | Unset):
     """
 
     name: str
     repository_uid: UUID
-    instance_uid: Union[Unset, UUID] = UNSET
-    description: Union[Unset, str] = UNSET
-    repository_name: Union[Unset, str] = UNSET
-    vb_365_organization_uid: Union[Unset, UUID] = UNSET
-    vspc_organization_uid: Union[Unset, UUID] = UNSET
-    vspc_organization_name: Union[Unset, str] = UNSET
-    vb_365_server_uid: Union[Unset, UUID] = UNSET
-    vb_365_server_name: Union[Unset, str] = UNSET
-    last_run: Union[Unset, datetime.datetime] = UNSET
-    next_run: Union[Unset, datetime.datetime] = UNSET
-    is_enabled: Union[Unset, bool] = False
-    is_copy_job_available: Union[Unset, bool] = UNSET
-    backup_type: Union[Unset, Vb365BackupJobBackupType] = UNSET
-    last_status: Union[Unset, Vb365BackupJobLastStatus] = UNSET
-    last_status_details: Union[Unset, str] = UNSET
-    last_error_log_records: Union[Unset, list["Vb365JobSessionLog"]] = UNSET
-    selected_items: Union[Unset, list["Vb365JobItemComposed"]] = UNSET
-    excluded_items: Union[Unset, list["Vb365JobItemComposed"]] = UNSET
-    schedule_policy: Union[Unset, "Vb365BackupJobSchedulePolicy"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    description: str | Unset = UNSET
+    repository_name: str | Unset = UNSET
+    vb_365_organization_uid: UUID | Unset = UNSET
+    vspc_organization_uid: UUID | Unset = UNSET
+    vspc_organization_name: str | Unset = UNSET
+    vb_365_server_uid: UUID | Unset = UNSET
+    vb_365_server_name: str | Unset = UNSET
+    last_run: datetime.datetime | Unset = UNSET
+    next_run: datetime.datetime | Unset = UNSET
+    is_enabled: bool | Unset = False
+    is_copy_job_available: bool | Unset = UNSET
+    backup_type: Vb365BackupJobBackupType | Unset = UNSET
+    last_status: Vb365BackupJobLastStatus | Unset = UNSET
+    last_status_details: str | Unset = UNSET
+    last_error_log_records: list[Vb365JobSessionLog] | Unset = UNSET
+    selected_items: list[Vb365JobItemComposed] | Unset = UNSET
+    excluded_items: list[Vb365JobItemComposed] | Unset = UNSET
+    schedule_policy: Vb365BackupJobSchedulePolicy | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -79,7 +79,7 @@ class Vb365BackupJob:
 
         repository_uid = str(self.repository_uid)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -87,27 +87,27 @@ class Vb365BackupJob:
 
         repository_name = self.repository_name
 
-        vb_365_organization_uid: Union[Unset, str] = UNSET
+        vb_365_organization_uid: str | Unset = UNSET
         if not isinstance(self.vb_365_organization_uid, Unset):
             vb_365_organization_uid = str(self.vb_365_organization_uid)
 
-        vspc_organization_uid: Union[Unset, str] = UNSET
+        vspc_organization_uid: str | Unset = UNSET
         if not isinstance(self.vspc_organization_uid, Unset):
             vspc_organization_uid = str(self.vspc_organization_uid)
 
         vspc_organization_name = self.vspc_organization_name
 
-        vb_365_server_uid: Union[Unset, str] = UNSET
+        vb_365_server_uid: str | Unset = UNSET
         if not isinstance(self.vb_365_server_uid, Unset):
             vb_365_server_uid = str(self.vb_365_server_uid)
 
         vb_365_server_name = self.vb_365_server_name
 
-        last_run: Union[Unset, str] = UNSET
+        last_run: str | Unset = UNSET
         if not isinstance(self.last_run, Unset):
             last_run = self.last_run.isoformat()
 
-        next_run: Union[Unset, str] = UNSET
+        next_run: str | Unset = UNSET
         if not isinstance(self.next_run, Unset):
             next_run = self.next_run.isoformat()
 
@@ -115,38 +115,38 @@ class Vb365BackupJob:
 
         is_copy_job_available = self.is_copy_job_available
 
-        backup_type: Union[Unset, str] = UNSET
+        backup_type: str | Unset = UNSET
         if not isinstance(self.backup_type, Unset):
             backup_type = self.backup_type.value
 
-        last_status: Union[Unset, str] = UNSET
+        last_status: str | Unset = UNSET
         if not isinstance(self.last_status, Unset):
             last_status = self.last_status.value
 
         last_status_details = self.last_status_details
 
-        last_error_log_records: Union[Unset, list[dict[str, Any]]] = UNSET
+        last_error_log_records: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.last_error_log_records, Unset):
             last_error_log_records = []
             for last_error_log_records_item_data in self.last_error_log_records:
                 last_error_log_records_item = last_error_log_records_item_data.to_dict()
                 last_error_log_records.append(last_error_log_records_item)
 
-        selected_items: Union[Unset, list[dict[str, Any]]] = UNSET
+        selected_items: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.selected_items, Unset):
             selected_items = []
             for selected_items_item_data in self.selected_items:
                 selected_items_item = selected_items_item_data.to_dict()
                 selected_items.append(selected_items_item)
 
-        excluded_items: Union[Unset, list[dict[str, Any]]] = UNSET
+        excluded_items: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.excluded_items, Unset):
             excluded_items = []
             for excluded_items_item_data in self.excluded_items:
                 excluded_items_item = excluded_items_item_data.to_dict()
                 excluded_items.append(excluded_items_item)
 
-        schedule_policy: Union[Unset, dict[str, Any]] = UNSET
+        schedule_policy: dict[str, Any] | Unset = UNSET
         if not isinstance(self.schedule_policy, Unset):
             schedule_policy = self.schedule_policy.to_dict()
 
@@ -200,8 +200,10 @@ class Vb365BackupJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.vb_365_backup_job_schedule_policy import Vb365BackupJobSchedulePolicy
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.vb_365_backup_job_schedule_policy import (
+            Vb365BackupJobSchedulePolicy,
+        )
         from ..models.vb_365_job_item_composed import Vb365JobItemComposed
         from ..models.vb_365_job_session_log import Vb365JobSessionLog
 
@@ -211,7 +213,7 @@ class Vb365BackupJob:
         repository_uid = UUID(d.pop("repositoryUid"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -222,14 +224,14 @@ class Vb365BackupJob:
         repository_name = d.pop("repositoryName", UNSET)
 
         _vb_365_organization_uid = d.pop("vb365OrganizationUid", UNSET)
-        vb_365_organization_uid: Union[Unset, UUID]
+        vb_365_organization_uid: UUID | Unset
         if isinstance(_vb_365_organization_uid, Unset):
             vb_365_organization_uid = UNSET
         else:
             vb_365_organization_uid = UUID(_vb_365_organization_uid)
 
         _vspc_organization_uid = d.pop("vspcOrganizationUid", UNSET)
-        vspc_organization_uid: Union[Unset, UUID]
+        vspc_organization_uid: UUID | Unset
         if isinstance(_vspc_organization_uid, Unset):
             vspc_organization_uid = UNSET
         else:
@@ -238,7 +240,7 @@ class Vb365BackupJob:
         vspc_organization_name = d.pop("vspcOrganizationName", UNSET)
 
         _vb_365_server_uid = d.pop("vb365ServerUid", UNSET)
-        vb_365_server_uid: Union[Unset, UUID]
+        vb_365_server_uid: UUID | Unset
         if isinstance(_vb_365_server_uid, Unset):
             vb_365_server_uid = UNSET
         else:
@@ -247,32 +249,32 @@ class Vb365BackupJob:
         vb_365_server_name = d.pop("vb365ServerName", UNSET)
 
         _last_run = d.pop("lastRun", UNSET)
-        last_run: Union[Unset, datetime.datetime]
+        last_run: datetime.datetime | Unset
         if isinstance(_last_run, Unset):
             last_run = UNSET
         else:
-            last_run = isoparse(_last_run)
+            last_run = datetime.datetime.fromisoformat(_last_run)
 
         _next_run = d.pop("nextRun", UNSET)
-        next_run: Union[Unset, datetime.datetime]
+        next_run: datetime.datetime | Unset
         if isinstance(_next_run, Unset):
             next_run = UNSET
         else:
-            next_run = isoparse(_next_run)
+            next_run = datetime.datetime.fromisoformat(_next_run)
 
         is_enabled = d.pop("isEnabled", UNSET)
 
         is_copy_job_available = d.pop("isCopyJobAvailable", UNSET)
 
         _backup_type = d.pop("backupType", UNSET)
-        backup_type: Union[Unset, Vb365BackupJobBackupType]
+        backup_type: Vb365BackupJobBackupType | Unset
         if isinstance(_backup_type, Unset):
             backup_type = UNSET
         else:
             backup_type = Vb365BackupJobBackupType(_backup_type)
 
         _last_status = d.pop("lastStatus", UNSET)
-        last_status: Union[Unset, Vb365BackupJobLastStatus]
+        last_status: Vb365BackupJobLastStatus | Unset
         if isinstance(_last_status, Unset):
             last_status = UNSET
         else:
@@ -280,29 +282,41 @@ class Vb365BackupJob:
 
         last_status_details = d.pop("lastStatusDetails", UNSET)
 
-        last_error_log_records = []
         _last_error_log_records = d.pop("lastErrorLogRecords", UNSET)
-        for last_error_log_records_item_data in _last_error_log_records or []:
-            last_error_log_records_item = Vb365JobSessionLog.from_dict(last_error_log_records_item_data)
+        last_error_log_records: list[Vb365JobSessionLog] | Unset = UNSET
+        if _last_error_log_records is not UNSET:
+            last_error_log_records = []
+            for last_error_log_records_item_data in _last_error_log_records:
+                last_error_log_records_item = Vb365JobSessionLog.from_dict(
+                    last_error_log_records_item_data
+                )
 
-            last_error_log_records.append(last_error_log_records_item)
+                last_error_log_records.append(last_error_log_records_item)
 
-        selected_items = []
         _selected_items = d.pop("selectedItems", UNSET)
-        for selected_items_item_data in _selected_items or []:
-            selected_items_item = Vb365JobItemComposed.from_dict(selected_items_item_data)
+        selected_items: list[Vb365JobItemComposed] | Unset = UNSET
+        if _selected_items is not UNSET:
+            selected_items = []
+            for selected_items_item_data in _selected_items:
+                selected_items_item = Vb365JobItemComposed.from_dict(
+                    selected_items_item_data
+                )
 
-            selected_items.append(selected_items_item)
+                selected_items.append(selected_items_item)
 
-        excluded_items = []
         _excluded_items = d.pop("excludedItems", UNSET)
-        for excluded_items_item_data in _excluded_items or []:
-            excluded_items_item = Vb365JobItemComposed.from_dict(excluded_items_item_data)
+        excluded_items: list[Vb365JobItemComposed] | Unset = UNSET
+        if _excluded_items is not UNSET:
+            excluded_items = []
+            for excluded_items_item_data in _excluded_items:
+                excluded_items_item = Vb365JobItemComposed.from_dict(
+                    excluded_items_item_data
+                )
 
-            excluded_items.append(excluded_items_item)
+                excluded_items.append(excluded_items_item)
 
         _schedule_policy = d.pop("schedulePolicy", UNSET)
-        schedule_policy: Union[Unset, Vb365BackupJobSchedulePolicy]
+        schedule_policy: Vb365BackupJobSchedulePolicy | Unset
         if isinstance(_schedule_policy, Unset):
             schedule_policy = UNSET
         else:

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,12 +15,12 @@ T = TypeVar("T", bound="PublicCloudAwsRegion")
 class PublicCloudAwsRegion:
     """
     Attributes:
-        region_id (Union[Unset, str]): ID assigned to an AWS region.
-        region_name (Union[Unset, str]): Name of an AWS region.
+        region_id (str | Unset): ID assigned to an AWS region.
+        region_name (str | Unset): Name of an AWS region.
     """
 
-    region_id: Union[Unset, str] = UNSET
-    region_name: Union[Unset, str] = UNSET
+    region_id: str | Unset = UNSET
+    region_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,7 +39,7 @@ class PublicCloudAwsRegion:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         region_id = d.pop("regionId", UNSET)
 

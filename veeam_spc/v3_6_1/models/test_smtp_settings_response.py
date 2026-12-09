@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +11,10 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.response_error import ResponseError
-    from ..models.smtp_server_certificate_info_type_0 import SmtpServerCertificateInfoType0
-    from ..models.smtp_settings_type_0 import SmtpSettingsType0
+    from ..models.smtp_server_certificate_info_type_0 import (
+        SmtpServerCertificateInfoType0,
+    )
+    from ..models.smtp_settings import SmtpSettings
 
 
 T = TypeVar("T", bound="TestSmtpSettingsResponse")
@@ -21,32 +25,29 @@ class TestSmtpSettingsResponse:
     """
     Attributes:
         result (TestSmtpSettingsResponseResult):
-        smtp_settings (Union['SmtpSettingsType0', None, Unset]):
-        server_certificate (Union['SmtpServerCertificateInfoType0', None, Unset]): Server X509 certificate information.
-        error (Union[Unset, ResponseError]):
+        smtp_settings (SmtpSettings | Unset):
+        server_certificate (None | SmtpServerCertificateInfoType0 | Unset): Server X509 certificate information.
+        error (ResponseError | Unset):
     """
 
     result: TestSmtpSettingsResponseResult
-    smtp_settings: Union["SmtpSettingsType0", None, Unset] = UNSET
-    server_certificate: Union["SmtpServerCertificateInfoType0", None, Unset] = UNSET
-    error: Union[Unset, "ResponseError"] = UNSET
+    smtp_settings: SmtpSettings | Unset = UNSET
+    server_certificate: None | SmtpServerCertificateInfoType0 | Unset = UNSET
+    error: ResponseError | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.smtp_server_certificate_info_type_0 import SmtpServerCertificateInfoType0
-        from ..models.smtp_settings_type_0 import SmtpSettingsType0
+        from ..models.smtp_server_certificate_info_type_0 import (
+            SmtpServerCertificateInfoType0,
+        )
 
         result = self.result.value
 
-        smtp_settings: Union[None, Unset, dict[str, Any]]
-        if isinstance(self.smtp_settings, Unset):
-            smtp_settings = UNSET
-        elif isinstance(self.smtp_settings, SmtpSettingsType0):
+        smtp_settings: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.smtp_settings, Unset):
             smtp_settings = self.smtp_settings.to_dict()
-        else:
-            smtp_settings = self.smtp_settings
 
-        server_certificate: Union[None, Unset, dict[str, Any]]
+        server_certificate: dict[str, Any] | None | Unset
         if isinstance(self.server_certificate, Unset):
             server_certificate = UNSET
         elif isinstance(self.server_certificate, SmtpServerCertificateInfoType0):
@@ -54,7 +55,7 @@ class TestSmtpSettingsResponse:
         else:
             server_certificate = self.server_certificate
 
-        error: Union[Unset, dict[str, Any]] = UNSET
+        error: dict[str, Any] | Unset = UNSET
         if not isinstance(self.error, Unset):
             error = self.error.to_dict()
 
@@ -75,15 +76,26 @@ class TestSmtpSettingsResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
-        from ..models.smtp_server_certificate_info_type_0 import SmtpServerCertificateInfoType0
-        from ..models.smtp_settings_type_0 import SmtpSettingsType0
+        from ..models.smtp_server_certificate_info_type_0 import (
+            SmtpServerCertificateInfoType0,
+        )
+        from ..models.smtp_settings import SmtpSettings
 
         d = dict(src_dict)
         result = TestSmtpSettingsResponseResult(d.pop("result"))
 
-        def _parse_smtp_settings(data: object) -> Union["SmtpSettingsType0", None, Unset]:
+        _smtp_settings = d.pop("smtpSettings", UNSET)
+        smtp_settings: SmtpSettings | Unset
+        if isinstance(_smtp_settings, Unset):
+            smtp_settings = UNSET
+        else:
+            smtp_settings = SmtpSettings.from_dict(_smtp_settings)
+
+        def _parse_server_certificate(
+            data: object,
+        ) -> None | SmtpServerCertificateInfoType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -91,34 +103,21 @@ class TestSmtpSettingsResponse:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_smtp_settings_type_0 = SmtpSettingsType0.from_dict(data)
-
-                return componentsschemas_smtp_settings_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union["SmtpSettingsType0", None, Unset], data)
-
-        smtp_settings = _parse_smtp_settings(d.pop("smtpSettings", UNSET))
-
-        def _parse_server_certificate(data: object) -> Union["SmtpServerCertificateInfoType0", None, Unset]:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                componentsschemas_smtp_server_certificate_info_type_0 = SmtpServerCertificateInfoType0.from_dict(data)
+                componentsschemas_smtp_server_certificate_info_type_0 = (
+                    SmtpServerCertificateInfoType0.from_dict(data)
+                )
 
                 return componentsschemas_smtp_server_certificate_info_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["SmtpServerCertificateInfoType0", None, Unset], data)
+            return cast(None | SmtpServerCertificateInfoType0 | Unset, data)
 
-        server_certificate = _parse_server_certificate(d.pop("serverCertificate", UNSET))
+        server_certificate = _parse_server_certificate(
+            d.pop("serverCertificate", UNSET)
+        )
 
         _error = d.pop("error", UNSET)
-        error: Union[Unset, ResponseError]
+        error: ResponseError | Unset
         if isinstance(_error, Unset):
             error = UNSET
         else:

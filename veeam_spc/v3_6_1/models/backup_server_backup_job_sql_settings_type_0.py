@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_retain_log_backups_type import BackupServerBackupJobRetainLogBackupsType
+from ..models.backup_server_backup_job_retain_log_backups_type import (
+    BackupServerBackupJobRetainLogBackupsType,
+)
 from ..models.backup_server_sql_logs_processing import BackupServerSQLLogsProcessing
 from ..types import UNSET, Unset
 
@@ -23,18 +27,20 @@ class BackupServerBackupJobSQLSettingsType0:
 
     Attributes:
         logs_processing (BackupServerSQLLogsProcessing): Type of transaction log processing.
-        backup_minutes_count (Union[Unset, int]): Frequency of transaction log backup, in minutes. Default: 15.
-        retain_log_backups (Union[Unset, BackupServerBackupJobRetainLogBackupsType]): Type of log retention policy.
-        keep_days_count (Union[Unset, int]): Number of days to keep transaction logs. Default: 15.
-        log_shipping_servers (Union['BackupServerBackupJobLogShippingServersType0', None, Unset]): Log shipping servers
-            used to transport transaction logs.
+        backup_minutes_count (int | Unset): Frequency of transaction log backup, in minutes. Default: 15.
+        retain_log_backups (BackupServerBackupJobRetainLogBackupsType | Unset): Type of log retention policy.
+        keep_days_count (int | Unset): Number of days to keep transaction logs. Default: 15.
+        log_shipping_servers (BackupServerBackupJobLogShippingServersType0 | None | Unset): Log shipping servers used to
+            transport transaction logs.
     """
 
     logs_processing: BackupServerSQLLogsProcessing
-    backup_minutes_count: Union[Unset, int] = 15
-    retain_log_backups: Union[Unset, BackupServerBackupJobRetainLogBackupsType] = UNSET
-    keep_days_count: Union[Unset, int] = 15
-    log_shipping_servers: Union["BackupServerBackupJobLogShippingServersType0", None, Unset] = UNSET
+    backup_minutes_count: int | Unset = 15
+    retain_log_backups: BackupServerBackupJobRetainLogBackupsType | Unset = UNSET
+    keep_days_count: int | Unset = 15
+    log_shipping_servers: (
+        BackupServerBackupJobLogShippingServersType0 | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,16 +52,18 @@ class BackupServerBackupJobSQLSettingsType0:
 
         backup_minutes_count = self.backup_minutes_count
 
-        retain_log_backups: Union[Unset, str] = UNSET
+        retain_log_backups: str | Unset = UNSET
         if not isinstance(self.retain_log_backups, Unset):
             retain_log_backups = self.retain_log_backups.value
 
         keep_days_count = self.keep_days_count
 
-        log_shipping_servers: Union[None, Unset, dict[str, Any]]
+        log_shipping_servers: dict[str, Any] | None | Unset
         if isinstance(self.log_shipping_servers, Unset):
             log_shipping_servers = UNSET
-        elif isinstance(self.log_shipping_servers, BackupServerBackupJobLogShippingServersType0):
+        elif isinstance(
+            self.log_shipping_servers, BackupServerBackupJobLogShippingServersType0
+        ):
             log_shipping_servers = self.log_shipping_servers.to_dict()
         else:
             log_shipping_servers = self.log_shipping_servers
@@ -79,7 +87,7 @@ class BackupServerBackupJobSQLSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_log_shipping_servers_type_0 import (
             BackupServerBackupJobLogShippingServersType0,
         )
@@ -90,17 +98,19 @@ class BackupServerBackupJobSQLSettingsType0:
         backup_minutes_count = d.pop("backupMinutesCount", UNSET)
 
         _retain_log_backups = d.pop("retainLogBackups", UNSET)
-        retain_log_backups: Union[Unset, BackupServerBackupJobRetainLogBackupsType]
+        retain_log_backups: BackupServerBackupJobRetainLogBackupsType | Unset
         if isinstance(_retain_log_backups, Unset):
             retain_log_backups = UNSET
         else:
-            retain_log_backups = BackupServerBackupJobRetainLogBackupsType(_retain_log_backups)
+            retain_log_backups = BackupServerBackupJobRetainLogBackupsType(
+                _retain_log_backups
+            )
 
         keep_days_count = d.pop("keepDaysCount", UNSET)
 
         def _parse_log_shipping_servers(
             data: object,
-        ) -> Union["BackupServerBackupJobLogShippingServersType0", None, Unset]:
+        ) -> BackupServerBackupJobLogShippingServersType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -108,16 +118,20 @@ class BackupServerBackupJobSQLSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_log_shipping_servers_type_0 = (
-                    BackupServerBackupJobLogShippingServersType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_log_shipping_servers_type_0 = BackupServerBackupJobLogShippingServersType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_log_shipping_servers_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobLogShippingServersType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobLogShippingServersType0 | None | Unset, data
+            )
 
-        log_shipping_servers = _parse_log_shipping_servers(d.pop("logShippingServers", UNSET))
+        log_shipping_servers = _parse_log_shipping_servers(
+            d.pop("logShippingServers", UNSET)
+        )
 
         backup_server_backup_job_sql_settings_type_0 = cls(
             logs_processing=logs_processing,

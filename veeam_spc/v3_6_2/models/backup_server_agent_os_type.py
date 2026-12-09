@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerAgentOsType(str, Enum):
+class BackupServerAgentOsType(StrEnum):
     LINUX = "Linux"
     MAC = "Mac"
     UNKNOWN = "Unknown"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,26 +18,26 @@ T = TypeVar("T", bound="LinuxOracleArchivedLogsTruncationConfig")
 class LinuxOracleArchivedLogsTruncationConfig:
     """
     Attributes:
-        truncation_mode (Union[Unset, LinuxOracleArchivedLogsTruncationConfigTruncationMode]): Archived log processing
-            mode. Default: LinuxOracleArchivedLogsTruncationConfigTruncationMode.TRUNCATEDISABLED.
-        size_gb (Union[Unset, int]): Maximum threshold for archived log file size, in GB. If an archived log file
-            exceeds the limitation, it is deleted.
+        truncation_mode (LinuxOracleArchivedLogsTruncationConfigTruncationMode | Unset): Archived log processing mode.
+            Default: LinuxOracleArchivedLogsTruncationConfigTruncationMode.TRUNCATEDISABLED.
+        size_gb (int | Unset): Maximum threshold for archived log file size, in GB. If an archived log file exceeds the
+            limitation, it is deleted.
             > For the `TruncateBySize` archived log processing mode the property value must not be `0`.
              Default: 10.
-        life_time_hours (Union[Unset, int]): Amount of time after which archived logs must be deleted, in hours.
+        life_time_hours (int | Unset): Amount of time after which archived logs must be deleted, in hours.
             > For the `TruncateByAge` archived log processing mode the property value must not be `0`.
              Default: 24.
     """
 
-    truncation_mode: Union[Unset, LinuxOracleArchivedLogsTruncationConfigTruncationMode] = (
+    truncation_mode: LinuxOracleArchivedLogsTruncationConfigTruncationMode | Unset = (
         LinuxOracleArchivedLogsTruncationConfigTruncationMode.TRUNCATEDISABLED
     )
-    size_gb: Union[Unset, int] = 10
-    life_time_hours: Union[Unset, int] = 24
+    size_gb: int | Unset = 10
+    life_time_hours: int | Unset = 24
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        truncation_mode: Union[Unset, str] = UNSET
+        truncation_mode: str | Unset = UNSET
         if not isinstance(self.truncation_mode, Unset):
             truncation_mode = self.truncation_mode.value
 
@@ -56,14 +58,16 @@ class LinuxOracleArchivedLogsTruncationConfig:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _truncation_mode = d.pop("truncationMode", UNSET)
-        truncation_mode: Union[Unset, LinuxOracleArchivedLogsTruncationConfigTruncationMode]
+        truncation_mode: LinuxOracleArchivedLogsTruncationConfigTruncationMode | Unset
         if isinstance(_truncation_mode, Unset):
             truncation_mode = UNSET
         else:
-            truncation_mode = LinuxOracleArchivedLogsTruncationConfigTruncationMode(_truncation_mode)
+            truncation_mode = LinuxOracleArchivedLogsTruncationConfigTruncationMode(
+                _truncation_mode
+            )
 
         size_gb = d.pop("sizeGB", UNSET)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupJobGuestFSIndexingMode(str, Enum):
+class BackupServerBackupJobGuestFSIndexingMode(StrEnum):
     DISABLE = "disable"
     INDEXALL = "indexAll"
     INDEXALLEXCEPT = "indexAllExcept"

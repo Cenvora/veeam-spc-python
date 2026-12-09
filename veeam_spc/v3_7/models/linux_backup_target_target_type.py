@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxBackupTargetTargetType(str, Enum):
+class LinuxBackupTargetTargetType(StrEnum):
     BACKUPREPOSITORY = "BackupRepository"
     CLOUDREPOSITORY = "CloudRepository"
     EXTERNALREPOSITORY = "ExternalRepository"

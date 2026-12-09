@@ -1,10 +1,11 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.pulse_license_input_type import PulseLicenseInputType
 from ..types import UNSET, Unset
@@ -23,21 +24,20 @@ class PulseLicenseInput:
         product_id (str): ID asigned to a Veeam product that requires a license.
         contract_id (str): ID assigned to a rental agreement contract.
         expiration_date (datetime.datetime): Date of the VCSP Pulse license expiration.
-        workloads (list['PulseLicenseWorkloadInput']): Array of workloads that must be licensed.
-        description (Union[None, Unset, str]): Description of a VCSP Pulse license.
-        type_ (Union[Unset, PulseLicenseInputType]): Type of a VCSP Pulse license. Default:
-            PulseLicenseInputType.RENTAL.
-        is_automatic_reporting_enabled (Union[Unset, bool]): Defines whether automatic license reporting is enabled.
-            Default: False.
+        workloads (list[PulseLicenseWorkloadInput]): Array of workloads that must be licensed.
+        description (None | str | Unset): Description of a VCSP Pulse license.
+        type_ (PulseLicenseInputType | Unset): Type of a VCSP Pulse license. Default: PulseLicenseInputType.RENTAL.
+        is_automatic_reporting_enabled (bool | Unset): Defines whether automatic license reporting is enabled. Default:
+            False.
     """
 
     product_id: str
     contract_id: str
     expiration_date: datetime.datetime
-    workloads: list["PulseLicenseWorkloadInput"]
-    description: Union[None, Unset, str] = UNSET
-    type_: Union[Unset, PulseLicenseInputType] = PulseLicenseInputType.RENTAL
-    is_automatic_reporting_enabled: Union[Unset, bool] = False
+    workloads: list[PulseLicenseWorkloadInput]
+    description: None | str | Unset = UNSET
+    type_: PulseLicenseInputType | Unset = PulseLicenseInputType.RENTAL
+    is_automatic_reporting_enabled: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -52,13 +52,13 @@ class PulseLicenseInput:
             workloads_item = workloads_item_data.to_dict()
             workloads.append(workloads_item)
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -84,7 +84,7 @@ class PulseLicenseInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pulse_license_workload_input import PulseLicenseWorkloadInput
 
         d = dict(src_dict)
@@ -92,7 +92,7 @@ class PulseLicenseInput:
 
         contract_id = d.pop("contractId")
 
-        expiration_date = isoparse(d.pop("expirationDate"))
+        expiration_date = datetime.datetime.fromisoformat(d.pop("expirationDate"))
 
         workloads = []
         _workloads = d.pop("workloads")
@@ -101,17 +101,17 @@ class PulseLicenseInput:
 
             workloads.append(workloads_item)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, PulseLicenseInputType]
+        type_: PulseLicenseInputType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

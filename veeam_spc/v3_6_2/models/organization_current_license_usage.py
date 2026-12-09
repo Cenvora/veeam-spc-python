@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -75,7 +75,7 @@ class OrganizationCurrentLicenseUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.server_current_license_usage import ServerCurrentLicenseUsage
 
         d = dict(src_dict)
@@ -91,7 +91,9 @@ class OrganizationCurrentLicenseUsage:
         if isinstance(_organization_type, Unset):
             organization_type = UNSET
         else:
-            organization_type = OrganizationCurrentLicenseUsageOrganizationType(_organization_type)
+            organization_type = OrganizationCurrentLicenseUsageOrganizationType(
+                _organization_type
+            )
 
         def _parse_provider_uid(data: object) -> None | Unset | UUID:
             if data is None:

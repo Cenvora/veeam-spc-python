@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.vb_365_server_license_status import Vb365ServerLicenseStatus
 from ..models.vb_365_server_license_type import Vb365ServerLicenseType
@@ -130,7 +129,7 @@ class Vb365ServerLicense:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         auto_update_enabled = d.pop("autoUpdateEnabled")
 
@@ -153,7 +152,7 @@ class Vb365ServerLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expiration_date_type_0 = isoparse(data)
+                expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expiration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -162,7 +161,9 @@ class Vb365ServerLicense:
 
         expiration_date = _parse_expiration_date(d.pop("expirationDate", UNSET))
 
-        def _parse_support_expiration_date(data: object) -> datetime.datetime | None | Unset:
+        def _parse_support_expiration_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -170,14 +171,16 @@ class Vb365ServerLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                support_expiration_date_type_0 = isoparse(data)
+                support_expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return support_expiration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        support_expiration_date = _parse_support_expiration_date(d.pop("supportExpirationDate", UNSET))
+        support_expiration_date = _parse_support_expiration_date(
+            d.pop("supportExpirationDate", UNSET)
+        )
 
         def _parse_license_id(data: object) -> None | Unset | UUID:
             if data is None:

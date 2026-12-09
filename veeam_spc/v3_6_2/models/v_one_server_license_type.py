@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VOneServerLicenseType(str, Enum):
+class VOneServerLicenseType(StrEnum):
     COMMUNITY = "Community"
     EVALUATION = "Evaluation"
     NFR = "NFR"

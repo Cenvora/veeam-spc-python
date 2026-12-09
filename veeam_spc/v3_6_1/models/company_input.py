@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -22,22 +24,22 @@ class CompanyInput:
     Attributes:
         organization_input (OrganizationInput):
         owner_credentials (OwnerCredentials):
-        reseller_uid (Union[None, UUID, Unset]): UID assigned to a reseller that manages the company.
-        subscription_plan_uid (Union[None, UUID, Unset]): UID assigned to a company subscription plan.
-        is_rest_access_enabled (Union[Unset, bool]): Defines whether access to REST API is enabled for a reseller.
-            Default: False.
-        is_alarm_detect_enabled (Union[Unset, bool]): Defines whether a company must receive notifications about alarms
-            that were triggered for this company. Default: False.
-        company_services (Union[Unset, CompanyServices]):
+        reseller_uid (None | Unset | UUID): UID assigned to a reseller that manages the company.
+        subscription_plan_uid (None | Unset | UUID): UID assigned to a company subscription plan.
+        is_rest_access_enabled (bool | Unset): Defines whether access to REST API is enabled for a reseller. Default:
+            False.
+        is_alarm_detect_enabled (bool | Unset): Defines whether a company must receive notifications about alarms that
+            were triggered for this company. Default: False.
+        company_services (CompanyServices | Unset):
     """
 
-    organization_input: "OrganizationInput"
-    owner_credentials: "OwnerCredentials"
-    reseller_uid: Union[None, UUID, Unset] = UNSET
-    subscription_plan_uid: Union[None, UUID, Unset] = UNSET
-    is_rest_access_enabled: Union[Unset, bool] = False
-    is_alarm_detect_enabled: Union[Unset, bool] = False
-    company_services: Union[Unset, "CompanyServices"] = UNSET
+    organization_input: OrganizationInput
+    owner_credentials: OwnerCredentials
+    reseller_uid: None | Unset | UUID = UNSET
+    subscription_plan_uid: None | Unset | UUID = UNSET
+    is_rest_access_enabled: bool | Unset = False
+    is_alarm_detect_enabled: bool | Unset = False
+    company_services: CompanyServices | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,7 +47,7 @@ class CompanyInput:
 
         owner_credentials = self.owner_credentials.to_dict()
 
-        reseller_uid: Union[None, Unset, str]
+        reseller_uid: None | str | Unset
         if isinstance(self.reseller_uid, Unset):
             reseller_uid = UNSET
         elif isinstance(self.reseller_uid, UUID):
@@ -53,7 +55,7 @@ class CompanyInput:
         else:
             reseller_uid = self.reseller_uid
 
-        subscription_plan_uid: Union[None, Unset, str]
+        subscription_plan_uid: None | str | Unset
         if isinstance(self.subscription_plan_uid, Unset):
             subscription_plan_uid = UNSET
         elif isinstance(self.subscription_plan_uid, UUID):
@@ -65,7 +67,7 @@ class CompanyInput:
 
         is_alarm_detect_enabled = self.is_alarm_detect_enabled
 
-        company_services: Union[Unset, dict[str, Any]] = UNSET
+        company_services: dict[str, Any] | Unset = UNSET
         if not isinstance(self.company_services, Unset):
             company_services = self.company_services.to_dict()
 
@@ -91,7 +93,7 @@ class CompanyInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.company_services import CompanyServices
         from ..models.organization_input import OrganizationInput
         from ..models.owner_credentials import OwnerCredentials
@@ -101,7 +103,7 @@ class CompanyInput:
 
         owner_credentials = OwnerCredentials.from_dict(d.pop("ownerCredentials"))
 
-        def _parse_reseller_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_reseller_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -112,13 +114,13 @@ class CompanyInput:
                 reseller_uid_type_0 = UUID(data)
 
                 return reseller_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         reseller_uid = _parse_reseller_uid(d.pop("resellerUid", UNSET))
 
-        def _parse_subscription_plan_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_subscription_plan_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -129,18 +131,20 @@ class CompanyInput:
                 subscription_plan_uid_type_0 = UUID(data)
 
                 return subscription_plan_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        subscription_plan_uid = _parse_subscription_plan_uid(d.pop("subscriptionPlanUid", UNSET))
+        subscription_plan_uid = _parse_subscription_plan_uid(
+            d.pop("subscriptionPlanUid", UNSET)
+        )
 
         is_rest_access_enabled = d.pop("isRestAccessEnabled", UNSET)
 
         is_alarm_detect_enabled = d.pop("isAlarmDetectEnabled", UNSET)
 
         _company_services = d.pop("companyServices", UNSET)
-        company_services: Union[Unset, CompanyServices]
+        company_services: CompanyServices | Unset
         if isinstance(_company_services, Unset):
             company_services = UNSET
         else:

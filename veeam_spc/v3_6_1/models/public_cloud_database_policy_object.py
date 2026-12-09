@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.protected_cloud_database_engine_type import ProtectedCloudDatabaseEngineType
+from ..models.protected_cloud_database_engine_type import (
+    ProtectedCloudDatabaseEngineType,
+)
 from ..models.public_cloud_database_type import PublicCloudDatabaseType
 from ..types import UNSET, Unset
 
@@ -20,78 +24,78 @@ T = TypeVar("T", bound="PublicCloudDatabasePolicyObject")
 class PublicCloudDatabasePolicyObject:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a cloud database.
-        instance_name (Union[Unset, str]): Name of a cloud database.
-        policy_uid (Union[Unset, UUID]): UID assigned to a cloud database policy.
-        policy_name (Union[Unset, str]): Name of a cloud database policy.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        database_type (Union[Unset, PublicCloudDatabaseType]): Type of a cloud database included in a policy.
-        engine_type (Union[Unset, ProtectedCloudDatabaseEngineType]): Database platform.
-        resource_id (Union[None, Unset, str]): Resource ID of a cloud database policy.
-        last_backup (Union[Unset, PublicCloudPolicySession]):
-        last_snapshot (Union[Unset, PublicCloudPolicySession]):
-        last_replica_snapshot (Union[Unset, PublicCloudPolicySession]):
-        last_archive (Union[Unset, PublicCloudPolicySession]):
+        instance_uid (UUID | Unset): UID assigned to a cloud database.
+        instance_name (str | Unset): Name of a cloud database.
+        policy_uid (UUID | Unset): UID assigned to a cloud database policy.
+        policy_name (str | Unset): Name of a cloud database policy.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        database_type (PublicCloudDatabaseType | Unset): Type of a cloud database included in a policy.
+        engine_type (ProtectedCloudDatabaseEngineType | Unset): Database platform.
+        resource_id (None | str | Unset): Resource ID of a cloud database policy.
+        last_backup (PublicCloudPolicySession | Unset):
+        last_snapshot (PublicCloudPolicySession | Unset):
+        last_replica_snapshot (PublicCloudPolicySession | Unset):
+        last_archive (PublicCloudPolicySession | Unset):
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    instance_name: Union[Unset, str] = UNSET
-    policy_uid: Union[Unset, UUID] = UNSET
-    policy_name: Union[Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    database_type: Union[Unset, PublicCloudDatabaseType] = UNSET
-    engine_type: Union[Unset, ProtectedCloudDatabaseEngineType] = UNSET
-    resource_id: Union[None, Unset, str] = UNSET
-    last_backup: Union[Unset, "PublicCloudPolicySession"] = UNSET
-    last_snapshot: Union[Unset, "PublicCloudPolicySession"] = UNSET
-    last_replica_snapshot: Union[Unset, "PublicCloudPolicySession"] = UNSET
-    last_archive: Union[Unset, "PublicCloudPolicySession"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    instance_name: str | Unset = UNSET
+    policy_uid: UUID | Unset = UNSET
+    policy_name: str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    database_type: PublicCloudDatabaseType | Unset = UNSET
+    engine_type: ProtectedCloudDatabaseEngineType | Unset = UNSET
+    resource_id: None | str | Unset = UNSET
+    last_backup: PublicCloudPolicySession | Unset = UNSET
+    last_snapshot: PublicCloudPolicySession | Unset = UNSET
+    last_replica_snapshot: PublicCloudPolicySession | Unset = UNSET
+    last_archive: PublicCloudPolicySession | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         instance_name = self.instance_name
 
-        policy_uid: Union[Unset, str] = UNSET
+        policy_uid: str | Unset = UNSET
         if not isinstance(self.policy_uid, Unset):
             policy_uid = str(self.policy_uid)
 
         policy_name = self.policy_name
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        database_type: Union[Unset, str] = UNSET
+        database_type: str | Unset = UNSET
         if not isinstance(self.database_type, Unset):
             database_type = self.database_type.value
 
-        engine_type: Union[Unset, str] = UNSET
+        engine_type: str | Unset = UNSET
         if not isinstance(self.engine_type, Unset):
             engine_type = self.engine_type.value
 
-        resource_id: Union[None, Unset, str]
+        resource_id: None | str | Unset
         if isinstance(self.resource_id, Unset):
             resource_id = UNSET
         else:
             resource_id = self.resource_id
 
-        last_backup: Union[Unset, dict[str, Any]] = UNSET
+        last_backup: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_backup, Unset):
             last_backup = self.last_backup.to_dict()
 
-        last_snapshot: Union[Unset, dict[str, Any]] = UNSET
+        last_snapshot: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_snapshot, Unset):
             last_snapshot = self.last_snapshot.to_dict()
 
-        last_replica_snapshot: Union[Unset, dict[str, Any]] = UNSET
+        last_replica_snapshot: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_replica_snapshot, Unset):
             last_replica_snapshot = self.last_replica_snapshot.to_dict()
 
-        last_archive: Union[Unset, dict[str, Any]] = UNSET
+        last_archive: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_archive, Unset):
             last_archive = self.last_archive.to_dict()
 
@@ -126,12 +130,12 @@ class PublicCloudDatabasePolicyObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.public_cloud_policy_session import PublicCloudPolicySession
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -140,7 +144,7 @@ class PublicCloudDatabasePolicyObject:
         instance_name = d.pop("instanceName", UNSET)
 
         _policy_uid = d.pop("policyUid", UNSET)
-        policy_uid: Union[Unset, UUID]
+        policy_uid: UUID | Unset
         if isinstance(_policy_uid, Unset):
             policy_uid = UNSET
         else:
@@ -149,58 +153,60 @@ class PublicCloudDatabasePolicyObject:
         policy_name = d.pop("policyName", UNSET)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _database_type = d.pop("databaseType", UNSET)
-        database_type: Union[Unset, PublicCloudDatabaseType]
+        database_type: PublicCloudDatabaseType | Unset
         if isinstance(_database_type, Unset):
             database_type = UNSET
         else:
             database_type = PublicCloudDatabaseType(_database_type)
 
         _engine_type = d.pop("engineType", UNSET)
-        engine_type: Union[Unset, ProtectedCloudDatabaseEngineType]
+        engine_type: ProtectedCloudDatabaseEngineType | Unset
         if isinstance(_engine_type, Unset):
             engine_type = UNSET
         else:
             engine_type = ProtectedCloudDatabaseEngineType(_engine_type)
 
-        def _parse_resource_id(data: object) -> Union[None, Unset, str]:
+        def _parse_resource_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         resource_id = _parse_resource_id(d.pop("resourceId", UNSET))
 
         _last_backup = d.pop("lastBackup", UNSET)
-        last_backup: Union[Unset, PublicCloudPolicySession]
+        last_backup: PublicCloudPolicySession | Unset
         if isinstance(_last_backup, Unset):
             last_backup = UNSET
         else:
             last_backup = PublicCloudPolicySession.from_dict(_last_backup)
 
         _last_snapshot = d.pop("lastSnapshot", UNSET)
-        last_snapshot: Union[Unset, PublicCloudPolicySession]
+        last_snapshot: PublicCloudPolicySession | Unset
         if isinstance(_last_snapshot, Unset):
             last_snapshot = UNSET
         else:
             last_snapshot = PublicCloudPolicySession.from_dict(_last_snapshot)
 
         _last_replica_snapshot = d.pop("lastReplicaSnapshot", UNSET)
-        last_replica_snapshot: Union[Unset, PublicCloudPolicySession]
+        last_replica_snapshot: PublicCloudPolicySession | Unset
         if isinstance(_last_replica_snapshot, Unset):
             last_replica_snapshot = UNSET
         else:
-            last_replica_snapshot = PublicCloudPolicySession.from_dict(_last_replica_snapshot)
+            last_replica_snapshot = PublicCloudPolicySession.from_dict(
+                _last_replica_snapshot
+            )
 
         _last_archive = d.pop("lastArchive", UNSET)
-        last_archive: Union[Unset, PublicCloudPolicySession]
+        last_archive: PublicCloudPolicySession | Unset
         if isinstance(_last_archive, Unset):
             last_archive = UNSET
         else:

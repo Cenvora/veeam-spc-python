@@ -62,7 +62,7 @@ This project is an independent, open source Python client for the Veeam Service 
 
 ## How to support new API versions
 1. Download the OpenAPI JSON spec into openapi_schemas
-2. Install the openapi-python-client package
+2. Install the openapi-python-client package (0.30, the `dev` extra pins it)
 2. If the console gave you a **Swagger 2.0** document rather than an OpenAPI 3 one — check the
    top-level key, 3.7 shipped this way — convert it first, because openapi-python-client
    supports OpenAPI 3 only:
@@ -71,16 +71,17 @@ This project is an independent, open source Python client for the Veeam Service 
    these steps consume. `--warnOnly` lets the conversion finish when the document references a
    schema it does not define; `fix_openapi_yaml.py` repairs those.
 2. Fix the OpenAPI JSON spec to conform to proper standards: `python fix_openapi_yaml.py .\openapi_schemas\vspc_rest_{vspc_version}.json .\openapi_schemas\vspc_rest_{vspc_version}_fixed.json`
-3. Run `openapi-python-client generate --path ".\openapi_schemas\vspc_rest_{vspc_version}_fixed.json" --output-path ".\veeam_spc" --overwrite`
+3. Run `openapi-python-client generate --path ".\openapi_schemas\vspc_rest_{vspc_version}_fixed.json" --output-path ".\veeam_spc\v{vspc_version}" --overwrite --meta none`
 4. Fix any warnings/errors (application/binary+base64 can be ignored)
-5. Rename the folder to match the API version (i.e., `v3_5_1`)
-6. Update versions.py and the main readme for the new version
-7. Write pytest tests
-8. If an older API has been deprecated, delete its folder and yaml as well as its versions.py reference, then update the supported versions section of the readme
+5. Add an empty `py.typed` to the new package, because `--meta none` does not write one
+6. Run `python fix_unset_imports.py .\veeam_spc\v{vspc_version}`: the generator leaves `Unset` out of the imports of operations with more than one request content type, so they fail to import
+7. Update versions.py and the main readme for the new version
+8. Write pytest tests
+9. If an older API has been deprecated, delete its folder and yaml as well as its versions.py reference, then update the supported versions section of the readme
 
 ## Install
 
-> **Note:** This package requires **Python 3.10 or later**. If you are on Python 3.9, please use an earlier release of this library.
+> **Note:** This package requires **Python 3.11 or later**. If you are on Python 3.10, please use an earlier release of this library.
 
 ### From PyPi
 `pip install veeam-spc`
@@ -345,7 +346,7 @@ client = AuthenticatedClient(
 ```
 
 ### Advanced Customizations
-You can customize the underlying `httpx.Client` or `httpx.AsyncClient`:
+You can customize the underlying `httpx2.Client` or `httpx2.AsyncClient`:
 
 ```python
 from veeam_spc.v3_5_1 import Client
@@ -361,7 +362,7 @@ client = Client(
     base_url="https://server:1280/api/v3",
     httpx_args={"event_hooks": {"request": [log_request], "response": [log_response]}},
 )
-# Or get the underlying httpx client to modify directly with client.get_httpx_client() or client.get_async_httpx_client()
+# Or get the underlying httpx2 client to modify directly with client.get_httpx_client() or client.get_async_httpx_client()
 ```
 
 ## Contributing

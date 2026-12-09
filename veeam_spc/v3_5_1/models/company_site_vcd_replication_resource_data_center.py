@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,13 +17,13 @@ class CompanySiteVcdReplicationResourceDataCenter:
     """
     Attributes:
         data_center_uid (UUID): UID assigned to an organization VDC.
-        is_wan_acceleration_enabled (Union[Unset, bool]): Indicates whether WAN acceleration is enabled. Default: False.
-        wan_accelerator_uid (Union[Unset, UUID]): UID assigned to a WAN accelerator.
+        is_wan_acceleration_enabled (bool | Unset): Indicates whether WAN acceleration is enabled. Default: False.
+        wan_accelerator_uid (UUID | Unset): UID assigned to a WAN accelerator.
     """
 
     data_center_uid: UUID
-    is_wan_acceleration_enabled: Union[Unset, bool] = False
-    wan_accelerator_uid: Union[Unset, UUID] = UNSET
+    is_wan_acceleration_enabled: bool | Unset = False
+    wan_accelerator_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +31,7 @@ class CompanySiteVcdReplicationResourceDataCenter:
 
         is_wan_acceleration_enabled = self.is_wan_acceleration_enabled
 
-        wan_accelerator_uid: Union[Unset, str] = UNSET
+        wan_accelerator_uid: str | Unset = UNSET
         if not isinstance(self.wan_accelerator_uid, Unset):
             wan_accelerator_uid = str(self.wan_accelerator_uid)
 
@@ -48,14 +50,14 @@ class CompanySiteVcdReplicationResourceDataCenter:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         data_center_uid = UUID(d.pop("dataCenterUid"))
 
         is_wan_acceleration_enabled = d.pop("isWanAccelerationEnabled", UNSET)
 
         _wan_accelerator_uid = d.pop("wanAcceleratorUid", UNSET)
-        wan_accelerator_uid: Union[Unset, UUID]
+        wan_accelerator_uid: UUID | Unset
         if isinstance(_wan_accelerator_uid, Unset):
             wan_accelerator_uid = UNSET
         else:

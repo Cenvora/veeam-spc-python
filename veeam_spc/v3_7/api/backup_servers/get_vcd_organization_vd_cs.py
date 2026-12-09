@@ -2,11 +2,13 @@ from http import HTTPStatus
 from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
-from ...models.get_vcd_organization_vd_cs_response_200 import GetVcdOrganizationVDCsResponse200
+from ...models.get_vcd_organization_vd_cs_response_200 import (
+    GetVcdOrganizationVdCsResponse200,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -52,10 +54,10 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | ErrorResponse | GetVcdOrganizationVDCsResponse200:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetVcdOrganizationVdCsResponse200:
     if response.status_code == 200:
-        response_200 = GetVcdOrganizationVDCsResponse200.from_dict(response.json())
+        response_200 = GetVcdOrganizationVdCsResponse200.from_dict(response.json())
 
         return response_200
 
@@ -69,8 +71,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | ErrorResponse | GetVcdOrganizationVDCsResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetVcdOrganizationVdCsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -89,7 +91,7 @@ def sync_detailed(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | ErrorResponse | GetVcdOrganizationVDCsResponse200]:
+) -> Response[Any | ErrorResponse | GetVcdOrganizationVdCsResponse200]:
     """Get All Organization VDCs
 
      Returns a collection resource representation of all organization VDCs.
@@ -105,10 +107,10 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorResponse | GetVcdOrganizationVDCsResponse200]
+        Response[Any | ErrorResponse | GetVcdOrganizationVdCsResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -138,7 +140,7 @@ def sync(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | ErrorResponse | GetVcdOrganizationVDCsResponse200 | None:
+) -> Any | ErrorResponse | GetVcdOrganizationVdCsResponse200 | None:
     """Get All Organization VDCs
 
      Returns a collection resource representation of all organization VDCs.
@@ -154,10 +156,10 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ErrorResponse | GetVcdOrganizationVDCsResponse200
+        Any | ErrorResponse | GetVcdOrganizationVdCsResponse200
     """
 
     return sync_detailed(
@@ -182,7 +184,7 @@ async def asyncio_detailed(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | ErrorResponse | GetVcdOrganizationVDCsResponse200]:
+) -> Response[Any | ErrorResponse | GetVcdOrganizationVdCsResponse200]:
     """Get All Organization VDCs
 
      Returns a collection resource representation of all organization VDCs.
@@ -198,10 +200,10 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorResponse | GetVcdOrganizationVDCsResponse200]
+        Response[Any | ErrorResponse | GetVcdOrganizationVdCsResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -229,7 +231,7 @@ async def asyncio(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | ErrorResponse | GetVcdOrganizationVDCsResponse200 | None:
+) -> Any | ErrorResponse | GetVcdOrganizationVdCsResponse200 | None:
     """Get All Organization VDCs
 
      Returns a collection resource representation of all organization VDCs.
@@ -245,10 +247,10 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ErrorResponse | GetVcdOrganizationVDCsResponse200
+        Any | ErrorResponse | GetVcdOrganizationVdCsResponse200
     """
 
     return (

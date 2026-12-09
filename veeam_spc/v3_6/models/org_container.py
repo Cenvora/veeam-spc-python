@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,38 +18,38 @@ class OrgContainer:
     """
     Attributes:
         name (str): Name of an organization.
-        instance_uid (Union[Unset, UUID]): UID assigned to an organization.
-        type_ (Union[Unset, OrgContainerType]): Type of an organization container. Default: OrgContainerType.CUSTOM.
-        children_organizations (Union[Unset, list[UUID]]): Array of UIDs assigned to organizations in a container.
-        children_containers (Union[Unset, list[UUID]]): Array of UIDs assigned to child organization containers.
+        instance_uid (UUID | Unset): UID assigned to an organization.
+        type_ (OrgContainerType | Unset): Type of an organization container. Default: OrgContainerType.CUSTOM.
+        children_organizations (list[UUID] | Unset): Array of UIDs assigned to organizations in a container.
+        children_containers (list[UUID] | Unset): Array of UIDs assigned to child organization containers.
     """
 
     name: str
-    instance_uid: Union[Unset, UUID] = UNSET
-    type_: Union[Unset, OrgContainerType] = OrgContainerType.CUSTOM
-    children_organizations: Union[Unset, list[UUID]] = UNSET
-    children_containers: Union[Unset, list[UUID]] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    type_: OrgContainerType | Unset = OrgContainerType.CUSTOM
+    children_organizations: list[UUID] | Unset = UNSET
+    children_containers: list[UUID] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        children_organizations: Union[Unset, list[str]] = UNSET
+        children_organizations: list[str] | Unset = UNSET
         if not isinstance(self.children_organizations, Unset):
             children_organizations = []
             for children_organizations_item_data in self.children_organizations:
                 children_organizations_item = str(children_organizations_item_data)
                 children_organizations.append(children_organizations_item)
 
-        children_containers: Union[Unset, list[str]] = UNSET
+        children_containers: list[str] | Unset = UNSET
         if not isinstance(self.children_containers, Unset):
             children_containers = []
             for children_containers_item_data in self.children_containers:
@@ -73,37 +75,41 @@ class OrgContainer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, OrgContainerType]
+        type_: OrgContainerType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = OrgContainerType(_type_)
 
-        children_organizations = []
         _children_organizations = d.pop("childrenOrganizations", UNSET)
-        for children_organizations_item_data in _children_organizations or []:
-            children_organizations_item = UUID(children_organizations_item_data)
+        children_organizations: list[UUID] | Unset = UNSET
+        if _children_organizations is not UNSET:
+            children_organizations = []
+            for children_organizations_item_data in _children_organizations:
+                children_organizations_item = UUID(children_organizations_item_data)
 
-            children_organizations.append(children_organizations_item)
+                children_organizations.append(children_organizations_item)
 
-        children_containers = []
         _children_containers = d.pop("childrenContainers", UNSET)
-        for children_containers_item_data in _children_containers or []:
-            children_containers_item = UUID(children_containers_item_data)
+        children_containers: list[UUID] | Unset = UNSET
+        if _children_containers is not UNSET:
+            children_containers = []
+            for children_containers_item_data in _children_containers:
+                children_containers_item = UUID(children_containers_item_data)
 
-            children_containers.append(children_containers_item)
+                children_containers.append(children_containers_item)
 
         org_container = cls(
             name=name,

@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_vmware_disks_type_to_process import BackupServerBackupJobVmwareDisksTypeToProcess
+from ..models.backup_server_backup_job_vmware_disks_type_to_process import (
+    BackupServerBackupJobVmwareDisksTypeToProcess,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -21,14 +25,13 @@ class BackupServerBackupJobVmwareObjectDisk:
         vm_object (BackupServerVmwareObject): VMware vSphere object.
         disks_to_process (BackupServerBackupJobVmwareDisksTypeToProcess): Type of a disk.
         disks (list[str]): Array of IDs assigned to VM disks.
-        remove_from_vm_configuration (Union[Unset, bool]): Indicates whether the disk is removed from the VM
-            configuration.
+        remove_from_vm_configuration (bool | Unset): Indicates whether the disk is removed from the VM configuration.
     """
 
-    vm_object: "BackupServerVmwareObject"
+    vm_object: BackupServerVmwareObject
     disks_to_process: BackupServerBackupJobVmwareDisksTypeToProcess
     disks: list[str]
-    remove_from_vm_configuration: Union[Unset, bool] = UNSET
+    remove_from_vm_configuration: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,13 +58,15 @@ class BackupServerBackupJobVmwareObjectDisk:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_vmware_object import BackupServerVmwareObject
 
         d = dict(src_dict)
         vm_object = BackupServerVmwareObject.from_dict(d.pop("vmObject"))
 
-        disks_to_process = BackupServerBackupJobVmwareDisksTypeToProcess(d.pop("disksToProcess"))
+        disks_to_process = BackupServerBackupJobVmwareDisksTypeToProcess(
+            d.pop("disksToProcess")
+        )
 
         disks = cast(list[str], d.pop("disks"))
 

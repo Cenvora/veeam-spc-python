@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -25,81 +27,78 @@ T = TypeVar("T", bound="SubscriptionPlanManagedBackup")
 class SubscriptionPlanManagedBackup:
     """
     Attributes:
-        managed_service_price (Union[Unset, float]): Flat charge rate for provided management services, per month.
-            Default: 0.0.
-        monitored_service_price (Union[Unset, float]): Flat charge rate for provided monitoring services, per month.
-            Default: 0.0.
-        managed_vm_price (Union[Unset, float]): Charge rate for a managed VM, per month. Default: 0.0.
-        managed_cdp_vm_price (Union[Unset, float]): Charge rate for a managed CDP VM, per month. Default: 0.0.
-        managed_workstation_price (Union[Unset, float]): Charge rate for a managed workstation agent, per month.
-            Default: 0.0.
-        managed_server_agent_price (Union[Unset, float]): Charge rate for a managed server agent, per month. Default:
+        managed_service_price (float | Unset): Flat charge rate for provided management services, per month. Default:
             0.0.
-        free_managed_vms (Union[Unset, int]): Number of VMs that are managed for free. Default: 0.
-        free_managed_cdp_vms (Union[Unset, int]): Number of CDP VMs that are managed for free. Default: 0.
-        free_managed_workstations (Union[Unset, int]): Number of workstations that are managed for free. Default: 0.
-        free_managed_server_agents (Union[Unset, int]): Number of server agents that are managed for free. Default: 0.
-        windows_server_os_price (Union[Unset, float]): Extra charge rate for Microsoft Windows servers. Default: 0.0.
-        windows_client_os_price (Union[Unset, float]): Extra charge rate for Microsoft Windows workstations. Default:
+        monitored_service_price (float | Unset): Flat charge rate for provided monitoring services, per month. Default:
             0.0.
-        linux_os_price (Union[Unset, float]): Extra charge rate for Linux computers. Default: 0.0.
-        mac_os_price (Union[Unset, float]): Extra charge rate for Mac OS computers. Default: 0.0.
-        backup_used_space_price (Union[Unset, float]): Charge rate for one GB or TB of backup repository space consumed
-            by all non-cloud backups. Default: 0.0.
-        backup_used_space_units (Union[Unset, SubscriptionPlanManagedBackupBackupUsedSpaceUnits]): Measurement units of
-            backup repository space consumed by all non-cloud backups. Default:
+        managed_vm_price (float | Unset): Charge rate for a managed VM, per month. Default: 0.0.
+        managed_cdp_vm_price (float | Unset): Charge rate for a managed CDP VM, per month. Default: 0.0.
+        managed_workstation_price (float | Unset): Charge rate for a managed workstation agent, per month. Default: 0.0.
+        managed_server_agent_price (float | Unset): Charge rate for a managed server agent, per month. Default: 0.0.
+        free_managed_vms (int | Unset): Number of VMs that are managed for free. Default: 0.
+        free_managed_cdp_vms (int | Unset): Number of CDP VMs that are managed for free. Default: 0.
+        free_managed_workstations (int | Unset): Number of workstations that are managed for free. Default: 0.
+        free_managed_server_agents (int | Unset): Number of server agents that are managed for free. Default: 0.
+        windows_server_os_price (float | Unset): Extra charge rate for Microsoft Windows servers. Default: 0.0.
+        windows_client_os_price (float | Unset): Extra charge rate for Microsoft Windows workstations. Default: 0.0.
+        linux_os_price (float | Unset): Extra charge rate for Linux computers. Default: 0.0.
+        mac_os_price (float | Unset): Extra charge rate for Mac OS computers. Default: 0.0.
+        backup_used_space_price (float | Unset): Charge rate for one GB or TB of backup repository space consumed by all
+            non-cloud backups. Default: 0.0.
+        backup_used_space_units (SubscriptionPlanManagedBackupBackupUsedSpaceUnits | Unset): Measurement units of backup
+            repository space consumed by all non-cloud backups. Default:
             SubscriptionPlanManagedBackupBackupUsedSpaceUnits.GB.
-        free_backup_used_space (Union[Unset, int]): Amount of backup repository space that can be consumed by all non-
-            cloud backups for free.
+        free_backup_used_space (int | Unset): Amount of backup repository space that can be consumed by all non-cloud
+            backups for free.
             > Maximum value is `1048576` for GB and `1024` for TB.
-        free_backup_used_space_units (Union[Unset, SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits]): Measurement
-            units of backup repository space that can be consumed by all non-cloud backups for free. Default:
+        free_backup_used_space_units (SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits | Unset): Measurement units
+            of backup repository space that can be consumed by all non-cloud backups for free. Default:
             SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits.GB.
-        repository_space_usage_algorithm (Union[Unset, SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm]):
-            Type of charge rate for storage space on a repository. Default:
+        repository_space_usage_algorithm (SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm | Unset): Type of
+            charge rate for storage space on a repository. Default:
             SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm.CONSUMED.
-        repository_allocated_space_price (Union[Unset, float]): Charge rate for one GB or TB of allocated storage space
-            on a repository. Default: 0.0.
-        repository_allocated_space_units (Union[Unset, SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits]):
+        repository_allocated_space_price (float | Unset): Charge rate for one GB or TB of allocated storage space on a
+            repository. Default: 0.0.
+        repository_allocated_space_units (SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits | Unset):
             Measurement units of allocated storage space on a repository. Default:
             SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits.GB.
-        round_up_backup_used_space (Union[Unset, bool]): Indicates whether storage usage cost must be rounded up to a
-            full data block cost when the consumed storage space does not match data block size. Default: False.
-        backup_used_space_chunk_size (Union[Unset, int]): Size of a block of consumed storage space on a backup
-            repository. Default: 1.
+        round_up_backup_used_space (bool | Unset): Indicates whether storage usage cost must be rounded up to a full
+            data block cost when the consumed storage space does not match data block size. Default: False.
+        backup_used_space_chunk_size (int | Unset): Size of a block of consumed storage space on a backup repository.
+            Default: 1.
     """
 
-    managed_service_price: Union[Unset, float] = 0.0
-    monitored_service_price: Union[Unset, float] = 0.0
-    managed_vm_price: Union[Unset, float] = 0.0
-    managed_cdp_vm_price: Union[Unset, float] = 0.0
-    managed_workstation_price: Union[Unset, float] = 0.0
-    managed_server_agent_price: Union[Unset, float] = 0.0
-    free_managed_vms: Union[Unset, int] = 0
-    free_managed_cdp_vms: Union[Unset, int] = 0
-    free_managed_workstations: Union[Unset, int] = 0
-    free_managed_server_agents: Union[Unset, int] = 0
-    windows_server_os_price: Union[Unset, float] = 0.0
-    windows_client_os_price: Union[Unset, float] = 0.0
-    linux_os_price: Union[Unset, float] = 0.0
-    mac_os_price: Union[Unset, float] = 0.0
-    backup_used_space_price: Union[Unset, float] = 0.0
-    backup_used_space_units: Union[Unset, SubscriptionPlanManagedBackupBackupUsedSpaceUnits] = (
-        SubscriptionPlanManagedBackupBackupUsedSpaceUnits.GB
-    )
-    free_backup_used_space: Union[Unset, int] = UNSET
-    free_backup_used_space_units: Union[Unset, SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits] = (
-        SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits.GB
-    )
-    repository_space_usage_algorithm: Union[Unset, SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm] = (
-        SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm.CONSUMED
-    )
-    repository_allocated_space_price: Union[Unset, float] = 0.0
-    repository_allocated_space_units: Union[Unset, SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits] = (
-        SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits.GB
-    )
-    round_up_backup_used_space: Union[Unset, bool] = False
-    backup_used_space_chunk_size: Union[Unset, int] = 1
+    managed_service_price: float | Unset = 0.0
+    monitored_service_price: float | Unset = 0.0
+    managed_vm_price: float | Unset = 0.0
+    managed_cdp_vm_price: float | Unset = 0.0
+    managed_workstation_price: float | Unset = 0.0
+    managed_server_agent_price: float | Unset = 0.0
+    free_managed_vms: int | Unset = 0
+    free_managed_cdp_vms: int | Unset = 0
+    free_managed_workstations: int | Unset = 0
+    free_managed_server_agents: int | Unset = 0
+    windows_server_os_price: float | Unset = 0.0
+    windows_client_os_price: float | Unset = 0.0
+    linux_os_price: float | Unset = 0.0
+    mac_os_price: float | Unset = 0.0
+    backup_used_space_price: float | Unset = 0.0
+    backup_used_space_units: (
+        SubscriptionPlanManagedBackupBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanManagedBackupBackupUsedSpaceUnits.GB
+    free_backup_used_space: int | Unset = UNSET
+    free_backup_used_space_units: (
+        SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits.GB
+    repository_space_usage_algorithm: (
+        SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm | Unset
+    ) = SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm.CONSUMED
+    repository_allocated_space_price: float | Unset = 0.0
+    repository_allocated_space_units: (
+        SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits | Unset
+    ) = SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits.GB
+    round_up_backup_used_space: bool | Unset = False
+    backup_used_space_chunk_size: int | Unset = 1
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -133,25 +132,29 @@ class SubscriptionPlanManagedBackup:
 
         backup_used_space_price = self.backup_used_space_price
 
-        backup_used_space_units: Union[Unset, str] = UNSET
+        backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.backup_used_space_units, Unset):
             backup_used_space_units = self.backup_used_space_units.value
 
         free_backup_used_space = self.free_backup_used_space
 
-        free_backup_used_space_units: Union[Unset, str] = UNSET
+        free_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_backup_used_space_units, Unset):
             free_backup_used_space_units = self.free_backup_used_space_units.value
 
-        repository_space_usage_algorithm: Union[Unset, str] = UNSET
+        repository_space_usage_algorithm: str | Unset = UNSET
         if not isinstance(self.repository_space_usage_algorithm, Unset):
-            repository_space_usage_algorithm = self.repository_space_usage_algorithm.value
+            repository_space_usage_algorithm = (
+                self.repository_space_usage_algorithm.value
+            )
 
         repository_allocated_space_price = self.repository_allocated_space_price
 
-        repository_allocated_space_units: Union[Unset, str] = UNSET
+        repository_allocated_space_units: str | Unset = UNSET
         if not isinstance(self.repository_allocated_space_units, Unset):
-            repository_allocated_space_units = self.repository_allocated_space_units.value
+            repository_allocated_space_units = (
+                self.repository_allocated_space_units.value
+            )
 
         round_up_backup_used_space = self.round_up_backup_used_space
 
@@ -197,11 +200,17 @@ class SubscriptionPlanManagedBackup:
         if free_backup_used_space_units is not UNSET:
             field_dict["freeBackupUsedSpaceUnits"] = free_backup_used_space_units
         if repository_space_usage_algorithm is not UNSET:
-            field_dict["repositorySpaceUsageAlgorithm"] = repository_space_usage_algorithm
+            field_dict["repositorySpaceUsageAlgorithm"] = (
+                repository_space_usage_algorithm
+            )
         if repository_allocated_space_price is not UNSET:
-            field_dict["repositoryAllocatedSpacePrice"] = repository_allocated_space_price
+            field_dict["repositoryAllocatedSpacePrice"] = (
+                repository_allocated_space_price
+            )
         if repository_allocated_space_units is not UNSET:
-            field_dict["repositoryAllocatedSpaceUnits"] = repository_allocated_space_units
+            field_dict["repositoryAllocatedSpaceUnits"] = (
+                repository_allocated_space_units
+            )
         if round_up_backup_used_space is not UNSET:
             field_dict["roundUpBackupUsedSpace"] = round_up_backup_used_space
         if backup_used_space_chunk_size is not UNSET:
@@ -210,7 +219,7 @@ class SubscriptionPlanManagedBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         managed_service_price = d.pop("managedServicePrice", UNSET)
 
@@ -243,41 +252,61 @@ class SubscriptionPlanManagedBackup:
         backup_used_space_price = d.pop("backupUsedSpacePrice", UNSET)
 
         _backup_used_space_units = d.pop("backupUsedSpaceUnits", UNSET)
-        backup_used_space_units: Union[Unset, SubscriptionPlanManagedBackupBackupUsedSpaceUnits]
+        backup_used_space_units: (
+            SubscriptionPlanManagedBackupBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_backup_used_space_units, Unset):
             backup_used_space_units = UNSET
         else:
-            backup_used_space_units = SubscriptionPlanManagedBackupBackupUsedSpaceUnits(_backup_used_space_units)
+            backup_used_space_units = SubscriptionPlanManagedBackupBackupUsedSpaceUnits(
+                _backup_used_space_units
+            )
 
         free_backup_used_space = d.pop("freeBackupUsedSpace", UNSET)
 
         _free_backup_used_space_units = d.pop("freeBackupUsedSpaceUnits", UNSET)
-        free_backup_used_space_units: Union[Unset, SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits]
+        free_backup_used_space_units: (
+            SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_free_backup_used_space_units, Unset):
             free_backup_used_space_units = UNSET
         else:
-            free_backup_used_space_units = SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits(
-                _free_backup_used_space_units
+            free_backup_used_space_units = (
+                SubscriptionPlanManagedBackupFreeBackupUsedSpaceUnits(
+                    _free_backup_used_space_units
+                )
             )
 
-        _repository_space_usage_algorithm = d.pop("repositorySpaceUsageAlgorithm", UNSET)
-        repository_space_usage_algorithm: Union[Unset, SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm]
+        _repository_space_usage_algorithm = d.pop(
+            "repositorySpaceUsageAlgorithm", UNSET
+        )
+        repository_space_usage_algorithm: (
+            SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm | Unset
+        )
         if isinstance(_repository_space_usage_algorithm, Unset):
             repository_space_usage_algorithm = UNSET
         else:
-            repository_space_usage_algorithm = SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm(
-                _repository_space_usage_algorithm
+            repository_space_usage_algorithm = (
+                SubscriptionPlanManagedBackupRepositorySpaceUsageAlgorithm(
+                    _repository_space_usage_algorithm
+                )
             )
 
         repository_allocated_space_price = d.pop("repositoryAllocatedSpacePrice", UNSET)
 
-        _repository_allocated_space_units = d.pop("repositoryAllocatedSpaceUnits", UNSET)
-        repository_allocated_space_units: Union[Unset, SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits]
+        _repository_allocated_space_units = d.pop(
+            "repositoryAllocatedSpaceUnits", UNSET
+        )
+        repository_allocated_space_units: (
+            SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits | Unset
+        )
         if isinstance(_repository_allocated_space_units, Unset):
             repository_allocated_space_units = UNSET
         else:
-            repository_allocated_space_units = SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits(
-                _repository_allocated_space_units
+            repository_allocated_space_units = (
+                SubscriptionPlanManagedBackupRepositoryAllocatedSpaceUnits(
+                    _repository_allocated_space_units
+                )
             )
 
         round_up_backup_used_space = d.pop("roundUpBackupUsedSpace", UNSET)

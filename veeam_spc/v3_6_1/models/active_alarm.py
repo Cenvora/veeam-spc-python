@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,7 +20,7 @@ T = TypeVar("T", bound="ActiveAlarm")
 
 @_attrs_define
 class ActiveAlarm:
-    r"""
+    """
     Example:
         {'instanceUid': '08b46982-1160-4804-bb12-6227b521972e', 'alarmTemplateUid':
             '5cf175f4-d596-4636-bf8e-f166516418df', 'repeatCount': 3, 'object': {'instanceUid': 'baf8d020-fb95-41ba-
@@ -26,45 +28,45 @@ class ActiveAlarm:
             '5523b04d-077b-4526-a219-4533d6f23987', 'managementAgentUid': 'd4b32a13-0b1b-4e7f-9050-309fa0eb7055',
             'computerName': 'ws-5floor', 'objectName': 'Premium repository'}, 'lastActivation': {'instanceUid':
             '86477f51-389e-49bb-9480-25dc9abc71d2', 'time': '2020-01-12T23:20:50.5200000+00:00', 'status': 'Error',
-            'message': 'Free space (2.55%, 1.01 GB) is below the defined threshold (5%).\n', 'remark': '\n'}}
+            'message': 'Free space (2.55%, 1.01 GB) is below the defined threshold (5%).\\n', 'remark': '\\n'}}
 
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a triggered alarm.
-        alarm_template_uid (Union[Unset, UUID]): UID assigned to an alarm template.
-        repeat_count (Union[Unset, int]): Number of times that an alarm changed its status.
-        object_ (Union[Unset, AlarmObject]):
-        last_activation (Union[Unset, AlarmActivation]):
-        area (Union[Unset, ActiveAlarmArea]): Alarm area.
+        instance_uid (UUID | Unset): UID assigned to a triggered alarm.
+        alarm_template_uid (UUID | Unset): UID assigned to an alarm template.
+        repeat_count (int | Unset): Number of times that an alarm changed its status.
+        object_ (AlarmObject | Unset):
+        last_activation (AlarmActivation | Unset):
+        area (ActiveAlarmArea | Unset): Alarm area.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    alarm_template_uid: Union[Unset, UUID] = UNSET
-    repeat_count: Union[Unset, int] = UNSET
-    object_: Union[Unset, "AlarmObject"] = UNSET
-    last_activation: Union[Unset, "AlarmActivation"] = UNSET
-    area: Union[Unset, ActiveAlarmArea] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    alarm_template_uid: UUID | Unset = UNSET
+    repeat_count: int | Unset = UNSET
+    object_: AlarmObject | Unset = UNSET
+    last_activation: AlarmActivation | Unset = UNSET
+    area: ActiveAlarmArea | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        alarm_template_uid: Union[Unset, str] = UNSET
+        alarm_template_uid: str | Unset = UNSET
         if not isinstance(self.alarm_template_uid, Unset):
             alarm_template_uid = str(self.alarm_template_uid)
 
         repeat_count = self.repeat_count
 
-        object_: Union[Unset, dict[str, Any]] = UNSET
+        object_: dict[str, Any] | Unset = UNSET
         if not isinstance(self.object_, Unset):
             object_ = self.object_.to_dict()
 
-        last_activation: Union[Unset, dict[str, Any]] = UNSET
+        last_activation: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_activation, Unset):
             last_activation = self.last_activation.to_dict()
 
-        area: Union[Unset, str] = UNSET
+        area: str | Unset = UNSET
         if not isinstance(self.area, Unset):
             area = self.area.value
 
@@ -87,20 +89,20 @@ class ActiveAlarm:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.alarm_activation import AlarmActivation
         from ..models.alarm_object import AlarmObject
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _alarm_template_uid = d.pop("alarmTemplateUid", UNSET)
-        alarm_template_uid: Union[Unset, UUID]
+        alarm_template_uid: UUID | Unset
         if isinstance(_alarm_template_uid, Unset):
             alarm_template_uid = UNSET
         else:
@@ -109,21 +111,21 @@ class ActiveAlarm:
         repeat_count = d.pop("repeatCount", UNSET)
 
         _object_ = d.pop("object", UNSET)
-        object_: Union[Unset, AlarmObject]
+        object_: AlarmObject | Unset
         if isinstance(_object_, Unset):
             object_ = UNSET
         else:
             object_ = AlarmObject.from_dict(_object_)
 
         _last_activation = d.pop("lastActivation", UNSET)
-        last_activation: Union[Unset, AlarmActivation]
+        last_activation: AlarmActivation | Unset
         if isinstance(_last_activation, Unset):
             last_activation = UNSET
         else:
             last_activation = AlarmActivation.from_dict(_last_activation)
 
         _area = d.pop("area", UNSET)
-        area: Union[Unset, ActiveAlarmArea]
+        area: ActiveAlarmArea | Unset
         if isinstance(_area, Unset):
             area = UNSET
         else:

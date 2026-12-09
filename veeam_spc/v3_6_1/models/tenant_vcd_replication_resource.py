@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -8,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.tenant_vcd_replication_resource_data_center import TenantVcdReplicationResourceDataCenter
+    from ..models.tenant_vcd_replication_resource_data_center import (
+        TenantVcdReplicationResourceDataCenter,
+    )
 
 
 T = TypeVar("T", bound="TenantVcdReplicationResource")
@@ -18,33 +22,33 @@ T = TypeVar("T", bound="TenantVcdReplicationResource")
 class TenantVcdReplicationResource:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a VMware Cloud Director replication resource.
-        tenant_uid (Union[Unset, UUID]): UID assigned to a tenant.
-        company_uid (Union[None, UUID, Unset]): UID assigned to a company.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        data_centers (Union[Unset, list['TenantVcdReplicationResourceDataCenter']]): Array of datacenters
-        is_failover_capabilities_enabled (Union[Unset, bool]): Indicates whether performing failover is available to a
+        instance_uid (UUID | Unset): UID assigned to a VMware Cloud Director replication resource.
+        tenant_uid (UUID | Unset): UID assigned to a tenant.
+        company_uid (None | Unset | UUID): UID assigned to a company.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        data_centers (list[TenantVcdReplicationResourceDataCenter] | Unset): Array of datacenters
+        is_failover_capabilities_enabled (bool | Unset): Indicates whether performing failover is available to a
             company. Default: False.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    tenant_uid: Union[Unset, UUID] = UNSET
-    company_uid: Union[None, UUID, Unset] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    data_centers: Union[Unset, list["TenantVcdReplicationResourceDataCenter"]] = UNSET
-    is_failover_capabilities_enabled: Union[Unset, bool] = False
+    instance_uid: UUID | Unset = UNSET
+    tenant_uid: UUID | Unset = UNSET
+    company_uid: None | Unset | UUID = UNSET
+    site_uid: UUID | Unset = UNSET
+    data_centers: list[TenantVcdReplicationResourceDataCenter] | Unset = UNSET
+    is_failover_capabilities_enabled: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        tenant_uid: Union[Unset, str] = UNSET
+        tenant_uid: str | Unset = UNSET
         if not isinstance(self.tenant_uid, Unset):
             tenant_uid = str(self.tenant_uid)
 
-        company_uid: Union[None, Unset, str]
+        company_uid: None | str | Unset
         if isinstance(self.company_uid, Unset):
             company_uid = UNSET
         elif isinstance(self.company_uid, UUID):
@@ -52,11 +56,11 @@ class TenantVcdReplicationResource:
         else:
             company_uid = self.company_uid
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        data_centers: Union[Unset, list[dict[str, Any]]] = UNSET
+        data_centers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.data_centers, Unset):
             data_centers = []
             for data_centers_item_data in self.data_centers:
@@ -79,30 +83,34 @@ class TenantVcdReplicationResource:
         if data_centers is not UNSET:
             field_dict["dataCenters"] = data_centers
         if is_failover_capabilities_enabled is not UNSET:
-            field_dict["isFailoverCapabilitiesEnabled"] = is_failover_capabilities_enabled
+            field_dict["isFailoverCapabilitiesEnabled"] = (
+                is_failover_capabilities_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.tenant_vcd_replication_resource_data_center import TenantVcdReplicationResourceDataCenter
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.tenant_vcd_replication_resource_data_center import (
+            TenantVcdReplicationResourceDataCenter,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _tenant_uid = d.pop("tenantUid", UNSET)
-        tenant_uid: Union[Unset, UUID]
+        tenant_uid: UUID | Unset
         if isinstance(_tenant_uid, Unset):
             tenant_uid = UNSET
         else:
             tenant_uid = UUID(_tenant_uid)
 
-        def _parse_company_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_company_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -113,25 +121,29 @@ class TenantVcdReplicationResource:
                 company_uid_type_0 = UUID(data)
 
                 return company_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         company_uid = _parse_company_uid(d.pop("companyUid", UNSET))
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
-        data_centers = []
         _data_centers = d.pop("dataCenters", UNSET)
-        for data_centers_item_data in _data_centers or []:
-            data_centers_item = TenantVcdReplicationResourceDataCenter.from_dict(data_centers_item_data)
+        data_centers: list[TenantVcdReplicationResourceDataCenter] | Unset = UNSET
+        if _data_centers is not UNSET:
+            data_centers = []
+            for data_centers_item_data in _data_centers:
+                data_centers_item = TenantVcdReplicationResourceDataCenter.from_dict(
+                    data_centers_item_data
+                )
 
-            data_centers.append(data_centers_item)
+                data_centers.append(data_centers_item)
 
         is_failover_capabilities_enabled = d.pop("isFailoverCapabilitiesEnabled", UNSET)
 

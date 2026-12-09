@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,13 +22,15 @@ class BackupServerBackupJobApplicationAwareProcessing:
     """Application-aware processing settings.
 
     Attributes:
-        is_enabled (Union[Unset, bool]): Indicates whether application-aware processing is enabled. Default: False.
-        app_settings (Union[None, Unset, list[Union['BackupServerBackupJobApplicationSettingsType0', None]]]): Array of
-            VMware vSphere objects and their application settings.
+        is_enabled (bool | Unset): Indicates whether application-aware processing is enabled. Default: False.
+        app_settings (list[BackupServerBackupJobApplicationSettingsType0 | None] | None | Unset): Array of VMware
+            vSphere objects and their application settings.
     """
 
-    is_enabled: Union[Unset, bool] = False
-    app_settings: Union[None, Unset, list[Union["BackupServerBackupJobApplicationSettingsType0", None]]] = UNSET
+    is_enabled: bool | Unset = False
+    app_settings: (
+        list[BackupServerBackupJobApplicationSettingsType0 | None] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,14 +40,17 @@ class BackupServerBackupJobApplicationAwareProcessing:
 
         is_enabled = self.is_enabled
 
-        app_settings: Union[None, Unset, list[Union[None, dict[str, Any]]]]
+        app_settings: list[dict[str, Any] | None] | None | Unset
         if isinstance(self.app_settings, Unset):
             app_settings = UNSET
         elif isinstance(self.app_settings, list):
             app_settings = []
             for app_settings_type_0_item_data in self.app_settings:
-                app_settings_type_0_item: Union[None, dict[str, Any]]
-                if isinstance(app_settings_type_0_item_data, BackupServerBackupJobApplicationSettingsType0):
+                app_settings_type_0_item: dict[str, Any] | None
+                if isinstance(
+                    app_settings_type_0_item_data,
+                    BackupServerBackupJobApplicationSettingsType0,
+                ):
                     app_settings_type_0_item = app_settings_type_0_item_data.to_dict()
                 else:
                     app_settings_type_0_item = app_settings_type_0_item_data
@@ -63,7 +70,7 @@ class BackupServerBackupJobApplicationAwareProcessing:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_application_settings_type_0 import (
             BackupServerBackupJobApplicationSettingsType0,
         )
@@ -73,7 +80,7 @@ class BackupServerBackupJobApplicationAwareProcessing:
 
         def _parse_app_settings(
             data: object,
-        ) -> Union[None, Unset, list[Union["BackupServerBackupJobApplicationSettingsType0", None]]]:
+        ) -> list[BackupServerBackupJobApplicationSettingsType0 | None] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -87,29 +94,38 @@ class BackupServerBackupJobApplicationAwareProcessing:
 
                     def _parse_app_settings_type_0_item(
                         data: object,
-                    ) -> Union["BackupServerBackupJobApplicationSettingsType0", None]:
+                    ) -> BackupServerBackupJobApplicationSettingsType0 | None:
                         if data is None:
                             return data
                         try:
                             if not isinstance(data, dict):
                                 raise TypeError()
-                            componentsschemas_backup_server_backup_job_application_settings_type_0 = (
-                                BackupServerBackupJobApplicationSettingsType0.from_dict(data)
+                            componentsschemas_backup_server_backup_job_application_settings_type_0 = BackupServerBackupJobApplicationSettingsType0.from_dict(
+                                data
                             )
 
                             return componentsschemas_backup_server_backup_job_application_settings_type_0
-                        except:  # noqa: E722
+                        except (TypeError, ValueError, AttributeError, KeyError):
                             pass
-                        return cast(Union["BackupServerBackupJobApplicationSettingsType0", None], data)
+                        return cast(
+                            BackupServerBackupJobApplicationSettingsType0 | None, data
+                        )
 
-                    app_settings_type_0_item = _parse_app_settings_type_0_item(app_settings_type_0_item_data)
+                    app_settings_type_0_item = _parse_app_settings_type_0_item(
+                        app_settings_type_0_item_data
+                    )
 
                     app_settings_type_0.append(app_settings_type_0_item)
 
                 return app_settings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[Union["BackupServerBackupJobApplicationSettingsType0", None]]], data)
+            return cast(
+                list[BackupServerBackupJobApplicationSettingsType0 | None]
+                | None
+                | Unset,
+                data,
+            )
 
         app_settings = _parse_app_settings(d.pop("appSettings", UNSET))
 

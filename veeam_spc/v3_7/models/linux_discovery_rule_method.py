@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxDiscoveryRuleMethod(str, Enum):
+class LinuxDiscoveryRuleMethod(StrEnum):
     MANUAL = "Manual"
     NETWORKBASED = "NetworkBased"
     UNKNOWN = "Unknown"

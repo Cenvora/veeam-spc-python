@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.saml_2_identity_provider_configuration_binding import Saml2IdentityProviderConfigurationBinding
+from ..models.saml_2_identity_provider_configuration_binding import (
+    Saml2IdentityProviderConfigurationBinding,
+)
 from ..models.saml_2_identity_provider_configuration_outbound_signing_algorithm import (
     Saml2IdentityProviderConfigurationOutboundSigningAlgorithm,
 )
@@ -45,7 +47,9 @@ class Saml2IdentityProviderConfiguration:
     binding: Saml2IdentityProviderConfigurationBinding | Unset = UNSET
     allow_unsolicited_authn_response: bool | Unset = False
     load_metadata: bool | Unset = True
-    outbound_signing_algorithm: Saml2IdentityProviderConfigurationOutboundSigningAlgorithm | Unset = UNSET
+    outbound_signing_algorithm: (
+        Saml2IdentityProviderConfigurationOutboundSigningAlgorithm | Unset
+    ) = UNSET
     metadata_location: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -96,7 +100,9 @@ class Saml2IdentityProviderConfiguration:
         if binding is not UNSET:
             field_dict["binding"] = binding
         if allow_unsolicited_authn_response is not UNSET:
-            field_dict["allowUnsolicitedAuthnResponse"] = allow_unsolicited_authn_response
+            field_dict["allowUnsolicitedAuthnResponse"] = (
+                allow_unsolicited_authn_response
+            )
         if load_metadata is not UNSET:
             field_dict["loadMetadata"] = load_metadata
         if outbound_signing_algorithm is not UNSET:
@@ -107,7 +113,7 @@ class Saml2IdentityProviderConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         entity_id = d.pop("entityId")
 
@@ -127,7 +133,9 @@ class Saml2IdentityProviderConfiguration:
                 return data
             return cast(bool | None | Unset, data)
 
-        want_authn_requests_signed = _parse_want_authn_requests_signed(d.pop("wantAuthnRequestsSigned", UNSET))
+        want_authn_requests_signed = _parse_want_authn_requests_signed(
+            d.pop("wantAuthnRequestsSigned", UNSET)
+        )
 
         _binding = d.pop("binding", UNSET)
         binding: Saml2IdentityProviderConfigurationBinding | Unset
@@ -141,12 +149,16 @@ class Saml2IdentityProviderConfiguration:
         load_metadata = d.pop("loadMetadata", UNSET)
 
         _outbound_signing_algorithm = d.pop("outboundSigningAlgorithm", UNSET)
-        outbound_signing_algorithm: Saml2IdentityProviderConfigurationOutboundSigningAlgorithm | Unset
+        outbound_signing_algorithm: (
+            Saml2IdentityProviderConfigurationOutboundSigningAlgorithm | Unset
+        )
         if isinstance(_outbound_signing_algorithm, Unset):
             outbound_signing_algorithm = UNSET
         else:
-            outbound_signing_algorithm = Saml2IdentityProviderConfigurationOutboundSigningAlgorithm(
-                _outbound_signing_algorithm
+            outbound_signing_algorithm = (
+                Saml2IdentityProviderConfigurationOutboundSigningAlgorithm(
+                    _outbound_signing_algorithm
+                )
             )
 
         def _parse_metadata_location(data: object) -> None | str | Unset:

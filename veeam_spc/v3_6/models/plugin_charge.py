@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,28 +17,28 @@ T = TypeVar("T", bound="PluginCharge")
 class PluginCharge:
     """
     Attributes:
-        plugin_id (Union[Unset, UUID]): ID assigned to a plugin.
-        charge_uid (Union[Unset, UUID]): UID assigned to an external plugin charge rate.
-        display_name (Union[Unset, str]): Name of an external plugin charge rate.
-        category_id (Union[Unset, str]): ID assigned to a external plugin charge rate category.
-        category_display_name (Union[Unset, str]): Name of an external plugin charge rate category.
-        measure_category (Union[Unset, MeasureCategory]): Measurement unit category.
+        plugin_id (UUID | Unset): ID assigned to a plugin.
+        charge_uid (UUID | Unset): UID assigned to an external plugin charge rate.
+        display_name (str | Unset): Name of an external plugin charge rate.
+        category_id (str | Unset): ID assigned to a external plugin charge rate category.
+        category_display_name (str | Unset): Name of an external plugin charge rate category.
+        measure_category (MeasureCategory | Unset): Measurement unit category.
     """
 
-    plugin_id: Union[Unset, UUID] = UNSET
-    charge_uid: Union[Unset, UUID] = UNSET
-    display_name: Union[Unset, str] = UNSET
-    category_id: Union[Unset, str] = UNSET
-    category_display_name: Union[Unset, str] = UNSET
-    measure_category: Union[Unset, MeasureCategory] = UNSET
+    plugin_id: UUID | Unset = UNSET
+    charge_uid: UUID | Unset = UNSET
+    display_name: str | Unset = UNSET
+    category_id: str | Unset = UNSET
+    category_display_name: str | Unset = UNSET
+    measure_category: MeasureCategory | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        plugin_id: Union[Unset, str] = UNSET
+        plugin_id: str | Unset = UNSET
         if not isinstance(self.plugin_id, Unset):
             plugin_id = str(self.plugin_id)
 
-        charge_uid: Union[Unset, str] = UNSET
+        charge_uid: str | Unset = UNSET
         if not isinstance(self.charge_uid, Unset):
             charge_uid = str(self.charge_uid)
 
@@ -46,7 +48,7 @@ class PluginCharge:
 
         category_display_name = self.category_display_name
 
-        measure_category: Union[Unset, str] = UNSET
+        measure_category: str | Unset = UNSET
         if not isinstance(self.measure_category, Unset):
             measure_category = self.measure_category.value
 
@@ -69,17 +71,17 @@ class PluginCharge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _plugin_id = d.pop("pluginId", UNSET)
-        plugin_id: Union[Unset, UUID]
+        plugin_id: UUID | Unset
         if isinstance(_plugin_id, Unset):
             plugin_id = UNSET
         else:
             plugin_id = UUID(_plugin_id)
 
         _charge_uid = d.pop("chargeUid", UNSET)
-        charge_uid: Union[Unset, UUID]
+        charge_uid: UUID | Unset
         if isinstance(_charge_uid, Unset):
             charge_uid = UNSET
         else:
@@ -92,7 +94,7 @@ class PluginCharge:
         category_display_name = d.pop("categoryDisplayName", UNSET)
 
         _measure_category = d.pop("measureCategory", UNSET)
-        measure_category: Union[Unset, MeasureCategory]
+        measure_category: MeasureCategory | Unset
         if isinstance(_measure_category, Unset):
             measure_category = UNSET
         else:

@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.linux_discovery_credentials_input_type import LinuxDiscoveryCredentialsInputType
+from ..models.linux_discovery_credentials_input_type import (
+    LinuxDiscoveryCredentialsInputType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="LinuxDiscoveryCredentialsInput")
@@ -16,33 +20,33 @@ class LinuxDiscoveryCredentialsInput:
     Attributes:
         username (str): User name.
         type_ (LinuxDiscoveryCredentialsInputType): Type of Linux credentials.
-        password (Union[Unset, str]): Password.
-        priority (Union[Unset, int]): Priority level of credentials. Default: 0.
-        description (Union[Unset, str]): Credentials description.
-        ssh_port (Union[Unset, int]): SSH port that must be used to connect to a Linux server. Default: 22.
-        elevate_account_privileges (Union[Unset, bool]): Indicates whether a non-root account must be provided with root
+        password (str | Unset): Password.
+        priority (int | Unset): Priority level of credentials. Default: 0.
+        description (str | Unset): Credentials description.
+        ssh_port (int | Unset): SSH port that must be used to connect to a Linux server. Default: 22.
+        elevate_account_privileges (bool | Unset): Indicates whether a non-root account must be provided with root
             account privileges. Default: False.
-        add_account_to_sudoers_file (Union[Unset, bool]): Indicates whether an account must be added to sudoers file.
-            Default: False.
-        use_su_ifsudo_fails (Union[Unset, bool]): Indicates whether the `su` command can be used instead of the `sudo`
+        add_account_to_sudoers_file (bool | Unset): Indicates whether an account must be added to sudoers file. Default:
+            False.
+        use_su_ifsudo_fails (bool | Unset): Indicates whether the `su` command can be used instead of the `sudo`
             command. Default: False.
-        root_password (Union[Unset, str]): Password for a root account.
-        ssh_private_key (Union[Unset, str]): SSH private key.
-        passphrase (Union[Unset, str]): Passphrase for the private key.
+        root_password (str | Unset): Password for a root account.
+        ssh_private_key (str | Unset): SSH private key.
+        passphrase (str | Unset): Passphrase for the private key.
     """
 
     username: str
     type_: LinuxDiscoveryCredentialsInputType
-    password: Union[Unset, str] = UNSET
-    priority: Union[Unset, int] = 0
-    description: Union[Unset, str] = UNSET
-    ssh_port: Union[Unset, int] = 22
-    elevate_account_privileges: Union[Unset, bool] = False
-    add_account_to_sudoers_file: Union[Unset, bool] = False
-    use_su_ifsudo_fails: Union[Unset, bool] = False
-    root_password: Union[Unset, str] = UNSET
-    ssh_private_key: Union[Unset, str] = UNSET
-    passphrase: Union[Unset, str] = UNSET
+    password: str | Unset = UNSET
+    priority: int | Unset = 0
+    description: str | Unset = UNSET
+    ssh_port: int | Unset = 22
+    elevate_account_privileges: bool | Unset = False
+    add_account_to_sudoers_file: bool | Unset = False
+    use_su_ifsudo_fails: bool | Unset = False
+    root_password: str | Unset = UNSET
+    ssh_private_key: str | Unset = UNSET
+    passphrase: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -102,7 +106,7 @@ class LinuxDiscoveryCredentialsInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         username = d.pop("username")
 

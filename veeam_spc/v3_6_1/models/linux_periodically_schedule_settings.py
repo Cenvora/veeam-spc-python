@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,10 +15,10 @@ T = TypeVar("T", bound="LinuxPeriodicallyScheduleSettings")
 class LinuxPeriodicallyScheduleSettings:
     """
     Attributes:
-        interval_in_minutes (Union[Unset, int]): Time interval for a periodically running job, in minutes. Default: 60.
+        interval_in_minutes (int | Unset): Time interval for a periodically running job, in minutes. Default: 60.
     """
 
-    interval_in_minutes: Union[Unset, int] = 60
+    interval_in_minutes: int | Unset = 60
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,7 +33,7 @@ class LinuxPeriodicallyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         interval_in_minutes = d.pop("intervalInMinutes", UNSET)
 

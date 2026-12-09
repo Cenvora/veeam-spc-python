@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobScheduleOptionsMonthlyMonthsType0Item(str, Enum):
+class BackupServerJobScheduleOptionsMonthlyMonthsType0Item(StrEnum):
     APRIL = "April"
     AUGUST = "August"
     DECEMBER = "December"

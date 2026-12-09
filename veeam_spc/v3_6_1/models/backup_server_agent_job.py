@@ -1,18 +1,24 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.backup_server_agent_job_job_mode import BackupServerAgentJobJobMode
-from ..models.backup_server_agent_job_license_type import BackupServerAgentJobLicenseType
+from ..models.backup_server_agent_job_license_type import (
+    BackupServerAgentJobLicenseType,
+)
 from ..models.backup_server_agent_job_os_type import BackupServerAgentJobOsType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.backup_server_agent_job_source import BackupServerAgentJobSource
-    from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    from ..models.embedded_for_backup_server_job_children_type_0 import (
+        EmbeddedForBackupServerJobChildrenType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerAgentJob")
@@ -22,39 +28,42 @@ T = TypeVar("T", bound="BackupServerAgentJob")
 class BackupServerAgentJob:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Backup & Replication.
-        unique_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Service Provider Console.
-        total_jobs_count (Union[Unset, int]): Number of job sessions.
-        success_jobs_count (Union[Unset, int]): Number of successful job sessions.
-        destination (Union[Unset, str]): Location of backup files.
-        source (Union[Unset, BackupServerAgentJobSource]):
-        job_mode (Union[Unset, BackupServerAgentJobJobMode]): Status of the latest job session
-        os_type (Union[Unset, BackupServerAgentJobOsType]): Type of a protected computer operating system.
-        license_type (Union[Unset, BackupServerAgentJobLicenseType]): License type of a backup job.
-        field_embedded (Union['EmbeddedForBackupServerJobChildrenType0', None, Unset]): Resource representation of the
-            related Veeam Backup & Replication server job entity.
+        instance_uid (UUID | Unset): UID assigned to a job in Veeam Backup & Replication.
+        unique_uid (UUID | Unset): UID assigned to a job in Veeam Service Provider Console.
+        total_jobs_count (int | Unset): Number of job sessions.
+        success_jobs_count (int | Unset): Number of successful job sessions.
+        destination (str | Unset): Location of backup files.
+        source (BackupServerAgentJobSource | None | Unset): Backup scope settings.
+        job_mode (BackupServerAgentJobJobMode | Unset): Status of the latest job session
+        os_type (BackupServerAgentJobOsType | Unset): Type of a protected computer operating system.
+        license_type (BackupServerAgentJobLicenseType | Unset): License type of a backup job.
+        field_embedded (EmbeddedForBackupServerJobChildrenType0 | None | Unset): Resource representation of the related
+            Veeam Backup & Replication server job entity.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    unique_uid: Union[Unset, UUID] = UNSET
-    total_jobs_count: Union[Unset, int] = UNSET
-    success_jobs_count: Union[Unset, int] = UNSET
-    destination: Union[Unset, str] = UNSET
-    source: Union[Unset, "BackupServerAgentJobSource"] = UNSET
-    job_mode: Union[Unset, BackupServerAgentJobJobMode] = UNSET
-    os_type: Union[Unset, BackupServerAgentJobOsType] = UNSET
-    license_type: Union[Unset, BackupServerAgentJobLicenseType] = UNSET
-    field_embedded: Union["EmbeddedForBackupServerJobChildrenType0", None, Unset] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    unique_uid: UUID | Unset = UNSET
+    total_jobs_count: int | Unset = UNSET
+    success_jobs_count: int | Unset = UNSET
+    destination: str | Unset = UNSET
+    source: BackupServerAgentJobSource | None | Unset = UNSET
+    job_mode: BackupServerAgentJobJobMode | Unset = UNSET
+    os_type: BackupServerAgentJobOsType | Unset = UNSET
+    license_type: BackupServerAgentJobLicenseType | Unset = UNSET
+    field_embedded: EmbeddedForBackupServerJobChildrenType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+        from ..models.backup_server_agent_job_source import BackupServerAgentJobSource
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        unique_uid: Union[Unset, str] = UNSET
+        unique_uid: str | Unset = UNSET
         if not isinstance(self.unique_uid, Unset):
             unique_uid = str(self.unique_uid)
 
@@ -64,23 +73,27 @@ class BackupServerAgentJob:
 
         destination = self.destination
 
-        source: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.source, Unset):
+        source: dict[str, Any] | None | Unset
+        if isinstance(self.source, Unset):
+            source = UNSET
+        elif isinstance(self.source, BackupServerAgentJobSource):
             source = self.source.to_dict()
+        else:
+            source = self.source
 
-        job_mode: Union[Unset, str] = UNSET
+        job_mode: str | Unset = UNSET
         if not isinstance(self.job_mode, Unset):
             job_mode = self.job_mode.value
 
-        os_type: Union[Unset, str] = UNSET
+        os_type: str | Unset = UNSET
         if not isinstance(self.os_type, Unset):
             os_type = self.os_type.value
 
-        license_type: Union[Unset, str] = UNSET
+        license_type: str | Unset = UNSET
         if not isinstance(self.license_type, Unset):
             license_type = self.license_type.value
 
-        field_embedded: Union[None, Unset, dict[str, Any]]
+        field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
         elif isinstance(self.field_embedded, EmbeddedForBackupServerJobChildrenType0):
@@ -115,20 +128,22 @@ class BackupServerAgentJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_agent_job_source import BackupServerAgentJobSource
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _unique_uid = d.pop("uniqueUid", UNSET)
-        unique_uid: Union[Unset, UUID]
+        unique_uid: UUID | Unset
         if isinstance(_unique_uid, Unset):
             unique_uid = UNSET
         else:
@@ -140,35 +155,47 @@ class BackupServerAgentJob:
 
         destination = d.pop("destination", UNSET)
 
-        _source = d.pop("source", UNSET)
-        source: Union[Unset, BackupServerAgentJobSource]
-        if isinstance(_source, Unset):
-            source = UNSET
-        else:
-            source = BackupServerAgentJobSource.from_dict(_source)
+        def _parse_source(data: object) -> BackupServerAgentJobSource | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                source_type_0 = BackupServerAgentJobSource.from_dict(data)
+
+                return source_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerAgentJobSource | None | Unset, data)
+
+        source = _parse_source(d.pop("source", UNSET))
 
         _job_mode = d.pop("jobMode", UNSET)
-        job_mode: Union[Unset, BackupServerAgentJobJobMode]
+        job_mode: BackupServerAgentJobJobMode | Unset
         if isinstance(_job_mode, Unset):
             job_mode = UNSET
         else:
             job_mode = BackupServerAgentJobJobMode(_job_mode)
 
         _os_type = d.pop("osType", UNSET)
-        os_type: Union[Unset, BackupServerAgentJobOsType]
+        os_type: BackupServerAgentJobOsType | Unset
         if isinstance(_os_type, Unset):
             os_type = UNSET
         else:
             os_type = BackupServerAgentJobOsType(_os_type)
 
         _license_type = d.pop("licenseType", UNSET)
-        license_type: Union[Unset, BackupServerAgentJobLicenseType]
+        license_type: BackupServerAgentJobLicenseType | Unset
         if isinstance(_license_type, Unset):
             license_type = UNSET
         else:
             license_type = BackupServerAgentJobLicenseType(_license_type)
 
-        def _parse_field_embedded(data: object) -> Union["EmbeddedForBackupServerJobChildrenType0", None, Unset]:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForBackupServerJobChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -181,9 +208,9 @@ class BackupServerAgentJob:
                 )
 
                 return componentsschemas_embedded_for_backup_server_job_children_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["EmbeddedForBackupServerJobChildrenType0", None, Unset], data)
+            return cast(EmbeddedForBackupServerJobChildrenType0 | None | Unset, data)
 
         field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 

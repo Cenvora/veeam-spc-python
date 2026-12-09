@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,26 +19,25 @@ class UserBackupResource:
         site_uid (UUID): UID assigned to a Veeam Cloud Connect site.
         company_site_backup_resource_uid (UUID): UID assigned to a company backup resource.
         resource_friendly_name (str): Friendly name of a subtenant backup resource.
-        user_uid (Union[Unset, UUID]): UID assigned to a subtenant user in Veeam Service Provider Console.
-        description (Union[Unset, str]): Subtenant user description.
-        subtenant_uid (Union[Unset, UUID]): UID assigned to a subtenant user in Veeam Cloud Connect.
-        vcd_user_id (Union[Unset, str]): UID assigned to a VMware Cloud Director organization user account.
-        storage_quota (Union[Unset, int]): Subtenant quota, in bytes.
-        storage_quota_usage (Union[Unset, int]): Amount of storage space used by a subtenant, in bytes.
-        is_storage_quota_unlimited (Union[Unset, bool]): Indicates whether a subtenant has unlimited quota. Default:
-            True.
+        user_uid (UUID | Unset): UID assigned to a subtenant user in Veeam Service Provider Console.
+        description (str | Unset): Subtenant user description.
+        subtenant_uid (UUID | Unset): UID assigned to a subtenant user in Veeam Cloud Connect.
+        vcd_user_id (str | Unset): UID assigned to a VMware Cloud Director organization user account.
+        storage_quota (int | Unset): Subtenant quota, in bytes.
+        storage_quota_usage (int | Unset): Amount of storage space used by a subtenant, in bytes.
+        is_storage_quota_unlimited (bool | Unset): Indicates whether a subtenant has unlimited quota. Default: True.
     """
 
     site_uid: UUID
     company_site_backup_resource_uid: UUID
     resource_friendly_name: str
-    user_uid: Union[Unset, UUID] = UNSET
-    description: Union[Unset, str] = UNSET
-    subtenant_uid: Union[Unset, UUID] = UNSET
-    vcd_user_id: Union[Unset, str] = UNSET
-    storage_quota: Union[Unset, int] = UNSET
-    storage_quota_usage: Union[Unset, int] = UNSET
-    is_storage_quota_unlimited: Union[Unset, bool] = True
+    user_uid: UUID | Unset = UNSET
+    description: str | Unset = UNSET
+    subtenant_uid: UUID | Unset = UNSET
+    vcd_user_id: str | Unset = UNSET
+    storage_quota: int | Unset = UNSET
+    storage_quota_usage: int | Unset = UNSET
+    is_storage_quota_unlimited: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,13 +47,13 @@ class UserBackupResource:
 
         resource_friendly_name = self.resource_friendly_name
 
-        user_uid: Union[Unset, str] = UNSET
+        user_uid: str | Unset = UNSET
         if not isinstance(self.user_uid, Unset):
             user_uid = str(self.user_uid)
 
         description = self.description
 
-        subtenant_uid: Union[Unset, str] = UNSET
+        subtenant_uid: str | Unset = UNSET
         if not isinstance(self.subtenant_uid, Unset):
             subtenant_uid = str(self.subtenant_uid)
 
@@ -91,7 +92,7 @@ class UserBackupResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         site_uid = UUID(d.pop("siteUid"))
 
@@ -100,7 +101,7 @@ class UserBackupResource:
         resource_friendly_name = d.pop("resourceFriendlyName")
 
         _user_uid = d.pop("userUid", UNSET)
-        user_uid: Union[Unset, UUID]
+        user_uid: UUID | Unset
         if isinstance(_user_uid, Unset):
             user_uid = UNSET
         else:
@@ -109,7 +110,7 @@ class UserBackupResource:
         description = d.pop("description", UNSET)
 
         _subtenant_uid = d.pop("subtenantUid", UNSET)
-        subtenant_uid: Union[Unset, UUID]
+        subtenant_uid: UUID | Unset
         if isinstance(_subtenant_uid, Unset):
             subtenant_uid = UNSET
         else:

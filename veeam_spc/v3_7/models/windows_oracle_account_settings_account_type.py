@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsOracleAccountSettingsAccountType(str, Enum):
+class WindowsOracleAccountSettingsAccountType(StrEnum):
     ORACLE = "Oracle"
     WINDOWS = "Windows"
 

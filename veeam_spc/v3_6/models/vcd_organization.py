@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,31 +16,31 @@ T = TypeVar("T", bound="VcdOrganization")
 class VcdOrganization:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a VMware Cloud Director organization.
-        urn (Union[Unset, str]): URN of a VMware Cloud Director organization. That identifier must be used on working
-            with Vcd job configuration.
-        name (Union[Unset, str]): Name of a VMware Cloud Director organization.
-        vcd_server_uid (Union[Unset, UUID]): UID assigned to a VMware Cloud Director server.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        hosted_backup_server (Union[Unset, bool]): Indicates whether an organization VMware Cloud Director server is
-            connected to a hosted Veeam Backup & Replication server.
-        can_be_mapped_as_hosted_resource (Union[Unset, bool]): Indicates whether a VMware Cloud Director organization
-            can be mapped to a company as a hosted resource.
+        instance_uid (UUID | Unset): UID assigned to a VMware Cloud Director organization.
+        urn (str | Unset): URN of a VMware Cloud Director organization. That identifier must be used on working with Vcd
+            job configuration.
+        name (str | Unset): Name of a VMware Cloud Director organization.
+        vcd_server_uid (UUID | Unset): UID assigned to a VMware Cloud Director server.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        hosted_backup_server (bool | Unset): Indicates whether an organization VMware Cloud Director server is connected
+            to a hosted Veeam Backup & Replication server.
+        can_be_mapped_as_hosted_resource (bool | Unset): Indicates whether a VMware Cloud Director organization can be
+            mapped to a company as a hosted resource.
             > `false` value indicates that a VMware Cloud Director organization is not connected to a hosted Veeam Backup &
             Replication server or is already mapped to a company.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    urn: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    vcd_server_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    hosted_backup_server: Union[Unset, bool] = UNSET
-    can_be_mapped_as_hosted_resource: Union[Unset, bool] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    urn: str | Unset = UNSET
+    name: str | Unset = UNSET
+    vcd_server_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    hosted_backup_server: bool | Unset = UNSET
+    can_be_mapped_as_hosted_resource: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -46,11 +48,11 @@ class VcdOrganization:
 
         name = self.name
 
-        vcd_server_uid: Union[Unset, str] = UNSET
+        vcd_server_uid: str | Unset = UNSET
         if not isinstance(self.vcd_server_uid, Unset):
             vcd_server_uid = str(self.vcd_server_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
@@ -79,10 +81,10 @@ class VcdOrganization:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -93,14 +95,14 @@ class VcdOrganization:
         name = d.pop("name", UNSET)
 
         _vcd_server_uid = d.pop("vcdServerUid", UNSET)
-        vcd_server_uid: Union[Unset, UUID]
+        vcd_server_uid: UUID | Unset
         if isinstance(_vcd_server_uid, Unset):
             vcd_server_uid = UNSET
         else:
             vcd_server_uid = UUID(_vcd_server_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:

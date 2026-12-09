@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,17 +14,17 @@ class Credentials:
     """
     Attributes:
         user_name (str): User name.
-        password (Union[None, str]): Password.
+        password (None | str): Password.
     """
 
     user_name: str
-    password: Union[None, str]
+    password: None | str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         user_name = self.user_name
 
-        password: Union[None, str]
+        password: None | str
         password = self.password
 
         field_dict: dict[str, Any] = {}
@@ -37,14 +39,14 @@ class Credentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         user_name = d.pop("userName")
 
-        def _parse_password(data: object) -> Union[None, str]:
+        def _parse_password(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         password = _parse_password(d.pop("password"))
 

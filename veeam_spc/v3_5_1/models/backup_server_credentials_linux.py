@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -17,46 +18,46 @@ class BackupServerCredentialsLinux:
     """
     Attributes:
         username (str): User name.
-        instance_uid (Union[Unset, UUID]): UID assigned to a credentials record.
-        description (Union[Unset, str]): Description of credentials.
-        creation_time (Union[Unset, datetime.datetime]): Date and time when credentials were created.
-        ssh_port (Union[Unset, int]): SSH port used to connect to a Linux server. Default: 22.
-        auto_elevated (Union[Unset, bool]): Indicates whether the account that owns credentials has permissions of a
-            root user. Default: False.
-        add_to_sudoers (Union[Unset, bool]): Indicates whether the account that owns credentials is added to the sudoers
-            file. Default: False.
-        use_su (Union[Unset, bool]): Indicates whether the `su` command is used for Linux distributions where the `sudo`
+        instance_uid (UUID | Unset): UID assigned to a credentials record.
+        description (str | Unset): Description of credentials.
+        creation_time (datetime.datetime | Unset): Date and time when credentials were created.
+        ssh_port (int | Unset): SSH port used to connect to a Linux server. Default: 22.
+        auto_elevated (bool | Unset): Indicates whether the account that owns credentials has permissions of a root
+            user. Default: False.
+        add_to_sudoers (bool | Unset): Indicates whether the account that owns credentials is added to the sudoers file.
+            Default: False.
+        use_su (bool | Unset): Indicates whether the `su` command is used for Linux distributions where the `sudo`
             command is not available. Default: False.
-        private_key (Union[Unset, str]): Private key.
-        passphrase (Union[Unset, str]): Passphrase for the private key.
-        mapped_organization_uid (Union[Unset, UUID]): UID of a company to whom credentials are assigned.
-        mapped_organization_name (Union[Unset, str]): Name of a company to whom credentials are assigned.
+        private_key (str | Unset): Private key.
+        passphrase (str | Unset): Passphrase for the private key.
+        mapped_organization_uid (UUID | Unset): UID of a company to whom credentials are assigned.
+        mapped_organization_name (str | Unset): Name of a company to whom credentials are assigned.
     """
 
     username: str
-    instance_uid: Union[Unset, UUID] = UNSET
-    description: Union[Unset, str] = UNSET
-    creation_time: Union[Unset, datetime.datetime] = UNSET
-    ssh_port: Union[Unset, int] = 22
-    auto_elevated: Union[Unset, bool] = False
-    add_to_sudoers: Union[Unset, bool] = False
-    use_su: Union[Unset, bool] = False
-    private_key: Union[Unset, str] = UNSET
-    passphrase: Union[Unset, str] = UNSET
-    mapped_organization_uid: Union[Unset, UUID] = UNSET
-    mapped_organization_name: Union[Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    description: str | Unset = UNSET
+    creation_time: datetime.datetime | Unset = UNSET
+    ssh_port: int | Unset = 22
+    auto_elevated: bool | Unset = False
+    add_to_sudoers: bool | Unset = False
+    use_su: bool | Unset = False
+    private_key: str | Unset = UNSET
+    passphrase: str | Unset = UNSET
+    mapped_organization_uid: UUID | Unset = UNSET
+    mapped_organization_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         username = self.username
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         description = self.description
 
-        creation_time: Union[Unset, str] = UNSET
+        creation_time: str | Unset = UNSET
         if not isinstance(self.creation_time, Unset):
             creation_time = self.creation_time.isoformat()
 
@@ -72,7 +73,7 @@ class BackupServerCredentialsLinux:
 
         passphrase = self.passphrase
 
-        mapped_organization_uid: Union[Unset, str] = UNSET
+        mapped_organization_uid: str | Unset = UNSET
         if not isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = str(self.mapped_organization_uid)
 
@@ -111,12 +112,12 @@ class BackupServerCredentialsLinux:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         username = d.pop("username")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -125,11 +126,11 @@ class BackupServerCredentialsLinux:
         description = d.pop("description", UNSET)
 
         _creation_time = d.pop("creationTime", UNSET)
-        creation_time: Union[Unset, datetime.datetime]
+        creation_time: datetime.datetime | Unset
         if isinstance(_creation_time, Unset):
             creation_time = UNSET
         else:
-            creation_time = isoparse(_creation_time)
+            creation_time = datetime.datetime.fromisoformat(_creation_time)
 
         ssh_port = d.pop("sshPort", UNSET)
 
@@ -144,7 +145,7 @@ class BackupServerCredentialsLinux:
         passphrase = d.pop("passphrase", UNSET)
 
         _mapped_organization_uid = d.pop("mappedOrganizationUid", UNSET)
-        mapped_organization_uid: Union[Unset, UUID]
+        mapped_organization_uid: UUID | Unset
         if isinstance(_mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         else:

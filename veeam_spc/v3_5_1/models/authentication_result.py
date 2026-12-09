@@ -1,10 +1,11 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -15,16 +16,16 @@ T = TypeVar("T", bound="AuthenticationResult")
 class AuthenticationResult:
     """
     Attributes:
-        access_token (Union[Unset, str]): Access token.
-        refresh_token (Union[Unset, str]): Refresh token.
-        mfa_token (Union[Unset, str]): Multi-factor authentication token.
-        expiration_time (Union[Unset, datetime.datetime]): Date and time when access token will expire.
+        access_token (str | Unset): Access token.
+        refresh_token (str | Unset): Refresh token.
+        mfa_token (str | Unset): Multi-factor authentication token.
+        expiration_time (datetime.datetime | Unset): Date and time when access token will expire.
     """
 
-    access_token: Union[Unset, str] = UNSET
-    refresh_token: Union[Unset, str] = UNSET
-    mfa_token: Union[Unset, str] = UNSET
-    expiration_time: Union[Unset, datetime.datetime] = UNSET
+    access_token: str | Unset = UNSET
+    refresh_token: str | Unset = UNSET
+    mfa_token: str | Unset = UNSET
+    expiration_time: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,7 +35,7 @@ class AuthenticationResult:
 
         mfa_token = self.mfa_token
 
-        expiration_time: Union[Unset, str] = UNSET
+        expiration_time: str | Unset = UNSET
         if not isinstance(self.expiration_time, Unset):
             expiration_time = self.expiration_time.isoformat()
 
@@ -53,7 +54,7 @@ class AuthenticationResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         access_token = d.pop("accessToken", UNSET)
 
@@ -62,11 +63,11 @@ class AuthenticationResult:
         mfa_token = d.pop("mfaToken", UNSET)
 
         _expiration_time = d.pop("expirationTime", UNSET)
-        expiration_time: Union[Unset, datetime.datetime]
+        expiration_time: datetime.datetime | Unset
         if isinstance(_expiration_time, Unset):
             expiration_time = UNSET
         else:
-            expiration_time = isoparse(_expiration_time)
+            expiration_time = datetime.datetime.fromisoformat(_expiration_time)
 
         authentication_result = cls(
             access_token=access_token,

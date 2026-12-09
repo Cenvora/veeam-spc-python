@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_rotated_drive_cleanup_mode_nullable import BackupServerRotatedDriveCleanupModeNullable
+from ..models.backup_server_rotated_drive_cleanup_mode_nullable import (
+    BackupServerRotatedDriveCleanupModeNullable,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerRepositoryAdvancedSettings")
@@ -27,7 +29,9 @@ class BackupServerRepositoryAdvancedSettings:
     align_data_blocks: bool | None | Unset = UNSET
     decompress_before_storing: bool | None | Unset = UNSET
     per_vm_backup: bool | None | Unset = UNSET
-    rotated_drive_cleanup_mode: BackupServerRotatedDriveCleanupModeNullable | Unset = UNSET
+    rotated_drive_cleanup_mode: BackupServerRotatedDriveCleanupModeNullable | Unset = (
+        UNSET
+    )
     rotated_drives: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -77,7 +81,7 @@ class BackupServerRepositoryAdvancedSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_align_data_blocks(data: object) -> bool | None | Unset:
@@ -96,7 +100,9 @@ class BackupServerRepositoryAdvancedSettings:
                 return data
             return cast(bool | None | Unset, data)
 
-        decompress_before_storing = _parse_decompress_before_storing(d.pop("decompressBeforeStoring", UNSET))
+        decompress_before_storing = _parse_decompress_before_storing(
+            d.pop("decompressBeforeStoring", UNSET)
+        )
 
         def _parse_per_vm_backup(data: object) -> bool | None | Unset:
             if data is None:
@@ -112,7 +118,9 @@ class BackupServerRepositoryAdvancedSettings:
         if isinstance(_rotated_drive_cleanup_mode, Unset):
             rotated_drive_cleanup_mode = UNSET
         else:
-            rotated_drive_cleanup_mode = BackupServerRotatedDriveCleanupModeNullable(_rotated_drive_cleanup_mode)
+            rotated_drive_cleanup_mode = BackupServerRotatedDriveCleanupModeNullable(
+                _rotated_drive_cleanup_mode
+            )
 
         def _parse_rotated_drives(data: object) -> bool | None | Unset:
             if data is None:

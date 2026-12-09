@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -16,46 +17,46 @@ T = TypeVar("T", bound="ProtectedObjectStorage")
 class ProtectedObjectStorage:
     """
     Attributes:
-        object_storage_uid (Union[Unset, UUID]): UID assigned to an object storage.
-        bucket_uid (Union[Unset, UUID]): UID assigned to an object storage bucket.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a backup server.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        object_storage_name (Union[Unset, str]): Name of an object storage.
-        bucket_name (Union[Unset, str]): Name of an object storage bucket.
-        latest_restore_point_date (Union[Unset, datetime.datetime]): Date and time of the latest restore point creation.
-        total_archive_size (Union[Unset, int]): Size of archived file copies, in bytes.
-        total_short_term_backup_size (Union[Unset, int]): Size of recent file copies, in bytes.
-        archive_restore_points (Union[Unset, int]): Number of restore points for long-term retention.
-        restore_points (Union[Unset, int]): Number of restore points.
+        object_storage_uid (UUID | Unset): UID assigned to an object storage.
+        bucket_uid (UUID | Unset): UID assigned to an object storage bucket.
+        backup_server_uid (UUID | Unset): UID assigned to a backup server.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        object_storage_name (str | Unset): Name of an object storage.
+        bucket_name (str | Unset): Name of an object storage bucket.
+        latest_restore_point_date (datetime.datetime | Unset): Date and time of the latest restore point creation.
+        total_archive_size (int | Unset): Size of archived file copies, in bytes.
+        total_short_term_backup_size (int | Unset): Size of recent file copies, in bytes.
+        archive_restore_points (int | Unset): Number of restore points for long-term retention.
+        restore_points (int | Unset): Number of restore points.
     """
 
-    object_storage_uid: Union[Unset, UUID] = UNSET
-    bucket_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    object_storage_name: Union[Unset, str] = UNSET
-    bucket_name: Union[Unset, str] = UNSET
-    latest_restore_point_date: Union[Unset, datetime.datetime] = UNSET
-    total_archive_size: Union[Unset, int] = UNSET
-    total_short_term_backup_size: Union[Unset, int] = UNSET
-    archive_restore_points: Union[Unset, int] = UNSET
-    restore_points: Union[Unset, int] = UNSET
+    object_storage_uid: UUID | Unset = UNSET
+    bucket_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    object_storage_name: str | Unset = UNSET
+    bucket_name: str | Unset = UNSET
+    latest_restore_point_date: datetime.datetime | Unset = UNSET
+    total_archive_size: int | Unset = UNSET
+    total_short_term_backup_size: int | Unset = UNSET
+    archive_restore_points: int | Unset = UNSET
+    restore_points: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        object_storage_uid: Union[Unset, str] = UNSET
+        object_storage_uid: str | Unset = UNSET
         if not isinstance(self.object_storage_uid, Unset):
             object_storage_uid = str(self.object_storage_uid)
 
-        bucket_uid: Union[Unset, str] = UNSET
+        bucket_uid: str | Unset = UNSET
         if not isinstance(self.bucket_uid, Unset):
             bucket_uid = str(self.bucket_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
@@ -63,7 +64,7 @@ class ProtectedObjectStorage:
 
         bucket_name = self.bucket_name
 
-        latest_restore_point_date: Union[Unset, str] = UNSET
+        latest_restore_point_date: str | Unset = UNSET
         if not isinstance(self.latest_restore_point_date, Unset):
             latest_restore_point_date = self.latest_restore_point_date.isoformat()
 
@@ -104,31 +105,31 @@ class ProtectedObjectStorage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _object_storage_uid = d.pop("objectStorageUid", UNSET)
-        object_storage_uid: Union[Unset, UUID]
+        object_storage_uid: UUID | Unset
         if isinstance(_object_storage_uid, Unset):
             object_storage_uid = UNSET
         else:
             object_storage_uid = UUID(_object_storage_uid)
 
         _bucket_uid = d.pop("bucketUid", UNSET)
-        bucket_uid: Union[Unset, UUID]
+        bucket_uid: UUID | Unset
         if isinstance(_bucket_uid, Unset):
             bucket_uid = UNSET
         else:
             bucket_uid = UUID(_bucket_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -139,11 +140,13 @@ class ProtectedObjectStorage:
         bucket_name = d.pop("bucketName", UNSET)
 
         _latest_restore_point_date = d.pop("latestRestorePointDate", UNSET)
-        latest_restore_point_date: Union[Unset, datetime.datetime]
+        latest_restore_point_date: datetime.datetime | Unset
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         total_archive_size = d.pop("totalArchiveSize", UNSET)
 

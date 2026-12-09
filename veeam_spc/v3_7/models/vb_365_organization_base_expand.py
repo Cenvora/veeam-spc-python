@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365OrganizationBaseExpand(str, Enum):
+class Vb365OrganizationBaseExpand(StrEnum):
     ORGANIZATIONDETAILS = "OrganizationDetails"
     VB365SERVER = "Vb365Server"
 

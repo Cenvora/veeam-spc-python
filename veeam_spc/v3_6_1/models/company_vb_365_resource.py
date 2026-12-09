@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,28 +17,28 @@ class CompanyVb365Resource:
     """
     Attributes:
         vb_365_server_uid (UUID): UID assigned to a Veeam Backup for Microsoft 365 server.
-        friendly_name (Union[None, str]): Friendly name of a Veeam Backup for Microsoft 365 resource.
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 resource.
-        company_uid (Union[None, UUID, Unset]): UID assigned to a company.
+        friendly_name (None | str): Friendly name of a Veeam Backup for Microsoft 365 resource.
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 resource.
+        company_uid (None | Unset | UUID): UID assigned to a company.
     """
 
     vb_365_server_uid: UUID
-    friendly_name: Union[None, str]
-    instance_uid: Union[Unset, UUID] = UNSET
-    company_uid: Union[None, UUID, Unset] = UNSET
+    friendly_name: None | str
+    instance_uid: UUID | Unset = UNSET
+    company_uid: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         vb_365_server_uid = str(self.vb_365_server_uid)
 
-        friendly_name: Union[None, str]
+        friendly_name: None | str
         friendly_name = self.friendly_name
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        company_uid: Union[None, Unset, str]
+        company_uid: None | str | Unset
         if isinstance(self.company_uid, Unset):
             company_uid = UNSET
         elif isinstance(self.company_uid, UUID):
@@ -60,25 +62,25 @@ class CompanyVb365Resource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         vb_365_server_uid = UUID(d.pop("vb365ServerUid"))
 
-        def _parse_friendly_name(data: object) -> Union[None, str]:
+        def _parse_friendly_name(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         friendly_name = _parse_friendly_name(d.pop("friendlyName"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
-        def _parse_company_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_company_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -89,9 +91,9 @@ class CompanyVb365Resource:
                 company_uid_type_0 = UUID(data)
 
                 return company_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         company_uid = _parse_company_uid(d.pop("companyUid", UNSET))
 

@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.public_cloud_file_share_type import PublicCloudFileShareType
 from ..types import UNSET, Unset
@@ -17,54 +18,54 @@ T = TypeVar("T", bound="ProtectedCloudFileShareBackup")
 class ProtectedCloudFileShareBackup:
     """
     Attributes:
-        file_share_uid (Union[Unset, UUID]): UID assigned to a file share.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a backup server.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        policy_uid (Union[None, UUID, Unset]): UID assigned to a backup policy.
-        policy_name (Union[None, Unset, str]): Name of a backup policy.
-        region (Union[Unset, str]): Region where a file share is located.
-        replica_region (Union[Unset, str]): Region where a file share replica is located.
-        file_share_type (Union[Unset, PublicCloudFileShareType]): Public cloud fileshare type.
-        name (Union[Unset, str]): Name of a file share.
-        snapshots_count (Union[Unset, int]): Number of file share snaphots.
-        replica_snapshots_count (Union[Unset, int]): Number of file share replica snapshots.
-        latest_snapshot_date (Union[None, Unset, datetime.datetime]): Date and time when the latest file share snapshot
-            was created.
-        latest_replica_snapshot_date (Union[None, Unset, datetime.datetime]): Date and time when the latest file share
+        file_share_uid (UUID | Unset): UID assigned to a file share.
+        backup_server_uid (UUID | Unset): UID assigned to a backup server.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        policy_uid (None | Unset | UUID): UID assigned to a backup policy.
+        policy_name (None | str | Unset): Name of a backup policy.
+        region (str | Unset): Region where a file share is located.
+        replica_region (str | Unset): Region where a file share replica is located.
+        file_share_type (PublicCloudFileShareType | Unset): Public cloud fileshare type.
+        name (str | Unset): Name of a file share.
+        snapshots_count (int | Unset): Number of file share snaphots.
+        replica_snapshots_count (int | Unset): Number of file share replica snapshots.
+        latest_snapshot_date (datetime.datetime | None | Unset): Date and time when the latest file share snapshot was
+            created.
+        latest_replica_snapshot_date (datetime.datetime | None | Unset): Date and time when the latest file share
             replica snapshot was created.
-        total_size (Union[None, Unset, int]): Total size of file share and file share replica snapshots, in bytes.
+        total_size (int | None | Unset): Total size of file share and file share replica snapshots, in bytes.
     """
 
-    file_share_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    policy_uid: Union[None, UUID, Unset] = UNSET
-    policy_name: Union[None, Unset, str] = UNSET
-    region: Union[Unset, str] = UNSET
-    replica_region: Union[Unset, str] = UNSET
-    file_share_type: Union[Unset, PublicCloudFileShareType] = UNSET
-    name: Union[Unset, str] = UNSET
-    snapshots_count: Union[Unset, int] = UNSET
-    replica_snapshots_count: Union[Unset, int] = UNSET
-    latest_snapshot_date: Union[None, Unset, datetime.datetime] = UNSET
-    latest_replica_snapshot_date: Union[None, Unset, datetime.datetime] = UNSET
-    total_size: Union[None, Unset, int] = UNSET
+    file_share_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    policy_uid: None | Unset | UUID = UNSET
+    policy_name: None | str | Unset = UNSET
+    region: str | Unset = UNSET
+    replica_region: str | Unset = UNSET
+    file_share_type: PublicCloudFileShareType | Unset = UNSET
+    name: str | Unset = UNSET
+    snapshots_count: int | Unset = UNSET
+    replica_snapshots_count: int | Unset = UNSET
+    latest_snapshot_date: datetime.datetime | None | Unset = UNSET
+    latest_replica_snapshot_date: datetime.datetime | None | Unset = UNSET
+    total_size: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        file_share_uid: Union[Unset, str] = UNSET
+        file_share_uid: str | Unset = UNSET
         if not isinstance(self.file_share_uid, Unset):
             file_share_uid = str(self.file_share_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        policy_uid: Union[None, Unset, str]
+        policy_uid: None | str | Unset
         if isinstance(self.policy_uid, Unset):
             policy_uid = UNSET
         elif isinstance(self.policy_uid, UUID):
@@ -72,7 +73,7 @@ class ProtectedCloudFileShareBackup:
         else:
             policy_uid = self.policy_uid
 
-        policy_name: Union[None, Unset, str]
+        policy_name: None | str | Unset
         if isinstance(self.policy_name, Unset):
             policy_name = UNSET
         else:
@@ -82,7 +83,7 @@ class ProtectedCloudFileShareBackup:
 
         replica_region = self.replica_region
 
-        file_share_type: Union[Unset, str] = UNSET
+        file_share_type: str | Unset = UNSET
         if not isinstance(self.file_share_type, Unset):
             file_share_type = self.file_share_type.value
 
@@ -92,7 +93,7 @@ class ProtectedCloudFileShareBackup:
 
         replica_snapshots_count = self.replica_snapshots_count
 
-        latest_snapshot_date: Union[None, Unset, str]
+        latest_snapshot_date: None | str | Unset
         if isinstance(self.latest_snapshot_date, Unset):
             latest_snapshot_date = UNSET
         elif isinstance(self.latest_snapshot_date, datetime.datetime):
@@ -100,7 +101,7 @@ class ProtectedCloudFileShareBackup:
         else:
             latest_snapshot_date = self.latest_snapshot_date
 
-        latest_replica_snapshot_date: Union[None, Unset, str]
+        latest_replica_snapshot_date: None | str | Unset
         if isinstance(self.latest_replica_snapshot_date, Unset):
             latest_replica_snapshot_date = UNSET
         elif isinstance(self.latest_replica_snapshot_date, datetime.datetime):
@@ -108,7 +109,7 @@ class ProtectedCloudFileShareBackup:
         else:
             latest_replica_snapshot_date = self.latest_replica_snapshot_date
 
-        total_size: Union[None, Unset, int]
+        total_size: int | None | Unset
         if isinstance(self.total_size, Unset):
             total_size = UNSET
         else:
@@ -149,30 +150,30 @@ class ProtectedCloudFileShareBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _file_share_uid = d.pop("fileShareUid", UNSET)
-        file_share_uid: Union[Unset, UUID]
+        file_share_uid: UUID | Unset
         if isinstance(_file_share_uid, Unset):
             file_share_uid = UNSET
         else:
             file_share_uid = UUID(_file_share_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
-        def _parse_policy_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_policy_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -183,18 +184,18 @@ class ProtectedCloudFileShareBackup:
                 policy_uid_type_0 = UUID(data)
 
                 return policy_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         policy_uid = _parse_policy_uid(d.pop("policyUid", UNSET))
 
-        def _parse_policy_name(data: object) -> Union[None, Unset, str]:
+        def _parse_policy_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         policy_name = _parse_policy_name(d.pop("policyName", UNSET))
 
@@ -203,7 +204,7 @@ class ProtectedCloudFileShareBackup:
         replica_region = d.pop("replicaRegion", UNSET)
 
         _file_share_type = d.pop("fileShareType", UNSET)
-        file_share_type: Union[Unset, PublicCloudFileShareType]
+        file_share_type: PublicCloudFileShareType | Unset
         if isinstance(_file_share_type, Unset):
             file_share_type = UNSET
         else:
@@ -215,7 +216,9 @@ class ProtectedCloudFileShareBackup:
 
         replica_snapshots_count = d.pop("replicaSnapshotsCount", UNSET)
 
-        def _parse_latest_snapshot_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_latest_snapshot_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -223,16 +226,20 @@ class ProtectedCloudFileShareBackup:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                latest_snapshot_date_type_0 = isoparse(data)
+                latest_snapshot_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return latest_snapshot_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        latest_snapshot_date = _parse_latest_snapshot_date(d.pop("latestSnapshotDate", UNSET))
+        latest_snapshot_date = _parse_latest_snapshot_date(
+            d.pop("latestSnapshotDate", UNSET)
+        )
 
-        def _parse_latest_replica_snapshot_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_latest_replica_snapshot_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -240,21 +247,25 @@ class ProtectedCloudFileShareBackup:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                latest_replica_snapshot_date_type_0 = isoparse(data)
+                latest_replica_snapshot_date_type_0 = datetime.datetime.fromisoformat(
+                    data
+                )
 
                 return latest_replica_snapshot_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        latest_replica_snapshot_date = _parse_latest_replica_snapshot_date(d.pop("latestReplicaSnapshotDate", UNSET))
+        latest_replica_snapshot_date = _parse_latest_replica_snapshot_date(
+            d.pop("latestReplicaSnapshotDate", UNSET)
+        )
 
-        def _parse_total_size(data: object) -> Union[None, Unset, int]:
+        def _parse_total_size(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         total_size = _parse_total_size(d.pop("totalSize", UNSET))
 

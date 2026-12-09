@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -20,48 +22,48 @@ class CloudGateway:
             'Healthy', 'externalPort': 666, 'externalIp': '10.17.26.1'}
 
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a cloud gateway.
-        name (Union[Unset, str]): Name of a cloud gateway.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        gateway_pool_uid (Union[Unset, UUID]): UID assigned to a cloud gateway pool that includes the cloud gateway.
-        port (Union[Unset, int]): Internal port that is listening to external connections.
-        external_port (Union[Unset, int]): Port for external connections.
-        external_address (Union[Unset, str]): IP address or DNS name of a network interface card on a cloud gateway used
-            to communicate with tenant Veeam Backup & Replication servers.
+        instance_uid (UUID | Unset): UID assigned to a cloud gateway.
+        name (str | Unset): Name of a cloud gateway.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        gateway_pool_uid (UUID | Unset): UID assigned to a cloud gateway pool that includes the cloud gateway.
+        port (int | Unset): Internal port that is listening to external connections.
+        external_port (int | Unset): Port for external connections.
+        external_address (str | Unset): IP address or DNS name of a network interface card on a cloud gateway used to
+            communicate with tenant Veeam Backup & Replication servers.
             > For cloud gateways with version 12, only the DNS name is returned.
-        external_ip_list (Union[Unset, list[str]]): List of available network interface cards.
-        is_out_of_date (Union[Unset, bool]): Indicates whether a cloud gateway service is outdated.
-        host_uid (Union[Unset, UUID]): UID assigned to a server that performs a role of a cloud gateway.
-        is_disabled (Union[Unset, bool]): Indicates whether a cloud gateway is disabled.
-        status (Union[Unset, CloudGatewayStatus]): Status of a cloud gateway.
+        external_ip_list (list[str] | Unset): List of available network interface cards.
+        is_out_of_date (bool | Unset): Indicates whether a cloud gateway service is outdated.
+        host_uid (UUID | Unset): UID assigned to a server that performs a role of a cloud gateway.
+        is_disabled (bool | Unset): Indicates whether a cloud gateway is disabled.
+        status (CloudGatewayStatus | Unset): Status of a cloud gateway.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    gateway_pool_uid: Union[Unset, UUID] = UNSET
-    port: Union[Unset, int] = UNSET
-    external_port: Union[Unset, int] = UNSET
-    external_address: Union[Unset, str] = UNSET
-    external_ip_list: Union[Unset, list[str]] = UNSET
-    is_out_of_date: Union[Unset, bool] = UNSET
-    host_uid: Union[Unset, UUID] = UNSET
-    is_disabled: Union[Unset, bool] = UNSET
-    status: Union[Unset, CloudGatewayStatus] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    gateway_pool_uid: UUID | Unset = UNSET
+    port: int | Unset = UNSET
+    external_port: int | Unset = UNSET
+    external_address: str | Unset = UNSET
+    external_ip_list: list[str] | Unset = UNSET
+    is_out_of_date: bool | Unset = UNSET
+    host_uid: UUID | Unset = UNSET
+    is_disabled: bool | Unset = UNSET
+    status: CloudGatewayStatus | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        gateway_pool_uid: Union[Unset, str] = UNSET
+        gateway_pool_uid: str | Unset = UNSET
         if not isinstance(self.gateway_pool_uid, Unset):
             gateway_pool_uid = str(self.gateway_pool_uid)
 
@@ -71,19 +73,19 @@ class CloudGateway:
 
         external_address = self.external_address
 
-        external_ip_list: Union[Unset, list[str]] = UNSET
+        external_ip_list: list[str] | Unset = UNSET
         if not isinstance(self.external_ip_list, Unset):
             external_ip_list = self.external_ip_list
 
         is_out_of_date = self.is_out_of_date
 
-        host_uid: Union[Unset, str] = UNSET
+        host_uid: str | Unset = UNSET
         if not isinstance(self.host_uid, Unset):
             host_uid = str(self.host_uid)
 
         is_disabled = self.is_disabled
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -118,10 +120,10 @@ class CloudGateway:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -130,14 +132,14 @@ class CloudGateway:
         name = d.pop("name", UNSET)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _gateway_pool_uid = d.pop("gatewayPoolUid", UNSET)
-        gateway_pool_uid: Union[Unset, UUID]
+        gateway_pool_uid: UUID | Unset
         if isinstance(_gateway_pool_uid, Unset):
             gateway_pool_uid = UNSET
         else:
@@ -154,7 +156,7 @@ class CloudGateway:
         is_out_of_date = d.pop("isOutOfDate", UNSET)
 
         _host_uid = d.pop("hostUid", UNSET)
-        host_uid: Union[Unset, UUID]
+        host_uid: UUID | Unset
         if isinstance(_host_uid, Unset):
             host_uid = UNSET
         else:
@@ -163,7 +165,7 @@ class CloudGateway:
         is_disabled = d.pop("isDisabled", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, CloudGatewayStatus]
+        status: CloudGatewayStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:

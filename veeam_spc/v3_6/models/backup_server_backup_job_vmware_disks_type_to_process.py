@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupJobVmwareDisksTypeToProcess(str, Enum):
+class BackupServerBackupJobVmwareDisksTypeToProcess(StrEnum):
     ALLDISKS = "AllDisks"
     SELECTEDDISKS = "SelectedDisks"
     SYSTEMONLY = "SystemOnly"

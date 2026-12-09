@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxOracleArchivedLogsTruncationConfigTruncationMode(str, Enum):
+class LinuxOracleArchivedLogsTruncationConfigTruncationMode(StrEnum):
     TRUNCATEBYAGE = "TruncateByAge"
     TRUNCATEBYSIZE = "TruncateBySize"
     TRUNCATEDISABLED = "TruncateDisabled"

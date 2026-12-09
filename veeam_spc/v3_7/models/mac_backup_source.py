@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.mac_personal_files_backup_advanced_settings import MacPersonalFilesBackupAdvancedSettings
+    from ..models.mac_personal_files_backup_advanced_settings import (
+        MacPersonalFilesBackupAdvancedSettings,
+    )
 
 
 T = TypeVar("T", bound="MacBackupSource")
@@ -34,7 +36,8 @@ class MacBackupSource:
         exclusion_masks (list[str] | None | Unset): Array of exclusion masks.
             > Use `*` to represent any amount of letters, and `?` to represent a single letter. You can additionally specify
             path to a folder.
-        personal_files_advanced_settings (MacPersonalFilesBackupAdvancedSettings | Unset):
+        personal_files_advanced_settings (MacPersonalFilesBackupAdvancedSettings | None | Unset): Advanced settings for
+            personal files included in the backup scope.
     """
 
     backup_directly_from_live_file_system: bool | Unset = False
@@ -43,11 +46,19 @@ class MacBackupSource:
     inclusion_masks: list[str] | None | Unset = UNSET
     exclude_directories: list[str] | None | Unset = UNSET
     exclusion_masks: list[str] | None | Unset = UNSET
-    personal_files_advanced_settings: MacPersonalFilesBackupAdvancedSettings | Unset = UNSET
+    personal_files_advanced_settings: (
+        MacPersonalFilesBackupAdvancedSettings | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_directly_from_live_file_system = self.backup_directly_from_live_file_system
+        from ..models.mac_personal_files_backup_advanced_settings import (
+            MacPersonalFilesBackupAdvancedSettings,
+        )
+
+        backup_directly_from_live_file_system = (
+            self.backup_directly_from_live_file_system
+        )
 
         include_usb_drives = self.include_usb_drives
 
@@ -87,15 +98,26 @@ class MacBackupSource:
         else:
             exclusion_masks = self.exclusion_masks
 
-        personal_files_advanced_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.personal_files_advanced_settings, Unset):
-            personal_files_advanced_settings = self.personal_files_advanced_settings.to_dict()
+        personal_files_advanced_settings: dict[str, Any] | None | Unset
+        if isinstance(self.personal_files_advanced_settings, Unset):
+            personal_files_advanced_settings = UNSET
+        elif isinstance(
+            self.personal_files_advanced_settings,
+            MacPersonalFilesBackupAdvancedSettings,
+        ):
+            personal_files_advanced_settings = (
+                self.personal_files_advanced_settings.to_dict()
+            )
+        else:
+            personal_files_advanced_settings = self.personal_files_advanced_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if backup_directly_from_live_file_system is not UNSET:
-            field_dict["backupDirectlyFromLiveFileSystem"] = backup_directly_from_live_file_system
+            field_dict["backupDirectlyFromLiveFileSystem"] = (
+                backup_directly_from_live_file_system
+            )
         if include_usb_drives is not UNSET:
             field_dict["includeUsbDrives"] = include_usb_drives
         if include_directories is not UNSET:
@@ -107,16 +129,22 @@ class MacBackupSource:
         if exclusion_masks is not UNSET:
             field_dict["exclusionMasks"] = exclusion_masks
         if personal_files_advanced_settings is not UNSET:
-            field_dict["personalFilesAdvancedSettings"] = personal_files_advanced_settings
+            field_dict["personalFilesAdvancedSettings"] = (
+                personal_files_advanced_settings
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.mac_personal_files_backup_advanced_settings import MacPersonalFilesBackupAdvancedSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.mac_personal_files_backup_advanced_settings import (
+            MacPersonalFilesBackupAdvancedSettings,
+        )
 
         d = dict(src_dict)
-        backup_directly_from_live_file_system = d.pop("backupDirectlyFromLiveFileSystem", UNSET)
+        backup_directly_from_live_file_system = d.pop(
+            "backupDirectlyFromLiveFileSystem", UNSET
+        )
 
         include_usb_drives = d.pop("includeUsbDrives", UNSET)
 
@@ -135,7 +163,9 @@ class MacBackupSource:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        include_directories = _parse_include_directories(d.pop("includeDirectories", UNSET))
+        include_directories = _parse_include_directories(
+            d.pop("includeDirectories", UNSET)
+        )
 
         def _parse_inclusion_masks(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -169,7 +199,9 @@ class MacBackupSource:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        exclude_directories = _parse_exclude_directories(d.pop("excludeDirectories", UNSET))
+        exclude_directories = _parse_exclude_directories(
+            d.pop("excludeDirectories", UNSET)
+        )
 
         def _parse_exclusion_masks(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -188,14 +220,28 @@ class MacBackupSource:
 
         exclusion_masks = _parse_exclusion_masks(d.pop("exclusionMasks", UNSET))
 
-        _personal_files_advanced_settings = d.pop("personalFilesAdvancedSettings", UNSET)
-        personal_files_advanced_settings: MacPersonalFilesBackupAdvancedSettings | Unset
-        if isinstance(_personal_files_advanced_settings, Unset):
-            personal_files_advanced_settings = UNSET
-        else:
-            personal_files_advanced_settings = MacPersonalFilesBackupAdvancedSettings.from_dict(
-                _personal_files_advanced_settings
-            )
+        def _parse_personal_files_advanced_settings(
+            data: object,
+        ) -> MacPersonalFilesBackupAdvancedSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                personal_files_advanced_settings_type_0 = (
+                    MacPersonalFilesBackupAdvancedSettings.from_dict(data)
+                )
+
+                return personal_files_advanced_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MacPersonalFilesBackupAdvancedSettings | None | Unset, data)
+
+        personal_files_advanced_settings = _parse_personal_files_advanced_settings(
+            d.pop("personalFilesAdvancedSettings", UNSET)
+        )
 
         mac_backup_source = cls(
             backup_directly_from_live_file_system=backup_directly_from_live_file_system,

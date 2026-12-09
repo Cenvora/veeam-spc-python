@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,11 +21,11 @@ class BackupServerBackupJobVmwareObjectSize:
 
     Attributes:
         inventory_object (BackupServerVmwareObject): VMware vSphere object.
-        size (Union[Unset, str]): Storage space used by the VMware vSphere object.
+        size (str | Unset): Storage space used by the VMware vSphere object.
     """
 
-    inventory_object: "BackupServerVmwareObject"
-    size: Union[Unset, str] = UNSET
+    inventory_object: BackupServerVmwareObject
+    size: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,7 +46,7 @@ class BackupServerBackupJobVmwareObjectSize:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_vmware_object import BackupServerVmwareObject
 
         d = dict(src_dict)

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentGuiMode(str, Enum):
+class BackupAgentGuiMode(StrEnum):
     FULL = "Full"
     READONLY = "ReadOnly"
     UNKNOWN = "Unknown"

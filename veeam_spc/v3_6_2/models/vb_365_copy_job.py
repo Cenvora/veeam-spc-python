@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.vb_365_copy_job_last_status import Vb365CopyJobLastStatus
 from ..types import UNSET, Unset
@@ -41,7 +40,8 @@ class Vb365CopyJob:
         last_status (Vb365CopyJobLastStatus | Unset): Status of the latest job run.
         last_status_details (str | Unset): Details on the latest job run.
         last_error_log_records (list[Vb365JobSessionLog] | Unset): The list of last job session logs.
-        schedule_policy (Vb365CopyJobSchedulePolicy | Unset):
+        schedule_policy (None | Unset | Vb365CopyJobSchedulePolicy): Schedule settings of a Veeam Backup for Microsoft
+            365 backup copy job.
     """
 
     source_backup_job_uid: UUID
@@ -60,10 +60,12 @@ class Vb365CopyJob:
     last_status: Vb365CopyJobLastStatus | Unset = UNSET
     last_status_details: str | Unset = UNSET
     last_error_log_records: list[Vb365JobSessionLog] | Unset = UNSET
-    schedule_policy: Vb365CopyJobSchedulePolicy | Unset = UNSET
+    schedule_policy: None | Unset | Vb365CopyJobSchedulePolicy = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.vb_365_copy_job_schedule_policy import Vb365CopyJobSchedulePolicy
+
         source_backup_job_uid = str(self.source_backup_job_uid)
 
         repository_uid = str(self.repository_uid)
@@ -131,9 +133,13 @@ class Vb365CopyJob:
                 last_error_log_records_item = last_error_log_records_item_data.to_dict()
                 last_error_log_records.append(last_error_log_records_item)
 
-        schedule_policy: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.schedule_policy, Unset):
+        schedule_policy: dict[str, Any] | None | Unset
+        if isinstance(self.schedule_policy, Unset):
+            schedule_policy = UNSET
+        elif isinstance(self.schedule_policy, Vb365CopyJobSchedulePolicy):
             schedule_policy = self.schedule_policy.to_dict()
+        else:
+            schedule_policy = self.schedule_policy
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -177,7 +183,7 @@ class Vb365CopyJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_copy_job_schedule_policy import Vb365CopyJobSchedulePolicy
         from ..models.vb_365_job_session_log import Vb365JobSessionLog
 
@@ -219,7 +225,9 @@ class Vb365CopyJob:
                 pass
             return cast(None | Unset | UUID, data)
 
-        vspc_organization_uid = _parse_vspc_organization_uid(d.pop("vspcOrganizationUid", UNSET))
+        vspc_organization_uid = _parse_vspc_organization_uid(
+            d.pop("vspcOrganizationUid", UNSET)
+        )
 
         def _parse_vspc_organization_name(data: object) -> None | str | Unset:
             if data is None:
@@ -228,7 +236,9 @@ class Vb365CopyJob:
                 return data
             return cast(None | str | Unset, data)
 
-        vspc_organization_name = _parse_vspc_organization_name(d.pop("vspcOrganizationName", UNSET))
+        vspc_organization_name = _parse_vspc_organization_name(
+            d.pop("vspcOrganizationName", UNSET)
+        )
 
         _vb_365_server_uid = d.pop("vb365ServerUid", UNSET)
         vb_365_server_uid: UUID | Unset
@@ -247,7 +257,7 @@ class Vb365CopyJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_run_type_0 = isoparse(data)
+                last_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -264,7 +274,7 @@ class Vb365CopyJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_run_type_0 = isoparse(data)
+                next_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -289,16 +299,30 @@ class Vb365CopyJob:
         if _last_error_log_records is not UNSET:
             last_error_log_records = []
             for last_error_log_records_item_data in _last_error_log_records:
-                last_error_log_records_item = Vb365JobSessionLog.from_dict(last_error_log_records_item_data)
+                last_error_log_records_item = Vb365JobSessionLog.from_dict(
+                    last_error_log_records_item_data
+                )
 
                 last_error_log_records.append(last_error_log_records_item)
 
-        _schedule_policy = d.pop("schedulePolicy", UNSET)
-        schedule_policy: Vb365CopyJobSchedulePolicy | Unset
-        if isinstance(_schedule_policy, Unset):
-            schedule_policy = UNSET
-        else:
-            schedule_policy = Vb365CopyJobSchedulePolicy.from_dict(_schedule_policy)
+        def _parse_schedule_policy(
+            data: object,
+        ) -> None | Unset | Vb365CopyJobSchedulePolicy:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                schedule_policy_type_0 = Vb365CopyJobSchedulePolicy.from_dict(data)
+
+                return schedule_policy_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Vb365CopyJobSchedulePolicy, data)
+
+        schedule_policy = _parse_schedule_policy(d.pop("schedulePolicy", UNSET))
 
         vb_365_copy_job = cls(
             source_backup_job_uid=source_backup_job_uid,

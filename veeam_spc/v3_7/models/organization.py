@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -253,7 +253,7 @@ class Organization:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
@@ -377,7 +377,9 @@ class Organization:
                 return data
             return cast(None | str | Unset, data)
 
-        location_admin_0_code = _parse_location_admin_0_code(d.pop("locationAdmin0Code", UNSET))
+        location_admin_0_code = _parse_location_admin_0_code(
+            d.pop("locationAdmin0Code", UNSET)
+        )
 
         def _parse_location_admin_1_code(data: object) -> None | str | Unset:
             if data is None:
@@ -386,7 +388,9 @@ class Organization:
                 return data
             return cast(None | str | Unset, data)
 
-        location_admin_1_code = _parse_location_admin_1_code(d.pop("locationAdmin1Code", UNSET))
+        location_admin_1_code = _parse_location_admin_1_code(
+            d.pop("locationAdmin1Code", UNSET)
+        )
 
         def _parse_location_admin_2_code(data: object) -> None | str | Unset:
             if data is None:
@@ -395,7 +399,9 @@ class Organization:
                 return data
             return cast(None | str | Unset, data)
 
-        location_admin_2_code = _parse_location_admin_2_code(d.pop("locationAdmin2Code", UNSET))
+        location_admin_2_code = _parse_location_admin_2_code(
+            d.pop("locationAdmin2Code", UNSET)
+        )
 
         def _parse_notes(data: object) -> None | str | Unset:
             if data is None:

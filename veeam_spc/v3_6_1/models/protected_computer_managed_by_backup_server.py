@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.malware_state import MalwareState
 from ..models.protected_computer_managed_by_backup_server_operation_mode import (
@@ -23,77 +24,77 @@ T = TypeVar("T", bound="ProtectedComputerManagedByBackupServer")
 class ProtectedComputerManagedByBackupServer:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a protected computer.
-        source_instance_uid (Union[Unset, UUID]): Protected computer UID assigned in Veeam Backup & Replication.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a backup server.
-        protection_groups (Union[Unset, list[UUID]]): Protection group UIDs.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        name (Union[Unset, str]): Hostname of a protected computer.
-        ip_addresses (Union[Unset, list[str]]): Computer IP addresses.
-        guest_os (Union[Unset, str]): Operating system installed on a protected computer.
-        platform_type (Union[Unset, ProtectedComputerManagedByBackupServerPlatformType]): Platform type of a protected
+        instance_uid (UUID | Unset): UID assigned to a protected computer.
+        source_instance_uid (UUID | Unset): Protected computer UID assigned in Veeam Backup & Replication.
+        backup_server_uid (UUID | Unset): UID assigned to a backup server.
+        protection_groups (list[UUID] | Unset): Protection group UIDs.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        name (str | Unset): Hostname of a protected computer.
+        ip_addresses (list[str] | Unset): Computer IP addresses.
+        guest_os (str | Unset): Operating system installed on a protected computer.
+        platform_type (ProtectedComputerManagedByBackupServerPlatformType | Unset): Platform type of a protected
             computer.
-        operation_mode (Union[Unset, ProtectedComputerManagedByBackupServerOperationMode]): Operation mode.
-        latest_restore_point_date (Union[None, Unset, datetime.datetime]): Date and time of the latest restore point
+        operation_mode (ProtectedComputerManagedByBackupServerOperationMode | Unset): Operation mode.
+        latest_restore_point_date (datetime.datetime | None | Unset): Date and time of the latest restore point
             creation.
-        malware_state (Union[Unset, MalwareState]): Malware status.
+        malware_state (MalwareState | Unset): Malware status.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    source_instance_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    protection_groups: Union[Unset, list[UUID]] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    ip_addresses: Union[Unset, list[str]] = UNSET
-    guest_os: Union[Unset, str] = UNSET
-    platform_type: Union[Unset, ProtectedComputerManagedByBackupServerPlatformType] = UNSET
-    operation_mode: Union[Unset, ProtectedComputerManagedByBackupServerOperationMode] = UNSET
-    latest_restore_point_date: Union[None, Unset, datetime.datetime] = UNSET
-    malware_state: Union[Unset, MalwareState] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    source_instance_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    protection_groups: list[UUID] | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    ip_addresses: list[str] | Unset = UNSET
+    guest_os: str | Unset = UNSET
+    platform_type: ProtectedComputerManagedByBackupServerPlatformType | Unset = UNSET
+    operation_mode: ProtectedComputerManagedByBackupServerOperationMode | Unset = UNSET
+    latest_restore_point_date: datetime.datetime | None | Unset = UNSET
+    malware_state: MalwareState | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        source_instance_uid: Union[Unset, str] = UNSET
+        source_instance_uid: str | Unset = UNSET
         if not isinstance(self.source_instance_uid, Unset):
             source_instance_uid = str(self.source_instance_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        protection_groups: Union[Unset, list[str]] = UNSET
+        protection_groups: list[str] | Unset = UNSET
         if not isinstance(self.protection_groups, Unset):
             protection_groups = []
             for protection_groups_item_data in self.protection_groups:
                 protection_groups_item = str(protection_groups_item_data)
                 protection_groups.append(protection_groups_item)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
         name = self.name
 
-        ip_addresses: Union[Unset, list[str]] = UNSET
+        ip_addresses: list[str] | Unset = UNSET
         if not isinstance(self.ip_addresses, Unset):
             ip_addresses = self.ip_addresses
 
         guest_os = self.guest_os
 
-        platform_type: Union[Unset, str] = UNSET
+        platform_type: str | Unset = UNSET
         if not isinstance(self.platform_type, Unset):
             platform_type = self.platform_type.value
 
-        operation_mode: Union[Unset, str] = UNSET
+        operation_mode: str | Unset = UNSET
         if not isinstance(self.operation_mode, Unset):
             operation_mode = self.operation_mode.value
 
-        latest_restore_point_date: Union[None, Unset, str]
+        latest_restore_point_date: None | str | Unset
         if isinstance(self.latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         elif isinstance(self.latest_restore_point_date, datetime.datetime):
@@ -101,7 +102,7 @@ class ProtectedComputerManagedByBackupServer:
         else:
             latest_restore_point_date = self.latest_restore_point_date
 
-        malware_state: Union[Unset, str] = UNSET
+        malware_state: str | Unset = UNSET
         if not isinstance(self.malware_state, Unset):
             malware_state = self.malware_state.value
 
@@ -136,38 +137,40 @@ class ProtectedComputerManagedByBackupServer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _source_instance_uid = d.pop("sourceInstanceUid", UNSET)
-        source_instance_uid: Union[Unset, UUID]
+        source_instance_uid: UUID | Unset
         if isinstance(_source_instance_uid, Unset):
             source_instance_uid = UNSET
         else:
             source_instance_uid = UUID(_source_instance_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
-        protection_groups = []
         _protection_groups = d.pop("protectionGroups", UNSET)
-        for protection_groups_item_data in _protection_groups or []:
-            protection_groups_item = UUID(protection_groups_item_data)
+        protection_groups: list[UUID] | Unset = UNSET
+        if _protection_groups is not UNSET:
+            protection_groups = []
+            for protection_groups_item_data in _protection_groups:
+                protection_groups_item = UUID(protection_groups_item_data)
 
-            protection_groups.append(protection_groups_item)
+                protection_groups.append(protection_groups_item)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -180,20 +183,26 @@ class ProtectedComputerManagedByBackupServer:
         guest_os = d.pop("guestOs", UNSET)
 
         _platform_type = d.pop("platformType", UNSET)
-        platform_type: Union[Unset, ProtectedComputerManagedByBackupServerPlatformType]
+        platform_type: ProtectedComputerManagedByBackupServerPlatformType | Unset
         if isinstance(_platform_type, Unset):
             platform_type = UNSET
         else:
-            platform_type = ProtectedComputerManagedByBackupServerPlatformType(_platform_type)
+            platform_type = ProtectedComputerManagedByBackupServerPlatformType(
+                _platform_type
+            )
 
         _operation_mode = d.pop("operationMode", UNSET)
-        operation_mode: Union[Unset, ProtectedComputerManagedByBackupServerOperationMode]
+        operation_mode: ProtectedComputerManagedByBackupServerOperationMode | Unset
         if isinstance(_operation_mode, Unset):
             operation_mode = UNSET
         else:
-            operation_mode = ProtectedComputerManagedByBackupServerOperationMode(_operation_mode)
+            operation_mode = ProtectedComputerManagedByBackupServerOperationMode(
+                _operation_mode
+            )
 
-        def _parse_latest_restore_point_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_latest_restore_point_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -201,17 +210,19 @@ class ProtectedComputerManagedByBackupServer:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                latest_restore_point_date_type_0 = isoparse(data)
+                latest_restore_point_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return latest_restore_point_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        latest_restore_point_date = _parse_latest_restore_point_date(d.pop("latestRestorePointDate", UNSET))
+        latest_restore_point_date = _parse_latest_restore_point_date(
+            d.pop("latestRestorePointDate", UNSET)
+        )
 
         _malware_state = d.pop("malwareState", UNSET)
-        malware_state: Union[Unset, MalwareState]
+        malware_state: MalwareState | Unset
         if isinstance(_malware_state, Unset):
             malware_state = UNSET
         else:

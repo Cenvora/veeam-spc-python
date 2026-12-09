@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.public_cloud_guest_os_credentials_input_role import PublicCloudGuestOsCredentialsInputRole
+from ..models.public_cloud_guest_os_credentials_input_role import (
+    PublicCloudGuestOsCredentialsInputRole,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PublicCloudGuestOsCredentialsInput")
@@ -19,15 +23,15 @@ class PublicCloudGuestOsCredentialsInput:
         role (PublicCloudGuestOsCredentialsInputRole): Role of a user.
         username (str): User name.
         password (str): Password.
-        description (Union[Unset, str]): Description of a user.
-        site_uid (Union[Unset, UUID]): Veeam Cloud Connect site UID.
+        description (str | Unset): Description of a user.
+        site_uid (UUID | Unset): Veeam Cloud Connect site UID.
     """
 
     role: PublicCloudGuestOsCredentialsInputRole
     username: str
     password: str
-    description: Union[Unset, str] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
+    description: str | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,7 +43,7 @@ class PublicCloudGuestOsCredentialsInput:
 
         description = self.description
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
@@ -60,7 +64,7 @@ class PublicCloudGuestOsCredentialsInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         role = PublicCloudGuestOsCredentialsInputRole(d.pop("role"))
 
@@ -71,7 +75,7 @@ class PublicCloudGuestOsCredentialsInput:
         description = d.pop("description", UNSET)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:

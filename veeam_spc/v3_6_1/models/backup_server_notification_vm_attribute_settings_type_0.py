@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,20 +18,20 @@ class BackupServerNotificationVmAttributeSettingsType0:
     Attributes:
         is_enabled (bool): Indicates whether information about successfully performed backup is written to a VM
             attribute.
-        notes (Union[None, Unset, str]): Name of a VM attribute.
-        append_to_existing_value (Union[Unset, bool]): Indicates whether information about successfully performed backup
-            is appended to the existing value of the attribute added by the user. Default: True.
+        notes (None | str | Unset): Name of a VM attribute.
+        append_to_existing_value (bool | Unset): Indicates whether information about successfully performed backup is
+            appended to the existing value of the attribute added by the user. Default: True.
     """
 
     is_enabled: bool
-    notes: Union[None, Unset, str] = UNSET
-    append_to_existing_value: Union[Unset, bool] = True
+    notes: None | str | Unset = UNSET
+    append_to_existing_value: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        notes: Union[None, Unset, str]
+        notes: None | str | Unset
         if isinstance(self.notes, Unset):
             notes = UNSET
         else:
@@ -52,16 +54,16 @@ class BackupServerNotificationVmAttributeSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
-        def _parse_notes(data: object) -> Union[None, Unset, str]:
+        def _parse_notes(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         notes = _parse_notes(d.pop("notes", UNSET))
 

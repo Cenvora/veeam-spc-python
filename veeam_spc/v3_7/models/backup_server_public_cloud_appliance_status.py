@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerPublicCloudApplianceStatus(str, Enum):
+class BackupServerPublicCloudApplianceStatus(StrEnum):
     DELETING = "Deleting"
     HEALTHY = "Healthy"
     REMOVING = "Removing"

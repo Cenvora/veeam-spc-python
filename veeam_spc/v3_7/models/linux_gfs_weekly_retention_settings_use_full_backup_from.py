@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxGfsWeeklyRetentionSettingsUseFullBackupFrom(str, Enum):
+class LinuxGfsWeeklyRetentionSettingsUseFullBackupFrom(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

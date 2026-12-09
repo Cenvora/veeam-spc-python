@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,14 +20,14 @@ class EmbeddedForDiscoveryRuleChildren:
     """Resource representation of the related discovery rule entity.
 
     Attributes:
-        discovery_rule (Union[Unset, DiscoveryRule]):
+        discovery_rule (DiscoveryRule | Unset):
     """
 
-    discovery_rule: Union[Unset, "DiscoveryRule"] = UNSET
+    discovery_rule: DiscoveryRule | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        discovery_rule: Union[Unset, dict[str, Any]] = UNSET
+        discovery_rule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.discovery_rule, Unset):
             discovery_rule = self.discovery_rule.to_dict()
 
@@ -38,12 +40,12 @@ class EmbeddedForDiscoveryRuleChildren:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule import DiscoveryRule
 
         d = dict(src_dict)
         _discovery_rule = d.pop("discoveryRule", UNSET)
-        discovery_rule: Union[Unset, DiscoveryRule]
+        discovery_rule: DiscoveryRule | Unset
         if isinstance(_discovery_rule, Unset):
             discovery_rule = UNSET
         else:

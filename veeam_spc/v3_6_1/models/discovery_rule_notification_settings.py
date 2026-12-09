@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.discovery_rule_notification_settings_schedule_type import DiscoveryRuleNotificationSettingsScheduleType
+from ..models.discovery_rule_notification_settings_schedule_type import (
+    DiscoveryRuleNotificationSettingsScheduleType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -25,24 +29,24 @@ class DiscoveryRuleNotificationSettings:
 
     Attributes:
         schedule_type (DiscoveryRuleNotificationSettingsScheduleType): Notification frequency.
-        is_enabled (Union[Unset, bool]): Indicates whether notifications about discovery results are enabled. Default:
-            True.
-        schedule_time (Union[Unset, str]): Time at which notifications must are sent in the `hh:mm` format. Default:
-            '10:00'.
-        week_settings (Union['DiscoveryRuleNotificationSettingsWeekSettingsType0', None, Unset]):
-        to (Union[None, Unset, str]): Email address at which notifications must be sent.
-        subject (Union[None, Unset, str]): Subject of a notification message.
-        notify_on_the_first_run (Union[Unset, bool]): Indicates whether a notification must be sent on the first
-            Default: False.
+        is_enabled (bool | Unset): Indicates whether notifications about discovery results are enabled. Default: True.
+        schedule_time (str | Unset): Time at which notifications must are sent in the `hh:mm` format. Default: '10:00'.
+        week_settings (DiscoveryRuleNotificationSettingsWeekSettingsType0 | None | Unset):
+        to (None | str | Unset): Email address at which notifications must be sent.
+        subject (None | str | Unset): Subject of a notification message.
+        notify_on_the_first_run (bool | Unset): Indicates whether a notification must be sent on the first  Default:
+            False.
     """
 
     schedule_type: DiscoveryRuleNotificationSettingsScheduleType
-    is_enabled: Union[Unset, bool] = True
-    schedule_time: Union[Unset, str] = "10:00"
-    week_settings: Union["DiscoveryRuleNotificationSettingsWeekSettingsType0", None, Unset] = UNSET
-    to: Union[None, Unset, str] = UNSET
-    subject: Union[None, Unset, str] = UNSET
-    notify_on_the_first_run: Union[Unset, bool] = False
+    is_enabled: bool | Unset = True
+    schedule_time: str | Unset = "10:00"
+    week_settings: DiscoveryRuleNotificationSettingsWeekSettingsType0 | None | Unset = (
+        UNSET
+    )
+    to: None | str | Unset = UNSET
+    subject: None | str | Unset = UNSET
+    notify_on_the_first_run: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -56,21 +60,23 @@ class DiscoveryRuleNotificationSettings:
 
         schedule_time = self.schedule_time
 
-        week_settings: Union[None, Unset, dict[str, Any]]
+        week_settings: dict[str, Any] | None | Unset
         if isinstance(self.week_settings, Unset):
             week_settings = UNSET
-        elif isinstance(self.week_settings, DiscoveryRuleNotificationSettingsWeekSettingsType0):
+        elif isinstance(
+            self.week_settings, DiscoveryRuleNotificationSettingsWeekSettingsType0
+        ):
             week_settings = self.week_settings.to_dict()
         else:
             week_settings = self.week_settings
 
-        to: Union[None, Unset, str]
+        to: None | str | Unset
         if isinstance(self.to, Unset):
             to = UNSET
         else:
             to = self.to
 
-        subject: Union[None, Unset, str]
+        subject: None | str | Unset
         if isinstance(self.subject, Unset):
             subject = UNSET
         else:
@@ -101,13 +107,15 @@ class DiscoveryRuleNotificationSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_notification_settings_week_settings_type_0 import (
             DiscoveryRuleNotificationSettingsWeekSettingsType0,
         )
 
         d = dict(src_dict)
-        schedule_type = DiscoveryRuleNotificationSettingsScheduleType(d.pop("scheduleType"))
+        schedule_type = DiscoveryRuleNotificationSettingsScheduleType(
+            d.pop("scheduleType")
+        )
 
         is_enabled = d.pop("isEnabled", UNSET)
 
@@ -115,7 +123,7 @@ class DiscoveryRuleNotificationSettings:
 
         def _parse_week_settings(
             data: object,
-        ) -> Union["DiscoveryRuleNotificationSettingsWeekSettingsType0", None, Unset]:
+        ) -> DiscoveryRuleNotificationSettingsWeekSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -123,30 +131,34 @@ class DiscoveryRuleNotificationSettings:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                week_settings_type_0 = DiscoveryRuleNotificationSettingsWeekSettingsType0.from_dict(data)
+                week_settings_type_0 = (
+                    DiscoveryRuleNotificationSettingsWeekSettingsType0.from_dict(data)
+                )
 
                 return week_settings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["DiscoveryRuleNotificationSettingsWeekSettingsType0", None, Unset], data)
+            return cast(
+                DiscoveryRuleNotificationSettingsWeekSettingsType0 | None | Unset, data
+            )
 
         week_settings = _parse_week_settings(d.pop("weekSettings", UNSET))
 
-        def _parse_to(data: object) -> Union[None, Unset, str]:
+        def _parse_to(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         to = _parse_to(d.pop("to", UNSET))
 
-        def _parse_subject(data: object) -> Union[None, Unset, str]:
+        def _parse_subject(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         subject = _parse_subject(d.pop("subject", UNSET))
 

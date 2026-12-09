@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -56,7 +56,9 @@ class VdcStorageVault:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.vdc_storage_vault_embedded_type_0 import VdcStorageVaultEmbeddedType0
+        from ..models.vdc_storage_vault_embedded_type_0 import (
+            VdcStorageVaultEmbeddedType0,
+        )
 
         quota_enforced = self.quota_enforced
 
@@ -146,8 +148,10 @@ class VdcStorageVault:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.vdc_storage_vault_embedded_type_0 import VdcStorageVaultEmbeddedType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.vdc_storage_vault_embedded_type_0 import (
+            VdcStorageVaultEmbeddedType0,
+        )
 
         d = dict(src_dict)
         quota_enforced = d.pop("quotaEnforced")
@@ -215,7 +219,9 @@ class VdcStorageVault:
         else:
             platform = VdcVaultPlatform(_platform)
 
-        def _parse_field_embedded(data: object) -> None | Unset | VdcStorageVaultEmbeddedType0:
+        def _parse_field_embedded(
+            data: object,
+        ) -> None | Unset | VdcStorageVaultEmbeddedType0:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -223,7 +229,9 @@ class VdcStorageVault:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_vdc_storage_vault_embedded_type_0 = VdcStorageVaultEmbeddedType0.from_dict(data)
+                componentsschemas_vdc_storage_vault_embedded_type_0 = (
+                    VdcStorageVaultEmbeddedType0.from_dict(data)
+                )
 
                 return componentsschemas_vdc_storage_vault_embedded_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

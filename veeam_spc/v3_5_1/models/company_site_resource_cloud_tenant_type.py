@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CompanySiteResourceCloudTenantType(str, Enum):
+class CompanySiteResourceCloudTenantType(StrEnum):
     GENERAL = "General"
     UNKNOWN = "Unknown"
     VCD = "VCD"

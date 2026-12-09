@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ManagementAgentRole(str, Enum):
+class ManagementAgentRole(StrEnum):
     CLIENT = "Client"
     MASTER = "Master"
     UNKNOWN = "Unknown"

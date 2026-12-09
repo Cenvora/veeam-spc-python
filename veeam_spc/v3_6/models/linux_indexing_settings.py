@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.linux_indexing_settings_indexing_type import LinuxIndexingSettingsIndexingType
+from ..models.linux_indexing_settings_indexing_type import (
+    LinuxIndexingSettingsIndexingType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="LinuxIndexingSettings")
@@ -14,29 +18,31 @@ T = TypeVar("T", bound="LinuxIndexingSettings")
 class LinuxIndexingSettings:
     """
     Attributes:
-        indexing_type (Union[Unset, LinuxIndexingSettingsIndexingType]): Indexing mode. Default:
+        indexing_type (LinuxIndexingSettingsIndexingType | Unset): Indexing mode. Default:
             LinuxIndexingSettingsIndexingType.NONE.
-        included_folders (Union[Unset, list[str]]): Array of paths to the indexed folders.
+        included_folders (list[str] | Unset): Array of paths to the indexed folders.
             > Required for the `SpecifiedFolders` indexing mode.'
-        excluded_folders (Union[Unset, list[str]]): Array of paths to folders that are excluded from the indexing scope.
+        excluded_folders (list[str] | Unset): Array of paths to folders that are excluded from the indexing scope.
             > Required for the `ExceptSpecifiedFolders` indexing mode.
     """
 
-    indexing_type: Union[Unset, LinuxIndexingSettingsIndexingType] = LinuxIndexingSettingsIndexingType.NONE
-    included_folders: Union[Unset, list[str]] = UNSET
-    excluded_folders: Union[Unset, list[str]] = UNSET
+    indexing_type: LinuxIndexingSettingsIndexingType | Unset = (
+        LinuxIndexingSettingsIndexingType.NONE
+    )
+    included_folders: list[str] | Unset = UNSET
+    excluded_folders: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        indexing_type: Union[Unset, str] = UNSET
+        indexing_type: str | Unset = UNSET
         if not isinstance(self.indexing_type, Unset):
             indexing_type = self.indexing_type.value
 
-        included_folders: Union[Unset, list[str]] = UNSET
+        included_folders: list[str] | Unset = UNSET
         if not isinstance(self.included_folders, Unset):
             included_folders = self.included_folders
 
-        excluded_folders: Union[Unset, list[str]] = UNSET
+        excluded_folders: list[str] | Unset = UNSET
         if not isinstance(self.excluded_folders, Unset):
             excluded_folders = self.excluded_folders
 
@@ -53,10 +59,10 @@ class LinuxIndexingSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _indexing_type = d.pop("indexingType", UNSET)
-        indexing_type: Union[Unset, LinuxIndexingSettingsIndexingType]
+        indexing_type: LinuxIndexingSettingsIndexingType | Unset
         if isinstance(_indexing_type, Unset):
             indexing_type = UNSET
         else:

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..models.branding_settings_managed_organizations_branding_policy import (
     BrandingSettingsManagedOrganizationsBrandingPolicy,
 )
-from ..models.branding_settings_portal_color_theme import BrandingSettingsPortalColorTheme
+from ..models.branding_settings_portal_color_theme import (
+    BrandingSettingsPortalColorTheme,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BrandingSettings")
@@ -26,10 +28,12 @@ class BrandingSettings:
             BrandingSettingsManagedOrganizationsBrandingPolicy.ALLOWCUSTOMIZATION.
     """
 
-    portal_color_theme: BrandingSettingsPortalColorTheme | Unset = BrandingSettingsPortalColorTheme.BLUE
-    managed_organizations_branding_policy: BrandingSettingsManagedOrganizationsBrandingPolicy | Unset = (
-        BrandingSettingsManagedOrganizationsBrandingPolicy.ALLOWCUSTOMIZATION
+    portal_color_theme: BrandingSettingsPortalColorTheme | Unset = (
+        BrandingSettingsPortalColorTheme.BLUE
     )
+    managed_organizations_branding_policy: (
+        BrandingSettingsManagedOrganizationsBrandingPolicy | Unset
+    ) = BrandingSettingsManagedOrganizationsBrandingPolicy.ALLOWCUSTOMIZATION
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,7 +43,9 @@ class BrandingSettings:
 
         managed_organizations_branding_policy: str | Unset = UNSET
         if not isinstance(self.managed_organizations_branding_policy, Unset):
-            managed_organizations_branding_policy = self.managed_organizations_branding_policy.value
+            managed_organizations_branding_policy = (
+                self.managed_organizations_branding_policy.value
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,12 +53,14 @@ class BrandingSettings:
         if portal_color_theme is not UNSET:
             field_dict["portalColorTheme"] = portal_color_theme
         if managed_organizations_branding_policy is not UNSET:
-            field_dict["managedOrganizationsBrandingPolicy"] = managed_organizations_branding_policy
+            field_dict["managedOrganizationsBrandingPolicy"] = (
+                managed_organizations_branding_policy
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _portal_color_theme = d.pop("portalColorTheme", UNSET)
         portal_color_theme: BrandingSettingsPortalColorTheme | Unset
@@ -61,13 +69,19 @@ class BrandingSettings:
         else:
             portal_color_theme = BrandingSettingsPortalColorTheme(_portal_color_theme)
 
-        _managed_organizations_branding_policy = d.pop("managedOrganizationsBrandingPolicy", UNSET)
-        managed_organizations_branding_policy: BrandingSettingsManagedOrganizationsBrandingPolicy | Unset
+        _managed_organizations_branding_policy = d.pop(
+            "managedOrganizationsBrandingPolicy", UNSET
+        )
+        managed_organizations_branding_policy: (
+            BrandingSettingsManagedOrganizationsBrandingPolicy | Unset
+        )
         if isinstance(_managed_organizations_branding_policy, Unset):
             managed_organizations_branding_policy = UNSET
         else:
-            managed_organizations_branding_policy = BrandingSettingsManagedOrganizationsBrandingPolicy(
-                _managed_organizations_branding_policy
+            managed_organizations_branding_policy = (
+                BrandingSettingsManagedOrganizationsBrandingPolicy(
+                    _managed_organizations_branding_policy
+                )
             )
 
         branding_settings = cls(

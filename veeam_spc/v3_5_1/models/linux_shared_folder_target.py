@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.linux_shared_folder_target_target_type import LinuxSharedFolderTargetTargetType
+from ..models.linux_shared_folder_target_target_type import (
+    LinuxSharedFolderTargetTargetType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -21,12 +25,14 @@ class LinuxSharedFolderTarget:
         target_type (LinuxSharedFolderTargetTargetType): Type of a network shared folder. Default:
             LinuxSharedFolderTargetTargetType.NFS.
         path (str): Path to a network shared folder.'
-        credentials (Union[Unset, LinuxCommonCredentials]):
+        credentials (LinuxCommonCredentials | Unset):
     """
 
     path: str
-    target_type: LinuxSharedFolderTargetTargetType = LinuxSharedFolderTargetTargetType.NFS
-    credentials: Union[Unset, "LinuxCommonCredentials"] = UNSET
+    target_type: LinuxSharedFolderTargetTargetType = (
+        LinuxSharedFolderTargetTargetType.NFS
+    )
+    credentials: LinuxCommonCredentials | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,7 +40,7 @@ class LinuxSharedFolderTarget:
 
         path = self.path
 
-        credentials: Union[Unset, dict[str, Any]] = UNSET
+        credentials: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credentials, Unset):
             credentials = self.credentials.to_dict()
 
@@ -52,7 +58,7 @@ class LinuxSharedFolderTarget:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_common_credentials import LinuxCommonCredentials
 
         d = dict(src_dict)
@@ -61,7 +67,7 @@ class LinuxSharedFolderTarget:
         path = d.pop("path")
 
         _credentials = d.pop("credentials", UNSET)
-        credentials: Union[Unset, LinuxCommonCredentials]
+        credentials: LinuxCommonCredentials | Unset
         if isinstance(_credentials, Unset):
             credentials = UNSET
         else:

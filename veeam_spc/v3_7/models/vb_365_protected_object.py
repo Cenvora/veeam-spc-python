@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.vb_365_protected_object_type import Vb365ProtectedObjectType
 from ..types import UNSET, Unset
@@ -256,12 +255,14 @@ class Vb365ProtectedObject:
         if is_file_restore_portal_enabled is not UNSET:
             field_dict["isFileRestorePortalEnabled"] = is_file_restore_portal_enabled
         if is_restore_portal_access_enabled is not UNSET:
-            field_dict["isRestorePortalAccessEnabled"] = is_restore_portal_access_enabled
+            field_dict["isRestorePortalAccessEnabled"] = (
+                is_restore_portal_access_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -291,7 +292,9 @@ class Vb365ProtectedObject:
                 pass
             return cast(None | Unset | UUID, data)
 
-        archive_repository_uid = _parse_archive_repository_uid(d.pop("archiveRepositoryUid", UNSET))
+        archive_repository_uid = _parse_archive_repository_uid(
+            d.pop("archiveRepositoryUid", UNSET)
+        )
 
         def _parse_archive_repository_name(data: object) -> None | str | Unset:
             if data is None:
@@ -300,7 +303,9 @@ class Vb365ProtectedObject:
                 return data
             return cast(None | str | Unset, data)
 
-        archive_repository_name = _parse_archive_repository_name(d.pop("archiveRepositoryName", UNSET))
+        archive_repository_name = _parse_archive_repository_name(
+            d.pop("archiveRepositoryName", UNSET)
+        )
 
         _protected_data_type = d.pop("protectedDataType", UNSET)
         protected_data_type: Vb365ProtectedObjectType | Unset
@@ -318,7 +323,9 @@ class Vb365ProtectedObject:
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         _vb_365_server_uid = d.pop("vb365ServerUid", UNSET)
         vb_365_server_uid: UUID | Unset
@@ -370,7 +377,9 @@ class Vb365ProtectedObject:
                 pass
             return cast(None | Unset | UUID, data)
 
-        vb_365_organization_uid = _parse_vb_365_organization_uid(d.pop("vb365OrganizationUid", UNSET))
+        vb_365_organization_uid = _parse_vb_365_organization_uid(
+            d.pop("vb365OrganizationUid", UNSET)
+        )
 
         def _parse_vb_365_organization_name(data: object) -> None | str | Unset:
             if data is None:
@@ -379,7 +388,9 @@ class Vb365ProtectedObject:
                 return data
             return cast(None | str | Unset, data)
 
-        vb_365_organization_name = _parse_vb_365_organization_name(d.pop("vb365OrganizationName", UNSET))
+        vb_365_organization_name = _parse_vb_365_organization_name(
+            d.pop("vb365OrganizationName", UNSET)
+        )
 
         def _parse_site_uid(data: object) -> None | Unset | UUID:
             if data is None:
@@ -449,7 +460,9 @@ class Vb365ProtectedObject:
                 return data
             return cast(bool | None | Unset, data)
 
-        is_educational_user = _parse_is_educational_user(d.pop("isEducationalUser", UNSET))
+        is_educational_user = _parse_is_educational_user(
+            d.pop("isEducationalUser", UNSET)
+        )
 
         def _parse_file_restore_portal_url(data: object) -> None | str | Unset:
             if data is None:
@@ -458,7 +471,9 @@ class Vb365ProtectedObject:
                 return data
             return cast(None | str | Unset, data)
 
-        file_restore_portal_url = _parse_file_restore_portal_url(d.pop("fileRestorePortalUrl", UNSET))
+        file_restore_portal_url = _parse_file_restore_portal_url(
+            d.pop("fileRestorePortalUrl", UNSET)
+        )
 
         is_file_restore_portal_enabled = d.pop("isFileRestorePortalEnabled", UNSET)
 

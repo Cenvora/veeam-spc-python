@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_gfs_policy_settings_weekly import BackupServerBackupGFSPolicySettingsWeekly
+    from ..models.backup_server_backup_gfs_policy_settings_weekly import (
+        BackupServerBackupGFSPolicySettingsWeekly,
+    )
     from ..models.backup_server_backup_job_gfs_policy_settings_monthly import (
         BackupServerBackupJobGFSPolicySettingsMonthly,
     )
@@ -25,29 +29,29 @@ class BackupServerBackupJobGFSPolicySettings:
 
     Attributes:
         is_enabled (bool): Indicates whether the long-term retention policy is enabled.
-        weekly (Union[Unset, BackupServerBackupGFSPolicySettingsWeekly]): Weekly long-term retention policy settings.
-        monthly (Union[Unset, BackupServerBackupJobGFSPolicySettingsMonthly]): Monthly long-term retention policy.
-        yearly (Union[Unset, BackupServerBackupJobGFSPolicySettingsYearly]): Yearly long-term retention policy.
+        weekly (BackupServerBackupGFSPolicySettingsWeekly | Unset): Weekly long-term retention policy settings.
+        monthly (BackupServerBackupJobGFSPolicySettingsMonthly | Unset): Monthly long-term retention policy.
+        yearly (BackupServerBackupJobGFSPolicySettingsYearly | Unset): Yearly long-term retention policy.
     """
 
     is_enabled: bool
-    weekly: Union[Unset, "BackupServerBackupGFSPolicySettingsWeekly"] = UNSET
-    monthly: Union[Unset, "BackupServerBackupJobGFSPolicySettingsMonthly"] = UNSET
-    yearly: Union[Unset, "BackupServerBackupJobGFSPolicySettingsYearly"] = UNSET
+    weekly: BackupServerBackupGFSPolicySettingsWeekly | Unset = UNSET
+    monthly: BackupServerBackupJobGFSPolicySettingsMonthly | Unset = UNSET
+    yearly: BackupServerBackupJobGFSPolicySettingsYearly | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        weekly: Union[Unset, dict[str, Any]] = UNSET
+        weekly: dict[str, Any] | Unset = UNSET
         if not isinstance(self.weekly, Unset):
             weekly = self.weekly.to_dict()
 
-        monthly: Union[Unset, dict[str, Any]] = UNSET
+        monthly: dict[str, Any] | Unset = UNSET
         if not isinstance(self.monthly, Unset):
             monthly = self.monthly.to_dict()
 
-        yearly: Union[Unset, dict[str, Any]] = UNSET
+        yearly: dict[str, Any] | Unset = UNSET
         if not isinstance(self.yearly, Unset):
             yearly = self.yearly.to_dict()
 
@@ -68,8 +72,10 @@ class BackupServerBackupJobGFSPolicySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_gfs_policy_settings_weekly import BackupServerBackupGFSPolicySettingsWeekly
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_gfs_policy_settings_weekly import (
+            BackupServerBackupGFSPolicySettingsWeekly,
+        )
         from ..models.backup_server_backup_job_gfs_policy_settings_monthly import (
             BackupServerBackupJobGFSPolicySettingsMonthly,
         )
@@ -81,21 +87,21 @@ class BackupServerBackupJobGFSPolicySettings:
         is_enabled = d.pop("isEnabled")
 
         _weekly = d.pop("weekly", UNSET)
-        weekly: Union[Unset, BackupServerBackupGFSPolicySettingsWeekly]
+        weekly: BackupServerBackupGFSPolicySettingsWeekly | Unset
         if isinstance(_weekly, Unset):
             weekly = UNSET
         else:
             weekly = BackupServerBackupGFSPolicySettingsWeekly.from_dict(_weekly)
 
         _monthly = d.pop("monthly", UNSET)
-        monthly: Union[Unset, BackupServerBackupJobGFSPolicySettingsMonthly]
+        monthly: BackupServerBackupJobGFSPolicySettingsMonthly | Unset
         if isinstance(_monthly, Unset):
             monthly = UNSET
         else:
             monthly = BackupServerBackupJobGFSPolicySettingsMonthly.from_dict(_monthly)
 
         _yearly = d.pop("yearly", UNSET)
-        yearly: Union[Unset, BackupServerBackupJobGFSPolicySettingsYearly]
+        yearly: BackupServerBackupJobGFSPolicySettingsYearly | Unset
         if isinstance(_yearly, Unset):
             yearly = UNSET
         else:

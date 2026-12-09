@@ -1,16 +1,24 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_backup_oracle_logs_settings import BackupServerBackupJobBackupOracleLogsSettings
-from ..models.backup_server_backup_job_retain_log_backups_type import BackupServerBackupJobRetainLogBackupsType
+from ..models.backup_server_backup_job_backup_oracle_logs_settings import (
+    BackupServerBackupJobBackupOracleLogsSettings,
+)
+from ..models.backup_server_backup_job_retain_log_backups_type import (
+    BackupServerBackupJobRetainLogBackupsType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_log_shipping_servers import BackupServerBackupJobLogShippingServers
+    from ..models.backup_server_backup_job_log_shipping_servers import (
+        BackupServerBackupJobLogShippingServers,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobOracleSettings")
@@ -24,33 +32,32 @@ class BackupServerBackupJobOracleSettings:
         use_guest_credentials (bool): Indicates whether Veeam Backup & Replication uses credentials specified in the
             guest processing settings to access Oracle database.
         archive_logs (BackupServerBackupJobBackupOracleLogsSettings): Type of archived log processing.
-        credentials_id (Union[Unset, UUID]): UID assigned to a credentials record that is used to access Oracle database
-            in case the `useGuestCredentials` property has the `false` value.
-        delete_hours_count (Union[Unset, int]): Time period during which archived logs must be kept, in hours.
+        credentials_id (UUID | Unset): UID assigned to a credentials record that is used to access Oracle database in
+            case the `useGuestCredentials` property has the `false` value.
+        delete_hours_count (int | Unset): Time period during which archived logs must be kept, in hours.
             >Required if the `archiveLogs` property has the `deleteExpiredHours` value.
              Default: 24.
-        delete_g_bs_count (Union[Unset, int]): Archive log size threshold, in GB.
+        delete_g_bs_count (int | Unset): Archive log size threshold, in GB.
             >Required if the `archiveLogs` praperty has the `deleteExpiredGBs` value.
              Default: 15.
-        backup_logs (Union[Unset, bool]): Indicates whether archived logs must be backed up. Default: False.
-        backup_minutes_count (Union[Unset, int]): Frequency of archived log backup, in minutes. Default: 15.
-        retain_log_backups (Union[Unset, BackupServerBackupJobRetainLogBackupsType]): Type of log retention policy.
-        keep_days_count (Union[Unset, int]): Number of days during which archived log backups must be stored. Default:
-            15.
-        log_shipping_servers (Union[Unset, BackupServerBackupJobLogShippingServers]): Log shipping servers used to
-            transport transaction logs.
+        backup_logs (bool | Unset): Indicates whether archived logs must be backed up. Default: False.
+        backup_minutes_count (int | Unset): Frequency of archived log backup, in minutes. Default: 15.
+        retain_log_backups (BackupServerBackupJobRetainLogBackupsType | Unset): Type of log retention policy.
+        keep_days_count (int | Unset): Number of days during which archived log backups must be stored. Default: 15.
+        log_shipping_servers (BackupServerBackupJobLogShippingServers | Unset): Log shipping servers used to transport
+            transaction logs.
     """
 
     use_guest_credentials: bool
     archive_logs: BackupServerBackupJobBackupOracleLogsSettings
-    credentials_id: Union[Unset, UUID] = UNSET
-    delete_hours_count: Union[Unset, int] = 24
-    delete_g_bs_count: Union[Unset, int] = 15
-    backup_logs: Union[Unset, bool] = False
-    backup_minutes_count: Union[Unset, int] = 15
-    retain_log_backups: Union[Unset, BackupServerBackupJobRetainLogBackupsType] = UNSET
-    keep_days_count: Union[Unset, int] = 15
-    log_shipping_servers: Union[Unset, "BackupServerBackupJobLogShippingServers"] = UNSET
+    credentials_id: UUID | Unset = UNSET
+    delete_hours_count: int | Unset = 24
+    delete_g_bs_count: int | Unset = 15
+    backup_logs: bool | Unset = False
+    backup_minutes_count: int | Unset = 15
+    retain_log_backups: BackupServerBackupJobRetainLogBackupsType | Unset = UNSET
+    keep_days_count: int | Unset = 15
+    log_shipping_servers: BackupServerBackupJobLogShippingServers | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -58,7 +65,7 @@ class BackupServerBackupJobOracleSettings:
 
         archive_logs = self.archive_logs.value
 
-        credentials_id: Union[Unset, str] = UNSET
+        credentials_id: str | Unset = UNSET
         if not isinstance(self.credentials_id, Unset):
             credentials_id = str(self.credentials_id)
 
@@ -70,13 +77,13 @@ class BackupServerBackupJobOracleSettings:
 
         backup_minutes_count = self.backup_minutes_count
 
-        retain_log_backups: Union[Unset, str] = UNSET
+        retain_log_backups: str | Unset = UNSET
         if not isinstance(self.retain_log_backups, Unset):
             retain_log_backups = self.retain_log_backups.value
 
         keep_days_count = self.keep_days_count
 
-        log_shipping_servers: Union[Unset, dict[str, Any]] = UNSET
+        log_shipping_servers: dict[str, Any] | Unset = UNSET
         if not isinstance(self.log_shipping_servers, Unset):
             log_shipping_servers = self.log_shipping_servers.to_dict()
 
@@ -108,16 +115,20 @@ class BackupServerBackupJobOracleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_log_shipping_servers import BackupServerBackupJobLogShippingServers
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_log_shipping_servers import (
+            BackupServerBackupJobLogShippingServers,
+        )
 
         d = dict(src_dict)
         use_guest_credentials = d.pop("useGuestCredentials")
 
-        archive_logs = BackupServerBackupJobBackupOracleLogsSettings(d.pop("archiveLogs"))
+        archive_logs = BackupServerBackupJobBackupOracleLogsSettings(
+            d.pop("archiveLogs")
+        )
 
         _credentials_id = d.pop("credentialsId", UNSET)
-        credentials_id: Union[Unset, UUID]
+        credentials_id: UUID | Unset
         if isinstance(_credentials_id, Unset):
             credentials_id = UNSET
         else:
@@ -132,20 +143,24 @@ class BackupServerBackupJobOracleSettings:
         backup_minutes_count = d.pop("backupMinutesCount", UNSET)
 
         _retain_log_backups = d.pop("retainLogBackups", UNSET)
-        retain_log_backups: Union[Unset, BackupServerBackupJobRetainLogBackupsType]
+        retain_log_backups: BackupServerBackupJobRetainLogBackupsType | Unset
         if isinstance(_retain_log_backups, Unset):
             retain_log_backups = UNSET
         else:
-            retain_log_backups = BackupServerBackupJobRetainLogBackupsType(_retain_log_backups)
+            retain_log_backups = BackupServerBackupJobRetainLogBackupsType(
+                _retain_log_backups
+            )
 
         keep_days_count = d.pop("keepDaysCount", UNSET)
 
         _log_shipping_servers = d.pop("logShippingServers", UNSET)
-        log_shipping_servers: Union[Unset, BackupServerBackupJobLogShippingServers]
+        log_shipping_servers: BackupServerBackupJobLogShippingServers | Unset
         if isinstance(_log_shipping_servers, Unset):
             log_shipping_servers = UNSET
         else:
-            log_shipping_servers = BackupServerBackupJobLogShippingServers.from_dict(_log_shipping_servers)
+            log_shipping_servers = BackupServerBackupJobLogShippingServers.from_dict(
+                _log_shipping_servers
+            )
 
         backup_server_backup_job_oracle_settings = cls(
             use_guest_credentials=use_guest_credentials,

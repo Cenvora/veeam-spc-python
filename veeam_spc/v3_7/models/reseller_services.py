@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.reseller_cloud_connect_quota_type_0 import ResellerCloudConnectQuotaType0
+    from ..models.reseller_cloud_connect_quota_type_0 import (
+        ResellerCloudConnectQuotaType0,
+    )
     from ..models.reseller_hosted_services import ResellerHostedServices
     from ..models.reseller_remote_services import ResellerRemoteServices
 
@@ -42,7 +44,9 @@ class ResellerServices:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.reseller_cloud_connect_quota_type_0 import ResellerCloudConnectQuotaType0
+        from ..models.reseller_cloud_connect_quota_type_0 import (
+            ResellerCloudConnectQuotaType0,
+        )
 
         hosted_services: dict[str, Any] | Unset = UNSET
         if not isinstance(self.hosted_services, Unset):
@@ -74,15 +78,19 @@ class ResellerServices:
         if cloud_connect_quota is not UNSET:
             field_dict["cloudConnectQuota"] = cloud_connect_quota
         if cloud_connect_management_enabled is not UNSET:
-            field_dict["cloudConnectManagementEnabled"] = cloud_connect_management_enabled
+            field_dict["cloudConnectManagementEnabled"] = (
+                cloud_connect_management_enabled
+            )
         if is_file_level_restore_enabled is not UNSET:
             field_dict["isFileLevelRestoreEnabled"] = is_file_level_restore_enabled
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.reseller_cloud_connect_quota_type_0 import ResellerCloudConnectQuotaType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.reseller_cloud_connect_quota_type_0 import (
+            ResellerCloudConnectQuotaType0,
+        )
         from ..models.reseller_hosted_services import ResellerHostedServices
         from ..models.reseller_remote_services import ResellerRemoteServices
 
@@ -101,7 +109,9 @@ class ResellerServices:
         else:
             remote_services = ResellerRemoteServices.from_dict(_remote_services)
 
-        def _parse_cloud_connect_quota(data: object) -> None | ResellerCloudConnectQuotaType0 | Unset:
+        def _parse_cloud_connect_quota(
+            data: object,
+        ) -> None | ResellerCloudConnectQuotaType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -109,14 +119,18 @@ class ResellerServices:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_reseller_cloud_connect_quota_type_0 = ResellerCloudConnectQuotaType0.from_dict(data)
+                componentsschemas_reseller_cloud_connect_quota_type_0 = (
+                    ResellerCloudConnectQuotaType0.from_dict(data)
+                )
 
                 return componentsschemas_reseller_cloud_connect_quota_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | ResellerCloudConnectQuotaType0 | Unset, data)
 
-        cloud_connect_quota = _parse_cloud_connect_quota(d.pop("cloudConnectQuota", UNSET))
+        cloud_connect_quota = _parse_cloud_connect_quota(
+            d.pop("cloudConnectQuota", UNSET)
+        )
 
         cloud_connect_management_enabled = d.pop("cloudConnectManagementEnabled", UNSET)
 

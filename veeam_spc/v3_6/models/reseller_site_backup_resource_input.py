@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,31 +18,30 @@ class ResellerSiteBackupResourceInput:
     Attributes:
         repository_uid (UUID): UID assigned to a cloud backup repository.
         resource_friendly_name (str): Cloud repository friendly name configured for a reseller.
-        storage_quota (Union[Unset, int]): Amount of space allocated to a reseller, in bytes.
-        is_storage_quota_unlimited (Union[Unset, bool]): Indicates whether the amount of space allocated to a reseller
-            is unlimited. Default: True.
-        servers_quota (Union[Unset, int]): Number of servers that a reseller can store on a cloud backup repository.
-        is_servers_quota_unlimited (Union[Unset, bool]): Indicates whether the number of servers that a reseller can
+        storage_quota (int | Unset): Amount of space allocated to a reseller, in bytes.
+        is_storage_quota_unlimited (bool | Unset): Indicates whether the amount of space allocated to a reseller is
+            unlimited. Default: True.
+        servers_quota (int | Unset): Number of servers that a reseller can store on a cloud backup repository.
+        is_servers_quota_unlimited (bool | Unset): Indicates whether the number of servers that a reseller can store on
+            a cloud backup repository is unlimited. Default: True.
+        workstations_quota (int | Unset): Number of workstations that a reseller can store on a cloud backup repository.
+        is_workstations_quota_unlimited (bool | Unset): Indicates whether the number of workstations that a reseller can
             store on a cloud backup repository is unlimited. Default: True.
-        workstations_quota (Union[Unset, int]): Number of workstations that a reseller can store on a cloud backup
-            repository.
-        is_workstations_quota_unlimited (Union[Unset, bool]): Indicates whether the number of workstations that a
-            reseller can store on a cloud backup repository is unlimited. Default: True.
-        vms_quota (Union[Unset, int]): Number of VMs that a reseller can store on a cloud backup repository.
-        is_vms_quota_unlimited (Union[Unset, bool]): Indicates whether the number of VMs that a reseller can store on a
-            cloud backup repository is unlimited. Default: True.
+        vms_quota (int | Unset): Number of VMs that a reseller can store on a cloud backup repository.
+        is_vms_quota_unlimited (bool | Unset): Indicates whether the number of VMs that a reseller can store on a cloud
+            backup repository is unlimited. Default: True.
     """
 
     repository_uid: UUID
     resource_friendly_name: str
-    storage_quota: Union[Unset, int] = UNSET
-    is_storage_quota_unlimited: Union[Unset, bool] = True
-    servers_quota: Union[Unset, int] = UNSET
-    is_servers_quota_unlimited: Union[Unset, bool] = True
-    workstations_quota: Union[Unset, int] = UNSET
-    is_workstations_quota_unlimited: Union[Unset, bool] = True
-    vms_quota: Union[Unset, int] = UNSET
-    is_vms_quota_unlimited: Union[Unset, bool] = True
+    storage_quota: int | Unset = UNSET
+    is_storage_quota_unlimited: bool | Unset = True
+    servers_quota: int | Unset = UNSET
+    is_servers_quota_unlimited: bool | Unset = True
+    workstations_quota: int | Unset = UNSET
+    is_workstations_quota_unlimited: bool | Unset = True
+    vms_quota: int | Unset = UNSET
+    is_vms_quota_unlimited: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -92,7 +93,7 @@ class ResellerSiteBackupResourceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         repository_uid = UUID(d.pop("repositoryUid"))
 

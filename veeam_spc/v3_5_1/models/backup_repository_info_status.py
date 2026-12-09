@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupRepositoryInfoStatus(str, Enum):
+class BackupRepositoryInfoStatus(StrEnum):
     ERROR = "Error"
     HEALTHY = "Healthy"
     UNKNOWN = "Unknown"

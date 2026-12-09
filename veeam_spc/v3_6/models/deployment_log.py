@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,24 +20,24 @@ T = TypeVar("T", bound="DeploymentLog")
 class DeploymentLog:
     """
     Attributes:
-        complete_percentage (Union[Unset, int]): Percentage of deployment progress.
-        status (Union[Unset, DeploymentLogStatus]): Deployment status.
-        log_entries (Union[Unset, list['DeploymentLogEntry']]): Log entry containing details about deployment process.
+        complete_percentage (int | Unset): Percentage of deployment progress.
+        status (DeploymentLogStatus | Unset): Deployment status.
+        log_entries (list[DeploymentLogEntry] | Unset): Log entry containing details about deployment process.
     """
 
-    complete_percentage: Union[Unset, int] = UNSET
-    status: Union[Unset, DeploymentLogStatus] = UNSET
-    log_entries: Union[Unset, list["DeploymentLogEntry"]] = UNSET
+    complete_percentage: int | Unset = UNSET
+    status: DeploymentLogStatus | Unset = UNSET
+    log_entries: list[DeploymentLogEntry] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         complete_percentage = self.complete_percentage
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        log_entries: Union[Unset, list[dict[str, Any]]] = UNSET
+        log_entries: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.log_entries, Unset):
             log_entries = []
             for log_entries_item_data in self.log_entries:
@@ -55,25 +57,27 @@ class DeploymentLog:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.deployment_log_entry import DeploymentLogEntry
 
         d = dict(src_dict)
         complete_percentage = d.pop("completePercentage", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, DeploymentLogStatus]
+        status: DeploymentLogStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = DeploymentLogStatus(_status)
 
-        log_entries = []
         _log_entries = d.pop("logEntries", UNSET)
-        for log_entries_item_data in _log_entries or []:
-            log_entries_item = DeploymentLogEntry.from_dict(log_entries_item_data)
+        log_entries: list[DeploymentLogEntry] | Unset = UNSET
+        if _log_entries is not UNSET:
+            log_entries = []
+            for log_entries_item_data in _log_entries:
+                log_entries_item = DeploymentLogEntry.from_dict(log_entries_item_data)
 
-            log_entries.append(log_entries_item)
+                log_entries.append(log_entries_item)
 
         deployment_log = cls(
             complete_percentage=complete_percentage,

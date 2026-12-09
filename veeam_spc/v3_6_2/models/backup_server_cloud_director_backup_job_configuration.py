@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -143,9 +143,13 @@ class BackupServerCloudDirectorBackupJobConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_schedule import BackupServerBackupJobSchedule
-        from ..models.backup_server_backup_job_storage import BackupServerBackupJobStorage
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_schedule import (
+            BackupServerBackupJobSchedule,
+        )
+        from ..models.backup_server_backup_job_storage import (
+            BackupServerBackupJobStorage,
+        )
         from ..models.backup_server_cloud_director_backup_job_guest_processing import (
             BackupServerCloudDirectorBackupJobGuestProcessing,
         )
@@ -160,7 +164,9 @@ class BackupServerCloudDirectorBackupJobConfiguration:
 
         is_high_priority = d.pop("isHighPriority")
 
-        virtual_machines = BackupServerCloudDirectorBackupJobVirtualMachines.from_dict(d.pop("virtualMachines"))
+        virtual_machines = BackupServerCloudDirectorBackupJobVirtualMachines.from_dict(
+            d.pop("virtualMachines")
+        )
 
         storage = BackupServerBackupJobStorage.from_dict(d.pop("storage"))
 
@@ -195,7 +201,9 @@ class BackupServerCloudDirectorBackupJobConfiguration:
                 pass
             return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
         def _parse_mapped_organization_name(data: object) -> None | str | Unset:
             if data is None:
@@ -204,7 +212,9 @@ class BackupServerCloudDirectorBackupJobConfiguration:
                 return data
             return cast(None | str | Unset, data)
 
-        mapped_organization_name = _parse_mapped_organization_name(d.pop("mappedOrganizationName", UNSET))
+        mapped_organization_name = _parse_mapped_organization_name(
+            d.pop("mappedOrganizationName", UNSET)
+        )
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
         backup_server_uid: UUID | Unset
@@ -220,7 +230,11 @@ class BackupServerCloudDirectorBackupJobConfiguration:
         if isinstance(_guest_processing, Unset):
             guest_processing = UNSET
         else:
-            guest_processing = BackupServerCloudDirectorBackupJobGuestProcessing.from_dict(_guest_processing)
+            guest_processing = (
+                BackupServerCloudDirectorBackupJobGuestProcessing.from_dict(
+                    _guest_processing
+                )
+            )
 
         _schedule = d.pop("schedule", UNSET)
         schedule: BackupServerBackupJobSchedule | Unset

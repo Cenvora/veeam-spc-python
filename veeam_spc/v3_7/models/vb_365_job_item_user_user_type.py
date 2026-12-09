@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365JobItemUserUserType(str, Enum):
+class Vb365JobItemUserUserType(StrEnum):
     PUBLIC = "Public"
     SHARED = "Shared"
     UNKNOWN = "Unknown"

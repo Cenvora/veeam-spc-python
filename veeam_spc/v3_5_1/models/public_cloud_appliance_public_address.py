@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +15,14 @@ T = TypeVar("T", bound="PublicCloudAppliancePublicAddress")
 class PublicCloudAppliancePublicAddress:
     """
     Attributes:
-        appliance_ip_address_id (Union[Unset, str]): Elastic IP address.
-        ip_address (Union[Unset, str]): Public address of a Veeam Backup for Public Clouds appliance.
-        name (Union[Unset, str]): Name of a Veeam Backup for Public Clouds appliance.
+        appliance_ip_address_id (str | Unset): Elastic IP address.
+        ip_address (str | Unset): Public address of a Veeam Backup for Public Clouds appliance.
+        name (str | Unset): Name of a Veeam Backup for Public Clouds appliance.
     """
 
-    appliance_ip_address_id: Union[Unset, str] = UNSET
-    ip_address: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
+    appliance_ip_address_id: str | Unset = UNSET
+    ip_address: str | Unset = UNSET
+    name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,7 +45,7 @@ class PublicCloudAppliancePublicAddress:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         appliance_ip_address_id = d.pop("applianceIpAddressId", UNSET)
 

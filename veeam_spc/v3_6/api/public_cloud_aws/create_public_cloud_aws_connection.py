@@ -1,11 +1,14 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.create_public_cloud_aws_connection_response_200 import CreatePublicCloudAwsConnectionResponse200
+from ...models.create_public_cloud_aws_connection_response_200 import (
+    CreatePublicCloudAwsConnectionResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...types import UNSET, Response, Unset
 
@@ -15,8 +18,8 @@ def _get_kwargs(
     *,
     account_uid: UUID,
     data_center_id: str,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -36,7 +39,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/infrastructure/sites/{site_uid}/publicCloud/aws/connection",
+        "url": "/infrastructure/sites/{site_uid}/publicCloud/aws/connection".format(
+            site_uid=quote(str(site_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -45,10 +50,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CreatePublicCloudAwsConnectionResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CreatePublicCloudAwsConnectionResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreatePublicCloudAwsConnectionResponse200.from_dict(response.json())
+        response_200 = CreatePublicCloudAwsConnectionResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -62,8 +69,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CreatePublicCloudAwsConnectionResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CreatePublicCloudAwsConnectionResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -75,12 +82,12 @@ def _build_response(
 def sync_detailed(
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     account_uid: UUID,
     data_center_id: str,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreatePublicCloudAwsConnectionResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreatePublicCloudAwsConnectionResponse200 | ErrorResponse]:
     """Add Amazon Connection
 
      Adds Amazon connection in a Veeam Cloud Connect site with the specified UID.
@@ -89,15 +96,15 @@ def sync_detailed(
         site_uid (UUID):
         account_uid (UUID):
         data_center_id (str):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreatePublicCloudAwsConnectionResponse200, ErrorResponse]]
+        Response[Any | CreatePublicCloudAwsConnectionResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -118,12 +125,12 @@ def sync_detailed(
 def sync(
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     account_uid: UUID,
     data_center_id: str,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreatePublicCloudAwsConnectionResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreatePublicCloudAwsConnectionResponse200 | ErrorResponse | None:
     """Add Amazon Connection
 
      Adds Amazon connection in a Veeam Cloud Connect site with the specified UID.
@@ -132,15 +139,15 @@ def sync(
         site_uid (UUID):
         account_uid (UUID):
         data_center_id (str):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreatePublicCloudAwsConnectionResponse200, ErrorResponse]
+        Any | CreatePublicCloudAwsConnectionResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -156,12 +163,12 @@ def sync(
 async def asyncio_detailed(
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     account_uid: UUID,
     data_center_id: str,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreatePublicCloudAwsConnectionResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreatePublicCloudAwsConnectionResponse200 | ErrorResponse]:
     """Add Amazon Connection
 
      Adds Amazon connection in a Veeam Cloud Connect site with the specified UID.
@@ -170,15 +177,15 @@ async def asyncio_detailed(
         site_uid (UUID):
         account_uid (UUID):
         data_center_id (str):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreatePublicCloudAwsConnectionResponse200, ErrorResponse]]
+        Response[Any | CreatePublicCloudAwsConnectionResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -197,12 +204,12 @@ async def asyncio_detailed(
 async def asyncio(
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     account_uid: UUID,
     data_center_id: str,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreatePublicCloudAwsConnectionResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreatePublicCloudAwsConnectionResponse200 | ErrorResponse | None:
     """Add Amazon Connection
 
      Adds Amazon connection in a Veeam Cloud Connect site with the specified UID.
@@ -211,15 +218,15 @@ async def asyncio(
         site_uid (UUID):
         account_uid (UUID):
         data_center_id (str):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreatePublicCloudAwsConnectionResponse200, ErrorResponse]
+        Any | CreatePublicCloudAwsConnectionResponse200 | ErrorResponse
     """
 
     return (

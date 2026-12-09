@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -66,7 +66,7 @@ class JobSessionHeatmap:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.job_session_heatmap_daily_data import JobSessionHeatmapDailyData
 
         d = dict(src_dict)
@@ -76,7 +76,9 @@ class JobSessionHeatmap:
 
         fail_jobs_count = d.pop("failJobsCount", UNSET)
 
-        def _parse_data_per_days(data: object) -> list[JobSessionHeatmapDailyData] | None | Unset:
+        def _parse_data_per_days(
+            data: object,
+        ) -> list[JobSessionHeatmapDailyData] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -87,7 +89,9 @@ class JobSessionHeatmap:
                 data_per_days_type_0 = []
                 _data_per_days_type_0 = data
                 for data_per_days_type_0_item_data in _data_per_days_type_0:
-                    data_per_days_type_0_item = JobSessionHeatmapDailyData.from_dict(data_per_days_type_0_item_data)
+                    data_per_days_type_0_item = JobSessionHeatmapDailyData.from_dict(
+                        data_per_days_type_0_item_data
+                    )
 
                     data_per_days_type_0.append(data_per_days_type_0_item)
 

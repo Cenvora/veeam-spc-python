@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.protected_computer_managed_by_console_operation_mode import ProtectedComputerManagedByConsoleOperationMode
+from ..models.protected_computer_managed_by_console_operation_mode import (
+    ProtectedComputerManagedByConsoleOperationMode,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ProtectedComputerManagedByConsole")
@@ -75,7 +76,7 @@ class ProtectedComputerManagedByConsole:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _backup_agent_uid = d.pop("backupAgentUid", UNSET)
         backup_agent_uid: UUID | Unset
@@ -100,14 +101,18 @@ class ProtectedComputerManagedByConsole:
         if isinstance(_operation_mode, Unset):
             operation_mode = UNSET
         else:
-            operation_mode = ProtectedComputerManagedByConsoleOperationMode(_operation_mode)
+            operation_mode = ProtectedComputerManagedByConsoleOperationMode(
+                _operation_mode
+            )
 
         _latest_restore_point_date = d.pop("latestRestorePointDate", UNSET)
         latest_restore_point_date: datetime.datetime | Unset
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         protected_computer_managed_by_console = cls(
             backup_agent_uid=backup_agent_uid,

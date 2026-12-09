@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,33 +25,32 @@ T = TypeVar("T", bound="LinuxPostgreSqlApplicationAwareProcessingSettings")
 class LinuxPostgreSqlApplicationAwareProcessingSettings:
     """
     Attributes:
-        processing_type (Union[Unset, LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType]): PostgreSQL
-            database processing type. Default:
-            LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType.DISABLEPROCESS.
-        credentials (Union[Unset, LinuxBaseCredentials]):
-        auth_type (Union[Unset, LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType]): Type of credentials format.
+        processing_type (LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType | Unset): PostgreSQL database
+            processing type. Default: LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType.DISABLEPROCESS.
+        credentials (LinuxBaseCredentials | Unset):
+        auth_type (LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType | Unset): Type of credentials format.
             Default: LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType.PSQLPASSWORD.
     """
 
-    processing_type: Union[Unset, LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType] = (
-        LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType.DISABLEPROCESS
-    )
-    credentials: Union[Unset, "LinuxBaseCredentials"] = UNSET
-    auth_type: Union[Unset, LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType] = (
+    processing_type: (
+        LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType | Unset
+    ) = LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType.DISABLEPROCESS
+    credentials: LinuxBaseCredentials | Unset = UNSET
+    auth_type: LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType | Unset = (
         LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType.PSQLPASSWORD
     )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        processing_type: Union[Unset, str] = UNSET
+        processing_type: str | Unset = UNSET
         if not isinstance(self.processing_type, Unset):
             processing_type = self.processing_type.value
 
-        credentials: Union[Unset, dict[str, Any]] = UNSET
+        credentials: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credentials, Unset):
             credentials = self.credentials.to_dict()
 
-        auth_type: Union[Unset, str] = UNSET
+        auth_type: str | Unset = UNSET
         if not isinstance(self.auth_type, Unset):
             auth_type = self.auth_type.value
 
@@ -66,30 +67,38 @@ class LinuxPostgreSqlApplicationAwareProcessingSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_base_credentials import LinuxBaseCredentials
 
         d = dict(src_dict)
         _processing_type = d.pop("processingType", UNSET)
-        processing_type: Union[Unset, LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType]
+        processing_type: (
+            LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType | Unset
+        )
         if isinstance(_processing_type, Unset):
             processing_type = UNSET
         else:
-            processing_type = LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType(_processing_type)
+            processing_type = (
+                LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType(
+                    _processing_type
+                )
+            )
 
         _credentials = d.pop("credentials", UNSET)
-        credentials: Union[Unset, LinuxBaseCredentials]
+        credentials: LinuxBaseCredentials | Unset
         if isinstance(_credentials, Unset):
             credentials = UNSET
         else:
             credentials = LinuxBaseCredentials.from_dict(_credentials)
 
         _auth_type = d.pop("authType", UNSET)
-        auth_type: Union[Unset, LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType]
+        auth_type: LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType | Unset
         if isinstance(_auth_type, Unset):
             auth_type = UNSET
         else:
-            auth_type = LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType(_auth_type)
+            auth_type = LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType(
+                _auth_type
+            )
 
         linux_postgre_sql_application_aware_processing_settings = cls(
             processing_type=processing_type,

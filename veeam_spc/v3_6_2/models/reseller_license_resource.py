@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -37,7 +37,9 @@ class ResellerLicenseResource:
     """
 
     reseller_uid: UUID | Unset = UNSET
-    pulse_configuration_status: ResellerLicenseResourcePulseConfigurationStatus | Unset = UNSET
+    pulse_configuration_status: (
+        ResellerLicenseResourcePulseConfigurationStatus | Unset
+    ) = UNSET
     pulse_configuration_status_message: str | Unset = UNSET
     pulse_auto_connect_with_provider_token: bool | Unset = False
     is_license_management_enabled: bool | Unset = False
@@ -59,7 +61,9 @@ class ResellerLicenseResource:
 
         pulse_configuration_status_message = self.pulse_configuration_status_message
 
-        pulse_auto_connect_with_provider_token = self.pulse_auto_connect_with_provider_token
+        pulse_auto_connect_with_provider_token = (
+            self.pulse_auto_connect_with_provider_token
+        )
 
         is_license_management_enabled = self.is_license_management_enabled
 
@@ -79,7 +83,9 @@ class ResellerLicenseResource:
 
         license_points_usage = self.license_points_usage
 
-        is_creating_new_companies_to_pulse_enabled = self.is_creating_new_companies_to_pulse_enabled
+        is_creating_new_companies_to_pulse_enabled = (
+            self.is_creating_new_companies_to_pulse_enabled
+        )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -89,9 +95,13 @@ class ResellerLicenseResource:
         if pulse_configuration_status is not UNSET:
             field_dict["pulseConfigurationStatus"] = pulse_configuration_status
         if pulse_configuration_status_message is not UNSET:
-            field_dict["pulseConfigurationStatusMessage"] = pulse_configuration_status_message
+            field_dict["pulseConfigurationStatusMessage"] = (
+                pulse_configuration_status_message
+            )
         if pulse_auto_connect_with_provider_token is not UNSET:
-            field_dict["pulseAutoConnectWithProviderToken"] = pulse_auto_connect_with_provider_token
+            field_dict["pulseAutoConnectWithProviderToken"] = (
+                pulse_auto_connect_with_provider_token
+            )
         if is_license_management_enabled is not UNSET:
             field_dict["isLicenseManagementEnabled"] = is_license_management_enabled
         if license_contract_id is not UNSET:
@@ -99,16 +109,20 @@ class ResellerLicenseResource:
         if license_points_quota is not UNSET:
             field_dict["licensePointsQuota"] = license_points_quota
         if is_license_points_quota_unlimited is not UNSET:
-            field_dict["isLicensePointsQuotaUnlimited"] = is_license_points_quota_unlimited
+            field_dict["isLicensePointsQuotaUnlimited"] = (
+                is_license_points_quota_unlimited
+            )
         if license_points_usage is not UNSET:
             field_dict["licensePointsUsage"] = license_points_usage
         if is_creating_new_companies_to_pulse_enabled is not UNSET:
-            field_dict["isCreatingNewCompaniesToPulseEnabled"] = is_creating_new_companies_to_pulse_enabled
+            field_dict["isCreatingNewCompaniesToPulseEnabled"] = (
+                is_creating_new_companies_to_pulse_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _reseller_uid = d.pop("resellerUid", UNSET)
         reseller_uid: UUID | Unset
@@ -118,15 +132,25 @@ class ResellerLicenseResource:
             reseller_uid = UUID(_reseller_uid)
 
         _pulse_configuration_status = d.pop("pulseConfigurationStatus", UNSET)
-        pulse_configuration_status: ResellerLicenseResourcePulseConfigurationStatus | Unset
+        pulse_configuration_status: (
+            ResellerLicenseResourcePulseConfigurationStatus | Unset
+        )
         if isinstance(_pulse_configuration_status, Unset):
             pulse_configuration_status = UNSET
         else:
-            pulse_configuration_status = ResellerLicenseResourcePulseConfigurationStatus(_pulse_configuration_status)
+            pulse_configuration_status = (
+                ResellerLicenseResourcePulseConfigurationStatus(
+                    _pulse_configuration_status
+                )
+            )
 
-        pulse_configuration_status_message = d.pop("pulseConfigurationStatusMessage", UNSET)
+        pulse_configuration_status_message = d.pop(
+            "pulseConfigurationStatusMessage", UNSET
+        )
 
-        pulse_auto_connect_with_provider_token = d.pop("pulseAutoConnectWithProviderToken", UNSET)
+        pulse_auto_connect_with_provider_token = d.pop(
+            "pulseAutoConnectWithProviderToken", UNSET
+        )
 
         is_license_management_enabled = d.pop("isLicenseManagementEnabled", UNSET)
 
@@ -137,7 +161,9 @@ class ResellerLicenseResource:
                 return data
             return cast(None | str | Unset, data)
 
-        license_contract_id = _parse_license_contract_id(d.pop("licenseContractId", UNSET))
+        license_contract_id = _parse_license_contract_id(
+            d.pop("licenseContractId", UNSET)
+        )
 
         def _parse_license_points_quota(data: object) -> int | None | Unset:
             if data is None:
@@ -146,13 +172,19 @@ class ResellerLicenseResource:
                 return data
             return cast(int | None | Unset, data)
 
-        license_points_quota = _parse_license_points_quota(d.pop("licensePointsQuota", UNSET))
+        license_points_quota = _parse_license_points_quota(
+            d.pop("licensePointsQuota", UNSET)
+        )
 
-        is_license_points_quota_unlimited = d.pop("isLicensePointsQuotaUnlimited", UNSET)
+        is_license_points_quota_unlimited = d.pop(
+            "isLicensePointsQuotaUnlimited", UNSET
+        )
 
         license_points_usage = d.pop("licensePointsUsage", UNSET)
 
-        is_creating_new_companies_to_pulse_enabled = d.pop("isCreatingNewCompaniesToPulseEnabled", UNSET)
+        is_creating_new_companies_to_pulse_enabled = d.pop(
+            "isCreatingNewCompaniesToPulseEnabled", UNSET
+        )
 
         reseller_license_resource = cls(
             reseller_uid=reseller_uid,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Saml2ConfigurationOutboundSigningAlgorithm(str, Enum):
+class Saml2ConfigurationOutboundSigningAlgorithm(StrEnum):
     RSASHA1 = "RsaSha1"
     RSASHA256 = "RsaSha256"
     RSASHA384 = "RsaSha384"

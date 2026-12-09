@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -67,7 +67,7 @@ class BackupServerBackupJobGuestOsCredentialsPerMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_vmware_object import BackupServerVmwareObject
 
         d = dict(src_dict)
@@ -88,7 +88,9 @@ class BackupServerBackupJobGuestOsCredentialsPerMachine:
                 pass
             return cast(None | Unset | UUID, data)
 
-        windows_credentials_id = _parse_windows_credentials_id(d.pop("windowsCredentialsId", UNSET))
+        windows_credentials_id = _parse_windows_credentials_id(
+            d.pop("windowsCredentialsId", UNSET)
+        )
 
         def _parse_linux_credentials_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -105,7 +107,9 @@ class BackupServerBackupJobGuestOsCredentialsPerMachine:
                 pass
             return cast(None | Unset | UUID, data)
 
-        linux_credentials_id = _parse_linux_credentials_id(d.pop("linuxCredentialsId", UNSET))
+        linux_credentials_id = _parse_linux_credentials_id(
+            d.pop("linuxCredentialsId", UNSET)
+        )
 
         backup_server_backup_job_guest_os_credentials_per_machine = cls(
             vm_object=vm_object,

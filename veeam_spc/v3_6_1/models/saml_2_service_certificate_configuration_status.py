@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Saml2ServiceCertificateConfigurationStatus(str, Enum):
+class Saml2ServiceCertificateConfigurationStatus(StrEnum):
     CURRENT = "Current"
     FUTURE = "Future"
 

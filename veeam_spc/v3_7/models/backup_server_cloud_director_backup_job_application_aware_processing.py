@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -28,7 +28,9 @@ class BackupServerCloudDirectorBackupJobApplicationAwareProcessing:
     """
 
     is_enabled: bool | Unset = False
-    app_settings: list[BackupServerCloudDirectorBackupJobApplicationSettings] | None | Unset = UNSET
+    app_settings: (
+        list[BackupServerCloudDirectorBackupJobApplicationSettings] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -57,7 +59,7 @@ class BackupServerCloudDirectorBackupJobApplicationAwareProcessing:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_cloud_director_backup_job_application_settings import (
             BackupServerCloudDirectorBackupJobApplicationSettings,
         )
@@ -78,8 +80,10 @@ class BackupServerCloudDirectorBackupJobApplicationAwareProcessing:
                 app_settings_type_0 = []
                 _app_settings_type_0 = data
                 for app_settings_type_0_item_data in _app_settings_type_0:
-                    app_settings_type_0_item = BackupServerCloudDirectorBackupJobApplicationSettings.from_dict(
-                        app_settings_type_0_item_data
+                    app_settings_type_0_item = (
+                        BackupServerCloudDirectorBackupJobApplicationSettings.from_dict(
+                            app_settings_type_0_item_data
+                        )
                     )
 
                     app_settings_type_0.append(app_settings_type_0_item)
@@ -87,7 +91,12 @@ class BackupServerCloudDirectorBackupJobApplicationAwareProcessing:
                 return app_settings_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[BackupServerCloudDirectorBackupJobApplicationSettings] | None | Unset, data)
+            return cast(
+                list[BackupServerCloudDirectorBackupJobApplicationSettings]
+                | None
+                | Unset,
+                data,
+            )
 
         app_settings = _parse_app_settings(d.pop("appSettings", UNSET))
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365CopyJobSchedulePolicySchedulePolicyType(str, Enum):
+class Vb365CopyJobSchedulePolicySchedulePolicyType(StrEnum):
     DAILYATTIME = "DailyAtTime"
     IMMEDIATE = "Immediate"
     PERIODICALLY = "Periodically"

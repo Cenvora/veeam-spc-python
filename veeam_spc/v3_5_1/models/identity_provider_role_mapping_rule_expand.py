@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class IdentityProviderRoleMappingRuleExpand(str, Enum):
+class IdentityProviderRoleMappingRuleExpand(StrEnum):
     IDENTITYPROVIDER = "IdentityProvider"
 
     def __str__(self) -> str:

@@ -1,18 +1,28 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.linux_job_schedule_settings_schedule_type import LinuxJobScheduleSettingsScheduleType
+from ..models.linux_job_schedule_settings_schedule_type import (
+    LinuxJobScheduleSettingsScheduleType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.linux_active_full_settings import LinuxActiveFullSettings
-    from ..models.linux_backup_health_check_schedule_settings import LinuxBackupHealthCheckScheduleSettings
+    from ..models.linux_backup_health_check_schedule_settings import (
+        LinuxBackupHealthCheckScheduleSettings,
+    )
     from ..models.linux_daily_schedule_settings import LinuxDailyScheduleSettings
-    from ..models.linux_monthly_schedule_settings_with_time import LinuxMonthlyScheduleSettingsWithTime
-    from ..models.linux_periodically_schedule_settings import LinuxPeriodicallyScheduleSettings
+    from ..models.linux_monthly_schedule_settings_with_time import (
+        LinuxMonthlyScheduleSettingsWithTime,
+    )
+    from ..models.linux_periodically_schedule_settings import (
+        LinuxPeriodicallyScheduleSettings,
+    )
     from ..models.linux_schedule_retry_settings import LinuxScheduleRetrySettings
 
 
@@ -23,55 +33,61 @@ T = TypeVar("T", bound="LinuxJobScheduleSettings")
 class LinuxJobScheduleSettings:
     """
     Attributes:
-        schedule_type (Union[Unset, LinuxJobScheduleSettingsScheduleType]): Type of periodicity. Default:
+        schedule_type (LinuxJobScheduleSettingsScheduleType | Unset): Type of periodicity. Default:
             LinuxJobScheduleSettingsScheduleType.NOTSCHEDULED.
-        daily_schedule_settings (Union[Unset, LinuxDailyScheduleSettings]):
-        monthly_schedule_settings (Union[Unset, LinuxMonthlyScheduleSettingsWithTime]):
-        periodically_schedule_settings (Union[Unset, LinuxPeriodicallyScheduleSettings]):
-        active_full_settings (Union[Unset, LinuxActiveFullSettings]):
-        retry_settings (Union[Unset, LinuxScheduleRetrySettings]):
-        backup_health_check_schedule_settings (Union[Unset, LinuxBackupHealthCheckScheduleSettings]):
+        daily_schedule_settings (LinuxDailyScheduleSettings | Unset):
+        monthly_schedule_settings (LinuxMonthlyScheduleSettingsWithTime | Unset):
+        periodically_schedule_settings (LinuxPeriodicallyScheduleSettings | Unset):
+        active_full_settings (LinuxActiveFullSettings | Unset):
+        retry_settings (LinuxScheduleRetrySettings | Unset):
+        backup_health_check_schedule_settings (LinuxBackupHealthCheckScheduleSettings | Unset):
     """
 
-    schedule_type: Union[Unset, LinuxJobScheduleSettingsScheduleType] = (
+    schedule_type: LinuxJobScheduleSettingsScheduleType | Unset = (
         LinuxJobScheduleSettingsScheduleType.NOTSCHEDULED
     )
-    daily_schedule_settings: Union[Unset, "LinuxDailyScheduleSettings"] = UNSET
-    monthly_schedule_settings: Union[Unset, "LinuxMonthlyScheduleSettingsWithTime"] = UNSET
-    periodically_schedule_settings: Union[Unset, "LinuxPeriodicallyScheduleSettings"] = UNSET
-    active_full_settings: Union[Unset, "LinuxActiveFullSettings"] = UNSET
-    retry_settings: Union[Unset, "LinuxScheduleRetrySettings"] = UNSET
-    backup_health_check_schedule_settings: Union[Unset, "LinuxBackupHealthCheckScheduleSettings"] = UNSET
+    daily_schedule_settings: LinuxDailyScheduleSettings | Unset = UNSET
+    monthly_schedule_settings: LinuxMonthlyScheduleSettingsWithTime | Unset = UNSET
+    periodically_schedule_settings: LinuxPeriodicallyScheduleSettings | Unset = UNSET
+    active_full_settings: LinuxActiveFullSettings | Unset = UNSET
+    retry_settings: LinuxScheduleRetrySettings | Unset = UNSET
+    backup_health_check_schedule_settings: (
+        LinuxBackupHealthCheckScheduleSettings | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        schedule_type: Union[Unset, str] = UNSET
+        schedule_type: str | Unset = UNSET
         if not isinstance(self.schedule_type, Unset):
             schedule_type = self.schedule_type.value
 
-        daily_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
+        daily_schedule_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.daily_schedule_settings, Unset):
             daily_schedule_settings = self.daily_schedule_settings.to_dict()
 
-        monthly_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
+        monthly_schedule_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.monthly_schedule_settings, Unset):
             monthly_schedule_settings = self.monthly_schedule_settings.to_dict()
 
-        periodically_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
+        periodically_schedule_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.periodically_schedule_settings, Unset):
-            periodically_schedule_settings = self.periodically_schedule_settings.to_dict()
+            periodically_schedule_settings = (
+                self.periodically_schedule_settings.to_dict()
+            )
 
-        active_full_settings: Union[Unset, dict[str, Any]] = UNSET
+        active_full_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.active_full_settings, Unset):
             active_full_settings = self.active_full_settings.to_dict()
 
-        retry_settings: Union[Unset, dict[str, Any]] = UNSET
+        retry_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.retry_settings, Unset):
             retry_settings = self.retry_settings.to_dict()
 
-        backup_health_check_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
+        backup_health_check_schedule_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_health_check_schedule_settings, Unset):
-            backup_health_check_schedule_settings = self.backup_health_check_schedule_settings.to_dict()
+            backup_health_check_schedule_settings = (
+                self.backup_health_check_schedule_settings.to_dict()
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -89,71 +105,93 @@ class LinuxJobScheduleSettings:
         if retry_settings is not UNSET:
             field_dict["retrySettings"] = retry_settings
         if backup_health_check_schedule_settings is not UNSET:
-            field_dict["backupHealthCheckScheduleSettings"] = backup_health_check_schedule_settings
+            field_dict["backupHealthCheckScheduleSettings"] = (
+                backup_health_check_schedule_settings
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_active_full_settings import LinuxActiveFullSettings
-        from ..models.linux_backup_health_check_schedule_settings import LinuxBackupHealthCheckScheduleSettings
+        from ..models.linux_backup_health_check_schedule_settings import (
+            LinuxBackupHealthCheckScheduleSettings,
+        )
         from ..models.linux_daily_schedule_settings import LinuxDailyScheduleSettings
-        from ..models.linux_monthly_schedule_settings_with_time import LinuxMonthlyScheduleSettingsWithTime
-        from ..models.linux_periodically_schedule_settings import LinuxPeriodicallyScheduleSettings
+        from ..models.linux_monthly_schedule_settings_with_time import (
+            LinuxMonthlyScheduleSettingsWithTime,
+        )
+        from ..models.linux_periodically_schedule_settings import (
+            LinuxPeriodicallyScheduleSettings,
+        )
         from ..models.linux_schedule_retry_settings import LinuxScheduleRetrySettings
 
         d = dict(src_dict)
         _schedule_type = d.pop("scheduleType", UNSET)
-        schedule_type: Union[Unset, LinuxJobScheduleSettingsScheduleType]
+        schedule_type: LinuxJobScheduleSettingsScheduleType | Unset
         if isinstance(_schedule_type, Unset):
             schedule_type = UNSET
         else:
             schedule_type = LinuxJobScheduleSettingsScheduleType(_schedule_type)
 
         _daily_schedule_settings = d.pop("dailyScheduleSettings", UNSET)
-        daily_schedule_settings: Union[Unset, LinuxDailyScheduleSettings]
+        daily_schedule_settings: LinuxDailyScheduleSettings | Unset
         if isinstance(_daily_schedule_settings, Unset):
             daily_schedule_settings = UNSET
         else:
-            daily_schedule_settings = LinuxDailyScheduleSettings.from_dict(_daily_schedule_settings)
+            daily_schedule_settings = LinuxDailyScheduleSettings.from_dict(
+                _daily_schedule_settings
+            )
 
         _monthly_schedule_settings = d.pop("monthlyScheduleSettings", UNSET)
-        monthly_schedule_settings: Union[Unset, LinuxMonthlyScheduleSettingsWithTime]
+        monthly_schedule_settings: LinuxMonthlyScheduleSettingsWithTime | Unset
         if isinstance(_monthly_schedule_settings, Unset):
             monthly_schedule_settings = UNSET
         else:
-            monthly_schedule_settings = LinuxMonthlyScheduleSettingsWithTime.from_dict(_monthly_schedule_settings)
+            monthly_schedule_settings = LinuxMonthlyScheduleSettingsWithTime.from_dict(
+                _monthly_schedule_settings
+            )
 
         _periodically_schedule_settings = d.pop("periodicallyScheduleSettings", UNSET)
-        periodically_schedule_settings: Union[Unset, LinuxPeriodicallyScheduleSettings]
+        periodically_schedule_settings: LinuxPeriodicallyScheduleSettings | Unset
         if isinstance(_periodically_schedule_settings, Unset):
             periodically_schedule_settings = UNSET
         else:
-            periodically_schedule_settings = LinuxPeriodicallyScheduleSettings.from_dict(
-                _periodically_schedule_settings
+            periodically_schedule_settings = (
+                LinuxPeriodicallyScheduleSettings.from_dict(
+                    _periodically_schedule_settings
+                )
             )
 
         _active_full_settings = d.pop("activeFullSettings", UNSET)
-        active_full_settings: Union[Unset, LinuxActiveFullSettings]
+        active_full_settings: LinuxActiveFullSettings | Unset
         if isinstance(_active_full_settings, Unset):
             active_full_settings = UNSET
         else:
-            active_full_settings = LinuxActiveFullSettings.from_dict(_active_full_settings)
+            active_full_settings = LinuxActiveFullSettings.from_dict(
+                _active_full_settings
+            )
 
         _retry_settings = d.pop("retrySettings", UNSET)
-        retry_settings: Union[Unset, LinuxScheduleRetrySettings]
+        retry_settings: LinuxScheduleRetrySettings | Unset
         if isinstance(_retry_settings, Unset):
             retry_settings = UNSET
         else:
             retry_settings = LinuxScheduleRetrySettings.from_dict(_retry_settings)
 
-        _backup_health_check_schedule_settings = d.pop("backupHealthCheckScheduleSettings", UNSET)
-        backup_health_check_schedule_settings: Union[Unset, LinuxBackupHealthCheckScheduleSettings]
+        _backup_health_check_schedule_settings = d.pop(
+            "backupHealthCheckScheduleSettings", UNSET
+        )
+        backup_health_check_schedule_settings: (
+            LinuxBackupHealthCheckScheduleSettings | Unset
+        )
         if isinstance(_backup_health_check_schedule_settings, Unset):
             backup_health_check_schedule_settings = UNSET
         else:
-            backup_health_check_schedule_settings = LinuxBackupHealthCheckScheduleSettings.from_dict(
-                _backup_health_check_schedule_settings
+            backup_health_check_schedule_settings = (
+                LinuxBackupHealthCheckScheduleSettings.from_dict(
+                    _backup_health_check_schedule_settings
+                )
             )
 
         linux_job_schedule_settings = cls(

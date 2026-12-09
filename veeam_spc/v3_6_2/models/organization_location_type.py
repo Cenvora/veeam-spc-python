@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class OrganizationLocationType(str, Enum):
+class OrganizationLocationType(StrEnum):
     CUSTOM = "Custom"
     DEFAULT = "Default"
     HOSTED = "Hosted"

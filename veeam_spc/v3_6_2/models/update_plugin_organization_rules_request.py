@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -67,7 +67,7 @@ class UpdatePluginOrganizationRulesRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_allow_organization_ids(data: object) -> list[str] | None | Unset:
@@ -85,7 +85,9 @@ class UpdatePluginOrganizationRulesRequest:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        allow_organization_ids = _parse_allow_organization_ids(d.pop("allowOrganizationIds", UNSET))
+        allow_organization_ids = _parse_allow_organization_ids(
+            d.pop("allowOrganizationIds", UNSET)
+        )
 
         def _parse_deny_organization_ids(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -102,7 +104,9 @@ class UpdatePluginOrganizationRulesRequest:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        deny_organization_ids = _parse_deny_organization_ids(d.pop("denyOrganizationIds", UNSET))
+        deny_organization_ids = _parse_deny_organization_ids(
+            d.pop("denyOrganizationIds", UNSET)
+        )
 
         def _parse_allow_organizations_by_default(data: object) -> bool | None | Unset:
             if data is None:

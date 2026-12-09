@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.site_license_cloud_connect import SiteLicenseCloudConnect
 from ..models.site_license_packages_item import SiteLicensePackagesItem
@@ -30,52 +31,51 @@ class SiteLicense:
 
     Attributes:
         auto_update_enabled (bool): Indicates whether a license updates automatically.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        edition (Union[Unset, str]): License edition.
-        monitoring (Union[Unset, bool]): Indicates if monitoring is enabled for a Veeam Cloud Connect server.
-        packages (Union[Unset, list[SiteLicensePackagesItem]]): Product packages.
-        company (Union[Unset, str]): Name of an organization to which a license is issued.
-        email (Union[Unset, str]): Email address of an organization to which a license is issued.
-        contact_person (Union[Unset, str]): [Legacy] Name of a contact person in an organization to which a license is
-            issued.
-        expiration_date (Union[Unset, datetime.datetime]): License expiration date and time.
-        support_expiration_date (Union[Unset, datetime.datetime]): Support expiration date and time.
-        license_ids (Union[Unset, list[UUID]]): License IDs.
-        support_ids (Union[Unset, list[str]]): License IDs required to contact Veeam Support.
-        section_types (Union[Unset, list[SiteLicenseSectionTypesItem]]): Types of licensed units.
-        status (Union[Unset, SiteLicenseStatus]): Current status of a license.
-        cloud_connect (Union[Unset, SiteLicenseCloudConnect]): Indicates whether a license includes Veeam Cloud Connect.
-        units (Union[Unset, float]): Number of available license units.
-        used_units (Union[Unset, float]): Number of used license units.
-        unit_type (Union[Unset, SiteLicenseUnitType]): Type of license units.
-        type_ (Union[Unset, SiteLicenseType]): Type of a license.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        edition (str | Unset): License edition.
+        monitoring (bool | Unset): Indicates if monitoring is enabled for a Veeam Cloud Connect server.
+        packages (list[SiteLicensePackagesItem] | Unset): Product packages.
+        company (str | Unset): Name of an organization to which a license is issued.
+        email (str | Unset): Email address of an organization to which a license is issued.
+        contact_person (str | Unset): [Legacy] Name of a contact person in an organization to which a license is issued.
+        expiration_date (datetime.datetime | Unset): License expiration date and time.
+        support_expiration_date (datetime.datetime | Unset): Support expiration date and time.
+        license_ids (list[UUID] | Unset): License IDs.
+        support_ids (list[str] | Unset): License IDs required to contact Veeam Support.
+        section_types (list[SiteLicenseSectionTypesItem] | Unset): Types of licensed units.
+        status (SiteLicenseStatus | Unset): Current status of a license.
+        cloud_connect (SiteLicenseCloudConnect | Unset): Indicates whether a license includes Veeam Cloud Connect.
+        units (float | Unset): Number of available license units.
+        used_units (float | Unset): Number of used license units.
+        unit_type (SiteLicenseUnitType | Unset): Type of license units.
+        type_ (SiteLicenseType | Unset): Type of a license.
     """
 
     auto_update_enabled: bool
-    site_uid: Union[Unset, UUID] = UNSET
-    edition: Union[Unset, str] = UNSET
-    monitoring: Union[Unset, bool] = UNSET
-    packages: Union[Unset, list[SiteLicensePackagesItem]] = UNSET
-    company: Union[Unset, str] = UNSET
-    email: Union[Unset, str] = UNSET
-    contact_person: Union[Unset, str] = UNSET
-    expiration_date: Union[Unset, datetime.datetime] = UNSET
-    support_expiration_date: Union[Unset, datetime.datetime] = UNSET
-    license_ids: Union[Unset, list[UUID]] = UNSET
-    support_ids: Union[Unset, list[str]] = UNSET
-    section_types: Union[Unset, list[SiteLicenseSectionTypesItem]] = UNSET
-    status: Union[Unset, SiteLicenseStatus] = UNSET
-    cloud_connect: Union[Unset, SiteLicenseCloudConnect] = UNSET
-    units: Union[Unset, float] = UNSET
-    used_units: Union[Unset, float] = UNSET
-    unit_type: Union[Unset, SiteLicenseUnitType] = UNSET
-    type_: Union[Unset, SiteLicenseType] = UNSET
+    site_uid: UUID | Unset = UNSET
+    edition: str | Unset = UNSET
+    monitoring: bool | Unset = UNSET
+    packages: list[SiteLicensePackagesItem] | Unset = UNSET
+    company: str | Unset = UNSET
+    email: str | Unset = UNSET
+    contact_person: str | Unset = UNSET
+    expiration_date: datetime.datetime | Unset = UNSET
+    support_expiration_date: datetime.datetime | Unset = UNSET
+    license_ids: list[UUID] | Unset = UNSET
+    support_ids: list[str] | Unset = UNSET
+    section_types: list[SiteLicenseSectionTypesItem] | Unset = UNSET
+    status: SiteLicenseStatus | Unset = UNSET
+    cloud_connect: SiteLicenseCloudConnect | Unset = UNSET
+    units: float | Unset = UNSET
+    used_units: float | Unset = UNSET
+    unit_type: SiteLicenseUnitType | Unset = UNSET
+    type_: SiteLicenseType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         auto_update_enabled = self.auto_update_enabled
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
@@ -83,7 +83,7 @@ class SiteLicense:
 
         monitoring = self.monitoring
 
-        packages: Union[Unset, list[str]] = UNSET
+        packages: list[str] | Unset = UNSET
         if not isinstance(self.packages, Unset):
             packages = []
             for packages_item_data in self.packages:
@@ -96,37 +96,37 @@ class SiteLicense:
 
         contact_person = self.contact_person
 
-        expiration_date: Union[Unset, str] = UNSET
+        expiration_date: str | Unset = UNSET
         if not isinstance(self.expiration_date, Unset):
             expiration_date = self.expiration_date.isoformat()
 
-        support_expiration_date: Union[Unset, str] = UNSET
+        support_expiration_date: str | Unset = UNSET
         if not isinstance(self.support_expiration_date, Unset):
             support_expiration_date = self.support_expiration_date.isoformat()
 
-        license_ids: Union[Unset, list[str]] = UNSET
+        license_ids: list[str] | Unset = UNSET
         if not isinstance(self.license_ids, Unset):
             license_ids = []
             for license_ids_item_data in self.license_ids:
                 license_ids_item = str(license_ids_item_data)
                 license_ids.append(license_ids_item)
 
-        support_ids: Union[Unset, list[str]] = UNSET
+        support_ids: list[str] | Unset = UNSET
         if not isinstance(self.support_ids, Unset):
             support_ids = self.support_ids
 
-        section_types: Union[Unset, list[str]] = UNSET
+        section_types: list[str] | Unset = UNSET
         if not isinstance(self.section_types, Unset):
             section_types = []
             for section_types_item_data in self.section_types:
                 section_types_item = section_types_item_data.value
                 section_types.append(section_types_item)
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        cloud_connect: Union[Unset, str] = UNSET
+        cloud_connect: str | Unset = UNSET
         if not isinstance(self.cloud_connect, Unset):
             cloud_connect = self.cloud_connect.value
 
@@ -134,11 +134,11 @@ class SiteLicense:
 
         used_units = self.used_units
 
-        unit_type: Union[Unset, str] = UNSET
+        unit_type: str | Unset = UNSET
         if not isinstance(self.unit_type, Unset):
             unit_type = self.unit_type.value
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -189,12 +189,12 @@ class SiteLicense:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         auto_update_enabled = d.pop("autoUpdateEnabled")
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
@@ -204,12 +204,14 @@ class SiteLicense:
 
         monitoring = d.pop("monitoring", UNSET)
 
-        packages = []
         _packages = d.pop("packages", UNSET)
-        for packages_item_data in _packages or []:
-            packages_item = SiteLicensePackagesItem(packages_item_data)
+        packages: list[SiteLicensePackagesItem] | Unset = UNSET
+        if _packages is not UNSET:
+            packages = []
+            for packages_item_data in _packages:
+                packages_item = SiteLicensePackagesItem(packages_item_data)
 
-            packages.append(packages_item)
+                packages.append(packages_item)
 
         company = d.pop("company", UNSET)
 
@@ -218,44 +220,52 @@ class SiteLicense:
         contact_person = d.pop("contactPerson", UNSET)
 
         _expiration_date = d.pop("expirationDate", UNSET)
-        expiration_date: Union[Unset, datetime.datetime]
+        expiration_date: datetime.datetime | Unset
         if isinstance(_expiration_date, Unset):
             expiration_date = UNSET
         else:
-            expiration_date = isoparse(_expiration_date)
+            expiration_date = datetime.datetime.fromisoformat(_expiration_date)
 
         _support_expiration_date = d.pop("supportExpirationDate", UNSET)
-        support_expiration_date: Union[Unset, datetime.datetime]
+        support_expiration_date: datetime.datetime | Unset
         if isinstance(_support_expiration_date, Unset):
             support_expiration_date = UNSET
         else:
-            support_expiration_date = isoparse(_support_expiration_date)
+            support_expiration_date = datetime.datetime.fromisoformat(
+                _support_expiration_date
+            )
 
-        license_ids = []
         _license_ids = d.pop("licenseIds", UNSET)
-        for license_ids_item_data in _license_ids or []:
-            license_ids_item = UUID(license_ids_item_data)
+        license_ids: list[UUID] | Unset = UNSET
+        if _license_ids is not UNSET:
+            license_ids = []
+            for license_ids_item_data in _license_ids:
+                license_ids_item = UUID(license_ids_item_data)
 
-            license_ids.append(license_ids_item)
+                license_ids.append(license_ids_item)
 
         support_ids = cast(list[str], d.pop("supportIds", UNSET))
 
-        section_types = []
         _section_types = d.pop("sectionTypes", UNSET)
-        for section_types_item_data in _section_types or []:
-            section_types_item = SiteLicenseSectionTypesItem(section_types_item_data)
+        section_types: list[SiteLicenseSectionTypesItem] | Unset = UNSET
+        if _section_types is not UNSET:
+            section_types = []
+            for section_types_item_data in _section_types:
+                section_types_item = SiteLicenseSectionTypesItem(
+                    section_types_item_data
+                )
 
-            section_types.append(section_types_item)
+                section_types.append(section_types_item)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, SiteLicenseStatus]
+        status: SiteLicenseStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = SiteLicenseStatus(_status)
 
         _cloud_connect = d.pop("cloudConnect", UNSET)
-        cloud_connect: Union[Unset, SiteLicenseCloudConnect]
+        cloud_connect: SiteLicenseCloudConnect | Unset
         if isinstance(_cloud_connect, Unset):
             cloud_connect = UNSET
         else:
@@ -266,14 +276,14 @@ class SiteLicense:
         used_units = d.pop("usedUnits", UNSET)
 
         _unit_type = d.pop("unitType", UNSET)
-        unit_type: Union[Unset, SiteLicenseUnitType]
+        unit_type: SiteLicenseUnitType | Unset
         if isinstance(_unit_type, Unset):
             unit_type = UNSET
         else:
             unit_type = SiteLicenseUnitType(_unit_type)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, SiteLicenseType]
+        type_: SiteLicenseType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

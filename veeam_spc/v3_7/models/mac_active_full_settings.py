@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.mac_active_full_settings_schedule_type import MacActiveFullSettingsScheduleType
-from ..models.mac_active_full_settings_weekly_on_days_type_0_item import MacActiveFullSettingsWeeklyOnDaysType0Item
+from ..models.mac_active_full_settings_schedule_type import (
+    MacActiveFullSettingsScheduleType,
+)
+from ..models.mac_active_full_settings_weekly_on_days_type_0_item import (
+    MacActiveFullSettingsWeeklyOnDaysType0Item,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -23,24 +27,34 @@ class MacActiveFullSettings:
     Attributes:
         schedule_type (MacActiveFullSettingsScheduleType | Unset): Type of periodicity. Default:
             MacActiveFullSettingsScheduleType.NOTSCHEDULED.
-        monthly (MacMonthlyScheduleSettings | Unset):
+        monthly (MacMonthlyScheduleSettings | None | Unset): Monthly schedule settings.
         weekly_on_days (list[MacActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset): Array of the week days on
             which active full backups must be created.
     """
 
-    schedule_type: MacActiveFullSettingsScheduleType | Unset = MacActiveFullSettingsScheduleType.NOTSCHEDULED
-    monthly: MacMonthlyScheduleSettings | Unset = UNSET
-    weekly_on_days: list[MacActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset = UNSET
+    schedule_type: MacActiveFullSettingsScheduleType | Unset = (
+        MacActiveFullSettingsScheduleType.NOTSCHEDULED
+    )
+    monthly: MacMonthlyScheduleSettings | None | Unset = UNSET
+    weekly_on_days: list[MacActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.mac_monthly_schedule_settings import MacMonthlyScheduleSettings
+
         schedule_type: str | Unset = UNSET
         if not isinstance(self.schedule_type, Unset):
             schedule_type = self.schedule_type.value
 
-        monthly: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.monthly, Unset):
+        monthly: dict[str, Any] | None | Unset
+        if isinstance(self.monthly, Unset):
+            monthly = UNSET
+        elif isinstance(self.monthly, MacMonthlyScheduleSettings):
             monthly = self.monthly.to_dict()
+        else:
+            monthly = self.monthly
 
         weekly_on_days: list[str] | None | Unset
         if isinstance(self.weekly_on_days, Unset):
@@ -67,7 +81,7 @@ class MacActiveFullSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mac_monthly_schedule_settings import MacMonthlyScheduleSettings
 
         d = dict(src_dict)
@@ -78,14 +92,26 @@ class MacActiveFullSettings:
         else:
             schedule_type = MacActiveFullSettingsScheduleType(_schedule_type)
 
-        _monthly = d.pop("monthly", UNSET)
-        monthly: MacMonthlyScheduleSettings | Unset
-        if isinstance(_monthly, Unset):
-            monthly = UNSET
-        else:
-            monthly = MacMonthlyScheduleSettings.from_dict(_monthly)
+        def _parse_monthly(data: object) -> MacMonthlyScheduleSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                monthly_type_0 = MacMonthlyScheduleSettings.from_dict(data)
 
-        def _parse_weekly_on_days(data: object) -> list[MacActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset:
+                return monthly_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MacMonthlyScheduleSettings | None | Unset, data)
+
+        monthly = _parse_monthly(d.pop("monthly", UNSET))
+
+        def _parse_weekly_on_days(
+            data: object,
+        ) -> list[MacActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -96,8 +122,10 @@ class MacActiveFullSettings:
                 weekly_on_days_type_0 = []
                 _weekly_on_days_type_0 = data
                 for weekly_on_days_type_0_item_data in _weekly_on_days_type_0:
-                    weekly_on_days_type_0_item = MacActiveFullSettingsWeeklyOnDaysType0Item(
-                        weekly_on_days_type_0_item_data
+                    weekly_on_days_type_0_item = (
+                        MacActiveFullSettingsWeeklyOnDaysType0Item(
+                            weekly_on_days_type_0_item_data
+                        )
                     )
 
                     weekly_on_days_type_0.append(weekly_on_days_type_0_item)
@@ -105,7 +133,9 @@ class MacActiveFullSettings:
                 return weekly_on_days_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[MacActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset, data)
+            return cast(
+                list[MacActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset, data
+            )
 
         weekly_on_days = _parse_weekly_on_days(d.pop("weeklyOnDays", UNSET))
 

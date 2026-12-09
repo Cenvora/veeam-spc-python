@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.discovery_rule_network import DiscoveryRuleNetwork
-    from ..models.embedded_for_linux_discovery_rule_children import EmbeddedForLinuxDiscoveryRuleChildren
+    from ..models.embedded_for_linux_discovery_rule_children import (
+        EmbeddedForLinuxDiscoveryRuleChildren,
+    )
 
 
 T = TypeVar("T", bound="LinuxNetworkBasedDiscoveryRule")
@@ -19,15 +23,15 @@ T = TypeVar("T", bound="LinuxNetworkBasedDiscoveryRule")
 class LinuxNetworkBasedDiscoveryRule:
     """
     Attributes:
-        networks (list['DiscoveryRuleNetwork']): Network settings.
-        instance_uid (Union[Unset, UUID]): UID assigned to a network-based discovery rule.
-        field_embedded (Union[Unset, EmbeddedForLinuxDiscoveryRuleChildren]): Resource representation of the related
-            Linux discovery rule entity.
+        networks (list[DiscoveryRuleNetwork]): Network settings.
+        instance_uid (UUID | Unset): UID assigned to a network-based discovery rule.
+        field_embedded (EmbeddedForLinuxDiscoveryRuleChildren | Unset): Resource representation of the related Linux
+            discovery rule entity.
     """
 
-    networks: list["DiscoveryRuleNetwork"]
-    instance_uid: Union[Unset, UUID] = UNSET
-    field_embedded: Union[Unset, "EmbeddedForLinuxDiscoveryRuleChildren"] = UNSET
+    networks: list[DiscoveryRuleNetwork]
+    instance_uid: UUID | Unset = UNSET
+    field_embedded: EmbeddedForLinuxDiscoveryRuleChildren | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,11 +40,11 @@ class LinuxNetworkBasedDiscoveryRule:
             networks_item = networks_item_data.to_dict()
             networks.append(networks_item)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -59,9 +63,11 @@ class LinuxNetworkBasedDiscoveryRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_network import DiscoveryRuleNetwork
-        from ..models.embedded_for_linux_discovery_rule_children import EmbeddedForLinuxDiscoveryRuleChildren
+        from ..models.embedded_for_linux_discovery_rule_children import (
+            EmbeddedForLinuxDiscoveryRuleChildren,
+        )
 
         d = dict(src_dict)
         networks = []
@@ -72,18 +78,20 @@ class LinuxNetworkBasedDiscoveryRule:
             networks.append(networks_item)
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, EmbeddedForLinuxDiscoveryRuleChildren]
+        field_embedded: EmbeddedForLinuxDiscoveryRuleChildren | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:
-            field_embedded = EmbeddedForLinuxDiscoveryRuleChildren.from_dict(_field_embedded)
+            field_embedded = EmbeddedForLinuxDiscoveryRuleChildren.from_dict(
+                _field_embedded
+            )
 
         linux_network_based_discovery_rule = cls(
             networks=networks,

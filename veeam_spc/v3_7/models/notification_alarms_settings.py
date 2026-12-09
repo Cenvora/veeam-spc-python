@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.notification_alarms_settings_daily_sorting import NotificationAlarmsSettingsDailySorting
+from ..models.notification_alarms_settings_daily_sorting import (
+    NotificationAlarmsSettingsDailySorting,
+)
 from ..models.notification_alarms_settings_daily_status_filter_type_0_item import (
     NotificationAlarmsSettingsDailyStatusFilterType0Item,
 )
@@ -17,13 +19,13 @@ T = TypeVar("T", bound="NotificationAlarmsSettings")
 
 @_attrs_define
 class NotificationAlarmsSettings:
-    r"""
+    """
     Attributes:
         sender_name (None | str | Unset): Name of a sender.
         from_ (None | str | Unset): Email address from which notifications must be sent.
         to (None | str | Unset): Email address at which notifications must be sent.
-        daily_subject (str | Unset): Subject of notification message. Default: 'Company: \\"%company%\\", Location:
-            \\"%location%\\", Alarm: \\"%alarmName%\\", Status: \\"%alarmStatus%\\" '.
+        daily_subject (str | Unset): Subject of notification message. Default: 'Company: \\\\"%company%\\\\", Location:
+            \\\\"%location%\\\\", Alarm: \\\\"%alarmName%\\\\", Status: \\\\"%alarmStatus%\\\\" '.
         is_daily_notification_enabled (bool | Unset): Indicates whether summary daily notifications is enabled.
         daily_time (str | Unset): Time of the day when summary daily notifications are sent. Default: '9:00'.
         daily_status_filter (list[NotificationAlarmsSettingsDailyStatusFilterType0Item] | None | Unset): Array of
@@ -40,8 +42,12 @@ class NotificationAlarmsSettings:
     )
     is_daily_notification_enabled: bool | Unset = UNSET
     daily_time: str | Unset = "9:00"
-    daily_status_filter: list[NotificationAlarmsSettingsDailyStatusFilterType0Item] | None | Unset = UNSET
-    daily_sorting: NotificationAlarmsSettingsDailySorting | Unset = NotificationAlarmsSettingsDailySorting.BYTIME
+    daily_status_filter: (
+        list[NotificationAlarmsSettingsDailyStatusFilterType0Item] | None | Unset
+    ) = UNSET
+    daily_sorting: NotificationAlarmsSettingsDailySorting | Unset = (
+        NotificationAlarmsSettingsDailySorting.BYTIME
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -75,7 +81,9 @@ class NotificationAlarmsSettings:
         elif isinstance(self.daily_status_filter, list):
             daily_status_filter = []
             for daily_status_filter_type_0_item_data in self.daily_status_filter:
-                daily_status_filter_type_0_item = daily_status_filter_type_0_item_data.value
+                daily_status_filter_type_0_item = (
+                    daily_status_filter_type_0_item_data.value
+                )
                 daily_status_filter.append(daily_status_filter_type_0_item)
 
         else:
@@ -108,7 +116,7 @@ class NotificationAlarmsSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_sender_name(data: object) -> None | str | Unset:
@@ -157,8 +165,10 @@ class NotificationAlarmsSettings:
                 daily_status_filter_type_0 = []
                 _daily_status_filter_type_0 = data
                 for daily_status_filter_type_0_item_data in _daily_status_filter_type_0:
-                    daily_status_filter_type_0_item = NotificationAlarmsSettingsDailyStatusFilterType0Item(
-                        daily_status_filter_type_0_item_data
+                    daily_status_filter_type_0_item = (
+                        NotificationAlarmsSettingsDailyStatusFilterType0Item(
+                            daily_status_filter_type_0_item_data
+                        )
                     )
 
                     daily_status_filter_type_0.append(daily_status_filter_type_0_item)
@@ -166,9 +176,16 @@ class NotificationAlarmsSettings:
                 return daily_status_filter_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[NotificationAlarmsSettingsDailyStatusFilterType0Item] | None | Unset, data)
+            return cast(
+                list[NotificationAlarmsSettingsDailyStatusFilterType0Item]
+                | None
+                | Unset,
+                data,
+            )
 
-        daily_status_filter = _parse_daily_status_filter(d.pop("dailyStatusFilter", UNSET))
+        daily_status_filter = _parse_daily_status_filter(
+            d.pop("dailyStatusFilter", UNSET)
+        )
 
         _daily_sorting = d.pop("dailySorting", UNSET)
         daily_sorting: NotificationAlarmsSettingsDailySorting | Unset

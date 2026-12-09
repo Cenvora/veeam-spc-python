@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365BackupJobBackupType(str, Enum):
+class Vb365BackupJobBackupType(StrEnum):
     ENTIREORGANIZATION = "EntireOrganization"
     SELECTEDITEMS = "SelectedItems"
     UNKNOWN = "Unknown"

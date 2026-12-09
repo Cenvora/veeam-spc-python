@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PatchCustomWelcomeEmailTemplateOrganizationScope(str, Enum):
+class PatchCustomWelcomeEmailTemplateOrganizationScope(StrEnum):
     CHILDOBJECTS = "ChildObjects"
     CURRENTOBJECT = "CurrentObject"
     UNKNOWN = "Unknown"

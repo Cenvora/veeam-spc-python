@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -53,12 +53,14 @@ class Vb365Microsoft365BasicAuthenticationCommonConnectionSettings:
         if grant_admin_access is not UNSET:
             field_dict["grantAdminAccess"] = grant_admin_access
         if use_custom_veeam_aad_application is not UNSET:
-            field_dict["useCustomVeeamAADApplication"] = use_custom_veeam_aad_application
+            field_dict["useCustomVeeamAADApplication"] = (
+                use_custom_veeam_aad_application
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         account = d.pop("account")
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,35 +19,34 @@ class TenantBackupResourceInput:
         repository_uid (UUID): UID assigned to a cloud repository.
         cloud_repository_name (str): Name of a cloud backup repository.
         storage_quota (int): Amount of space allocated to a company on a cloud repository, in bytes.
-        servers_quota (Union[None, Unset, int]): Maximum number of Veeam backup agents in the Server mode that a company
-            is allowed to store on a cloud repository.
-        is_servers_quota_unlimited (Union[Unset, bool]): Indicates whether a company is allowed to store an unlimited
-            number of Veeam backup agents in the Server mode on a cloud repository. Default: True.
-        workstations_quota (Union[None, Unset, int]): Maximum number of Veeam backup agents in the Workstation mode that
-            a company is allowed to store on a cloud repository.
-        is_workstations_quota_unlimited (Union[Unset, bool]): Indicates whether a company is allowed to store an
-            unlimited number of Veeam backup agents in the Workstation mode on a cloud repository. Default: True.
-        vms_quota (Union[None, Unset, int]): Maximum number of VMs that a company is allowed to store on a cloud
-            repository.
-        is_vms_quota_unlimited (Union[Unset, bool]): Indicates whether a company is allowed to store an unlimited number
-            of VMs on a cloud repository. Default: True.
-        is_wan_acceleration_enabled (Union[Unset, bool]): Indicates whether WAN acceleration is enabled. Default: False.
-        wan_accelerator_uid (Union[None, UUID, Unset]): UID assigned to a WAN accelerator.
-        is_default (Union[Unset, bool]): Defines whether a cloud repository is set by default. Default: False.
+        servers_quota (int | None | Unset): Maximum number of Veeam backup agents in the Server mode that a company is
+            allowed to store on a cloud repository.
+        is_servers_quota_unlimited (bool | Unset): Indicates whether a company is allowed to store an unlimited number
+            of Veeam backup agents in the Server mode on a cloud repository. Default: True.
+        workstations_quota (int | None | Unset): Maximum number of Veeam backup agents in the Workstation mode that a
+            company is allowed to store on a cloud repository.
+        is_workstations_quota_unlimited (bool | Unset): Indicates whether a company is allowed to store an unlimited
+            number of Veeam backup agents in the Workstation mode on a cloud repository. Default: True.
+        vms_quota (int | None | Unset): Maximum number of VMs that a company is allowed to store on a cloud repository.
+        is_vms_quota_unlimited (bool | Unset): Indicates whether a company is allowed to store an unlimited number of
+            VMs on a cloud repository. Default: True.
+        is_wan_acceleration_enabled (bool | Unset): Indicates whether WAN acceleration is enabled. Default: False.
+        wan_accelerator_uid (None | Unset | UUID): UID assigned to a WAN accelerator.
+        is_default (bool | Unset): Defines whether a cloud repository is set by default. Default: False.
     """
 
     repository_uid: UUID
     cloud_repository_name: str
     storage_quota: int
-    servers_quota: Union[None, Unset, int] = UNSET
-    is_servers_quota_unlimited: Union[Unset, bool] = True
-    workstations_quota: Union[None, Unset, int] = UNSET
-    is_workstations_quota_unlimited: Union[Unset, bool] = True
-    vms_quota: Union[None, Unset, int] = UNSET
-    is_vms_quota_unlimited: Union[Unset, bool] = True
-    is_wan_acceleration_enabled: Union[Unset, bool] = False
-    wan_accelerator_uid: Union[None, UUID, Unset] = UNSET
-    is_default: Union[Unset, bool] = False
+    servers_quota: int | None | Unset = UNSET
+    is_servers_quota_unlimited: bool | Unset = True
+    workstations_quota: int | None | Unset = UNSET
+    is_workstations_quota_unlimited: bool | Unset = True
+    vms_quota: int | None | Unset = UNSET
+    is_vms_quota_unlimited: bool | Unset = True
+    is_wan_acceleration_enabled: bool | Unset = False
+    wan_accelerator_uid: None | Unset | UUID = UNSET
+    is_default: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,7 +56,7 @@ class TenantBackupResourceInput:
 
         storage_quota = self.storage_quota
 
-        servers_quota: Union[None, Unset, int]
+        servers_quota: int | None | Unset
         if isinstance(self.servers_quota, Unset):
             servers_quota = UNSET
         else:
@@ -63,7 +64,7 @@ class TenantBackupResourceInput:
 
         is_servers_quota_unlimited = self.is_servers_quota_unlimited
 
-        workstations_quota: Union[None, Unset, int]
+        workstations_quota: int | None | Unset
         if isinstance(self.workstations_quota, Unset):
             workstations_quota = UNSET
         else:
@@ -71,7 +72,7 @@ class TenantBackupResourceInput:
 
         is_workstations_quota_unlimited = self.is_workstations_quota_unlimited
 
-        vms_quota: Union[None, Unset, int]
+        vms_quota: int | None | Unset
         if isinstance(self.vms_quota, Unset):
             vms_quota = UNSET
         else:
@@ -81,7 +82,7 @@ class TenantBackupResourceInput:
 
         is_wan_acceleration_enabled = self.is_wan_acceleration_enabled
 
-        wan_accelerator_uid: Union[None, Unset, str]
+        wan_accelerator_uid: None | str | Unset
         if isinstance(self.wan_accelerator_uid, Unset):
             wan_accelerator_uid = UNSET
         elif isinstance(self.wan_accelerator_uid, UUID):
@@ -122,7 +123,7 @@ class TenantBackupResourceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         repository_uid = UUID(d.pop("repositoryUid"))
 
@@ -130,34 +131,36 @@ class TenantBackupResourceInput:
 
         storage_quota = d.pop("storageQuota")
 
-        def _parse_servers_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_servers_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         servers_quota = _parse_servers_quota(d.pop("serversQuota", UNSET))
 
         is_servers_quota_unlimited = d.pop("isServersQuotaUnlimited", UNSET)
 
-        def _parse_workstations_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_workstations_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        workstations_quota = _parse_workstations_quota(d.pop("workstationsQuota", UNSET))
+        workstations_quota = _parse_workstations_quota(
+            d.pop("workstationsQuota", UNSET)
+        )
 
         is_workstations_quota_unlimited = d.pop("isWorkstationsQuotaUnlimited", UNSET)
 
-        def _parse_vms_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_vms_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         vms_quota = _parse_vms_quota(d.pop("vmsQuota", UNSET))
 
@@ -165,7 +168,7 @@ class TenantBackupResourceInput:
 
         is_wan_acceleration_enabled = d.pop("isWanAccelerationEnabled", UNSET)
 
-        def _parse_wan_accelerator_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_wan_accelerator_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -176,11 +179,13 @@ class TenantBackupResourceInput:
                 wan_accelerator_uid_type_0 = UUID(data)
 
                 return wan_accelerator_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        wan_accelerator_uid = _parse_wan_accelerator_uid(d.pop("wanAcceleratorUid", UNSET))
+        wan_accelerator_uid = _parse_wan_accelerator_uid(
+            d.pop("wanAcceleratorUid", UNSET)
+        )
 
         is_default = d.pop("isDefault", UNSET)
 

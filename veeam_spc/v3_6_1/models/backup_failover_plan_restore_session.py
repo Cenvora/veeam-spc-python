@@ -1,13 +1,16 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_failover_plan_restore_session_backup_status import BackupFailoverPlanRestoreSessionBackupStatus
+from ..models.backup_failover_plan_restore_session_backup_status import (
+    BackupFailoverPlanRestoreSessionBackupStatus,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupFailoverPlanRestoreSession")
@@ -17,33 +20,33 @@ T = TypeVar("T", bound="BackupFailoverPlanRestoreSession")
 class BackupFailoverPlanRestoreSession:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a protected VM.
-        backup_status (Union[Unset, BackupFailoverPlanRestoreSessionBackupStatus]): Status of a failover session.
-        restore_point_uid (Union[None, UUID, Unset]): UID assigned to a replication restore point.
-        restore_point_date_time (Union[None, Unset, datetime.datetime]): Date and time of the replication restore point
+        instance_uid (UUID | Unset): UID assigned to a protected VM.
+        backup_status (BackupFailoverPlanRestoreSessionBackupStatus | Unset): Status of a failover session.
+        restore_point_uid (None | Unset | UUID): UID assigned to a replication restore point.
+        restore_point_date_time (datetime.datetime | None | Unset): Date and time of the replication restore point
             creation.
-        start_date_time (Union[Unset, datetime.datetime]): Failover session start date and time.
-        end_date_time (Union[None, Unset, datetime.datetime]): Failover session end date and time.
+        start_date_time (datetime.datetime | Unset): Failover session start date and time.
+        end_date_time (datetime.datetime | None | Unset): Failover session end date and time.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    backup_status: Union[Unset, BackupFailoverPlanRestoreSessionBackupStatus] = UNSET
-    restore_point_uid: Union[None, UUID, Unset] = UNSET
-    restore_point_date_time: Union[None, Unset, datetime.datetime] = UNSET
-    start_date_time: Union[Unset, datetime.datetime] = UNSET
-    end_date_time: Union[None, Unset, datetime.datetime] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    backup_status: BackupFailoverPlanRestoreSessionBackupStatus | Unset = UNSET
+    restore_point_uid: None | Unset | UUID = UNSET
+    restore_point_date_time: datetime.datetime | None | Unset = UNSET
+    start_date_time: datetime.datetime | Unset = UNSET
+    end_date_time: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        backup_status: Union[Unset, str] = UNSET
+        backup_status: str | Unset = UNSET
         if not isinstance(self.backup_status, Unset):
             backup_status = self.backup_status.value
 
-        restore_point_uid: Union[None, Unset, str]
+        restore_point_uid: None | str | Unset
         if isinstance(self.restore_point_uid, Unset):
             restore_point_uid = UNSET
         elif isinstance(self.restore_point_uid, UUID):
@@ -51,7 +54,7 @@ class BackupFailoverPlanRestoreSession:
         else:
             restore_point_uid = self.restore_point_uid
 
-        restore_point_date_time: Union[None, Unset, str]
+        restore_point_date_time: None | str | Unset
         if isinstance(self.restore_point_date_time, Unset):
             restore_point_date_time = UNSET
         elif isinstance(self.restore_point_date_time, datetime.datetime):
@@ -59,11 +62,11 @@ class BackupFailoverPlanRestoreSession:
         else:
             restore_point_date_time = self.restore_point_date_time
 
-        start_date_time: Union[Unset, str] = UNSET
+        start_date_time: str | Unset = UNSET
         if not isinstance(self.start_date_time, Unset):
             start_date_time = self.start_date_time.isoformat()
 
-        end_date_time: Union[None, Unset, str]
+        end_date_time: None | str | Unset
         if isinstance(self.end_date_time, Unset):
             end_date_time = UNSET
         elif isinstance(self.end_date_time, datetime.datetime):
@@ -90,23 +93,23 @@ class BackupFailoverPlanRestoreSession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _backup_status = d.pop("backupStatus", UNSET)
-        backup_status: Union[Unset, BackupFailoverPlanRestoreSessionBackupStatus]
+        backup_status: BackupFailoverPlanRestoreSessionBackupStatus | Unset
         if isinstance(_backup_status, Unset):
             backup_status = UNSET
         else:
             backup_status = BackupFailoverPlanRestoreSessionBackupStatus(_backup_status)
 
-        def _parse_restore_point_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_restore_point_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -117,13 +120,15 @@ class BackupFailoverPlanRestoreSession:
                 restore_point_uid_type_0 = UUID(data)
 
                 return restore_point_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         restore_point_uid = _parse_restore_point_uid(d.pop("restorePointUid", UNSET))
 
-        def _parse_restore_point_date_time(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_restore_point_date_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -131,23 +136,25 @@ class BackupFailoverPlanRestoreSession:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                restore_point_date_time_type_0 = isoparse(data)
+                restore_point_date_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return restore_point_date_time_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        restore_point_date_time = _parse_restore_point_date_time(d.pop("restorePointDateTime", UNSET))
+        restore_point_date_time = _parse_restore_point_date_time(
+            d.pop("restorePointDateTime", UNSET)
+        )
 
         _start_date_time = d.pop("startDateTime", UNSET)
-        start_date_time: Union[Unset, datetime.datetime]
+        start_date_time: datetime.datetime | Unset
         if isinstance(_start_date_time, Unset):
             start_date_time = UNSET
         else:
-            start_date_time = isoparse(_start_date_time)
+            start_date_time = datetime.datetime.fromisoformat(_start_date_time)
 
-        def _parse_end_date_time(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_end_date_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -155,12 +162,12 @@ class BackupFailoverPlanRestoreSession:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                end_date_time_type_0 = isoparse(data)
+                end_date_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return end_date_time_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         end_date_time = _parse_end_date_time(d.pop("endDateTime", UNSET))
 

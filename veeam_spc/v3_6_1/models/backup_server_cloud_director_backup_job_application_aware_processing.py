@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,15 +22,17 @@ class BackupServerCloudDirectorBackupJobApplicationAwareProcessing:
     """Application-aware processing settings.
 
     Attributes:
-        is_enabled (Union[Unset, bool]): Indicates whether application-aware processing is enabled. Default: False.
-        app_settings (Union[None, Unset, list[Union['BackupServerCloudDirectorBackupJobApplicationSettingsType0',
-            None]]]): Array of VMware Cloud Director objects and their application settings.
+        is_enabled (bool | Unset): Indicates whether application-aware processing is enabled. Default: False.
+        app_settings (list[BackupServerCloudDirectorBackupJobApplicationSettingsType0 | None] | None | Unset): Array of
+            VMware Cloud Director objects and their application settings.
     """
 
-    is_enabled: Union[Unset, bool] = False
-    app_settings: Union[
-        None, Unset, list[Union["BackupServerCloudDirectorBackupJobApplicationSettingsType0", None]]
-    ] = UNSET
+    is_enabled: bool | Unset = False
+    app_settings: (
+        list[BackupServerCloudDirectorBackupJobApplicationSettingsType0 | None]
+        | None
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,15 +42,16 @@ class BackupServerCloudDirectorBackupJobApplicationAwareProcessing:
 
         is_enabled = self.is_enabled
 
-        app_settings: Union[None, Unset, list[Union[None, dict[str, Any]]]]
+        app_settings: list[dict[str, Any] | None] | None | Unset
         if isinstance(self.app_settings, Unset):
             app_settings = UNSET
         elif isinstance(self.app_settings, list):
             app_settings = []
             for app_settings_type_0_item_data in self.app_settings:
-                app_settings_type_0_item: Union[None, dict[str, Any]]
+                app_settings_type_0_item: dict[str, Any] | None
                 if isinstance(
-                    app_settings_type_0_item_data, BackupServerCloudDirectorBackupJobApplicationSettingsType0
+                    app_settings_type_0_item_data,
+                    BackupServerCloudDirectorBackupJobApplicationSettingsType0,
                 ):
                     app_settings_type_0_item = app_settings_type_0_item_data.to_dict()
                 else:
@@ -67,7 +72,7 @@ class BackupServerCloudDirectorBackupJobApplicationAwareProcessing:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_cloud_director_backup_job_application_settings_type_0 import (
             BackupServerCloudDirectorBackupJobApplicationSettingsType0,
         )
@@ -77,7 +82,11 @@ class BackupServerCloudDirectorBackupJobApplicationAwareProcessing:
 
         def _parse_app_settings(
             data: object,
-        ) -> Union[None, Unset, list[Union["BackupServerCloudDirectorBackupJobApplicationSettingsType0", None]]]:
+        ) -> (
+            list[BackupServerCloudDirectorBackupJobApplicationSettingsType0 | None]
+            | None
+            | Unset
+        ):
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -91,30 +100,41 @@ class BackupServerCloudDirectorBackupJobApplicationAwareProcessing:
 
                     def _parse_app_settings_type_0_item(
                         data: object,
-                    ) -> Union["BackupServerCloudDirectorBackupJobApplicationSettingsType0", None]:
+                    ) -> (
+                        BackupServerCloudDirectorBackupJobApplicationSettingsType0
+                        | None
+                    ):
                         if data is None:
                             return data
                         try:
                             if not isinstance(data, dict):
                                 raise TypeError()
-                            componentsschemas_backup_server_cloud_director_backup_job_application_settings_type_0 = (
-                                BackupServerCloudDirectorBackupJobApplicationSettingsType0.from_dict(data)
+                            componentsschemas_backup_server_cloud_director_backup_job_application_settings_type_0 = BackupServerCloudDirectorBackupJobApplicationSettingsType0.from_dict(
+                                data
                             )
 
                             return componentsschemas_backup_server_cloud_director_backup_job_application_settings_type_0
-                        except:  # noqa: E722
+                        except (TypeError, ValueError, AttributeError, KeyError):
                             pass
-                        return cast(Union["BackupServerCloudDirectorBackupJobApplicationSettingsType0", None], data)
+                        return cast(
+                            BackupServerCloudDirectorBackupJobApplicationSettingsType0
+                            | None,
+                            data,
+                        )
 
-                    app_settings_type_0_item = _parse_app_settings_type_0_item(app_settings_type_0_item_data)
+                    app_settings_type_0_item = _parse_app_settings_type_0_item(
+                        app_settings_type_0_item_data
+                    )
 
                     app_settings_type_0.append(app_settings_type_0_item)
 
                 return app_settings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(
-                Union[None, Unset, list[Union["BackupServerCloudDirectorBackupJobApplicationSettingsType0", None]]],
+                list[BackupServerCloudDirectorBackupJobApplicationSettingsType0 | None]
+                | None
+                | Unset,
                 data,
             )
 

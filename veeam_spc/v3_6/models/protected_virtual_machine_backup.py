@@ -1,15 +1,20 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.malware_state import MalwareState
-from ..models.protected_virtual_machine_backup_backup_type import ProtectedVirtualMachineBackupBackupType
-from ..models.protected_virtual_machine_backup_target_type import ProtectedVirtualMachineBackupTargetType
+from ..models.protected_virtual_machine_backup_backup_type import (
+    ProtectedVirtualMachineBackupBackupType,
+)
+from ..models.protected_virtual_machine_backup_target_type import (
+    ProtectedVirtualMachineBackupTargetType,
+)
 from ..models.sobr_repository_tier import SobrRepositoryTier
 from ..types import UNSET, Unset
 
@@ -20,62 +25,62 @@ T = TypeVar("T", bound="ProtectedVirtualMachineBackup")
 class ProtectedVirtualMachineBackup:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a backup chain.
-        virtual_machine_uid (Union[Unset, UUID]): UID assigned to a VM.
-        job_uid (Union[Unset, UUID]): UID assigned to a backup job in Veeam Backup & Replication.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        backup_type (Union[Unset, ProtectedVirtualMachineBackupBackupType]): Backup job type.
-        repository_uid (Union[Unset, UUID]): UID assigned to a repository on which the restore point resides.
-        total_restore_point_size (Union[Unset, int]): Total size of all restore points, in bytes.
-        latest_restore_point_size (Union[Unset, int]): Size of the latest restore point, in bytes.
-        restore_points (Union[Unset, int]): Number of restore points.
-        latest_restore_point_date (Union[Unset, datetime.datetime]): Date and time of the latest restore point creation.
-        target_type (Union[Unset, ProtectedVirtualMachineBackupTargetType]): Type of a target repository.
-        malware_state (Union[Unset, MalwareState]): Malware status.
-        target_location_tier (Union[Unset, SobrRepositoryTier]): Tier of a target repository in case it is an extent of
-            a scale-out backup repository.
+        instance_uid (UUID | Unset): UID assigned to a backup chain.
+        virtual_machine_uid (UUID | Unset): UID assigned to a VM.
+        job_uid (UUID | Unset): UID assigned to a backup job in Veeam Backup & Replication.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        backup_type (ProtectedVirtualMachineBackupBackupType | Unset): Backup job type.
+        repository_uid (UUID | Unset): UID assigned to a repository on which the restore point resides.
+        total_restore_point_size (int | Unset): Total size of all restore points, in bytes.
+        latest_restore_point_size (int | Unset): Size of the latest restore point, in bytes.
+        restore_points (int | Unset): Number of restore points.
+        latest_restore_point_date (datetime.datetime | Unset): Date and time of the latest restore point creation.
+        target_type (ProtectedVirtualMachineBackupTargetType | Unset): Type of a target repository.
+        malware_state (MalwareState | Unset): Malware status.
+        target_location_tier (SobrRepositoryTier | Unset): Tier of a target repository in case it is an extent of a
+            scale-out backup repository.
             > For individual repositories, the value is `None`.
-        immutable (Union[Unset, bool]): Indicates whether a protected VM has any immutable restore points.
+        immutable (bool | Unset): Indicates whether a protected VM has any immutable restore points.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    virtual_machine_uid: Union[Unset, UUID] = UNSET
-    job_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    backup_type: Union[Unset, ProtectedVirtualMachineBackupBackupType] = UNSET
-    repository_uid: Union[Unset, UUID] = UNSET
-    total_restore_point_size: Union[Unset, int] = UNSET
-    latest_restore_point_size: Union[Unset, int] = UNSET
-    restore_points: Union[Unset, int] = UNSET
-    latest_restore_point_date: Union[Unset, datetime.datetime] = UNSET
-    target_type: Union[Unset, ProtectedVirtualMachineBackupTargetType] = UNSET
-    malware_state: Union[Unset, MalwareState] = UNSET
-    target_location_tier: Union[Unset, SobrRepositoryTier] = UNSET
-    immutable: Union[Unset, bool] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    virtual_machine_uid: UUID | Unset = UNSET
+    job_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    backup_type: ProtectedVirtualMachineBackupBackupType | Unset = UNSET
+    repository_uid: UUID | Unset = UNSET
+    total_restore_point_size: int | Unset = UNSET
+    latest_restore_point_size: int | Unset = UNSET
+    restore_points: int | Unset = UNSET
+    latest_restore_point_date: datetime.datetime | Unset = UNSET
+    target_type: ProtectedVirtualMachineBackupTargetType | Unset = UNSET
+    malware_state: MalwareState | Unset = UNSET
+    target_location_tier: SobrRepositoryTier | Unset = UNSET
+    immutable: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        virtual_machine_uid: Union[Unset, str] = UNSET
+        virtual_machine_uid: str | Unset = UNSET
         if not isinstance(self.virtual_machine_uid, Unset):
             virtual_machine_uid = str(self.virtual_machine_uid)
 
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        backup_type: Union[Unset, str] = UNSET
+        backup_type: str | Unset = UNSET
         if not isinstance(self.backup_type, Unset):
             backup_type = self.backup_type.value
 
-        repository_uid: Union[Unset, str] = UNSET
+        repository_uid: str | Unset = UNSET
         if not isinstance(self.repository_uid, Unset):
             repository_uid = str(self.repository_uid)
 
@@ -85,19 +90,19 @@ class ProtectedVirtualMachineBackup:
 
         restore_points = self.restore_points
 
-        latest_restore_point_date: Union[Unset, str] = UNSET
+        latest_restore_point_date: str | Unset = UNSET
         if not isinstance(self.latest_restore_point_date, Unset):
             latest_restore_point_date = self.latest_restore_point_date.isoformat()
 
-        target_type: Union[Unset, str] = UNSET
+        target_type: str | Unset = UNSET
         if not isinstance(self.target_type, Unset):
             target_type = self.target_type.value
 
-        malware_state: Union[Unset, str] = UNSET
+        malware_state: str | Unset = UNSET
         if not isinstance(self.malware_state, Unset):
             malware_state = self.malware_state.value
 
-        target_location_tier: Union[Unset, str] = UNSET
+        target_location_tier: str | Unset = UNSET
         if not isinstance(self.target_location_tier, Unset):
             target_location_tier = self.target_location_tier.value
 
@@ -138,45 +143,45 @@ class ProtectedVirtualMachineBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _virtual_machine_uid = d.pop("virtualMachineUid", UNSET)
-        virtual_machine_uid: Union[Unset, UUID]
+        virtual_machine_uid: UUID | Unset
         if isinstance(_virtual_machine_uid, Unset):
             virtual_machine_uid = UNSET
         else:
             virtual_machine_uid = UUID(_virtual_machine_uid)
 
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
             job_uid = UUID(_job_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _backup_type = d.pop("backupType", UNSET)
-        backup_type: Union[Unset, ProtectedVirtualMachineBackupBackupType]
+        backup_type: ProtectedVirtualMachineBackupBackupType | Unset
         if isinstance(_backup_type, Unset):
             backup_type = UNSET
         else:
             backup_type = ProtectedVirtualMachineBackupBackupType(_backup_type)
 
         _repository_uid = d.pop("repositoryUid", UNSET)
-        repository_uid: Union[Unset, UUID]
+        repository_uid: UUID | Unset
         if isinstance(_repository_uid, Unset):
             repository_uid = UNSET
         else:
@@ -189,28 +194,30 @@ class ProtectedVirtualMachineBackup:
         restore_points = d.pop("restorePoints", UNSET)
 
         _latest_restore_point_date = d.pop("latestRestorePointDate", UNSET)
-        latest_restore_point_date: Union[Unset, datetime.datetime]
+        latest_restore_point_date: datetime.datetime | Unset
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         _target_type = d.pop("targetType", UNSET)
-        target_type: Union[Unset, ProtectedVirtualMachineBackupTargetType]
+        target_type: ProtectedVirtualMachineBackupTargetType | Unset
         if isinstance(_target_type, Unset):
             target_type = UNSET
         else:
             target_type = ProtectedVirtualMachineBackupTargetType(_target_type)
 
         _malware_state = d.pop("malwareState", UNSET)
-        malware_state: Union[Unset, MalwareState]
+        malware_state: MalwareState | Unset
         if isinstance(_malware_state, Unset):
             malware_state = UNSET
         else:
             malware_state = MalwareState(_malware_state)
 
         _target_location_tier = d.pop("targetLocationTier", UNSET)
-        target_location_tier: Union[Unset, SobrRepositoryTier]
+        target_location_tier: SobrRepositoryTier | Unset
         if isinstance(_target_location_tier, Unset):
             target_location_tier = UNSET
         else:

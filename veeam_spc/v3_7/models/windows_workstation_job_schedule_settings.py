@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.windows_workstation_job_event_trigger_settings import WindowsWorkstationJobEventTriggerSettings
+    from ..models.windows_workstation_job_event_trigger_settings import (
+        WindowsWorkstationJobEventTriggerSettings,
+    )
     from ..models.windows_workstation_job_periodical_schedule_settings import (
         WindowsWorkstationJobPeriodicalScheduleSettings,
     )
@@ -24,21 +26,35 @@ class WindowsWorkstationJobScheduleSettings:
     Attributes:
         periodical_schedule_enabled (bool | Unset): Indicates whether backup must be performed periodically. Default:
             True.
-        periodical_schedule_settings (WindowsWorkstationJobPeriodicalScheduleSettings | Unset):
+        periodical_schedule_settings (None | Unset | WindowsWorkstationJobPeriodicalScheduleSettings): Scheduling
+            settings for daily backup job launch.
         event_trigger_settings (WindowsWorkstationJobEventTriggerSettings | Unset):
     """
 
     periodical_schedule_enabled: bool | Unset = True
-    periodical_schedule_settings: WindowsWorkstationJobPeriodicalScheduleSettings | Unset = UNSET
+    periodical_schedule_settings: (
+        None | Unset | WindowsWorkstationJobPeriodicalScheduleSettings
+    ) = UNSET
     event_trigger_settings: WindowsWorkstationJobEventTriggerSettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.windows_workstation_job_periodical_schedule_settings import (
+            WindowsWorkstationJobPeriodicalScheduleSettings,
+        )
+
         periodical_schedule_enabled = self.periodical_schedule_enabled
 
-        periodical_schedule_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.periodical_schedule_settings, Unset):
+        periodical_schedule_settings: dict[str, Any] | None | Unset
+        if isinstance(self.periodical_schedule_settings, Unset):
+            periodical_schedule_settings = UNSET
+        elif isinstance(
+            self.periodical_schedule_settings,
+            WindowsWorkstationJobPeriodicalScheduleSettings,
+        ):
             periodical_schedule_settings = self.periodical_schedule_settings.to_dict()
+        else:
+            periodical_schedule_settings = self.periodical_schedule_settings
 
         event_trigger_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.event_trigger_settings, Unset):
@@ -57,8 +73,10 @@ class WindowsWorkstationJobScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_workstation_job_event_trigger_settings import WindowsWorkstationJobEventTriggerSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_workstation_job_event_trigger_settings import (
+            WindowsWorkstationJobEventTriggerSettings,
+        )
         from ..models.windows_workstation_job_periodical_schedule_settings import (
             WindowsWorkstationJobPeriodicalScheduleSettings,
         )
@@ -66,21 +84,41 @@ class WindowsWorkstationJobScheduleSettings:
         d = dict(src_dict)
         periodical_schedule_enabled = d.pop("periodicalScheduleEnabled", UNSET)
 
-        _periodical_schedule_settings = d.pop("periodicalScheduleSettings", UNSET)
-        periodical_schedule_settings: WindowsWorkstationJobPeriodicalScheduleSettings | Unset
-        if isinstance(_periodical_schedule_settings, Unset):
-            periodical_schedule_settings = UNSET
-        else:
-            periodical_schedule_settings = WindowsWorkstationJobPeriodicalScheduleSettings.from_dict(
-                _periodical_schedule_settings
+        def _parse_periodical_schedule_settings(
+            data: object,
+        ) -> None | Unset | WindowsWorkstationJobPeriodicalScheduleSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                periodical_schedule_settings_type_0 = (
+                    WindowsWorkstationJobPeriodicalScheduleSettings.from_dict(data)
+                )
+
+                return periodical_schedule_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None | Unset | WindowsWorkstationJobPeriodicalScheduleSettings, data
             )
+
+        periodical_schedule_settings = _parse_periodical_schedule_settings(
+            d.pop("periodicalScheduleSettings", UNSET)
+        )
 
         _event_trigger_settings = d.pop("eventTriggerSettings", UNSET)
         event_trigger_settings: WindowsWorkstationJobEventTriggerSettings | Unset
         if isinstance(_event_trigger_settings, Unset):
             event_trigger_settings = UNSET
         else:
-            event_trigger_settings = WindowsWorkstationJobEventTriggerSettings.from_dict(_event_trigger_settings)
+            event_trigger_settings = (
+                WindowsWorkstationJobEventTriggerSettings.from_dict(
+                    _event_trigger_settings
+                )
+            )
 
         windows_workstation_job_schedule_settings = cls(
             periodical_schedule_enabled=periodical_schedule_enabled,

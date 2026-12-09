@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -112,7 +112,7 @@ class LocalUserRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.local_user_rule_object import LocalUserRuleObject
 
         d = dict(src_dict)
@@ -160,7 +160,9 @@ class LocalUserRule:
                 return data
             return cast(bool | None | Unset, data)
 
-        has_access_to_provider = _parse_has_access_to_provider(d.pop("hasAccessToProvider", UNSET))
+        has_access_to_provider = _parse_has_access_to_provider(
+            d.pop("hasAccessToProvider", UNSET)
+        )
 
         local_user_rule = cls(
             name=name,

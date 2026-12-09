@@ -1,14 +1,19 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_server_public_cloud_appliance_management_type import BackupServerPublicCloudApplianceManagementType
-from ..models.backup_server_public_cloud_appliance_platform import BackupServerPublicCloudAppliancePlatform
+from ..models.backup_server_public_cloud_appliance_management_type import (
+    BackupServerPublicCloudApplianceManagementType,
+)
+from ..models.backup_server_public_cloud_appliance_platform import (
+    BackupServerPublicCloudAppliancePlatform,
+)
 from ..models.public_cloud_policy_state import PublicCloudPolicyState
 from ..models.public_cloud_policy_status import PublicCloudPolicyStatus
 from ..types import UNSET, Unset
@@ -20,88 +25,90 @@ T = TypeVar("T", bound="PublicCloudFileSharePolicy")
 class PublicCloudFileSharePolicy:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a cloud file share.
-        name (Union[Unset, str]): Name of a cloud file share.
-        appliance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Public Clouds appliance.
-        status (Union[Unset, PublicCloudPolicyStatus]): Status of a Veeam Backup for Public Clouds policy.
-        state (Union[Unset, PublicCloudPolicyState]): State of a Veeam Backup for Public Clouds policy.
-        appliance_management_type (Union[Unset, BackupServerPublicCloudApplianceManagementType]): Management type of a
-            Veeam Backup for Public Clouds appliance.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        organization_uid (Union[Unset, UUID]): UID assigned to mapped organization.
-        location_uid (Union[Unset, UUID]): UID assigned to a cloud file share policy location.
-        instances_count (Union[Unset, int]): Number of cloud file shares included in a policy.
-        platform_type (Union[Unset, BackupServerPublicCloudAppliancePlatform]): Platform of a Veeam Backup for Public
-            Clouds appliance.
-        next_run (Union[Unset, datetime.datetime]): Date and time of the next scheduled policy run.
-        backup_target_vault_name (Union[Unset, str]): Name of a vault that stores backups.
-        backup_copy_target_vault_name (Union[Unset, str]): Name of a vault that stores backup copies.
+        instance_uid (UUID | Unset): UID assigned to a cloud file share.
+        name (str | Unset): Name of a cloud file share.
+        appliance_uid (UUID | Unset): UID assigned to a Veeam Backup for Public Clouds appliance.
+        status (PublicCloudPolicyStatus | Unset): Status of a Veeam Backup for Public Clouds policy.
+        state (PublicCloudPolicyState | Unset): State of a Veeam Backup for Public Clouds policy.
+        appliance_management_type (BackupServerPublicCloudApplianceManagementType | Unset): Management type of a Veeam
+            Backup for Public Clouds appliance.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        organization_uid (UUID | Unset): UID assigned to mapped organization.
+        location_uid (UUID | Unset): UID assigned to a cloud file share policy location.
+        instances_count (int | Unset): Number of cloud file shares included in a policy.
+        platform_type (BackupServerPublicCloudAppliancePlatform | Unset): Platform of a Veeam Backup for Public Clouds
+            appliance.
+        next_run (datetime.datetime | Unset): Date and time of the next scheduled policy run.
+        backup_target_vault_name (str | Unset): Name of a vault that stores backups.
+        backup_copy_target_vault_name (str | Unset): Name of a vault that stores backup copies.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    appliance_uid: Union[Unset, UUID] = UNSET
-    status: Union[Unset, PublicCloudPolicyStatus] = UNSET
-    state: Union[Unset, PublicCloudPolicyState] = UNSET
-    appliance_management_type: Union[Unset, BackupServerPublicCloudApplianceManagementType] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    instances_count: Union[Unset, int] = UNSET
-    platform_type: Union[Unset, BackupServerPublicCloudAppliancePlatform] = UNSET
-    next_run: Union[Unset, datetime.datetime] = UNSET
-    backup_target_vault_name: Union[Unset, str] = UNSET
-    backup_copy_target_vault_name: Union[Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    appliance_uid: UUID | Unset = UNSET
+    status: PublicCloudPolicyStatus | Unset = UNSET
+    state: PublicCloudPolicyState | Unset = UNSET
+    appliance_management_type: (
+        BackupServerPublicCloudApplianceManagementType | Unset
+    ) = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    location_uid: UUID | Unset = UNSET
+    instances_count: int | Unset = UNSET
+    platform_type: BackupServerPublicCloudAppliancePlatform | Unset = UNSET
+    next_run: datetime.datetime | Unset = UNSET
+    backup_target_vault_name: str | Unset = UNSET
+    backup_copy_target_vault_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        appliance_uid: Union[Unset, str] = UNSET
+        appliance_uid: str | Unset = UNSET
         if not isinstance(self.appliance_uid, Unset):
             appliance_uid = str(self.appliance_uid)
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state.value
 
-        appliance_management_type: Union[Unset, str] = UNSET
+        appliance_management_type: str | Unset = UNSET
         if not isinstance(self.appliance_management_type, Unset):
             appliance_management_type = self.appliance_management_type.value
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
         instances_count = self.instances_count
 
-        platform_type: Union[Unset, str] = UNSET
+        platform_type: str | Unset = UNSET
         if not isinstance(self.platform_type, Unset):
             platform_type = self.platform_type.value
 
-        next_run: Union[Unset, str] = UNSET
+        next_run: str | Unset = UNSET
         if not isinstance(self.next_run, Unset):
             next_run = self.next_run.isoformat()
 
@@ -146,10 +153,10 @@ class PublicCloudFileSharePolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -158,56 +165,60 @@ class PublicCloudFileSharePolicy:
         name = d.pop("name", UNSET)
 
         _appliance_uid = d.pop("applianceUid", UNSET)
-        appliance_uid: Union[Unset, UUID]
+        appliance_uid: UUID | Unset
         if isinstance(_appliance_uid, Unset):
             appliance_uid = UNSET
         else:
             appliance_uid = UUID(_appliance_uid)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, PublicCloudPolicyStatus]
+        status: PublicCloudPolicyStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = PublicCloudPolicyStatus(_status)
 
         _state = d.pop("state", UNSET)
-        state: Union[Unset, PublicCloudPolicyState]
+        state: PublicCloudPolicyState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:
             state = PublicCloudPolicyState(_state)
 
         _appliance_management_type = d.pop("applianceManagementType", UNSET)
-        appliance_management_type: Union[Unset, BackupServerPublicCloudApplianceManagementType]
+        appliance_management_type: (
+            BackupServerPublicCloudApplianceManagementType | Unset
+        )
         if isinstance(_appliance_management_type, Unset):
             appliance_management_type = UNSET
         else:
-            appliance_management_type = BackupServerPublicCloudApplianceManagementType(_appliance_management_type)
+            appliance_management_type = BackupServerPublicCloudApplianceManagementType(
+                _appliance_management_type
+            )
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
             management_agent_uid = UUID(_management_agent_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:
@@ -216,18 +227,18 @@ class PublicCloudFileSharePolicy:
         instances_count = d.pop("instancesCount", UNSET)
 
         _platform_type = d.pop("platformType", UNSET)
-        platform_type: Union[Unset, BackupServerPublicCloudAppliancePlatform]
+        platform_type: BackupServerPublicCloudAppliancePlatform | Unset
         if isinstance(_platform_type, Unset):
             platform_type = UNSET
         else:
             platform_type = BackupServerPublicCloudAppliancePlatform(_platform_type)
 
         _next_run = d.pop("nextRun", UNSET)
-        next_run: Union[Unset, datetime.datetime]
+        next_run: datetime.datetime | Unset
         if isinstance(_next_run, Unset):
             next_run = UNSET
         else:
-            next_run = isoparse(_next_run)
+            next_run = datetime.datetime.fromisoformat(_next_run)
 
         backup_target_vault_name = d.pop("backupTargetVaultName", UNSET)
 

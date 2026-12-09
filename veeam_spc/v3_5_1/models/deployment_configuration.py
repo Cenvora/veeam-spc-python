@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -19,26 +21,26 @@ T = TypeVar("T", bound="DeploymentConfiguration")
 class DeploymentConfiguration:
     """
     Attributes:
-        backup_policy_uid (Union[Unset, UUID]): UID of a backup policy that must be assigned to Veeam backup agent.
-        allow_auto_reboot_if_needed (Union[Unset, bool]): Indicates whether system reboot is allowed. Default: False.
-        set_read_only_access (Union[Unset, bool]): Indicates whether the read-only access mode is enabled for Veeam
-            backup agents. Default: True.
-        install_cbt_driver (Union[Unset, bool]): Indicates whether CBT driver is installed during agent deployment.
-            Default: False.
-        credentials (Union[Unset, DomainCredentials]):
-        backup_agent_settings (Union[Unset, BackupAgentSettings]):
+        backup_policy_uid (UUID | Unset): UID of a backup policy that must be assigned to Veeam backup agent.
+        allow_auto_reboot_if_needed (bool | Unset): Indicates whether system reboot is allowed. Default: False.
+        set_read_only_access (bool | Unset): Indicates whether the read-only access mode is enabled for Veeam backup
+            agents. Default: True.
+        install_cbt_driver (bool | Unset): Indicates whether CBT driver is installed during agent deployment. Default:
+            False.
+        credentials (DomainCredentials | Unset):
+        backup_agent_settings (BackupAgentSettings | Unset):
     """
 
-    backup_policy_uid: Union[Unset, UUID] = UNSET
-    allow_auto_reboot_if_needed: Union[Unset, bool] = False
-    set_read_only_access: Union[Unset, bool] = True
-    install_cbt_driver: Union[Unset, bool] = False
-    credentials: Union[Unset, "DomainCredentials"] = UNSET
-    backup_agent_settings: Union[Unset, "BackupAgentSettings"] = UNSET
+    backup_policy_uid: UUID | Unset = UNSET
+    allow_auto_reboot_if_needed: bool | Unset = False
+    set_read_only_access: bool | Unset = True
+    install_cbt_driver: bool | Unset = False
+    credentials: DomainCredentials | Unset = UNSET
+    backup_agent_settings: BackupAgentSettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_policy_uid: Union[Unset, str] = UNSET
+        backup_policy_uid: str | Unset = UNSET
         if not isinstance(self.backup_policy_uid, Unset):
             backup_policy_uid = str(self.backup_policy_uid)
 
@@ -48,11 +50,11 @@ class DeploymentConfiguration:
 
         install_cbt_driver = self.install_cbt_driver
 
-        credentials: Union[Unset, dict[str, Any]] = UNSET
+        credentials: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credentials, Unset):
             credentials = self.credentials.to_dict()
 
-        backup_agent_settings: Union[Unset, dict[str, Any]] = UNSET
+        backup_agent_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_agent_settings, Unset):
             backup_agent_settings = self.backup_agent_settings.to_dict()
 
@@ -75,13 +77,13 @@ class DeploymentConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_agent_settings import BackupAgentSettings
         from ..models.domain_credentials import DomainCredentials
 
         d = dict(src_dict)
         _backup_policy_uid = d.pop("backupPolicyUid", UNSET)
-        backup_policy_uid: Union[Unset, UUID]
+        backup_policy_uid: UUID | Unset
         if isinstance(_backup_policy_uid, Unset):
             backup_policy_uid = UNSET
         else:
@@ -94,18 +96,20 @@ class DeploymentConfiguration:
         install_cbt_driver = d.pop("installCbtDriver", UNSET)
 
         _credentials = d.pop("credentials", UNSET)
-        credentials: Union[Unset, DomainCredentials]
+        credentials: DomainCredentials | Unset
         if isinstance(_credentials, Unset):
             credentials = UNSET
         else:
             credentials = DomainCredentials.from_dict(_credentials)
 
         _backup_agent_settings = d.pop("backupAgentSettings", UNSET)
-        backup_agent_settings: Union[Unset, BackupAgentSettings]
+        backup_agent_settings: BackupAgentSettings | Unset
         if isinstance(_backup_agent_settings, Unset):
             backup_agent_settings = UNSET
         else:
-            backup_agent_settings = BackupAgentSettings.from_dict(_backup_agent_settings)
+            backup_agent_settings = BackupAgentSettings.from_dict(
+                _backup_agent_settings
+            )
 
         deployment_configuration = cls(
             backup_policy_uid=backup_policy_uid,

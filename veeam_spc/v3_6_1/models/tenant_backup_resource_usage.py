@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,37 +16,35 @@ T = TypeVar("T", bound="TenantBackupResourceUsage")
 class TenantBackupResourceUsage:
     """
     Attributes:
-        company_uid (Union[None, UUID, Unset]): UID assigned to a company.
-        tenant_uid (Union[Unset, UUID]): UID assigned to a tenant.
-        backup_resource_uid (Union[Unset, UUID]): UID assigned to a cloud backup resource.
-        storage_quota (Union[Unset, int]): Amount of space allocated to a company, in bytes.
-        used_storage_quota (Union[Unset, int]): Amount of space consumed by a company, in bytes.
-        archive_tier_usage (Union[None, Unset, int]): Amount of archive tier space consumed by a company, in bytes.
-        capacity_tier_usage (Union[None, Unset, int]): Amount of capacity tier space consumed by all company backups
+        company_uid (None | Unset | UUID): UID assigned to a company.
+        tenant_uid (UUID | Unset): UID assigned to a tenant.
+        backup_resource_uid (UUID | Unset): UID assigned to a cloud backup resource.
+        storage_quota (int | Unset): Amount of space allocated to a company, in bytes.
+        used_storage_quota (int | Unset): Amount of space consumed by a company, in bytes.
+        archive_tier_usage (int | None | Unset): Amount of archive tier space consumed by a company, in bytes.
+        capacity_tier_usage (int | None | Unset): Amount of capacity tier space consumed by all company backups
             excluding backup copies, in bytes.
-        performance_tier_usage (Union[None, Unset, int]): Amount of performance tier space consumed by a company, in
-            bytes.
-        server_backups (Union[Unset, int]): Number of server backups that a company stores on a cloud repository.
-        workstation_backups (Union[Unset, int]): Number of workstation backups that a company stores on a cloud
-            repository.
-        vm_backups (Union[Unset, int]): Number of VM backups that a company stores on a cloud repository.
+        performance_tier_usage (int | None | Unset): Amount of performance tier space consumed by a company, in bytes.
+        server_backups (int | Unset): Number of server backups that a company stores on a cloud repository.
+        workstation_backups (int | Unset): Number of workstation backups that a company stores on a cloud repository.
+        vm_backups (int | Unset): Number of VM backups that a company stores on a cloud repository.
     """
 
-    company_uid: Union[None, UUID, Unset] = UNSET
-    tenant_uid: Union[Unset, UUID] = UNSET
-    backup_resource_uid: Union[Unset, UUID] = UNSET
-    storage_quota: Union[Unset, int] = UNSET
-    used_storage_quota: Union[Unset, int] = UNSET
-    archive_tier_usage: Union[None, Unset, int] = UNSET
-    capacity_tier_usage: Union[None, Unset, int] = UNSET
-    performance_tier_usage: Union[None, Unset, int] = UNSET
-    server_backups: Union[Unset, int] = UNSET
-    workstation_backups: Union[Unset, int] = UNSET
-    vm_backups: Union[Unset, int] = UNSET
+    company_uid: None | Unset | UUID = UNSET
+    tenant_uid: UUID | Unset = UNSET
+    backup_resource_uid: UUID | Unset = UNSET
+    storage_quota: int | Unset = UNSET
+    used_storage_quota: int | Unset = UNSET
+    archive_tier_usage: int | None | Unset = UNSET
+    capacity_tier_usage: int | None | Unset = UNSET
+    performance_tier_usage: int | None | Unset = UNSET
+    server_backups: int | Unset = UNSET
+    workstation_backups: int | Unset = UNSET
+    vm_backups: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        company_uid: Union[None, Unset, str]
+        company_uid: None | str | Unset
         if isinstance(self.company_uid, Unset):
             company_uid = UNSET
         elif isinstance(self.company_uid, UUID):
@@ -52,11 +52,11 @@ class TenantBackupResourceUsage:
         else:
             company_uid = self.company_uid
 
-        tenant_uid: Union[Unset, str] = UNSET
+        tenant_uid: str | Unset = UNSET
         if not isinstance(self.tenant_uid, Unset):
             tenant_uid = str(self.tenant_uid)
 
-        backup_resource_uid: Union[Unset, str] = UNSET
+        backup_resource_uid: str | Unset = UNSET
         if not isinstance(self.backup_resource_uid, Unset):
             backup_resource_uid = str(self.backup_resource_uid)
 
@@ -64,19 +64,19 @@ class TenantBackupResourceUsage:
 
         used_storage_quota = self.used_storage_quota
 
-        archive_tier_usage: Union[None, Unset, int]
+        archive_tier_usage: int | None | Unset
         if isinstance(self.archive_tier_usage, Unset):
             archive_tier_usage = UNSET
         else:
             archive_tier_usage = self.archive_tier_usage
 
-        capacity_tier_usage: Union[None, Unset, int]
+        capacity_tier_usage: int | None | Unset
         if isinstance(self.capacity_tier_usage, Unset):
             capacity_tier_usage = UNSET
         else:
             capacity_tier_usage = self.capacity_tier_usage
 
-        performance_tier_usage: Union[None, Unset, int]
+        performance_tier_usage: int | None | Unset
         if isinstance(self.performance_tier_usage, Unset):
             performance_tier_usage = UNSET
         else:
@@ -117,10 +117,10 @@ class TenantBackupResourceUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_company_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_company_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -131,21 +131,21 @@ class TenantBackupResourceUsage:
                 company_uid_type_0 = UUID(data)
 
                 return company_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         company_uid = _parse_company_uid(d.pop("companyUid", UNSET))
 
         _tenant_uid = d.pop("tenantUid", UNSET)
-        tenant_uid: Union[Unset, UUID]
+        tenant_uid: UUID | Unset
         if isinstance(_tenant_uid, Unset):
             tenant_uid = UNSET
         else:
             tenant_uid = UUID(_tenant_uid)
 
         _backup_resource_uid = d.pop("backupResourceUid", UNSET)
-        backup_resource_uid: Union[Unset, UUID]
+        backup_resource_uid: UUID | Unset
         if isinstance(_backup_resource_uid, Unset):
             backup_resource_uid = UNSET
         else:
@@ -155,32 +155,36 @@ class TenantBackupResourceUsage:
 
         used_storage_quota = d.pop("usedStorageQuota", UNSET)
 
-        def _parse_archive_tier_usage(data: object) -> Union[None, Unset, int]:
+        def _parse_archive_tier_usage(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         archive_tier_usage = _parse_archive_tier_usage(d.pop("archiveTierUsage", UNSET))
 
-        def _parse_capacity_tier_usage(data: object) -> Union[None, Unset, int]:
+        def _parse_capacity_tier_usage(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        capacity_tier_usage = _parse_capacity_tier_usage(d.pop("capacityTierUsage", UNSET))
+        capacity_tier_usage = _parse_capacity_tier_usage(
+            d.pop("capacityTierUsage", UNSET)
+        )
 
-        def _parse_performance_tier_usage(data: object) -> Union[None, Unset, int]:
+        def _parse_performance_tier_usage(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        performance_tier_usage = _parse_performance_tier_usage(d.pop("performanceTierUsage", UNSET))
+        performance_tier_usage = _parse_performance_tier_usage(
+            d.pop("performanceTierUsage", UNSET)
+        )
 
         server_backups = d.pop("serverBackups", UNSET)
 

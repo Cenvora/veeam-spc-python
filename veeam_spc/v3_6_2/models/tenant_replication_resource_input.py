@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.tenant_replication_resource_hardware_plan import TenantReplicationResourceHardwarePlan
+    from ..models.tenant_replication_resource_hardware_plan import (
+        TenantReplicationResourceHardwarePlan,
+    )
 
 
 T = TypeVar("T", bound="TenantReplicationResourceInput")
@@ -61,7 +63,9 @@ class TenantReplicationResourceInput:
         if hardware_plans is not UNSET:
             field_dict["hardwarePlans"] = hardware_plans
         if is_failover_capabilities_enabled is not UNSET:
-            field_dict["isFailoverCapabilitiesEnabled"] = is_failover_capabilities_enabled
+            field_dict["isFailoverCapabilitiesEnabled"] = (
+                is_failover_capabilities_enabled
+            )
         if is_public_allocation_enabled is not UNSET:
             field_dict["isPublicAllocationEnabled"] = is_public_allocation_enabled
         if number_of_public_ips is not UNSET:
@@ -70,8 +74,10 @@ class TenantReplicationResourceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.tenant_replication_resource_hardware_plan import TenantReplicationResourceHardwarePlan
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.tenant_replication_resource_hardware_plan import (
+            TenantReplicationResourceHardwarePlan,
+        )
 
         d = dict(src_dict)
         _hardware_plans = d.pop("hardwarePlans", UNSET)
@@ -79,7 +85,9 @@ class TenantReplicationResourceInput:
         if _hardware_plans is not UNSET:
             hardware_plans = []
             for hardware_plans_item_data in _hardware_plans:
-                hardware_plans_item = TenantReplicationResourceHardwarePlan.from_dict(hardware_plans_item_data)
+                hardware_plans_item = TenantReplicationResourceHardwarePlan.from_dict(
+                    hardware_plans_item_data
+                )
 
                 hardware_plans.append(hardware_plans_item)
 
@@ -92,7 +100,9 @@ class TenantReplicationResourceInput:
                 return data
             return cast(bool | None | Unset, data)
 
-        is_public_allocation_enabled = _parse_is_public_allocation_enabled(d.pop("isPublicAllocationEnabled", UNSET))
+        is_public_allocation_enabled = _parse_is_public_allocation_enabled(
+            d.pop("isPublicAllocationEnabled", UNSET)
+        )
 
         def _parse_number_of_public_ips(data: object) -> int | None | Unset:
             if data is None:
@@ -101,7 +111,9 @@ class TenantReplicationResourceInput:
                 return data
             return cast(int | None | Unset, data)
 
-        number_of_public_ips = _parse_number_of_public_ips(d.pop("numberOfPublicIps", UNSET))
+        number_of_public_ips = _parse_number_of_public_ips(
+            d.pop("numberOfPublicIps", UNSET)
+        )
 
         tenant_replication_resource_input = cls(
             hardware_plans=hardware_plans,

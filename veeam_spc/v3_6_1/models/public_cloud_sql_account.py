@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,26 +18,26 @@ class PublicCloudSqlAccount:
     """
     Attributes:
         account_name (str): Name of a public cloud SQL account.
-        account_id (Union[Unset, str]): ID assigned to a public cloud SQL account.
-        user_name (Union[None, Unset, str]): User name.
-        password (Union[None, Unset, str]): Password.
-        description (Union[None, Unset, str]): Description of a public cloud SQL account.
-        status (Union[Unset, PublicCloudSqlAccountStatus]): Status of a public cloud SQL account.
-        appliance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Public Clouds appliance.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent installed on a Veeam Backup for
-            Public Clouds appliance server.
+        account_id (str | Unset): ID assigned to a public cloud SQL account.
+        user_name (None | str | Unset): User name.
+        password (None | str | Unset): Password.
+        description (None | str | Unset): Description of a public cloud SQL account.
+        status (PublicCloudSqlAccountStatus | Unset): Status of a public cloud SQL account.
+        appliance_uid (UUID | Unset): UID assigned to a Veeam Backup for Public Clouds appliance.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent installed on a Veeam Backup for Public
+            Clouds appliance server.
     """
 
     account_name: str
-    account_id: Union[Unset, str] = UNSET
-    user_name: Union[None, Unset, str] = UNSET
-    password: Union[None, Unset, str] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    status: Union[Unset, PublicCloudSqlAccountStatus] = UNSET
-    appliance_uid: Union[Unset, UUID] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
+    account_id: str | Unset = UNSET
+    user_name: None | str | Unset = UNSET
+    password: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
+    status: PublicCloudSqlAccountStatus | Unset = UNSET
+    appliance_uid: UUID | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,37 +45,37 @@ class PublicCloudSqlAccount:
 
         account_id = self.account_id
 
-        user_name: Union[None, Unset, str]
+        user_name: None | str | Unset
         if isinstance(self.user_name, Unset):
             user_name = UNSET
         else:
             user_name = self.user_name
 
-        password: Union[None, Unset, str]
+        password: None | str | Unset
         if isinstance(self.password, Unset):
             password = UNSET
         else:
             password = self.password
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        appliance_uid: Union[Unset, str] = UNSET
+        appliance_uid: str | Unset = UNSET
         if not isinstance(self.appliance_uid, Unset):
             appliance_uid = str(self.appliance_uid)
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
@@ -104,62 +106,62 @@ class PublicCloudSqlAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         account_name = d.pop("accountName")
 
         account_id = d.pop("accountId", UNSET)
 
-        def _parse_user_name(data: object) -> Union[None, Unset, str]:
+        def _parse_user_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         user_name = _parse_user_name(d.pop("userName", UNSET))
 
-        def _parse_password(data: object) -> Union[None, Unset, str]:
+        def _parse_password(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         password = _parse_password(d.pop("password", UNSET))
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, PublicCloudSqlAccountStatus]
+        status: PublicCloudSqlAccountStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = PublicCloudSqlAccountStatus(_status)
 
         _appliance_uid = d.pop("applianceUid", UNSET)
-        appliance_uid: Union[Unset, UUID]
+        appliance_uid: UUID | Unset
         if isinstance(_appliance_uid, Unset):
             appliance_uid = UNSET
         else:
             appliance_uid = UUID(_appliance_uid)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:

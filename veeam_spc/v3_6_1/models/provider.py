@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -8,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+    from ..models.embedded_for_organization_children_type_0 import (
+        EmbeddedForOrganizationChildrenType0,
+    )
 
 
 T = TypeVar("T", bound="Provider")
@@ -19,20 +23,22 @@ class Provider:
     """
     Attributes:
         instance_uid (UUID): UID assigned to a service provider.
-        field_embedded (Union['EmbeddedForOrganizationChildrenType0', None, Unset]): Resource representation of the
-            related organization entity.
+        field_embedded (EmbeddedForOrganizationChildrenType0 | None | Unset): Resource representation of the related
+            organization entity.
     """
 
     instance_uid: UUID
-    field_embedded: Union["EmbeddedForOrganizationChildrenType0", None, Unset] = UNSET
+    field_embedded: EmbeddedForOrganizationChildrenType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+        from ..models.embedded_for_organization_children_type_0 import (
+            EmbeddedForOrganizationChildrenType0,
+        )
 
         instance_uid = str(self.instance_uid)
 
-        field_embedded: Union[None, Unset, dict[str, Any]]
+        field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
         elif isinstance(self.field_embedded, EmbeddedForOrganizationChildrenType0):
@@ -53,13 +59,17 @@ class Provider:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_organization_children_type_0 import (
+            EmbeddedForOrganizationChildrenType0,
+        )
 
         d = dict(src_dict)
         instance_uid = UUID(d.pop("instanceUid"))
 
-        def _parse_field_embedded(data: object) -> Union["EmbeddedForOrganizationChildrenType0", None, Unset]:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForOrganizationChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -72,9 +82,9 @@ class Provider:
                 )
 
                 return componentsschemas_embedded_for_organization_children_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["EmbeddedForOrganizationChildrenType0", None, Unset], data)
+            return cast(EmbeddedForOrganizationChildrenType0 | None | Unset, data)
 
         field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 

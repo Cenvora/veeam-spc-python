@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,26 +16,26 @@ T = TypeVar("T", bound="BackupServerJobLinkedRepositoryObject")
 class BackupServerJobLinkedRepositoryObject:
     """
     Attributes:
-        job_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Backup & Replication.
-        unique_job_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Service Provider Console.
-        linked_repository_uid (Union[Unset, UUID]): UID assigned to a linked job backup repository.
+        job_uid (UUID | Unset): UID assigned to a job in Veeam Backup & Replication.
+        unique_job_uid (UUID | Unset): UID assigned to a job in Veeam Service Provider Console.
+        linked_repository_uid (UUID | Unset): UID assigned to a linked job backup repository.
     """
 
-    job_uid: Union[Unset, UUID] = UNSET
-    unique_job_uid: Union[Unset, UUID] = UNSET
-    linked_repository_uid: Union[Unset, UUID] = UNSET
+    job_uid: UUID | Unset = UNSET
+    unique_job_uid: UUID | Unset = UNSET
+    linked_repository_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
-        unique_job_uid: Union[Unset, str] = UNSET
+        unique_job_uid: str | Unset = UNSET
         if not isinstance(self.unique_job_uid, Unset):
             unique_job_uid = str(self.unique_job_uid)
 
-        linked_repository_uid: Union[Unset, str] = UNSET
+        linked_repository_uid: str | Unset = UNSET
         if not isinstance(self.linked_repository_uid, Unset):
             linked_repository_uid = str(self.linked_repository_uid)
 
@@ -50,24 +52,24 @@ class BackupServerJobLinkedRepositoryObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
             job_uid = UUID(_job_uid)
 
         _unique_job_uid = d.pop("uniqueJobUid", UNSET)
-        unique_job_uid: Union[Unset, UUID]
+        unique_job_uid: UUID | Unset
         if isinstance(_unique_job_uid, Unset):
             unique_job_uid = UNSET
         else:
             unique_job_uid = UUID(_unique_job_uid)
 
         _linked_repository_uid = d.pop("linkedRepositoryUid", UNSET)
-        linked_repository_uid: Union[Unset, UUID]
+        linked_repository_uid: UUID | Unset
         if isinstance(_linked_repository_uid, Unset):
             linked_repository_uid = UNSET
         else:

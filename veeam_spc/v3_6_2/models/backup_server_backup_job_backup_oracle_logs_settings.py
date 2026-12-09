@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupJobBackupOracleLogsSettings(str, Enum):
+class BackupServerBackupJobBackupOracleLogsSettings(StrEnum):
     DELETEEXPIREDGBS = "deleteExpiredGBs"
     DELETEEXPIREDHOURS = "deleteExpiredHours"
     PRESERVE = "preserve"

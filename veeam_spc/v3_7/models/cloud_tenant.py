@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.cloud_tenant_gateway_selection_type import CloudTenantGatewaySelectionType
 from ..models.cloud_tenant_throttling_unit import CloudTenantThrottlingUnit
@@ -91,11 +90,15 @@ class CloudTenant:
     description: None | str | Unset = UNSET
     is_throttling_enabled: bool | Unset = False
     throttling_value: int | None | Unset = 1
-    throttling_unit: CloudTenantThrottlingUnit | Unset = CloudTenantThrottlingUnit.MBYTEPERSEC
+    throttling_unit: CloudTenantThrottlingUnit | Unset = (
+        CloudTenantThrottlingUnit.MBYTEPERSEC
+    )
     max_concurrent_task: int | Unset = 1
     is_backup_protection_enabled: bool | Unset = False
     backup_protection_period: int | None | Unset = 7
-    gateway_selection_type: CloudTenantGatewaySelectionType | Unset = CloudTenantGatewaySelectionType.STANDALONEGATEWAYS
+    gateway_selection_type: CloudTenantGatewaySelectionType | Unset = (
+        CloudTenantGatewaySelectionType.STANDALONEGATEWAYS
+    )
     gateway_pools_uids: list[UUID] | None | Unset = UNSET
     is_gateway_failover_enabled: bool | Unset = False
     name: None | str | Unset = UNSET
@@ -188,7 +191,9 @@ class CloudTenant:
         elif isinstance(self.gateway_pools_uids, list):
             gateway_pools_uids = []
             for gateway_pools_uids_type_0_item_data in self.gateway_pools_uids:
-                gateway_pools_uids_type_0_item = str(gateway_pools_uids_type_0_item_data)
+                gateway_pools_uids_type_0_item = str(
+                    gateway_pools_uids_type_0_item_data
+                )
                 gateway_pools_uids.append(gateway_pools_uids_type_0_item)
 
         else:
@@ -208,7 +213,9 @@ class CloudTenant:
 
         is_backup_resources_enabled = self.is_backup_resources_enabled
 
-        is_native_replication_resources_enabled = self.is_native_replication_resources_enabled
+        is_native_replication_resources_enabled = (
+            self.is_native_replication_resources_enabled
+        )
 
         is_vcd_replication_resources_enabled = self.is_vcd_replication_resources_enabled
 
@@ -272,16 +279,20 @@ class CloudTenant:
         if is_backup_resources_enabled is not UNSET:
             field_dict["isBackupResourcesEnabled"] = is_backup_resources_enabled
         if is_native_replication_resources_enabled is not UNSET:
-            field_dict["isNativeReplicationResourcesEnabled"] = is_native_replication_resources_enabled
+            field_dict["isNativeReplicationResourcesEnabled"] = (
+                is_native_replication_resources_enabled
+            )
         if is_vcd_replication_resources_enabled is not UNSET:
-            field_dict["isVcdReplicationResourcesEnabled"] = is_vcd_replication_resources_enabled
+            field_dict["isVcdReplicationResourcesEnabled"] = (
+                is_vcd_replication_resources_enabled
+            )
         if assigned_for_company is not UNSET:
             field_dict["assignedForCompany"] = assigned_for_company
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.owner_credentials import OwnerCredentials
 
         d = dict(src_dict)
@@ -325,7 +336,9 @@ class CloudTenant:
                 pass
             return cast(None | Unset | UUID, data)
 
-        v_cloud_organization_uid = _parse_v_cloud_organization_uid(d.pop("vCloudOrganizationUid", UNSET))
+        v_cloud_organization_uid = _parse_v_cloud_organization_uid(
+            d.pop("vCloudOrganizationUid", UNSET)
+        )
 
         def _parse_last_active(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -335,7 +348,7 @@ class CloudTenant:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_active_type_0 = isoparse(data)
+                last_active_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_active_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -346,7 +359,9 @@ class CloudTenant:
 
         is_lease_expiration_enabled = d.pop("isLeaseExpirationEnabled", UNSET)
 
-        def _parse_lease_expiration_date(data: object) -> datetime.datetime | None | Unset:
+        def _parse_lease_expiration_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -354,14 +369,16 @@ class CloudTenant:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                lease_expiration_date_type_0 = isoparse(data)
+                lease_expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return lease_expiration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        lease_expiration_date = _parse_lease_expiration_date(d.pop("leaseExpirationDate", UNSET))
+        lease_expiration_date = _parse_lease_expiration_date(
+            d.pop("leaseExpirationDate", UNSET)
+        )
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
@@ -401,14 +418,18 @@ class CloudTenant:
                 return data
             return cast(int | None | Unset, data)
 
-        backup_protection_period = _parse_backup_protection_period(d.pop("backupProtectionPeriod", UNSET))
+        backup_protection_period = _parse_backup_protection_period(
+            d.pop("backupProtectionPeriod", UNSET)
+        )
 
         _gateway_selection_type = d.pop("gatewaySelectionType", UNSET)
         gateway_selection_type: CloudTenantGatewaySelectionType | Unset
         if isinstance(_gateway_selection_type, Unset):
             gateway_selection_type = UNSET
         else:
-            gateway_selection_type = CloudTenantGatewaySelectionType(_gateway_selection_type)
+            gateway_selection_type = CloudTenantGatewaySelectionType(
+                _gateway_selection_type
+            )
 
         def _parse_gateway_pools_uids(data: object) -> list[UUID] | None | Unset:
             if data is None:
@@ -421,7 +442,9 @@ class CloudTenant:
                 gateway_pools_uids_type_0 = []
                 _gateway_pools_uids_type_0 = data
                 for gateway_pools_uids_type_0_item_data in _gateway_pools_uids_type_0:
-                    gateway_pools_uids_type_0_item = UUID(gateway_pools_uids_type_0_item_data)
+                    gateway_pools_uids_type_0_item = UUID(
+                        gateway_pools_uids_type_0_item_data
+                    )
 
                     gateway_pools_uids_type_0.append(gateway_pools_uids_type_0_item)
 
@@ -449,9 +472,13 @@ class CloudTenant:
 
         is_backup_resources_enabled = d.pop("isBackupResourcesEnabled", UNSET)
 
-        is_native_replication_resources_enabled = d.pop("isNativeReplicationResourcesEnabled", UNSET)
+        is_native_replication_resources_enabled = d.pop(
+            "isNativeReplicationResourcesEnabled", UNSET
+        )
 
-        is_vcd_replication_resources_enabled = d.pop("isVcdReplicationResourcesEnabled", UNSET)
+        is_vcd_replication_resources_enabled = d.pop(
+            "isVcdReplicationResourcesEnabled", UNSET
+        )
 
         def _parse_assigned_for_company(data: object) -> None | Unset | UUID:
             if data is None:
@@ -468,7 +495,9 @@ class CloudTenant:
                 pass
             return cast(None | Unset | UUID, data)
 
-        assigned_for_company = _parse_assigned_for_company(d.pop("assignedForCompany", UNSET))
+        assigned_for_company = _parse_assigned_for_company(
+            d.pop("assignedForCompany", UNSET)
+        )
 
         cloud_tenant = cls(
             credentials=credentials,

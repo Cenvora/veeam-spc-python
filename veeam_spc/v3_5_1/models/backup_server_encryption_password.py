@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -17,38 +18,38 @@ class BackupServerEncryptionPassword:
     """
     Attributes:
         hint (str): Hint for a Veeam Backup & Replication server encryption password.
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server encryption password.
-        unique_id (Union[Unset, str]): Unique ID assigned to a Veeam Backup & Replication server encryption password.
-        modification_time (Union[Unset, datetime.datetime]): Date and time when a Veeam Backup & Replication server
-            encryption password was created or changed.
-        mapped_organization_uid (Union[Unset, UUID]): UID of a company to whom a Veeam Backup & Replication server
-            encryption password is assigned.
-        mapped_organization_name (Union[Unset, str]): Name of a company to whom a Veeam Backup & Replication server
-            encryption password is assigned.
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server encryption password.
+        unique_id (str | Unset): Unique ID assigned to a Veeam Backup & Replication server encryption password.
+        modification_time (datetime.datetime | Unset): Date and time when a Veeam Backup & Replication server encryption
+            password was created or changed.
+        mapped_organization_uid (UUID | Unset): UID of a company to whom a Veeam Backup & Replication server encryption
+            password is assigned.
+        mapped_organization_name (str | Unset): Name of a company to whom a Veeam Backup & Replication server encryption
+            password is assigned.
     """
 
     hint: str
-    instance_uid: Union[Unset, UUID] = UNSET
-    unique_id: Union[Unset, str] = UNSET
-    modification_time: Union[Unset, datetime.datetime] = UNSET
-    mapped_organization_uid: Union[Unset, UUID] = UNSET
-    mapped_organization_name: Union[Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    unique_id: str | Unset = UNSET
+    modification_time: datetime.datetime | Unset = UNSET
+    mapped_organization_uid: UUID | Unset = UNSET
+    mapped_organization_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         hint = self.hint
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         unique_id = self.unique_id
 
-        modification_time: Union[Unset, str] = UNSET
+        modification_time: str | Unset = UNSET
         if not isinstance(self.modification_time, Unset):
             modification_time = self.modification_time.isoformat()
 
-        mapped_organization_uid: Union[Unset, str] = UNSET
+        mapped_organization_uid: str | Unset = UNSET
         if not isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = str(self.mapped_organization_uid)
 
@@ -75,12 +76,12 @@ class BackupServerEncryptionPassword:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         hint = d.pop("hint")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -89,14 +90,14 @@ class BackupServerEncryptionPassword:
         unique_id = d.pop("uniqueId", UNSET)
 
         _modification_time = d.pop("modificationTime", UNSET)
-        modification_time: Union[Unset, datetime.datetime]
+        modification_time: datetime.datetime | Unset
         if isinstance(_modification_time, Unset):
             modification_time = UNSET
         else:
-            modification_time = isoparse(_modification_time)
+            modification_time = datetime.datetime.fromisoformat(_modification_time)
 
         _mapped_organization_uid = d.pop("mappedOrganizationUid", UNSET)
-        mapped_organization_uid: Union[Unset, UUID]
+        mapped_organization_uid: UUID | Unset
         if isinstance(_mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         else:

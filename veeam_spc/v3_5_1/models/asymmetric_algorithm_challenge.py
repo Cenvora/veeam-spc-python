@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
 from io import BytesIO
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import File
 
@@ -41,11 +42,11 @@ class AsymmetricAlgorithmChallenge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         challenge = File(payload=BytesIO(d.pop("challenge")))
 
-        expiration_time = isoparse(d.pop("expirationTime"))
+        expiration_time = datetime.datetime.fromisoformat(d.pop("expirationTime"))
 
         asymmetric_algorithm_challenge = cls(
             challenge=challenge,

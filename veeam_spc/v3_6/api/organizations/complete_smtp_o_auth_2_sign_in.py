@@ -1,11 +1,14 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.complete_smtp_o_auth_2_sign_in_response_200 import CompleteSmtpOAuth2SignInResponse200
+from ...models.complete_smtp_o_auth_2_sign_in_response_200 import (
+    CompleteSmtpOAuth2SignInResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...types import UNSET, Response, Unset
 
@@ -13,12 +16,12 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     organization_uid: UUID,
     *,
-    error: Union[Unset, str] = UNSET,
-    error_description: Union[Unset, str] = UNSET,
-    code: Union[Unset, str] = UNSET,
-    state: Union[Unset, str] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    error: str | Unset = UNSET,
+    error_description: str | Unset = UNSET,
+    code: str | Unset = UNSET,
+    state: str | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -41,7 +44,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/organizations/{organization_uid}/configuration/notification/oauth2/signin/completion",
+        "url": "/organizations/{organization_uid}/configuration/notification/oauth2/signin/completion".format(
+            organization_uid=quote(str(organization_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -50,8 +55,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CompleteSmtpOAuth2SignInResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CompleteSmtpOAuth2SignInResponse200 | ErrorResponse:
     if response.status_code == 200:
         response_200 = CompleteSmtpOAuth2SignInResponse200.from_dict(response.json())
 
@@ -67,8 +72,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CompleteSmtpOAuth2SignInResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CompleteSmtpOAuth2SignInResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -80,14 +85,14 @@ def _build_response(
 def sync_detailed(
     organization_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    error: Union[Unset, str] = UNSET,
-    error_description: Union[Unset, str] = UNSET,
-    code: Union[Unset, str] = UNSET,
-    state: Union[Unset, str] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CompleteSmtpOAuth2SignInResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    error: str | Unset = UNSET,
+    error_description: str | Unset = UNSET,
+    code: str | Unset = UNSET,
+    state: str | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CompleteSmtpOAuth2SignInResponse200 | ErrorResponse]:
     """Obtain SMTP Server OAuth 2.0 Authorization Tokens
 
      Returns a pair of OAuth 2.0 authorization tokens to access an SMTP server for an organization with
@@ -95,19 +100,19 @@ def sync_detailed(
 
     Args:
         organization_uid (UUID):
-        error (Union[Unset, str]):
-        error_description (Union[Unset, str]):
-        code (Union[Unset, str]):
-        state (Union[Unset, str]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        error (str | Unset):
+        error_description (str | Unset):
+        code (str | Unset):
+        state (str | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CompleteSmtpOAuth2SignInResponse200, ErrorResponse]]
+        Response[Any | CompleteSmtpOAuth2SignInResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -130,14 +135,14 @@ def sync_detailed(
 def sync(
     organization_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    error: Union[Unset, str] = UNSET,
-    error_description: Union[Unset, str] = UNSET,
-    code: Union[Unset, str] = UNSET,
-    state: Union[Unset, str] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CompleteSmtpOAuth2SignInResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    error: str | Unset = UNSET,
+    error_description: str | Unset = UNSET,
+    code: str | Unset = UNSET,
+    state: str | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CompleteSmtpOAuth2SignInResponse200 | ErrorResponse | None:
     """Obtain SMTP Server OAuth 2.0 Authorization Tokens
 
      Returns a pair of OAuth 2.0 authorization tokens to access an SMTP server for an organization with
@@ -145,19 +150,19 @@ def sync(
 
     Args:
         organization_uid (UUID):
-        error (Union[Unset, str]):
-        error_description (Union[Unset, str]):
-        code (Union[Unset, str]):
-        state (Union[Unset, str]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        error (str | Unset):
+        error_description (str | Unset):
+        code (str | Unset):
+        state (str | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CompleteSmtpOAuth2SignInResponse200, ErrorResponse]
+        Any | CompleteSmtpOAuth2SignInResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -175,14 +180,14 @@ def sync(
 async def asyncio_detailed(
     organization_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    error: Union[Unset, str] = UNSET,
-    error_description: Union[Unset, str] = UNSET,
-    code: Union[Unset, str] = UNSET,
-    state: Union[Unset, str] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CompleteSmtpOAuth2SignInResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    error: str | Unset = UNSET,
+    error_description: str | Unset = UNSET,
+    code: str | Unset = UNSET,
+    state: str | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CompleteSmtpOAuth2SignInResponse200 | ErrorResponse]:
     """Obtain SMTP Server OAuth 2.0 Authorization Tokens
 
      Returns a pair of OAuth 2.0 authorization tokens to access an SMTP server for an organization with
@@ -190,19 +195,19 @@ async def asyncio_detailed(
 
     Args:
         organization_uid (UUID):
-        error (Union[Unset, str]):
-        error_description (Union[Unset, str]):
-        code (Union[Unset, str]):
-        state (Union[Unset, str]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        error (str | Unset):
+        error_description (str | Unset):
+        code (str | Unset):
+        state (str | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CompleteSmtpOAuth2SignInResponse200, ErrorResponse]]
+        Response[Any | CompleteSmtpOAuth2SignInResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -223,14 +228,14 @@ async def asyncio_detailed(
 async def asyncio(
     organization_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    error: Union[Unset, str] = UNSET,
-    error_description: Union[Unset, str] = UNSET,
-    code: Union[Unset, str] = UNSET,
-    state: Union[Unset, str] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CompleteSmtpOAuth2SignInResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    error: str | Unset = UNSET,
+    error_description: str | Unset = UNSET,
+    code: str | Unset = UNSET,
+    state: str | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CompleteSmtpOAuth2SignInResponse200 | ErrorResponse | None:
     """Obtain SMTP Server OAuth 2.0 Authorization Tokens
 
      Returns a pair of OAuth 2.0 authorization tokens to access an SMTP server for an organization with
@@ -238,19 +243,19 @@ async def asyncio(
 
     Args:
         organization_uid (UUID):
-        error (Union[Unset, str]):
-        error_description (Union[Unset, str]):
-        code (Union[Unset, str]):
-        state (Union[Unset, str]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        error (str | Unset):
+        error_description (str | Unset):
+        code (str | Unset):
+        state (str | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CompleteSmtpOAuth2SignInResponse200, ErrorResponse]
+        Any | CompleteSmtpOAuth2SignInResponse200 | ErrorResponse
     """
 
     return (

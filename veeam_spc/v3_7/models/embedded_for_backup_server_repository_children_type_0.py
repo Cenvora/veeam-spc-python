@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,17 +20,22 @@ class EmbeddedForBackupServerRepositoryChildrenType0:
     """Resource representation of the related backup repository.
 
     Attributes:
-        backup_repository (BackupRepository | Unset):  Example: {'instanceUid': '85C41EAE-A598-49C5-B92C-9E5138D170EC',
-            'name': 'BACKUPREPOSITORY01', 'backupServerUid': 'DF997BD3-4AE9-4841-8152-8FF5CC703EAB'}.
+        backup_repository (BackupRepository | None | Unset): Backup repository settings.
     """
 
-    backup_repository: BackupRepository | Unset = UNSET
+    backup_repository: BackupRepository | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_repository: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.backup_repository, Unset):
+        from ..models.backup_repository import BackupRepository
+
+        backup_repository: dict[str, Any] | None | Unset
+        if isinstance(self.backup_repository, Unset):
+            backup_repository = UNSET
+        elif isinstance(self.backup_repository, BackupRepository):
             backup_repository = self.backup_repository.to_dict()
+        else:
+            backup_repository = self.backup_repository
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,16 +46,27 @@ class EmbeddedForBackupServerRepositoryChildrenType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_repository import BackupRepository
 
         d = dict(src_dict)
-        _backup_repository = d.pop("backupRepository", UNSET)
-        backup_repository: BackupRepository | Unset
-        if isinstance(_backup_repository, Unset):
-            backup_repository = UNSET
-        else:
-            backup_repository = BackupRepository.from_dict(_backup_repository)
+
+        def _parse_backup_repository(data: object) -> BackupRepository | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                backup_repository_type_0 = BackupRepository.from_dict(data)
+
+                return backup_repository_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupRepository | None | Unset, data)
+
+        backup_repository = _parse_backup_repository(d.pop("backupRepository", UNSET))
 
         embedded_for_backup_server_repository_children_type_0 = cls(
             backup_repository=backup_repository,

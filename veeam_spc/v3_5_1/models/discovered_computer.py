@@ -1,16 +1,19 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.discovered_computer_backup_agent_installation_status import (
     DiscoveredComputerBackupAgentInstallationStatus,
 )
-from ..models.discovered_computer_backup_agent_management_status import DiscoveredComputerBackupAgentManagementStatus
+from ..models.discovered_computer_backup_agent_management_status import (
+    DiscoveredComputerBackupAgentManagementStatus,
+)
 from ..models.discovered_computer_status import DiscoveredComputerStatus
 from ..types import UNSET, Unset
 
@@ -25,64 +28,69 @@ T = TypeVar("T", bound="DiscoveredComputer")
 class DiscoveredComputer:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a discovered computer.
-        rule_uid (Union[Unset, UUID]): UID assigned to a rule used to discover a computer.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent installed on a discovered
-            computer.
-        discovered_time (Union[Unset, datetime.datetime]): Date and time when a computer was discovered.
-        backup_agent_installation_status (Union[Unset, DiscoveredComputerBackupAgentInstallationStatus]): Status of
-            Veeam backup agent installation on a discovered computer.
-        status (Union[Unset, DiscoveredComputerStatus]): Computer connection status.
+        instance_uid (UUID | Unset): UID assigned to a discovered computer.
+        rule_uid (UUID | Unset): UID assigned to a rule used to discover a computer.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent installed on a discovered computer.
+        discovered_time (datetime.datetime | Unset): Date and time when a computer was discovered.
+        backup_agent_installation_status (DiscoveredComputerBackupAgentInstallationStatus | Unset): Status of Veeam
+            backup agent installation on a discovered computer.
+        status (DiscoveredComputerStatus | Unset): Computer connection status.
             > If management agent is not installed on the computer, the connection status does not change after discovery.'
-        backup_agent_version (Union[Unset, str]): Veeam backup agent version.
-        backup_agent_management_status (Union[Unset, DiscoveredComputerBackupAgentManagementStatus]): Veeam backup agent
+        backup_agent_version (str | Unset): Veeam backup agent version.
+        backup_agent_management_status (DiscoveredComputerBackupAgentManagementStatus | Unset): Veeam backup agent
             management status.
-        info (Union[Unset, ComputerInfo]): Information about a computer on which a management agent is deployed.
+        info (ComputerInfo | Unset): Information about a computer on which a management agent is deployed.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    rule_uid: Union[Unset, UUID] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    discovered_time: Union[Unset, datetime.datetime] = UNSET
-    backup_agent_installation_status: Union[Unset, DiscoveredComputerBackupAgentInstallationStatus] = UNSET
-    status: Union[Unset, DiscoveredComputerStatus] = UNSET
-    backup_agent_version: Union[Unset, str] = UNSET
-    backup_agent_management_status: Union[Unset, DiscoveredComputerBackupAgentManagementStatus] = UNSET
-    info: Union[Unset, "ComputerInfo"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    rule_uid: UUID | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    discovered_time: datetime.datetime | Unset = UNSET
+    backup_agent_installation_status: (
+        DiscoveredComputerBackupAgentInstallationStatus | Unset
+    ) = UNSET
+    status: DiscoveredComputerStatus | Unset = UNSET
+    backup_agent_version: str | Unset = UNSET
+    backup_agent_management_status: (
+        DiscoveredComputerBackupAgentManagementStatus | Unset
+    ) = UNSET
+    info: ComputerInfo | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        rule_uid: Union[Unset, str] = UNSET
+        rule_uid: str | Unset = UNSET
         if not isinstance(self.rule_uid, Unset):
             rule_uid = str(self.rule_uid)
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
-        discovered_time: Union[Unset, str] = UNSET
+        discovered_time: str | Unset = UNSET
         if not isinstance(self.discovered_time, Unset):
             discovered_time = self.discovered_time.isoformat()
 
-        backup_agent_installation_status: Union[Unset, str] = UNSET
+        backup_agent_installation_status: str | Unset = UNSET
         if not isinstance(self.backup_agent_installation_status, Unset):
-            backup_agent_installation_status = self.backup_agent_installation_status.value
+            backup_agent_installation_status = (
+                self.backup_agent_installation_status.value
+            )
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
         backup_agent_version = self.backup_agent_version
 
-        backup_agent_management_status: Union[Unset, str] = UNSET
+        backup_agent_management_status: str | Unset = UNSET
         if not isinstance(self.backup_agent_management_status, Unset):
             backup_agent_management_status = self.backup_agent_management_status.value
 
-        info: Union[Unset, dict[str, Any]] = UNSET
+        info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.info, Unset):
             info = self.info.to_dict()
 
@@ -98,7 +106,9 @@ class DiscoveredComputer:
         if discovered_time is not UNSET:
             field_dict["discoveredTime"] = discovered_time
         if backup_agent_installation_status is not UNSET:
-            field_dict["backupAgentInstallationStatus"] = backup_agent_installation_status
+            field_dict["backupAgentInstallationStatus"] = (
+                backup_agent_installation_status
+            )
         if status is not UNSET:
             field_dict["status"] = status
         if backup_agent_version is not UNSET:
@@ -111,49 +121,55 @@ class DiscoveredComputer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.computer_info import ComputerInfo
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _rule_uid = d.pop("ruleUid", UNSET)
-        rule_uid: Union[Unset, UUID]
+        rule_uid: UUID | Unset
         if isinstance(_rule_uid, Unset):
             rule_uid = UNSET
         else:
             rule_uid = UUID(_rule_uid)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
             management_agent_uid = UUID(_management_agent_uid)
 
         _discovered_time = d.pop("discoveredTime", UNSET)
-        discovered_time: Union[Unset, datetime.datetime]
+        discovered_time: datetime.datetime | Unset
         if isinstance(_discovered_time, Unset):
             discovered_time = UNSET
         else:
-            discovered_time = isoparse(_discovered_time)
+            discovered_time = datetime.datetime.fromisoformat(_discovered_time)
 
-        _backup_agent_installation_status = d.pop("backupAgentInstallationStatus", UNSET)
-        backup_agent_installation_status: Union[Unset, DiscoveredComputerBackupAgentInstallationStatus]
+        _backup_agent_installation_status = d.pop(
+            "backupAgentInstallationStatus", UNSET
+        )
+        backup_agent_installation_status: (
+            DiscoveredComputerBackupAgentInstallationStatus | Unset
+        )
         if isinstance(_backup_agent_installation_status, Unset):
             backup_agent_installation_status = UNSET
         else:
-            backup_agent_installation_status = DiscoveredComputerBackupAgentInstallationStatus(
-                _backup_agent_installation_status
+            backup_agent_installation_status = (
+                DiscoveredComputerBackupAgentInstallationStatus(
+                    _backup_agent_installation_status
+                )
             )
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, DiscoveredComputerStatus]
+        status: DiscoveredComputerStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -162,16 +178,20 @@ class DiscoveredComputer:
         backup_agent_version = d.pop("backupAgentVersion", UNSET)
 
         _backup_agent_management_status = d.pop("backupAgentManagementStatus", UNSET)
-        backup_agent_management_status: Union[Unset, DiscoveredComputerBackupAgentManagementStatus]
+        backup_agent_management_status: (
+            DiscoveredComputerBackupAgentManagementStatus | Unset
+        )
         if isinstance(_backup_agent_management_status, Unset):
             backup_agent_management_status = UNSET
         else:
-            backup_agent_management_status = DiscoveredComputerBackupAgentManagementStatus(
-                _backup_agent_management_status
+            backup_agent_management_status = (
+                DiscoveredComputerBackupAgentManagementStatus(
+                    _backup_agent_management_status
+                )
             )
 
         _info = d.pop("info", UNSET)
-        info: Union[Unset, ComputerInfo]
+        info: ComputerInfo | Unset
         if isinstance(_info, Unset):
             info = UNSET
         else:

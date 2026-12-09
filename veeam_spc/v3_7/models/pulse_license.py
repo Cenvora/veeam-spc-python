@@ -2,16 +2,19 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.pulse_license_assign_status import PulseLicenseAssignStatus
-from ..models.pulse_license_automatic_extension_status import PulseLicenseAutomaticExtensionStatus
-from ..models.pulse_license_automatic_reporting_status import PulseLicenseAutomaticReportingStatus
+from ..models.pulse_license_automatic_extension_status import (
+    PulseLicenseAutomaticExtensionStatus,
+)
+from ..models.pulse_license_automatic_reporting_status import (
+    PulseLicenseAutomaticReportingStatus,
+)
 from ..models.pulse_license_type import PulseLicenseType
 from ..models.pulse_license_usage_type import PulseLicenseUsageType
 from ..types import UNSET, Unset
@@ -168,7 +171,7 @@ class PulseLicense:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pulse_license_workload import PulseLicenseWorkload
 
         d = dict(src_dict)
@@ -191,7 +194,9 @@ class PulseLicense:
 
         points = d.pop("points")
 
-        automatic_reporting_status = PulseLicenseAutomaticReportingStatus(d.pop("automaticReportingStatus"))
+        automatic_reporting_status = PulseLicenseAutomaticReportingStatus(
+            d.pop("automaticReportingStatus")
+        )
 
         workloads = []
         _workloads = d.pop("workloads")
@@ -243,7 +248,7 @@ class PulseLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expiration_date_type_0 = isoparse(data)
+                expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expiration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -257,7 +262,9 @@ class PulseLicense:
         if isinstance(_automatic_extension_status, Unset):
             automatic_extension_status = UNSET
         else:
-            automatic_extension_status = PulseLicenseAutomaticExtensionStatus(_automatic_extension_status)
+            automatic_extension_status = PulseLicenseAutomaticExtensionStatus(
+                _automatic_extension_status
+            )
 
         def _parse_assigned_company_uid(data: object) -> None | Unset | UUID:
             if data is None:
@@ -274,7 +281,9 @@ class PulseLicense:
                 pass
             return cast(None | Unset | UUID, data)
 
-        assigned_company_uid = _parse_assigned_company_uid(d.pop("assignedCompanyUid", UNSET))
+        assigned_company_uid = _parse_assigned_company_uid(
+            d.pop("assignedCompanyUid", UNSET)
+        )
 
         def _parse_assigned_reseller_uid(data: object) -> None | Unset | UUID:
             if data is None:
@@ -291,7 +300,9 @@ class PulseLicense:
                 pass
             return cast(None | Unset | UUID, data)
 
-        assigned_reseller_uid = _parse_assigned_reseller_uid(d.pop("assignedResellerUid", UNSET))
+        assigned_reseller_uid = _parse_assigned_reseller_uid(
+            d.pop("assignedResellerUid", UNSET)
+        )
 
         pulse_license = cls(
             instance_uid=instance_uid,

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,29 +24,27 @@ class BackupServerBackupJobStorageSetting:
     """Storage settings.
 
     Attributes:
-        enable_inline_data_deduplication (Union[Unset, bool]): Indicates whether VM data deduplication is enabled.
-            Default: True.
-        exclude_swap_file_blocks (Union[Unset, bool]): Indicates whether swap file block exclusion is enabled. Default:
+        enable_inline_data_deduplication (bool | Unset): Indicates whether VM data deduplication is enabled. Default:
             True.
-        exclude_deleted_file_blocks (Union[Unset, bool]): Indicates whether deleted file block copy is enabled. Default:
-            True.
-        compression_level (Union[Unset, BackupServerCompressionLevel]): Compression level.
-        storage_optimization (Union[Unset, BackupServerStorageOptimization]): Storage optimization type.
+        exclude_swap_file_blocks (bool | Unset): Indicates whether swap file block exclusion is enabled. Default: True.
+        exclude_deleted_file_blocks (bool | Unset): Indicates whether deleted file block copy is enabled. Default: True.
+        compression_level (BackupServerCompressionLevel | Unset): Compression level.
+        storage_optimization (BackupServerStorageOptimization | Unset): Storage optimization type.
             >256 KB - WANTarget
             >512 KB - LANTarget
             >1024 KB - LocalTarget
             >2048 KB - LocalTargetLarge
             >4096 KB - LocalTargetLarge4096
             >8192 KB - LocalTargetLarge8192
-        encryption (Union[Unset, BackupServerBackupJobStorageSettingsEncryption]): Backup file encryption settings.
+        encryption (BackupServerBackupJobStorageSettingsEncryption | Unset): Backup file encryption settings.
     """
 
-    enable_inline_data_deduplication: Union[Unset, bool] = True
-    exclude_swap_file_blocks: Union[Unset, bool] = True
-    exclude_deleted_file_blocks: Union[Unset, bool] = True
-    compression_level: Union[Unset, BackupServerCompressionLevel] = UNSET
-    storage_optimization: Union[Unset, BackupServerStorageOptimization] = UNSET
-    encryption: Union[Unset, "BackupServerBackupJobStorageSettingsEncryption"] = UNSET
+    enable_inline_data_deduplication: bool | Unset = True
+    exclude_swap_file_blocks: bool | Unset = True
+    exclude_deleted_file_blocks: bool | Unset = True
+    compression_level: BackupServerCompressionLevel | Unset = UNSET
+    storage_optimization: BackupServerStorageOptimization | Unset = UNSET
+    encryption: BackupServerBackupJobStorageSettingsEncryption | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -54,15 +54,15 @@ class BackupServerBackupJobStorageSetting:
 
         exclude_deleted_file_blocks = self.exclude_deleted_file_blocks
 
-        compression_level: Union[Unset, str] = UNSET
+        compression_level: str | Unset = UNSET
         if not isinstance(self.compression_level, Unset):
             compression_level = self.compression_level.value
 
-        storage_optimization: Union[Unset, str] = UNSET
+        storage_optimization: str | Unset = UNSET
         if not isinstance(self.storage_optimization, Unset):
             storage_optimization = self.storage_optimization.value
 
-        encryption: Union[Unset, dict[str, Any]] = UNSET
+        encryption: dict[str, Any] | Unset = UNSET
         if not isinstance(self.encryption, Unset):
             encryption = self.encryption.to_dict()
 
@@ -70,7 +70,9 @@ class BackupServerBackupJobStorageSetting:
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if enable_inline_data_deduplication is not UNSET:
-            field_dict["enableInlineDataDeduplication"] = enable_inline_data_deduplication
+            field_dict["enableInlineDataDeduplication"] = (
+                enable_inline_data_deduplication
+            )
         if exclude_swap_file_blocks is not UNSET:
             field_dict["excludeSwapFileBlocks"] = exclude_swap_file_blocks
         if exclude_deleted_file_blocks is not UNSET:
@@ -85,7 +87,7 @@ class BackupServerBackupJobStorageSetting:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_storage_settings_encryption import (
             BackupServerBackupJobStorageSettingsEncryption,
         )
@@ -98,25 +100,29 @@ class BackupServerBackupJobStorageSetting:
         exclude_deleted_file_blocks = d.pop("excludeDeletedFileBlocks", UNSET)
 
         _compression_level = d.pop("compressionLevel", UNSET)
-        compression_level: Union[Unset, BackupServerCompressionLevel]
+        compression_level: BackupServerCompressionLevel | Unset
         if isinstance(_compression_level, Unset):
             compression_level = UNSET
         else:
             compression_level = BackupServerCompressionLevel(_compression_level)
 
         _storage_optimization = d.pop("storageOptimization", UNSET)
-        storage_optimization: Union[Unset, BackupServerStorageOptimization]
+        storage_optimization: BackupServerStorageOptimization | Unset
         if isinstance(_storage_optimization, Unset):
             storage_optimization = UNSET
         else:
-            storage_optimization = BackupServerStorageOptimization(_storage_optimization)
+            storage_optimization = BackupServerStorageOptimization(
+                _storage_optimization
+            )
 
         _encryption = d.pop("encryption", UNSET)
-        encryption: Union[Unset, BackupServerBackupJobStorageSettingsEncryption]
+        encryption: BackupServerBackupJobStorageSettingsEncryption | Unset
         if isinstance(_encryption, Unset):
             encryption = UNSET
         else:
-            encryption = BackupServerBackupJobStorageSettingsEncryption.from_dict(_encryption)
+            encryption = BackupServerBackupJobStorageSettingsEncryption.from_dict(
+                _encryption
+            )
 
         backup_server_backup_job_storage_setting = cls(
             enable_inline_data_deduplication=enable_inline_data_deduplication,

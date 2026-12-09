@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PermissionClaims(str, Enum):
+class PermissionClaims(StrEnum):
     HOSTEDVBM365JOBCREATE = "HostedVbm365JobCreate"
     HOSTEDVBM365JOBDELETE = "HostedVbm365JobDelete"
     HOSTEDVBM365JOBEDIT = "HostedVbm365JobEdit"

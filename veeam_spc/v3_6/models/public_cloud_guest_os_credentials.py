@@ -1,13 +1,16 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.public_cloud_guest_os_credentials_role import PublicCloudGuestOsCredentialsRole
+from ..models.public_cloud_guest_os_credentials_role import (
+    PublicCloudGuestOsCredentialsRole,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PublicCloudGuestOsCredentials")
@@ -18,37 +21,37 @@ class PublicCloudGuestOsCredentials:
     """
     Attributes:
         password (str): Password.
-        guest_os_credentials_uid (Union[Unset, UUID]): UID assgined to guest OS credentials record.
-        role (Union[Unset, PublicCloudGuestOsCredentialsRole]):
-        username (Union[Unset, str]): User name.
-        description (Union[Unset, str]): Description of credentials.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization to which an account belongs.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        appliances (Union[Unset, list[UUID]]): Array of UIDs assigned to Veeam Backup for Public Clouds appliances that
-            can be accessed using the credentials.
-        last_change_timestamp (Union[Unset, datetime.datetime]): Date and time when the latest change was applied to
+        guest_os_credentials_uid (UUID | Unset): UID assgined to guest OS credentials record.
+        role (PublicCloudGuestOsCredentialsRole | Unset):
+        username (str | Unset): User name.
+        description (str | Unset): Description of credentials.
+        organization_uid (UUID | Unset): UID assigned to an organization to which an account belongs.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        appliances (list[UUID] | Unset): Array of UIDs assigned to Veeam Backup for Public Clouds appliances that can be
+            accessed using the credentials.
+        last_change_timestamp (datetime.datetime | Unset): Date and time when the latest change was applied to
             credentials.
     """
 
     password: str
-    guest_os_credentials_uid: Union[Unset, UUID] = UNSET
-    role: Union[Unset, PublicCloudGuestOsCredentialsRole] = UNSET
-    username: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    appliances: Union[Unset, list[UUID]] = UNSET
-    last_change_timestamp: Union[Unset, datetime.datetime] = UNSET
+    guest_os_credentials_uid: UUID | Unset = UNSET
+    role: PublicCloudGuestOsCredentialsRole | Unset = UNSET
+    username: str | Unset = UNSET
+    description: str | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    appliances: list[UUID] | Unset = UNSET
+    last_change_timestamp: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         password = self.password
 
-        guest_os_credentials_uid: Union[Unset, str] = UNSET
+        guest_os_credentials_uid: str | Unset = UNSET
         if not isinstance(self.guest_os_credentials_uid, Unset):
             guest_os_credentials_uid = str(self.guest_os_credentials_uid)
 
-        role: Union[Unset, str] = UNSET
+        role: str | Unset = UNSET
         if not isinstance(self.role, Unset):
             role = self.role.value
 
@@ -56,22 +59,22 @@ class PublicCloudGuestOsCredentials:
 
         description = self.description
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        appliances: Union[Unset, list[str]] = UNSET
+        appliances: list[str] | Unset = UNSET
         if not isinstance(self.appliances, Unset):
             appliances = []
             for appliances_item_data in self.appliances:
                 appliances_item = str(appliances_item_data)
                 appliances.append(appliances_item)
 
-        last_change_timestamp: Union[Unset, str] = UNSET
+        last_change_timestamp: str | Unset = UNSET
         if not isinstance(self.last_change_timestamp, Unset):
             last_change_timestamp = self.last_change_timestamp.isoformat()
 
@@ -102,19 +105,19 @@ class PublicCloudGuestOsCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         password = d.pop("password")
 
         _guest_os_credentials_uid = d.pop("guestOsCredentialsUid", UNSET)
-        guest_os_credentials_uid: Union[Unset, UUID]
+        guest_os_credentials_uid: UUID | Unset
         if isinstance(_guest_os_credentials_uid, Unset):
             guest_os_credentials_uid = UNSET
         else:
             guest_os_credentials_uid = UUID(_guest_os_credentials_uid)
 
         _role = d.pop("role", UNSET)
-        role: Union[Unset, PublicCloudGuestOsCredentialsRole]
+        role: PublicCloudGuestOsCredentialsRole | Unset
         if isinstance(_role, Unset):
             role = UNSET
         else:
@@ -125,32 +128,36 @@ class PublicCloudGuestOsCredentials:
         description = d.pop("description", UNSET)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
-        appliances = []
         _appliances = d.pop("appliances", UNSET)
-        for appliances_item_data in _appliances or []:
-            appliances_item = UUID(appliances_item_data)
+        appliances: list[UUID] | Unset = UNSET
+        if _appliances is not UNSET:
+            appliances = []
+            for appliances_item_data in _appliances:
+                appliances_item = UUID(appliances_item_data)
 
-            appliances.append(appliances_item)
+                appliances.append(appliances_item)
 
         _last_change_timestamp = d.pop("lastChangeTimestamp", UNSET)
-        last_change_timestamp: Union[Unset, datetime.datetime]
+        last_change_timestamp: datetime.datetime | Unset
         if isinstance(_last_change_timestamp, Unset):
             last_change_timestamp = UNSET
         else:
-            last_change_timestamp = isoparse(_last_change_timestamp)
+            last_change_timestamp = datetime.datetime.fromisoformat(
+                _last_change_timestamp
+            )
 
         public_cloud_guest_os_credentials = cls(
             password=password,

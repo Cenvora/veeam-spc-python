@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,22 +18,22 @@ class UserBackupResourceInput:
     Attributes:
         tenant_backup_resource_uid (UUID): UID assigned to a tenant backup resource.
         resource_friendly_name (str): Friendly name of a subtenant backup resource.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
             > You can provide the `null` value only if a single tenant is assigned to a company. Otherwise, the server will
             return an error.'
-        description (Union[Unset, str]): Subtenant user description.
-        vcd_user_id (Union[Unset, str]): UID assigned to a VMware Cloud Director organization user account.
-        storage_quota (Union[Unset, int]): Subtenant quota, in bytes.
-        is_storage_quota_unlimited (Union[Unset, bool]): Defines whether a subtenant has unlimited quota. Default: True.
+        description (str | Unset): Subtenant user description.
+        vcd_user_id (str | Unset): UID assigned to a VMware Cloud Director organization user account.
+        storage_quota (int | Unset): Subtenant quota, in bytes.
+        is_storage_quota_unlimited (bool | Unset): Defines whether a subtenant has unlimited quota. Default: True.
     """
 
     tenant_backup_resource_uid: UUID
     resource_friendly_name: str
-    site_uid: Union[Unset, UUID] = UNSET
-    description: Union[Unset, str] = UNSET
-    vcd_user_id: Union[Unset, str] = UNSET
-    storage_quota: Union[Unset, int] = UNSET
-    is_storage_quota_unlimited: Union[Unset, bool] = True
+    site_uid: UUID | Unset = UNSET
+    description: str | Unset = UNSET
+    vcd_user_id: str | Unset = UNSET
+    storage_quota: int | Unset = UNSET
+    is_storage_quota_unlimited: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,7 +41,7 @@ class UserBackupResourceInput:
 
         resource_friendly_name = self.resource_friendly_name
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
@@ -73,14 +75,14 @@ class UserBackupResourceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         tenant_backup_resource_uid = UUID(d.pop("tenantBackupResourceUid"))
 
         resource_friendly_name = d.pop("resourceFriendlyName")
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:

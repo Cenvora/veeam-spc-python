@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -28,12 +30,12 @@ class DiscoveryRuleMonthlyScheduleCalendarWithDaySettings:
         monthly_mode (DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode): Type of schedule for monthly
             discovery. Default: DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode.DAY.
         months (list[DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthsItem]): Month.
-        week_day_number (Union[Unset, DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber]): Counting
-            number of the week day.
+        week_day_number (DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber | Unset): Counting number of
+            the week day.
             > Required for the `DayOfWeek` schedule type.
-        day_of_week (Union[Unset, DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek]): Week day.
+        day_of_week (DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek | Unset): Week day.
             > Required for the `DayOfWeek` schedule type.
-        day (Union[Unset, int]): Day of the month.
+        day (int | Unset): Day of the month.
             > Required for the `Day` schedule type.
     """
 
@@ -41,9 +43,13 @@ class DiscoveryRuleMonthlyScheduleCalendarWithDaySettings:
     monthly_mode: DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode = (
         DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode.DAY
     )
-    week_day_number: Union[Unset, DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber] = UNSET
-    day_of_week: Union[Unset, DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek] = UNSET
-    day: Union[Unset, int] = UNSET
+    week_day_number: (
+        DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber | Unset
+    ) = UNSET
+    day_of_week: (
+        DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek | Unset
+    ) = UNSET
+    day: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -54,11 +60,11 @@ class DiscoveryRuleMonthlyScheduleCalendarWithDaySettings:
             months_item = months_item_data.value
             months.append(months_item)
 
-        week_day_number: Union[Unset, str] = UNSET
+        week_day_number: str | Unset = UNSET
         if not isinstance(self.week_day_number, Unset):
             week_day_number = self.week_day_number.value
 
-        day_of_week: Union[Unset, str] = UNSET
+        day_of_week: str | Unset = UNSET
         if not isinstance(self.day_of_week, Unset):
             day_of_week = self.day_of_week.value
 
@@ -82,30 +88,44 @@ class DiscoveryRuleMonthlyScheduleCalendarWithDaySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        monthly_mode = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode(d.pop("monthlyMode"))
+        monthly_mode = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode(
+            d.pop("monthlyMode")
+        )
 
         months = []
         _months = d.pop("months")
         for months_item_data in _months:
-            months_item = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthsItem(months_item_data)
+            months_item = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthsItem(
+                months_item_data
+            )
 
             months.append(months_item)
 
         _week_day_number = d.pop("weekDayNumber", UNSET)
-        week_day_number: Union[Unset, DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber]
+        week_day_number: (
+            DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber | Unset
+        )
         if isinstance(_week_day_number, Unset):
             week_day_number = UNSET
         else:
-            week_day_number = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber(_week_day_number)
+            week_day_number = (
+                DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber(
+                    _week_day_number
+                )
+            )
 
         _day_of_week = d.pop("dayOfWeek", UNSET)
-        day_of_week: Union[Unset, DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek]
+        day_of_week: (
+            DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek | Unset
+        )
         if isinstance(_day_of_week, Unset):
             day_of_week = UNSET
         else:
-            day_of_week = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek(_day_of_week)
+            day_of_week = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek(
+                _day_of_week
+            )
 
         day = d.pop("day", UNSET)
 

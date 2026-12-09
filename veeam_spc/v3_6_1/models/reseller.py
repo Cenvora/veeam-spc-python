@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,7 +11,9 @@ from ..models.reseller_status import ResellerStatus
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+    from ..models.embedded_for_organization_children_type_0 import (
+        EmbeddedForOrganizationChildrenType0,
+    )
     from ..models.reseller_services import ResellerServices
 
 
@@ -20,35 +24,37 @@ T = TypeVar("T", bound="Reseller")
 class Reseller:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a reseller.
-        pro_partner_id (Union[None, Unset, str]): ProPartner Portal ID assigned to a reseller.
-        name (Union[Unset, str]): Name of a reseller.
+        instance_uid (UUID | Unset): UID assigned to a reseller.
+        pro_partner_id (None | str | Unset): ProPartner Portal ID assigned to a reseller.
+        name (str | Unset): Name of a reseller.
             > Can be changed using the `PatchOrganization` operation.
-        status (Union[Unset, ResellerStatus]): Reseller status. Default: ResellerStatus.ACTIVE.
-        is_rest_access_enabled (Union[Unset, bool]): Indicates whether access to REST API is enabled for a reseller.
-            Default: False.
-        reseller_services (Union[Unset, ResellerServices]):
-        field_embedded (Union['EmbeddedForOrganizationChildrenType0', None, Unset]): Resource representation of the
-            related organization entity.
+        status (ResellerStatus | Unset): Reseller status. Default: ResellerStatus.ACTIVE.
+        is_rest_access_enabled (bool | Unset): Indicates whether access to REST API is enabled for a reseller. Default:
+            False.
+        reseller_services (ResellerServices | Unset):
+        field_embedded (EmbeddedForOrganizationChildrenType0 | None | Unset): Resource representation of the related
+            organization entity.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    pro_partner_id: Union[None, Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    status: Union[Unset, ResellerStatus] = ResellerStatus.ACTIVE
-    is_rest_access_enabled: Union[Unset, bool] = False
-    reseller_services: Union[Unset, "ResellerServices"] = UNSET
-    field_embedded: Union["EmbeddedForOrganizationChildrenType0", None, Unset] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    pro_partner_id: None | str | Unset = UNSET
+    name: str | Unset = UNSET
+    status: ResellerStatus | Unset = ResellerStatus.ACTIVE
+    is_rest_access_enabled: bool | Unset = False
+    reseller_services: ResellerServices | Unset = UNSET
+    field_embedded: EmbeddedForOrganizationChildrenType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+        from ..models.embedded_for_organization_children_type_0 import (
+            EmbeddedForOrganizationChildrenType0,
+        )
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        pro_partner_id: Union[None, Unset, str]
+        pro_partner_id: None | str | Unset
         if isinstance(self.pro_partner_id, Unset):
             pro_partner_id = UNSET
         else:
@@ -56,17 +62,17 @@ class Reseller:
 
         name = self.name
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
         is_rest_access_enabled = self.is_rest_access_enabled
 
-        reseller_services: Union[Unset, dict[str, Any]] = UNSET
+        reseller_services: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reseller_services, Unset):
             reseller_services = self.reseller_services.to_dict()
 
-        field_embedded: Union[None, Unset, dict[str, Any]]
+        field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
         elif isinstance(self.field_embedded, EmbeddedForOrganizationChildrenType0):
@@ -95,31 +101,33 @@ class Reseller:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_organization_children_type_0 import (
+            EmbeddedForOrganizationChildrenType0,
+        )
         from ..models.reseller_services import ResellerServices
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
-        def _parse_pro_partner_id(data: object) -> Union[None, Unset, str]:
+        def _parse_pro_partner_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         pro_partner_id = _parse_pro_partner_id(d.pop("proPartnerId", UNSET))
 
         name = d.pop("name", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ResellerStatus]
+        status: ResellerStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -128,13 +136,15 @@ class Reseller:
         is_rest_access_enabled = d.pop("isRestAccessEnabled", UNSET)
 
         _reseller_services = d.pop("resellerServices", UNSET)
-        reseller_services: Union[Unset, ResellerServices]
+        reseller_services: ResellerServices | Unset
         if isinstance(_reseller_services, Unset):
             reseller_services = UNSET
         else:
             reseller_services = ResellerServices.from_dict(_reseller_services)
 
-        def _parse_field_embedded(data: object) -> Union["EmbeddedForOrganizationChildrenType0", None, Unset]:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForOrganizationChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -147,9 +157,9 @@ class Reseller:
                 )
 
                 return componentsschemas_embedded_for_organization_children_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["EmbeddedForOrganizationChildrenType0", None, Unset], data)
+            return cast(EmbeddedForOrganizationChildrenType0 | None | Unset, data)
 
         field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 

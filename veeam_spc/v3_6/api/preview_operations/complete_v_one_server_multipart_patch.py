@@ -1,11 +1,14 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.complete_v_one_server_multipart_patch_response_200 import CompleteVOneServerMultipartPatchResponse200
+from ...models.complete_v_one_server_multipart_patch_response_200 import (
+    CompleteVOneServerMultipartPatchResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...types import UNSET, Response, Unset
 
@@ -14,8 +17,8 @@ def _get_kwargs(
     v_one_server_uid: UUID,
     *,
     upload_uid: UUID,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -33,7 +36,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/infrastructure/voneServers/{v_one_server_uid}/patch/upload/multipart/complete",
+        "url": "/infrastructure/voneServers/{v_one_server_uid}/patch/upload/multipart/complete".format(
+            v_one_server_uid=quote(str(v_one_server_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -42,10 +47,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CompleteVOneServerMultipartPatchResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CompleteVOneServerMultipartPatchResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CompleteVOneServerMultipartPatchResponse200.from_dict(response.json())
+        response_200 = CompleteVOneServerMultipartPatchResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -59,8 +66,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CompleteVOneServerMultipartPatchResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CompleteVOneServerMultipartPatchResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,11 +79,11 @@ def _build_response(
 def sync_detailed(
     v_one_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     upload_uid: UUID,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CompleteVOneServerMultipartPatchResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CompleteVOneServerMultipartPatchResponse200 | ErrorResponse]:
     """Complete Patch Upload to Veeam ONE Server
 
      Finalizes upload of a Veeam ONE patch to a server with the specified UID.
@@ -84,15 +91,15 @@ def sync_detailed(
     Args:
         v_one_server_uid (UUID):
         upload_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CompleteVOneServerMultipartPatchResponse200, ErrorResponse]]
+        Response[Any | CompleteVOneServerMultipartPatchResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -112,11 +119,11 @@ def sync_detailed(
 def sync(
     v_one_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     upload_uid: UUID,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CompleteVOneServerMultipartPatchResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CompleteVOneServerMultipartPatchResponse200 | ErrorResponse | None:
     """Complete Patch Upload to Veeam ONE Server
 
      Finalizes upload of a Veeam ONE patch to a server with the specified UID.
@@ -124,15 +131,15 @@ def sync(
     Args:
         v_one_server_uid (UUID):
         upload_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CompleteVOneServerMultipartPatchResponse200, ErrorResponse]
+        Any | CompleteVOneServerMultipartPatchResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -147,11 +154,11 @@ def sync(
 async def asyncio_detailed(
     v_one_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     upload_uid: UUID,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CompleteVOneServerMultipartPatchResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CompleteVOneServerMultipartPatchResponse200 | ErrorResponse]:
     """Complete Patch Upload to Veeam ONE Server
 
      Finalizes upload of a Veeam ONE patch to a server with the specified UID.
@@ -159,15 +166,15 @@ async def asyncio_detailed(
     Args:
         v_one_server_uid (UUID):
         upload_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CompleteVOneServerMultipartPatchResponse200, ErrorResponse]]
+        Response[Any | CompleteVOneServerMultipartPatchResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -185,11 +192,11 @@ async def asyncio_detailed(
 async def asyncio(
     v_one_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     upload_uid: UUID,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CompleteVOneServerMultipartPatchResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CompleteVOneServerMultipartPatchResponse200 | ErrorResponse | None:
     """Complete Patch Upload to Veeam ONE Server
 
      Finalizes upload of a Veeam ONE patch to a server with the specified UID.
@@ -197,15 +204,15 @@ async def asyncio(
     Args:
         v_one_server_uid (UUID):
         upload_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CompleteVOneServerMultipartPatchResponse200, ErrorResponse]
+        Any | CompleteVOneServerMultipartPatchResponse200 | ErrorResponse
     """
 
     return (

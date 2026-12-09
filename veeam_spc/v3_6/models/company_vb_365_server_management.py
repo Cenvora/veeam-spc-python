@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,12 +16,12 @@ class CompanyVb365ServerManagement:
     """Managed Veeam Backup for Microsoft 365 server quota.
 
     Attributes:
-        backup_server_quota (Union[Unset, int]): Number of Veeam Backup for Microsoft 365 servers that a company is
-            allowed to manage.
+        backup_server_quota (int | Unset): Number of Veeam Backup for Microsoft 365 servers that a company is allowed to
+            manage.
             > The `null` value indicates that the amount is unlimited.
     """
 
-    backup_server_quota: Union[Unset, int] = UNSET
+    backup_server_quota: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,7 +36,7 @@ class CompanyVb365ServerManagement:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backup_server_quota = d.pop("backupServerQuota", UNSET)
 

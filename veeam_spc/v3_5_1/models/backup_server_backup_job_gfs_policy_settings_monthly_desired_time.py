@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupJobGFSPolicySettingsMonthlyDesiredTime(str, Enum):
+class BackupServerBackupJobGFSPolicySettingsMonthlyDesiredTime(StrEnum):
     FIFTH = "Fifth"
     FIRST = "First"
     FOURTH = "Fourth"

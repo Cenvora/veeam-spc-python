@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,12 +17,12 @@ class BackupServerBackupJobFullBackupMaintenanceRemoveData:
 
     Attributes:
         is_enabled (bool): Indicates whether Veeam Backup & Replication keeps the backup data of the deleted VMs.
-        after_days (Union[Unset, int]): Number of days during which Veeam Backup & Replication keeps the backup data of
-            the deleted VMs. Default: 14.
+        after_days (int | Unset): Number of days during which Veeam Backup & Replication keeps the backup data of the
+            deleted VMs. Default: 14.
     """
 
     is_enabled: bool
-    after_days: Union[Unset, int] = 14
+    after_days: int | Unset = 14
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,7 +43,7 @@ class BackupServerBackupJobFullBackupMaintenanceRemoveData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 

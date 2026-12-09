@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.windows_oracle_account_settings_account_type import WindowsOracleAccountSettingsAccountType
+from ..models.windows_oracle_account_settings_account_type import (
+    WindowsOracleAccountSettingsAccountType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsOracleAccountSettings")
@@ -15,26 +19,26 @@ class WindowsOracleAccountSettings:
     """
     Attributes:
         username (str): User name.
-        account_type (Union[Unset, WindowsOracleAccountSettingsAccountType]): Type of the account used to access Oracle
+        account_type (WindowsOracleAccountSettingsAccountType | Unset): Type of the account used to access Oracle
             database. Default: WindowsOracleAccountSettingsAccountType.WINDOWS.
-        password (Union[None, Unset, str]): Password.
+        password (None | str | Unset): Password.
     """
 
     username: str
-    account_type: Union[Unset, WindowsOracleAccountSettingsAccountType] = (
+    account_type: WindowsOracleAccountSettingsAccountType | Unset = (
         WindowsOracleAccountSettingsAccountType.WINDOWS
     )
-    password: Union[None, Unset, str] = UNSET
+    password: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         username = self.username
 
-        account_type: Union[Unset, str] = UNSET
+        account_type: str | Unset = UNSET
         if not isinstance(self.account_type, Unset):
             account_type = self.account_type.value
 
-        password: Union[None, Unset, str]
+        password: None | str | Unset
         if isinstance(self.password, Unset):
             password = UNSET
         else:
@@ -55,23 +59,23 @@ class WindowsOracleAccountSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         username = d.pop("username")
 
         _account_type = d.pop("accountType", UNSET)
-        account_type: Union[Unset, WindowsOracleAccountSettingsAccountType]
+        account_type: WindowsOracleAccountSettingsAccountType | Unset
         if isinstance(_account_type, Unset):
             account_type = UNSET
         else:
             account_type = WindowsOracleAccountSettingsAccountType(_account_type)
 
-        def _parse_password(data: object) -> Union[None, Unset, str]:
+        def _parse_password(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         password = _parse_password(d.pop("password", UNSET))
 

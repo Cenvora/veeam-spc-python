@@ -1,13 +1,21 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_public_cloud_appliance_management_type import BackupServerPublicCloudApplianceManagementType
-from ..models.backup_server_public_cloud_appliance_platform import BackupServerPublicCloudAppliancePlatform
-from ..models.backup_server_public_cloud_appliance_status import BackupServerPublicCloudApplianceStatus
+from ..models.backup_server_public_cloud_appliance_management_type import (
+    BackupServerPublicCloudApplianceManagementType,
+)
+from ..models.backup_server_public_cloud_appliance_platform import (
+    BackupServerPublicCloudAppliancePlatform,
+)
+from ..models.backup_server_public_cloud_appliance_status import (
+    BackupServerPublicCloudApplianceStatus,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerPublicCloudAppliance")
@@ -17,62 +25,61 @@ T = TypeVar("T", bound="BackupServerPublicCloudAppliance")
 class BackupServerPublicCloudAppliance:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Public Clouds appliance.
-        resource_id (Union[Unset, str]): Resource ID of a Veeam Backup for Public Clouds appliance.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        public_address (Union[Unset, str]): URL of a Veeam Backup for Public Clouds appliance.
-        description (Union[Unset, str]): Description of a Veeam Backup for Public Clouds appliance.
-        region (Union[Unset, str]): Region where a Veeam Backup for Public Clouds appliance is located.
-        certificate_thumbprint (Union[Unset, str]): Thumbprint of a security certificate.
-        remote_ui_access_enabled (Union[Unset, bool]): Indicates whether the Veeam Backup for Public Clouds appliance
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup for Public Clouds appliance.
+        resource_id (str | Unset): Resource ID of a Veeam Backup for Public Clouds appliance.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        public_address (str | Unset): URL of a Veeam Backup for Public Clouds appliance.
+        description (str | Unset): Description of a Veeam Backup for Public Clouds appliance.
+        region (str | Unset): Region where a Veeam Backup for Public Clouds appliance is located.
+        certificate_thumbprint (str | Unset): Thumbprint of a security certificate.
+        remote_ui_access_enabled (bool | Unset): Indicates whether the Veeam Backup for Public Clouds appliance
             interface can be accessed in Veeam Service Provider Console.
-        self_service_portal_url (Union[Unset, str]): URL of the Veeam Backup for Public Clouds portal.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization that owns a Veeam Backup & Replication
-            server on which a Veeam Backup for Public Clouds appliance is registered.
-        mapped_organization_uid (Union[Unset, UUID]): UID assigned to an organization to which a Veeam Backup for Public
+        self_service_portal_url (str | Unset): URL of the Veeam Backup for Public Clouds portal.
+        organization_uid (UUID | Unset): UID assigned to an organization that owns a Veeam Backup & Replication server
+            on which a Veeam Backup for Public Clouds appliance is registered.
+        mapped_organization_uid (UUID | Unset): UID assigned to an organization to which a Veeam Backup for Public
             Clouds appliance is assigned.
-        location_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Public Clouds appliance location.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent installed on a Veeam Backup for
-            Public Clouds appliance server.
-        version (Union[Unset, str]): Version of a Veeam Backup for Public Clouds appliance.
-        status (Union[Unset, BackupServerPublicCloudApplianceStatus]): Status of a Veeam Backup for Public Clouds
-            appliance.
-        status_message (Union[Unset, str]): Message that contains information on the status of a Veeam Backup for Public
+        location_uid (UUID | Unset): UID assigned to a Veeam Backup for Public Clouds appliance location.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent installed on a Veeam Backup for Public
+            Clouds appliance server.
+        version (str | Unset): Version of a Veeam Backup for Public Clouds appliance.
+        status (BackupServerPublicCloudApplianceStatus | Unset): Status of a Veeam Backup for Public Clouds appliance.
+        status_message (str | Unset): Message that contains information on the status of a Veeam Backup for Public
             Clouds appliance.
-        platform (Union[Unset, BackupServerPublicCloudAppliancePlatform]): Platform of a Veeam Backup for Public Clouds
+        platform (BackupServerPublicCloudAppliancePlatform | Unset): Platform of a Veeam Backup for Public Clouds
             appliance.
-        management_type (Union[Unset, BackupServerPublicCloudApplianceManagementType]): Management type of a Veeam
-            Backup for Public Clouds appliance.
+        management_type (BackupServerPublicCloudApplianceManagementType | Unset): Management type of a Veeam Backup for
+            Public Clouds appliance.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    resource_id: Union[Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    public_address: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    region: Union[Unset, str] = UNSET
-    certificate_thumbprint: Union[Unset, str] = UNSET
-    remote_ui_access_enabled: Union[Unset, bool] = UNSET
-    self_service_portal_url: Union[Unset, str] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    mapped_organization_uid: Union[Unset, UUID] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    version: Union[Unset, str] = UNSET
-    status: Union[Unset, BackupServerPublicCloudApplianceStatus] = UNSET
-    status_message: Union[Unset, str] = UNSET
-    platform: Union[Unset, BackupServerPublicCloudAppliancePlatform] = UNSET
-    management_type: Union[Unset, BackupServerPublicCloudApplianceManagementType] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    resource_id: str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    public_address: str | Unset = UNSET
+    description: str | Unset = UNSET
+    region: str | Unset = UNSET
+    certificate_thumbprint: str | Unset = UNSET
+    remote_ui_access_enabled: bool | Unset = UNSET
+    self_service_portal_url: str | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    mapped_organization_uid: UUID | Unset = UNSET
+    location_uid: UUID | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    version: str | Unset = UNSET
+    status: BackupServerPublicCloudApplianceStatus | Unset = UNSET
+    status_message: str | Unset = UNSET
+    platform: BackupServerPublicCloudAppliancePlatform | Unset = UNSET
+    management_type: BackupServerPublicCloudApplianceManagementType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         resource_id = self.resource_id
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
@@ -88,35 +95,35 @@ class BackupServerPublicCloudAppliance:
 
         self_service_portal_url = self.self_service_portal_url
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        mapped_organization_uid: Union[Unset, str] = UNSET
+        mapped_organization_uid: str | Unset = UNSET
         if not isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = str(self.mapped_organization_uid)
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
         version = self.version
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
         status_message = self.status_message
 
-        platform: Union[Unset, str] = UNSET
+        platform: str | Unset = UNSET
         if not isinstance(self.platform, Unset):
             platform = self.platform.value
 
-        management_type: Union[Unset, str] = UNSET
+        management_type: str | Unset = UNSET
         if not isinstance(self.management_type, Unset):
             management_type = self.management_type.value
 
@@ -163,10 +170,10 @@ class BackupServerPublicCloudAppliance:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -175,7 +182,7 @@ class BackupServerPublicCloudAppliance:
         resource_id = d.pop("resourceId", UNSET)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
@@ -194,28 +201,28 @@ class BackupServerPublicCloudAppliance:
         self_service_portal_url = d.pop("selfServicePortalUrl", UNSET)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
         _mapped_organization_uid = d.pop("mappedOrganizationUid", UNSET)
-        mapped_organization_uid: Union[Unset, UUID]
+        mapped_organization_uid: UUID | Unset
         if isinstance(_mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         else:
             mapped_organization_uid = UUID(_mapped_organization_uid)
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:
             location_uid = UUID(_location_uid)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
@@ -224,7 +231,7 @@ class BackupServerPublicCloudAppliance:
         version = d.pop("version", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BackupServerPublicCloudApplianceStatus]
+        status: BackupServerPublicCloudApplianceStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -233,18 +240,20 @@ class BackupServerPublicCloudAppliance:
         status_message = d.pop("statusMessage", UNSET)
 
         _platform = d.pop("platform", UNSET)
-        platform: Union[Unset, BackupServerPublicCloudAppliancePlatform]
+        platform: BackupServerPublicCloudAppliancePlatform | Unset
         if isinstance(_platform, Unset):
             platform = UNSET
         else:
             platform = BackupServerPublicCloudAppliancePlatform(_platform)
 
         _management_type = d.pop("managementType", UNSET)
-        management_type: Union[Unset, BackupServerPublicCloudApplianceManagementType]
+        management_type: BackupServerPublicCloudApplianceManagementType | Unset
         if isinstance(_management_type, Unset):
             management_type = UNSET
         else:
-            management_type = BackupServerPublicCloudApplianceManagementType(_management_type)
+            management_type = BackupServerPublicCloudApplianceManagementType(
+                _management_type
+            )
 
         backup_server_public_cloud_appliance = cls(
             instance_uid=instance_uid,

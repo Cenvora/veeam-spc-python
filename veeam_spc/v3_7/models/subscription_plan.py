@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,9 +13,15 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.subscription_plan_cloud_backup import SubscriptionPlanCloudBackup
-    from ..models.subscription_plan_cloud_replication import SubscriptionPlanCloudReplication
-    from ..models.subscription_plan_external_plugin import SubscriptionPlanExternalPlugin
-    from ..models.subscription_plan_file_share_backup import SubscriptionPlanFileShareBackup
+    from ..models.subscription_plan_cloud_replication import (
+        SubscriptionPlanCloudReplication,
+    )
+    from ..models.subscription_plan_external_plugin import (
+        SubscriptionPlanExternalPlugin,
+    )
+    from ..models.subscription_plan_file_share_backup import (
+        SubscriptionPlanFileShareBackup,
+    )
     from ..models.subscription_plan_licenses import SubscriptionPlanLicenses
     from ..models.subscription_plan_managed_backup import SubscriptionPlanManagedBackup
     from ..models.subscription_plan_public_cloud import SubscriptionPlanPublicCloud
@@ -268,13 +274,21 @@ class SubscriptionPlan:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.subscription_plan_cloud_backup import SubscriptionPlanCloudBackup
-        from ..models.subscription_plan_cloud_replication import SubscriptionPlanCloudReplication
-        from ..models.subscription_plan_external_plugin import SubscriptionPlanExternalPlugin
-        from ..models.subscription_plan_file_share_backup import SubscriptionPlanFileShareBackup
+        from ..models.subscription_plan_cloud_replication import (
+            SubscriptionPlanCloudReplication,
+        )
+        from ..models.subscription_plan_external_plugin import (
+            SubscriptionPlanExternalPlugin,
+        )
+        from ..models.subscription_plan_file_share_backup import (
+            SubscriptionPlanFileShareBackup,
+        )
         from ..models.subscription_plan_licenses import SubscriptionPlanLicenses
-        from ..models.subscription_plan_managed_backup import SubscriptionPlanManagedBackup
+        from ..models.subscription_plan_managed_backup import (
+            SubscriptionPlanManagedBackup,
+        )
         from ..models.subscription_plan_public_cloud import SubscriptionPlanPublicCloud
         from ..models.subscription_plan_vb_365 import SubscriptionPlanVb365
 
@@ -355,14 +369,18 @@ class SubscriptionPlan:
         if isinstance(_cloud_replication, Unset):
             cloud_replication = UNSET
         else:
-            cloud_replication = SubscriptionPlanCloudReplication.from_dict(_cloud_replication)
+            cloud_replication = SubscriptionPlanCloudReplication.from_dict(
+                _cloud_replication
+            )
 
         _file_share_backup = d.pop("fileShareBackup", UNSET)
         file_share_backup: SubscriptionPlanFileShareBackup | Unset
         if isinstance(_file_share_backup, Unset):
             file_share_backup = UNSET
         else:
-            file_share_backup = SubscriptionPlanFileShareBackup.from_dict(_file_share_backup)
+            file_share_backup = SubscriptionPlanFileShareBackup.from_dict(
+                _file_share_backup
+            )
 
         _cloud_backup = d.pop("cloudBackup", UNSET)
         cloud_backup: SubscriptionPlanCloudBackup | Unset
@@ -383,7 +401,9 @@ class SubscriptionPlan:
         if _external_plugins is not UNSET:
             external_plugins = []
             for external_plugins_item_data in _external_plugins:
-                external_plugins_item = SubscriptionPlanExternalPlugin.from_dict(external_plugins_item_data)
+                external_plugins_item = SubscriptionPlanExternalPlugin.from_dict(
+                    external_plugins_item_data
+                )
 
                 external_plugins.append(external_plugins_item)
 

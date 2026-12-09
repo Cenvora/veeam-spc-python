@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxDailyScheduleSettingsDailyMode(str, Enum):
+class LinuxDailyScheduleSettingsDailyMode(StrEnum):
     EVERYDAY = "Everyday"
     SPECIFICDAYS = "SpecificDays"
     WEEKDAYS = "WeekDays"

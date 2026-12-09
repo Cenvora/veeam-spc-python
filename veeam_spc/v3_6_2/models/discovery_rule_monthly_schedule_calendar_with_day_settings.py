@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -43,8 +43,12 @@ class DiscoveryRuleMonthlyScheduleCalendarWithDaySettings:
     monthly_mode: DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode = (
         DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode.DAY
     )
-    week_day_number: DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber | Unset = UNSET
-    day_of_week: DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek | Unset = UNSET
+    week_day_number: (
+        DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber | Unset
+    ) = UNSET
+    day_of_week: (
+        DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek | Unset
+    ) = UNSET
     day: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -88,30 +92,44 @@ class DiscoveryRuleMonthlyScheduleCalendarWithDaySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        monthly_mode = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode(d.pop("monthlyMode"))
+        monthly_mode = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode(
+            d.pop("monthlyMode")
+        )
 
         months = []
         _months = d.pop("months")
         for months_item_data in _months:
-            months_item = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthsItem(months_item_data)
+            months_item = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthsItem(
+                months_item_data
+            )
 
             months.append(months_item)
 
         _week_day_number = d.pop("weekDayNumber", UNSET)
-        week_day_number: DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber | Unset
+        week_day_number: (
+            DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber | Unset
+        )
         if isinstance(_week_day_number, Unset):
             week_day_number = UNSET
         else:
-            week_day_number = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber(_week_day_number)
+            week_day_number = (
+                DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsWeekDayNumber(
+                    _week_day_number
+                )
+            )
 
         _day_of_week = d.pop("dayOfWeek", UNSET)
-        day_of_week: DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek | Unset
+        day_of_week: (
+            DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek | Unset
+        )
         if isinstance(_day_of_week, Unset):
             day_of_week = UNSET
         else:
-            day_of_week = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek(_day_of_week)
+            day_of_week = DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek(
+                _day_of_week
+            )
 
         def _parse_day(data: object) -> int | None | Unset:
             if data is None:

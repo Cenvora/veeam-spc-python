@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -37,124 +39,120 @@ T = TypeVar("T", bound="SubscriptionPlanPublicCloud")
 class SubscriptionPlanPublicCloud:
     """
     Attributes:
-        remote_cloud_vm_price (Union[Unset, float]): Charge rate for a managed remote public cloud VM. Default: 0.0.
-        remote_free_cloud_vms (Union[Unset, int]): Number of remote public cloud VMs that are managed for free. Default:
-            0.
-        remote_cloud_file_share_price (Union[Unset, float]): Charge rate for a managed remote public cloud file share.
+        remote_cloud_vm_price (float | Unset): Charge rate for a managed remote public cloud VM. Default: 0.0.
+        remote_free_cloud_vms (int | Unset): Number of remote public cloud VMs that are managed for free. Default: 0.
+        remote_cloud_file_share_price (float | Unset): Charge rate for a managed remote public cloud file share.
             Default: 0.0.
-        remote_free_cloud_file_shares (Union[Unset, int]): Number of remote public cloud file shares that are managed
-            for free. Default: 0.
-        remote_cloud_database_price (Union[Unset, float]): Charge rate for a managed remote public cloud database.
-            Default: 0.0.
-        remote_free_cloud_databases (Union[Unset, int]): Number of remote public cloud databases that are managed for
+        remote_free_cloud_file_shares (int | Unset): Number of remote public cloud file shares that are managed for
             free. Default: 0.
-        remote_cloud_network_price (Union[Unset, float]): Charge rate for a managed remote public cloud network.
-            Default: 0.0.
-        remote_backup_used_space_price (Union[Unset, float]): Charge rate for one GB or TB of consumed space on remote
-            public cloud repository. Default: 0.0.
-        remote_backup_used_space_units (Union[Unset, SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits]):
-            Measurement units of consumed space on remote public cloud repository. Default:
+        remote_cloud_database_price (float | Unset): Charge rate for a managed remote public cloud database. Default:
+            0.0.
+        remote_free_cloud_databases (int | Unset): Number of remote public cloud databases that are managed for free.
+            Default: 0.
+        remote_cloud_network_price (float | Unset): Charge rate for a managed remote public cloud network. Default: 0.0.
+        remote_backup_used_space_price (float | Unset): Charge rate for one GB or TB of consumed space on remote public
+            cloud repository. Default: 0.0.
+        remote_backup_used_space_units (SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits | Unset): Measurement
+            units of consumed space on remote public cloud repository. Default:
             SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits.GB.
-        remote_free_backup_used_space (Union[Unset, int]): Amount of consumed space on remote public cloud repository
-            that is processed for free.
+        remote_free_backup_used_space (int | Unset): Amount of consumed space on remote public cloud repository that is
+            processed for free.
             > Maximum value is `1048576` for GB and `1024` for TB.
-        remote_free_backup_used_space_units (Union[Unset, SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits]):
+        remote_free_backup_used_space_units (SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits | Unset):
             Measurement units of consumed space on remote public cloud repository that is processed for free. Default:
             SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits.GB.
-        remote_archive_used_space_price (Union[Unset, float]): Charge rate for one GB or TB of consumed space on remote
+        remote_archive_used_space_price (float | Unset): Charge rate for one GB or TB of consumed space on remote
             archive public cloud repository. Default: 0.0.
-        remote_archive_used_space_units (Union[Unset, SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits]):
-            Measurement units of consumed space on remote archive public cloud repository. Default:
+        remote_archive_used_space_units (SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits | Unset): Measurement
+            units of consumed space on remote archive public cloud repository. Default:
             SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits.GB.
-        remote_free_archive_used_space (Union[Unset, int]): Amount of consumed space on remote archive public cloud
-            repository that is processed for free.
-            > Maximum value is `1048576` for GB and `1024` for TB.
-        remote_free_archive_used_space_units (Union[Unset, SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits]):
-            Measurement units of consumed space on remote archive public cloud repository that is processed for free.
-            Default: SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits.GB.
-        hosted_cloud_vm_price (Union[Unset, float]): Charge rate for a managed hosted public cloud VM. Default: 0.0.
-        hosted_free_cloud_vms (Union[Unset, int]): Number of hosted public cloud VMs that are managed for free. Default:
-            0.
-        hosted_cloud_file_share_price (Union[Unset, float]): Charge rate for a managed hosted public cloud file share.
-            Default: 0.0.
-        hosted_free_cloud_file_shares (Union[Unset, int]): Number of hosted public cloud file shares that are managed
-            for free. Default: 0.
-        hosted_cloud_database_price (Union[Unset, float]): Charge rate for a managed hosted public cloud database.
-            Default: 0.0.
-        hosted_free_cloud_databases (Union[Unset, int]): Number of hosted public cloud databases that are managed for
-            free. Default: 0.
-        hosted_cloud_network_price (Union[Unset, float]): Charge rate for a managed hosted public cloud network.
-            Default: 0.0.
-        hosted_backup_used_space_price (Union[Unset, float]): Charge rate for one GB or TB of consumed space on a hosted
-            public cloud repository. Default: 0.0.
-        hosted_backup_used_space_units (Union[Unset, SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits]):
-            Measurement units of consumed space on a hosted public cloud repository. Default:
-            SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits.GB.
-        hosted_free_backup_used_space (Union[Unset, int]): Amount of consumed space on a hosted public cloud repository
+        remote_free_archive_used_space (int | Unset): Amount of consumed space on remote archive public cloud repository
             that is processed for free.
             > Maximum value is `1048576` for GB and `1024` for TB.
-        hosted_free_backup_used_space_units (Union[Unset, SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits]):
+        remote_free_archive_used_space_units (SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits | Unset):
+            Measurement units of consumed space on remote archive public cloud repository that is processed for free.
+            Default: SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits.GB.
+        hosted_cloud_vm_price (float | Unset): Charge rate for a managed hosted public cloud VM. Default: 0.0.
+        hosted_free_cloud_vms (int | Unset): Number of hosted public cloud VMs that are managed for free. Default: 0.
+        hosted_cloud_file_share_price (float | Unset): Charge rate for a managed hosted public cloud file share.
+            Default: 0.0.
+        hosted_free_cloud_file_shares (int | Unset): Number of hosted public cloud file shares that are managed for
+            free. Default: 0.
+        hosted_cloud_database_price (float | Unset): Charge rate for a managed hosted public cloud database. Default:
+            0.0.
+        hosted_free_cloud_databases (int | Unset): Number of hosted public cloud databases that are managed for free.
+            Default: 0.
+        hosted_cloud_network_price (float | Unset): Charge rate for a managed hosted public cloud network. Default: 0.0.
+        hosted_backup_used_space_price (float | Unset): Charge rate for one GB or TB of consumed space on a hosted
+            public cloud repository. Default: 0.0.
+        hosted_backup_used_space_units (SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits | Unset): Measurement
+            units of consumed space on a hosted public cloud repository. Default:
+            SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits.GB.
+        hosted_free_backup_used_space (int | Unset): Amount of consumed space on a hosted public cloud repository that
+            is processed for free.
+            > Maximum value is `1048576` for GB and `1024` for TB.
+        hosted_free_backup_used_space_units (SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits | Unset):
             Measurement units of consumed space on hosted public cloud repository that is processed for free. Default:
             SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits.GB.
-        hosted_archive_used_space_price (Union[Unset, float]): Charge rate for one GB or TB of consumed space on a
-            hosted public cloud archive repository. Default: 0.0.
-        hosted_archive_used_space_units (Union[Unset, SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits]):
-            Measurement units of consumed space on a hosted public cloud archive repository. Default:
+        hosted_archive_used_space_price (float | Unset): Charge rate for one GB or TB of consumed space on a hosted
+            public cloud archive repository. Default: 0.0.
+        hosted_archive_used_space_units (SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits | Unset): Measurement
+            units of consumed space on a hosted public cloud archive repository. Default:
             SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits.GB.
-        hosted_free_archive_used_space (Union[Unset, int]): Amount of consumed space on a hosted public cloud archive
+        hosted_free_archive_used_space (int | Unset): Amount of consumed space on a hosted public cloud archive
             repository that is processed for free.
             > Maximum value is `1048576` for GB and `1024` for TB.
-        hosted_free_archive_used_space_units (Union[Unset, SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits]):
+        hosted_free_archive_used_space_units (SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits | Unset):
             Measurement units of consumed space on a hosted public cloud archive repository that is processed for free.
             Default: SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits.GB.
     """
 
-    remote_cloud_vm_price: Union[Unset, float] = 0.0
-    remote_free_cloud_vms: Union[Unset, int] = 0
-    remote_cloud_file_share_price: Union[Unset, float] = 0.0
-    remote_free_cloud_file_shares: Union[Unset, int] = 0
-    remote_cloud_database_price: Union[Unset, float] = 0.0
-    remote_free_cloud_databases: Union[Unset, int] = 0
-    remote_cloud_network_price: Union[Unset, float] = 0.0
-    remote_backup_used_space_price: Union[Unset, float] = 0.0
-    remote_backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits.GB
-    )
-    remote_free_backup_used_space: Union[Unset, int] = UNSET
-    remote_free_backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits.GB
-    )
-    remote_archive_used_space_price: Union[Unset, float] = 0.0
-    remote_archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits.GB
-    )
-    remote_free_archive_used_space: Union[Unset, int] = UNSET
-    remote_free_archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits.GB
-    )
-    hosted_cloud_vm_price: Union[Unset, float] = 0.0
-    hosted_free_cloud_vms: Union[Unset, int] = 0
-    hosted_cloud_file_share_price: Union[Unset, float] = 0.0
-    hosted_free_cloud_file_shares: Union[Unset, int] = 0
-    hosted_cloud_database_price: Union[Unset, float] = 0.0
-    hosted_free_cloud_databases: Union[Unset, int] = 0
-    hosted_cloud_network_price: Union[Unset, float] = 0.0
-    hosted_backup_used_space_price: Union[Unset, float] = 0.0
-    hosted_backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits.GB
-    )
-    hosted_free_backup_used_space: Union[Unset, int] = UNSET
-    hosted_free_backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits.GB
-    )
-    hosted_archive_used_space_price: Union[Unset, float] = 0.0
-    hosted_archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits.GB
-    )
-    hosted_free_archive_used_space: Union[Unset, int] = UNSET
-    hosted_free_archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits.GB
-    )
+    remote_cloud_vm_price: float | Unset = 0.0
+    remote_free_cloud_vms: int | Unset = 0
+    remote_cloud_file_share_price: float | Unset = 0.0
+    remote_free_cloud_file_shares: int | Unset = 0
+    remote_cloud_database_price: float | Unset = 0.0
+    remote_free_cloud_databases: int | Unset = 0
+    remote_cloud_network_price: float | Unset = 0.0
+    remote_backup_used_space_price: float | Unset = 0.0
+    remote_backup_used_space_units: (
+        SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits.GB
+    remote_free_backup_used_space: int | Unset = UNSET
+    remote_free_backup_used_space_units: (
+        SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits.GB
+    remote_archive_used_space_price: float | Unset = 0.0
+    remote_archive_used_space_units: (
+        SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits.GB
+    remote_free_archive_used_space: int | Unset = UNSET
+    remote_free_archive_used_space_units: (
+        SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits.GB
+    hosted_cloud_vm_price: float | Unset = 0.0
+    hosted_free_cloud_vms: int | Unset = 0
+    hosted_cloud_file_share_price: float | Unset = 0.0
+    hosted_free_cloud_file_shares: int | Unset = 0
+    hosted_cloud_database_price: float | Unset = 0.0
+    hosted_free_cloud_databases: int | Unset = 0
+    hosted_cloud_network_price: float | Unset = 0.0
+    hosted_backup_used_space_price: float | Unset = 0.0
+    hosted_backup_used_space_units: (
+        SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits.GB
+    hosted_free_backup_used_space: int | Unset = UNSET
+    hosted_free_backup_used_space_units: (
+        SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits.GB
+    hosted_archive_used_space_price: float | Unset = 0.0
+    hosted_archive_used_space_units: (
+        SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits.GB
+    hosted_free_archive_used_space: int | Unset = UNSET
+    hosted_free_archive_used_space_units: (
+        SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits.GB
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -174,27 +172,31 @@ class SubscriptionPlanPublicCloud:
 
         remote_backup_used_space_price = self.remote_backup_used_space_price
 
-        remote_backup_used_space_units: Union[Unset, str] = UNSET
+        remote_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.remote_backup_used_space_units, Unset):
             remote_backup_used_space_units = self.remote_backup_used_space_units.value
 
         remote_free_backup_used_space = self.remote_free_backup_used_space
 
-        remote_free_backup_used_space_units: Union[Unset, str] = UNSET
+        remote_free_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.remote_free_backup_used_space_units, Unset):
-            remote_free_backup_used_space_units = self.remote_free_backup_used_space_units.value
+            remote_free_backup_used_space_units = (
+                self.remote_free_backup_used_space_units.value
+            )
 
         remote_archive_used_space_price = self.remote_archive_used_space_price
 
-        remote_archive_used_space_units: Union[Unset, str] = UNSET
+        remote_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.remote_archive_used_space_units, Unset):
             remote_archive_used_space_units = self.remote_archive_used_space_units.value
 
         remote_free_archive_used_space = self.remote_free_archive_used_space
 
-        remote_free_archive_used_space_units: Union[Unset, str] = UNSET
+        remote_free_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.remote_free_archive_used_space_units, Unset):
-            remote_free_archive_used_space_units = self.remote_free_archive_used_space_units.value
+            remote_free_archive_used_space_units = (
+                self.remote_free_archive_used_space_units.value
+            )
 
         hosted_cloud_vm_price = self.hosted_cloud_vm_price
 
@@ -212,27 +214,31 @@ class SubscriptionPlanPublicCloud:
 
         hosted_backup_used_space_price = self.hosted_backup_used_space_price
 
-        hosted_backup_used_space_units: Union[Unset, str] = UNSET
+        hosted_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.hosted_backup_used_space_units, Unset):
             hosted_backup_used_space_units = self.hosted_backup_used_space_units.value
 
         hosted_free_backup_used_space = self.hosted_free_backup_used_space
 
-        hosted_free_backup_used_space_units: Union[Unset, str] = UNSET
+        hosted_free_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.hosted_free_backup_used_space_units, Unset):
-            hosted_free_backup_used_space_units = self.hosted_free_backup_used_space_units.value
+            hosted_free_backup_used_space_units = (
+                self.hosted_free_backup_used_space_units.value
+            )
 
         hosted_archive_used_space_price = self.hosted_archive_used_space_price
 
-        hosted_archive_used_space_units: Union[Unset, str] = UNSET
+        hosted_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.hosted_archive_used_space_units, Unset):
             hosted_archive_used_space_units = self.hosted_archive_used_space_units.value
 
         hosted_free_archive_used_space = self.hosted_free_archive_used_space
 
-        hosted_free_archive_used_space_units: Union[Unset, str] = UNSET
+        hosted_free_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.hosted_free_archive_used_space_units, Unset):
-            hosted_free_archive_used_space_units = self.hosted_free_archive_used_space_units.value
+            hosted_free_archive_used_space_units = (
+                self.hosted_free_archive_used_space_units.value
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -258,7 +264,9 @@ class SubscriptionPlanPublicCloud:
         if remote_free_backup_used_space is not UNSET:
             field_dict["remoteFreeBackupUsedSpace"] = remote_free_backup_used_space
         if remote_free_backup_used_space_units is not UNSET:
-            field_dict["remoteFreeBackupUsedSpaceUnits"] = remote_free_backup_used_space_units
+            field_dict["remoteFreeBackupUsedSpaceUnits"] = (
+                remote_free_backup_used_space_units
+            )
         if remote_archive_used_space_price is not UNSET:
             field_dict["remoteArchiveUsedSpacePrice"] = remote_archive_used_space_price
         if remote_archive_used_space_units is not UNSET:
@@ -266,7 +274,9 @@ class SubscriptionPlanPublicCloud:
         if remote_free_archive_used_space is not UNSET:
             field_dict["remoteFreeArchiveUsedSpace"] = remote_free_archive_used_space
         if remote_free_archive_used_space_units is not UNSET:
-            field_dict["remoteFreeArchiveUsedSpaceUnits"] = remote_free_archive_used_space_units
+            field_dict["remoteFreeArchiveUsedSpaceUnits"] = (
+                remote_free_archive_used_space_units
+            )
         if hosted_cloud_vm_price is not UNSET:
             field_dict["hostedCloudVmPrice"] = hosted_cloud_vm_price
         if hosted_free_cloud_vms is not UNSET:
@@ -288,7 +298,9 @@ class SubscriptionPlanPublicCloud:
         if hosted_free_backup_used_space is not UNSET:
             field_dict["hostedFreeBackupUsedSpace"] = hosted_free_backup_used_space
         if hosted_free_backup_used_space_units is not UNSET:
-            field_dict["hostedFreeBackupUsedSpaceUnits"] = hosted_free_backup_used_space_units
+            field_dict["hostedFreeBackupUsedSpaceUnits"] = (
+                hosted_free_backup_used_space_units
+            )
         if hosted_archive_used_space_price is not UNSET:
             field_dict["hostedArchiveUsedSpacePrice"] = hosted_archive_used_space_price
         if hosted_archive_used_space_units is not UNSET:
@@ -296,12 +308,14 @@ class SubscriptionPlanPublicCloud:
         if hosted_free_archive_used_space is not UNSET:
             field_dict["hostedFreeArchiveUsedSpace"] = hosted_free_archive_used_space
         if hosted_free_archive_used_space_units is not UNSET:
-            field_dict["hostedFreeArchiveUsedSpaceUnits"] = hosted_free_archive_used_space_units
+            field_dict["hostedFreeArchiveUsedSpaceUnits"] = (
+                hosted_free_archive_used_space_units
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         remote_cloud_vm_price = d.pop("remoteCloudVmPrice", UNSET)
 
@@ -320,45 +334,65 @@ class SubscriptionPlanPublicCloud:
         remote_backup_used_space_price = d.pop("remoteBackupUsedSpacePrice", UNSET)
 
         _remote_backup_used_space_units = d.pop("remoteBackupUsedSpaceUnits", UNSET)
-        remote_backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits]
+        remote_backup_used_space_units: (
+            SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_remote_backup_used_space_units, Unset):
             remote_backup_used_space_units = UNSET
         else:
-            remote_backup_used_space_units = SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits(
-                _remote_backup_used_space_units
+            remote_backup_used_space_units = (
+                SubscriptionPlanPublicCloudRemoteBackupUsedSpaceUnits(
+                    _remote_backup_used_space_units
+                )
             )
 
         remote_free_backup_used_space = d.pop("remoteFreeBackupUsedSpace", UNSET)
 
-        _remote_free_backup_used_space_units = d.pop("remoteFreeBackupUsedSpaceUnits", UNSET)
-        remote_free_backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits]
+        _remote_free_backup_used_space_units = d.pop(
+            "remoteFreeBackupUsedSpaceUnits", UNSET
+        )
+        remote_free_backup_used_space_units: (
+            SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_remote_free_backup_used_space_units, Unset):
             remote_free_backup_used_space_units = UNSET
         else:
-            remote_free_backup_used_space_units = SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits(
-                _remote_free_backup_used_space_units
+            remote_free_backup_used_space_units = (
+                SubscriptionPlanPublicCloudRemoteFreeBackupUsedSpaceUnits(
+                    _remote_free_backup_used_space_units
+                )
             )
 
         remote_archive_used_space_price = d.pop("remoteArchiveUsedSpacePrice", UNSET)
 
         _remote_archive_used_space_units = d.pop("remoteArchiveUsedSpaceUnits", UNSET)
-        remote_archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits]
+        remote_archive_used_space_units: (
+            SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits | Unset
+        )
         if isinstance(_remote_archive_used_space_units, Unset):
             remote_archive_used_space_units = UNSET
         else:
-            remote_archive_used_space_units = SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits(
-                _remote_archive_used_space_units
+            remote_archive_used_space_units = (
+                SubscriptionPlanPublicCloudRemoteArchiveUsedSpaceUnits(
+                    _remote_archive_used_space_units
+                )
             )
 
         remote_free_archive_used_space = d.pop("remoteFreeArchiveUsedSpace", UNSET)
 
-        _remote_free_archive_used_space_units = d.pop("remoteFreeArchiveUsedSpaceUnits", UNSET)
-        remote_free_archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits]
+        _remote_free_archive_used_space_units = d.pop(
+            "remoteFreeArchiveUsedSpaceUnits", UNSET
+        )
+        remote_free_archive_used_space_units: (
+            SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits | Unset
+        )
         if isinstance(_remote_free_archive_used_space_units, Unset):
             remote_free_archive_used_space_units = UNSET
         else:
-            remote_free_archive_used_space_units = SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits(
-                _remote_free_archive_used_space_units
+            remote_free_archive_used_space_units = (
+                SubscriptionPlanPublicCloudRemoteFreeArchiveUsedSpaceUnits(
+                    _remote_free_archive_used_space_units
+                )
             )
 
         hosted_cloud_vm_price = d.pop("hostedCloudVmPrice", UNSET)
@@ -378,45 +412,65 @@ class SubscriptionPlanPublicCloud:
         hosted_backup_used_space_price = d.pop("hostedBackupUsedSpacePrice", UNSET)
 
         _hosted_backup_used_space_units = d.pop("hostedBackupUsedSpaceUnits", UNSET)
-        hosted_backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits]
+        hosted_backup_used_space_units: (
+            SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_hosted_backup_used_space_units, Unset):
             hosted_backup_used_space_units = UNSET
         else:
-            hosted_backup_used_space_units = SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits(
-                _hosted_backup_used_space_units
+            hosted_backup_used_space_units = (
+                SubscriptionPlanPublicCloudHostedBackupUsedSpaceUnits(
+                    _hosted_backup_used_space_units
+                )
             )
 
         hosted_free_backup_used_space = d.pop("hostedFreeBackupUsedSpace", UNSET)
 
-        _hosted_free_backup_used_space_units = d.pop("hostedFreeBackupUsedSpaceUnits", UNSET)
-        hosted_free_backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits]
+        _hosted_free_backup_used_space_units = d.pop(
+            "hostedFreeBackupUsedSpaceUnits", UNSET
+        )
+        hosted_free_backup_used_space_units: (
+            SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_hosted_free_backup_used_space_units, Unset):
             hosted_free_backup_used_space_units = UNSET
         else:
-            hosted_free_backup_used_space_units = SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits(
-                _hosted_free_backup_used_space_units
+            hosted_free_backup_used_space_units = (
+                SubscriptionPlanPublicCloudHostedFreeBackupUsedSpaceUnits(
+                    _hosted_free_backup_used_space_units
+                )
             )
 
         hosted_archive_used_space_price = d.pop("hostedArchiveUsedSpacePrice", UNSET)
 
         _hosted_archive_used_space_units = d.pop("hostedArchiveUsedSpaceUnits", UNSET)
-        hosted_archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits]
+        hosted_archive_used_space_units: (
+            SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits | Unset
+        )
         if isinstance(_hosted_archive_used_space_units, Unset):
             hosted_archive_used_space_units = UNSET
         else:
-            hosted_archive_used_space_units = SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits(
-                _hosted_archive_used_space_units
+            hosted_archive_used_space_units = (
+                SubscriptionPlanPublicCloudHostedArchiveUsedSpaceUnits(
+                    _hosted_archive_used_space_units
+                )
             )
 
         hosted_free_archive_used_space = d.pop("hostedFreeArchiveUsedSpace", UNSET)
 
-        _hosted_free_archive_used_space_units = d.pop("hostedFreeArchiveUsedSpaceUnits", UNSET)
-        hosted_free_archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits]
+        _hosted_free_archive_used_space_units = d.pop(
+            "hostedFreeArchiveUsedSpaceUnits", UNSET
+        )
+        hosted_free_archive_used_space_units: (
+            SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits | Unset
+        )
         if isinstance(_hosted_free_archive_used_space_units, Unset):
             hosted_free_archive_used_space_units = UNSET
         else:
-            hosted_free_archive_used_space_units = SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits(
-                _hosted_free_archive_used_space_units
+            hosted_free_archive_used_space_units = (
+                SubscriptionPlanPublicCloudHostedFreeArchiveUsedSpaceUnits(
+                    _hosted_free_archive_used_space_units
+                )
             )
 
         subscription_plan_public_cloud = cls(

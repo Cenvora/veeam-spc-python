@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Saml2ServiceCertificateConfigurationMetadataPublishOverride(str, Enum):
+class Saml2ServiceCertificateConfigurationMetadataPublishOverride(StrEnum):
     DONOTPUBLISH = "DoNotPublish"
     NONE = "None"
     PUBLISHENCRYPTION = "PublishEncryption"

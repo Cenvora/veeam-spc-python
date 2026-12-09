@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,20 +21,24 @@ T = TypeVar("T", bound="Vb365Microsoft365BasicAuthenticationConnectionSettings")
 class Vb365Microsoft365BasicAuthenticationConnectionSettings:
     """
     Attributes:
-        share_point_settings (Union[Unset, Vb365Microsoft365BasicAuthenticationCommonConnectionSettings]):
-        exchange_settings (Union[Unset, Vb365Microsoft365BasicAuthenticationCommonConnectionSettings]):
+        share_point_settings (Vb365Microsoft365BasicAuthenticationCommonConnectionSettings | Unset):
+        exchange_settings (Vb365Microsoft365BasicAuthenticationCommonConnectionSettings | Unset):
     """
 
-    share_point_settings: Union[Unset, "Vb365Microsoft365BasicAuthenticationCommonConnectionSettings"] = UNSET
-    exchange_settings: Union[Unset, "Vb365Microsoft365BasicAuthenticationCommonConnectionSettings"] = UNSET
+    share_point_settings: (
+        Vb365Microsoft365BasicAuthenticationCommonConnectionSettings | Unset
+    ) = UNSET
+    exchange_settings: (
+        Vb365Microsoft365BasicAuthenticationCommonConnectionSettings | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        share_point_settings: Union[Unset, dict[str, Any]] = UNSET
+        share_point_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.share_point_settings, Unset):
             share_point_settings = self.share_point_settings.to_dict()
 
-        exchange_settings: Union[Unset, dict[str, Any]] = UNSET
+        exchange_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.exchange_settings, Unset):
             exchange_settings = self.exchange_settings.to_dict()
 
@@ -47,28 +53,36 @@ class Vb365Microsoft365BasicAuthenticationConnectionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_microsoft_365_basic_authentication_common_connection_settings import (
             Vb365Microsoft365BasicAuthenticationCommonConnectionSettings,
         )
 
         d = dict(src_dict)
         _share_point_settings = d.pop("sharePointSettings", UNSET)
-        share_point_settings: Union[Unset, Vb365Microsoft365BasicAuthenticationCommonConnectionSettings]
+        share_point_settings: (
+            Vb365Microsoft365BasicAuthenticationCommonConnectionSettings | Unset
+        )
         if isinstance(_share_point_settings, Unset):
             share_point_settings = UNSET
         else:
-            share_point_settings = Vb365Microsoft365BasicAuthenticationCommonConnectionSettings.from_dict(
-                _share_point_settings
+            share_point_settings = (
+                Vb365Microsoft365BasicAuthenticationCommonConnectionSettings.from_dict(
+                    _share_point_settings
+                )
             )
 
         _exchange_settings = d.pop("exchangeSettings", UNSET)
-        exchange_settings: Union[Unset, Vb365Microsoft365BasicAuthenticationCommonConnectionSettings]
+        exchange_settings: (
+            Vb365Microsoft365BasicAuthenticationCommonConnectionSettings | Unset
+        )
         if isinstance(_exchange_settings, Unset):
             exchange_settings = UNSET
         else:
-            exchange_settings = Vb365Microsoft365BasicAuthenticationCommonConnectionSettings.from_dict(
-                _exchange_settings
+            exchange_settings = (
+                Vb365Microsoft365BasicAuthenticationCommonConnectionSettings.from_dict(
+                    _exchange_settings
+                )
             )
 
         vb_365_microsoft_365_basic_authentication_connection_settings = cls(

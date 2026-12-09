@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.reseller_cloud_connect_quota_throttling_unit import ResellerCloudConnectQuotaThrottlingUnit
+from ..models.reseller_cloud_connect_quota_throttling_unit import (
+    ResellerCloudConnectQuotaThrottlingUnit,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ResellerCloudConnectQuota")
@@ -17,34 +21,33 @@ class ResellerCloudConnectQuota:
     it to `null`.
 
         Attributes:
-            data_transfer_out_quota (Union[Unset, int]): Maximum amount of data transfer out traffic available to a
-                reseller, in bytes.
+            data_transfer_out_quota (int | Unset): Maximum amount of data transfer out traffic available to a reseller, in
+                bytes.
                 > If quota is unlimited, the property value is `null`.
-            insider_protection_quota (Union[Unset, int]): Number of days during which deleted backup files of reseller
-                clients must be kept in the recycle bin by the service provider.
+            insider_protection_quota (int | Unset): Number of days during which deleted backup files of reseller clients
+                must be kept in the recycle bin by the service provider.
                 > If quota is unlimited, the property value is `null`.
                  Default: 1.
-            throttling_value (Union[Unset, int]): Maximum amount of incoming network traffic accepted from reseller clients.
+            throttling_value (int | Unset): Maximum amount of incoming network traffic accepted from reseller clients.
                 > If throttling is disabled, the property value is `null`.
                  Default: 1.
-            throttling_unit (Union[Unset, ResellerCloudConnectQuotaThrottlingUnit]): Measurement units of the amount of
-                incoming network traffic accepted from reseller clients. Default:
-                ResellerCloudConnectQuotaThrottlingUnit.MBYTEPERSEC.
-            max_concurrent_task (Union[Unset, int]): Maximum number of concurrent tasks that reseller clients can perform.
+            throttling_unit (ResellerCloudConnectQuotaThrottlingUnit | Unset): Measurement units of the amount of incoming
+                network traffic accepted from reseller clients. Default: ResellerCloudConnectQuotaThrottlingUnit.MBYTEPERSEC.
+            max_concurrent_task (int | Unset): Maximum number of concurrent tasks that reseller clients can perform.
                 > If concurrent tasks count is unlimited, the property value is `null`.
                  Default: 1.
-            is_wan_acceleration_enabled (Union[Unset, bool]): Indicates whether WAN acceleration is enabled for replication
-                jobs of reseller clients. Default: False.
+            is_wan_acceleration_enabled (bool | Unset): Indicates whether WAN acceleration is enabled for replication jobs
+                of reseller clients. Default: False.
     """
 
-    data_transfer_out_quota: Union[Unset, int] = UNSET
-    insider_protection_quota: Union[Unset, int] = 1
-    throttling_value: Union[Unset, int] = 1
-    throttling_unit: Union[Unset, ResellerCloudConnectQuotaThrottlingUnit] = (
+    data_transfer_out_quota: int | Unset = UNSET
+    insider_protection_quota: int | Unset = 1
+    throttling_value: int | Unset = 1
+    throttling_unit: ResellerCloudConnectQuotaThrottlingUnit | Unset = (
         ResellerCloudConnectQuotaThrottlingUnit.MBYTEPERSEC
     )
-    max_concurrent_task: Union[Unset, int] = 1
-    is_wan_acceleration_enabled: Union[Unset, bool] = False
+    max_concurrent_task: int | Unset = 1
+    is_wan_acceleration_enabled: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -54,7 +57,7 @@ class ResellerCloudConnectQuota:
 
         throttling_value = self.throttling_value
 
-        throttling_unit: Union[Unset, str] = UNSET
+        throttling_unit: str | Unset = UNSET
         if not isinstance(self.throttling_unit, Unset):
             throttling_unit = self.throttling_unit.value
 
@@ -81,7 +84,7 @@ class ResellerCloudConnectQuota:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         data_transfer_out_quota = d.pop("dataTransferOutQuota", UNSET)
 
@@ -90,7 +93,7 @@ class ResellerCloudConnectQuota:
         throttling_value = d.pop("throttlingValue", UNSET)
 
         _throttling_unit = d.pop("throttlingUnit", UNSET)
-        throttling_unit: Union[Unset, ResellerCloudConnectQuotaThrottlingUnit]
+        throttling_unit: ResellerCloudConnectQuotaThrottlingUnit | Unset
         if isinstance(_throttling_unit, Unset):
             throttling_unit = UNSET
         else:

@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.saml_2_requested_attribute_name_format import Saml2RequestedAttributeNameFormat
+from ..models.saml_2_requested_attribute_name_format import (
+    Saml2RequestedAttributeNameFormat,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Saml2RequestedAttribute")
@@ -15,15 +19,15 @@ class Saml2RequestedAttribute:
     """
     Attributes:
         name (str): Unique name of an attribute.
-        friendly_name (Union[Unset, str]): Friendy name of an attribute.
-        name_format (Union[Unset, Saml2RequestedAttributeNameFormat]): Format of the `name` value.
-        is_required (Union[Unset, bool]): Indicates whether an attribute is required by a service provider.
+        friendly_name (str | Unset): Friendy name of an attribute.
+        name_format (Saml2RequestedAttributeNameFormat | Unset): Format of the `name` value.
+        is_required (bool | Unset): Indicates whether an attribute is required by a service provider.
     """
 
     name: str
-    friendly_name: Union[Unset, str] = UNSET
-    name_format: Union[Unset, Saml2RequestedAttributeNameFormat] = UNSET
-    is_required: Union[Unset, bool] = UNSET
+    friendly_name: str | Unset = UNSET
+    name_format: Saml2RequestedAttributeNameFormat | Unset = UNSET
+    is_required: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,7 +35,7 @@ class Saml2RequestedAttribute:
 
         friendly_name = self.friendly_name
 
-        name_format: Union[Unset, str] = UNSET
+        name_format: str | Unset = UNSET
         if not isinstance(self.name_format, Unset):
             name_format = self.name_format.value
 
@@ -54,14 +58,14 @@ class Saml2RequestedAttribute:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
         friendly_name = d.pop("friendlyName", UNSET)
 
         _name_format = d.pop("nameFormat", UNSET)
-        name_format: Union[Unset, Saml2RequestedAttributeNameFormat]
+        name_format: Saml2RequestedAttributeNameFormat | Unset
         if isinstance(_name_format, Unset):
             name_format = UNSET
         else:

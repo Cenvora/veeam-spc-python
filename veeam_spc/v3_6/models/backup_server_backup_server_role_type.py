@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupServerRoleType(str, Enum):
+class BackupServerBackupServerRoleType(StrEnum):
     CLIENT = "Client"
     CLOUDCONNECT = "CloudConnect"
     HOSTED = "Hosted"

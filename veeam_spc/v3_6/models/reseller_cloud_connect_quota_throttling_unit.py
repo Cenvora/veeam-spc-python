@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ResellerCloudConnectQuotaThrottlingUnit(str, Enum):
+class ResellerCloudConnectQuotaThrottlingUnit(StrEnum):
     KBYTEPERSEC = "KbytePerSec"
     MBITPERSEC = "MbitPerSec"
     MBYTEPERSEC = "MbytePerSec"

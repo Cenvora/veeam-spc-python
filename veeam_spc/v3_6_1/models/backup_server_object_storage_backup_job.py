@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,7 +16,9 @@ from ..models.backup_server_object_storage_backup_job_retention_unit import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    from ..models.embedded_for_backup_server_job_children_type_0 import (
+        EmbeddedForBackupServerJobChildrenType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerObjectStorageBackupJob")
@@ -24,49 +28,53 @@ T = TypeVar("T", bound="BackupServerObjectStorageBackupJob")
 class BackupServerObjectStorageBackupJob:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Backup & Replication.
-        unique_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Service Provider Console.
-        target_repository_uid (Union[Unset, UUID]): UID assigned to a target backup repository.
-        archive_repository_uid (Union[None, UUID, Unset]): UID assigned to an archive repository.
-        retention (Union[Unset, int]): Duration of file retention.
-        retention_unit (Union[Unset, BackupServerObjectStorageBackupJobRetentionUnit]): Measurement units of file
-            retention duration.
-        is_archive_retention_enabled (Union[Unset, bool]): Indicates whether long-term file retention is enabled.
-        archive_retention (Union[Unset, int]): Duration of long-term file retention.
-        archive_retention_unit (Union[Unset, BackupServerObjectStorageBackupJobArchiveRetentionUnit]): Measurement units
-            of long-term file retention duration.
-        field_embedded (Union['EmbeddedForBackupServerJobChildrenType0', None, Unset]): Resource representation of the
-            related Veeam Backup & Replication server job entity.
+        instance_uid (UUID | Unset): UID assigned to a job in Veeam Backup & Replication.
+        unique_uid (UUID | Unset): UID assigned to a job in Veeam Service Provider Console.
+        target_repository_uid (UUID | Unset): UID assigned to a target backup repository.
+        archive_repository_uid (None | Unset | UUID): UID assigned to an archive repository.
+        retention (int | Unset): Duration of file retention.
+        retention_unit (BackupServerObjectStorageBackupJobRetentionUnit | Unset): Measurement units of file retention
+            duration.
+        is_archive_retention_enabled (bool | Unset): Indicates whether long-term file retention is enabled.
+        archive_retention (int | Unset): Duration of long-term file retention.
+        archive_retention_unit (BackupServerObjectStorageBackupJobArchiveRetentionUnit | Unset): Measurement units of
+            long-term file retention duration.
+        field_embedded (EmbeddedForBackupServerJobChildrenType0 | None | Unset): Resource representation of the related
+            Veeam Backup & Replication server job entity.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    unique_uid: Union[Unset, UUID] = UNSET
-    target_repository_uid: Union[Unset, UUID] = UNSET
-    archive_repository_uid: Union[None, UUID, Unset] = UNSET
-    retention: Union[Unset, int] = UNSET
-    retention_unit: Union[Unset, BackupServerObjectStorageBackupJobRetentionUnit] = UNSET
-    is_archive_retention_enabled: Union[Unset, bool] = UNSET
-    archive_retention: Union[Unset, int] = UNSET
-    archive_retention_unit: Union[Unset, BackupServerObjectStorageBackupJobArchiveRetentionUnit] = UNSET
-    field_embedded: Union["EmbeddedForBackupServerJobChildrenType0", None, Unset] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    unique_uid: UUID | Unset = UNSET
+    target_repository_uid: UUID | Unset = UNSET
+    archive_repository_uid: None | Unset | UUID = UNSET
+    retention: int | Unset = UNSET
+    retention_unit: BackupServerObjectStorageBackupJobRetentionUnit | Unset = UNSET
+    is_archive_retention_enabled: bool | Unset = UNSET
+    archive_retention: int | Unset = UNSET
+    archive_retention_unit: (
+        BackupServerObjectStorageBackupJobArchiveRetentionUnit | Unset
+    ) = UNSET
+    field_embedded: EmbeddedForBackupServerJobChildrenType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        unique_uid: Union[Unset, str] = UNSET
+        unique_uid: str | Unset = UNSET
         if not isinstance(self.unique_uid, Unset):
             unique_uid = str(self.unique_uid)
 
-        target_repository_uid: Union[Unset, str] = UNSET
+        target_repository_uid: str | Unset = UNSET
         if not isinstance(self.target_repository_uid, Unset):
             target_repository_uid = str(self.target_repository_uid)
 
-        archive_repository_uid: Union[None, Unset, str]
+        archive_repository_uid: None | str | Unset
         if isinstance(self.archive_repository_uid, Unset):
             archive_repository_uid = UNSET
         elif isinstance(self.archive_repository_uid, UUID):
@@ -76,7 +84,7 @@ class BackupServerObjectStorageBackupJob:
 
         retention = self.retention
 
-        retention_unit: Union[Unset, str] = UNSET
+        retention_unit: str | Unset = UNSET
         if not isinstance(self.retention_unit, Unset):
             retention_unit = self.retention_unit.value
 
@@ -84,11 +92,11 @@ class BackupServerObjectStorageBackupJob:
 
         archive_retention = self.archive_retention
 
-        archive_retention_unit: Union[Unset, str] = UNSET
+        archive_retention_unit: str | Unset = UNSET
         if not isinstance(self.archive_retention_unit, Unset):
             archive_retention_unit = self.archive_retention_unit.value
 
-        field_embedded: Union[None, Unset, dict[str, Any]]
+        field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
         elif isinstance(self.field_embedded, EmbeddedForBackupServerJobChildrenType0):
@@ -123,32 +131,34 @@ class BackupServerObjectStorageBackupJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _unique_uid = d.pop("uniqueUid", UNSET)
-        unique_uid: Union[Unset, UUID]
+        unique_uid: UUID | Unset
         if isinstance(_unique_uid, Unset):
             unique_uid = UNSET
         else:
             unique_uid = UUID(_unique_uid)
 
         _target_repository_uid = d.pop("targetRepositoryUid", UNSET)
-        target_repository_uid: Union[Unset, UUID]
+        target_repository_uid: UUID | Unset
         if isinstance(_target_repository_uid, Unset):
             target_repository_uid = UNSET
         else:
             target_repository_uid = UUID(_target_repository_uid)
 
-        def _parse_archive_repository_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_archive_repository_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -159,33 +169,45 @@ class BackupServerObjectStorageBackupJob:
                 archive_repository_uid_type_0 = UUID(data)
 
                 return archive_repository_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        archive_repository_uid = _parse_archive_repository_uid(d.pop("archiveRepositoryUid", UNSET))
+        archive_repository_uid = _parse_archive_repository_uid(
+            d.pop("archiveRepositoryUid", UNSET)
+        )
 
         retention = d.pop("retention", UNSET)
 
         _retention_unit = d.pop("retentionUnit", UNSET)
-        retention_unit: Union[Unset, BackupServerObjectStorageBackupJobRetentionUnit]
+        retention_unit: BackupServerObjectStorageBackupJobRetentionUnit | Unset
         if isinstance(_retention_unit, Unset):
             retention_unit = UNSET
         else:
-            retention_unit = BackupServerObjectStorageBackupJobRetentionUnit(_retention_unit)
+            retention_unit = BackupServerObjectStorageBackupJobRetentionUnit(
+                _retention_unit
+            )
 
         is_archive_retention_enabled = d.pop("isArchiveRetentionEnabled", UNSET)
 
         archive_retention = d.pop("archiveRetention", UNSET)
 
         _archive_retention_unit = d.pop("archiveRetentionUnit", UNSET)
-        archive_retention_unit: Union[Unset, BackupServerObjectStorageBackupJobArchiveRetentionUnit]
+        archive_retention_unit: (
+            BackupServerObjectStorageBackupJobArchiveRetentionUnit | Unset
+        )
         if isinstance(_archive_retention_unit, Unset):
             archive_retention_unit = UNSET
         else:
-            archive_retention_unit = BackupServerObjectStorageBackupJobArchiveRetentionUnit(_archive_retention_unit)
+            archive_retention_unit = (
+                BackupServerObjectStorageBackupJobArchiveRetentionUnit(
+                    _archive_retention_unit
+                )
+            )
 
-        def _parse_field_embedded(data: object) -> Union["EmbeddedForBackupServerJobChildrenType0", None, Unset]:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForBackupServerJobChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -198,9 +220,9 @@ class BackupServerObjectStorageBackupJob:
                 )
 
                 return componentsschemas_embedded_for_backup_server_job_children_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["EmbeddedForBackupServerJobChildrenType0", None, Unset], data)
+            return cast(EmbeddedForBackupServerJobChildrenType0 | None | Unset, data)
 
         field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 

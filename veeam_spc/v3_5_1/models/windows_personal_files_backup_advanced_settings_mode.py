@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsPersonalFilesBackupAdvancedSettingsMode(str, Enum):
+class WindowsPersonalFilesBackupAdvancedSettingsMode(StrEnum):
     ALL = "All"
     GRANULAR = "Granular"
     UNKNOWN = "Unknown"

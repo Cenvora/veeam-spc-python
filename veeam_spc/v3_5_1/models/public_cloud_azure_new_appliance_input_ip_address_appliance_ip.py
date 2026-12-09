@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,19 +20,21 @@ class PublicCloudAzureNewApplianceInputIpAddressApplianceIp:
     > Send only one of the following properties.
 
         Attributes:
-            appliance_ip_address_id (Union[Unset, str]): Veeam Backup for Public Clouds appliance elastic IP address.
-            new_ip_address_type (Union[Unset, PublicCloudAzureNewApplianceInputIpAddressApplianceIpNewIpAddressType]): Type
-                of a new IP address that must be generated automatically.
+            appliance_ip_address_id (str | Unset): Veeam Backup for Public Clouds appliance elastic IP address.
+            new_ip_address_type (PublicCloudAzureNewApplianceInputIpAddressApplianceIpNewIpAddressType | Unset): Type of a
+                new IP address that must be generated automatically.
     """
 
-    appliance_ip_address_id: Union[Unset, str] = UNSET
-    new_ip_address_type: Union[Unset, PublicCloudAzureNewApplianceInputIpAddressApplianceIpNewIpAddressType] = UNSET
+    appliance_ip_address_id: str | Unset = UNSET
+    new_ip_address_type: (
+        PublicCloudAzureNewApplianceInputIpAddressApplianceIpNewIpAddressType | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         appliance_ip_address_id = self.appliance_ip_address_id
 
-        new_ip_address_type: Union[Unset, str] = UNSET
+        new_ip_address_type: str | Unset = UNSET
         if not isinstance(self.new_ip_address_type, Unset):
             new_ip_address_type = self.new_ip_address_type.value
 
@@ -45,17 +49,22 @@ class PublicCloudAzureNewApplianceInputIpAddressApplianceIp:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         appliance_ip_address_id = d.pop("applianceIpAddressId", UNSET)
 
         _new_ip_address_type = d.pop("newIpAddressType", UNSET)
-        new_ip_address_type: Union[Unset, PublicCloudAzureNewApplianceInputIpAddressApplianceIpNewIpAddressType]
+        new_ip_address_type: (
+            PublicCloudAzureNewApplianceInputIpAddressApplianceIpNewIpAddressType
+            | Unset
+        )
         if isinstance(_new_ip_address_type, Unset):
             new_ip_address_type = UNSET
         else:
-            new_ip_address_type = PublicCloudAzureNewApplianceInputIpAddressApplianceIpNewIpAddressType(
-                _new_ip_address_type
+            new_ip_address_type = (
+                PublicCloudAzureNewApplianceInputIpAddressApplianceIpNewIpAddressType(
+                    _new_ip_address_type
+                )
             )
 
         public_cloud_azure_new_appliance_input_ip_address_appliance_ip = cls(

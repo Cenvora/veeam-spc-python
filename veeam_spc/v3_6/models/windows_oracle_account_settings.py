@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.windows_oracle_account_settings_account_type import WindowsOracleAccountSettingsAccountType
+from ..models.windows_oracle_account_settings_account_type import (
+    WindowsOracleAccountSettingsAccountType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsOracleAccountSettings")
@@ -15,22 +19,22 @@ class WindowsOracleAccountSettings:
     """
     Attributes:
         username (str): User name.
-        account_type (Union[Unset, WindowsOracleAccountSettingsAccountType]): Type of the account used to access Oracle
+        account_type (WindowsOracleAccountSettingsAccountType | Unset): Type of the account used to access Oracle
             database. Default: WindowsOracleAccountSettingsAccountType.WINDOWS.
-        password (Union[Unset, str]): Password.
+        password (str | Unset): Password.
     """
 
     username: str
-    account_type: Union[Unset, WindowsOracleAccountSettingsAccountType] = (
+    account_type: WindowsOracleAccountSettingsAccountType | Unset = (
         WindowsOracleAccountSettingsAccountType.WINDOWS
     )
-    password: Union[Unset, str] = UNSET
+    password: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         username = self.username
 
-        account_type: Union[Unset, str] = UNSET
+        account_type: str | Unset = UNSET
         if not isinstance(self.account_type, Unset):
             account_type = self.account_type.value
 
@@ -51,12 +55,12 @@ class WindowsOracleAccountSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         username = d.pop("username")
 
         _account_type = d.pop("accountType", UNSET)
-        account_type: Union[Unset, WindowsOracleAccountSettingsAccountType]
+        account_type: WindowsOracleAccountSettingsAccountType | Unset
         if isinstance(_account_type, Unset):
             account_type = UNSET
         else:

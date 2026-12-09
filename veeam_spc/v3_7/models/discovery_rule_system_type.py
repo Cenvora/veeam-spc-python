@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveryRuleSystemType(str, Enum):
+class DiscoveryRuleSystemType(StrEnum):
     LINUX = "Linux"
     UNKNOWN = "Unknown"
     WINDOWS = "Windows"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ManagementAgentTaskType(str, Enum):
+class ManagementAgentTaskType(StrEnum):
     BACKUPAGENTACTIVATIONSTATUSCHANGE = "BackupAgentActivationStatusChange"
     BACKUPAGENTCBTDRIVERDEPLOYMENT = "BackupAgentCbtDriverDeployment"
     BACKUPAGENTCBTDRIVERREMOVAL = "BackupAgentCbtDriverRemoval"

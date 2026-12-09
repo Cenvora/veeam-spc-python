@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,23 +23,23 @@ class GetSiteWanAcceleratorResourceResponse200:
     Attributes:
         data (SiteWanAcceleratorResource):  Example: {'instanceUid': '447AC327-3D08-4F51-9D36-ECA703D4565A', 'name':
             'BACKUPWANACC01', 'backupServerUid': 'DF997BD3-4AE9-4841-8152-8FF5CC703EAB'}.
-        meta (Union[Unset, ResponseMetadata]):
-        errors (Union[Unset, list['ResponseError']]):
+        meta (ResponseMetadata | Unset):
+        errors (list[ResponseError] | Unset):
     """
 
-    data: "SiteWanAcceleratorResource"
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    data: SiteWanAcceleratorResource
+    meta: ResponseMetadata | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         data = self.data.to_dict()
 
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -59,7 +61,7 @@ class GetSiteWanAcceleratorResourceResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
         from ..models.site_wan_accelerator_resource import SiteWanAcceleratorResource
@@ -68,18 +70,20 @@ class GetSiteWanAcceleratorResourceResponse200:
         data = SiteWanAcceleratorResource.from_dict(d.pop("data"))
 
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         get_site_wan_accelerator_resource_response_200 = cls(
             data=data,

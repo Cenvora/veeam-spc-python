@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType(str, Enum):
+class LinuxPostgreSqlApplicationAwareProcessingSettingsAuthType(StrEnum):
     PSQLPASSWORD = "PSQLPassword"
     PSQLPASSWORDFILE = "PSQLPasswordFile"
     PSQLPEER = "PSQLPeer"

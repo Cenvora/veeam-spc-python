@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupVmJobSubtype(str, Enum):
+class BackupServerBackupVmJobSubtype(StrEnum):
     HYPERV = "HyperV"
     NUTANIXAHV = "NutanixAhv"
     OVIRTKVM = "OVirtKvm"

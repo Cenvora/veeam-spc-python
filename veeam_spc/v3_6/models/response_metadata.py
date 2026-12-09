@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,14 +19,14 @@ T = TypeVar("T", bound="ResponseMetadata")
 class ResponseMetadata:
     """
     Attributes:
-        paging_info (Union[Unset, PagingInformation]): Pagination data.
+        paging_info (PagingInformation | Unset): Pagination data.
     """
 
-    paging_info: Union[Unset, "PagingInformation"] = UNSET
+    paging_info: PagingInformation | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        paging_info: Union[Unset, dict[str, Any]] = UNSET
+        paging_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.paging_info, Unset):
             paging_info = self.paging_info.to_dict()
 
@@ -37,12 +39,12 @@ class ResponseMetadata:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.paging_information import PagingInformation
 
         d = dict(src_dict)
         _paging_info = d.pop("pagingInfo", UNSET)
-        paging_info: Union[Unset, PagingInformation]
+        paging_info: PagingInformation | Unset
         if isinstance(_paging_info, Unset):
             paging_info = UNSET
         else:

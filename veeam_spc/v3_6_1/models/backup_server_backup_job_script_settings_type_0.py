@@ -1,15 +1,23 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_script_processing_mode import BackupServerBackupJobScriptProcessingMode
+from ..models.backup_server_backup_job_script_processing_mode import (
+    BackupServerBackupJobScriptProcessingMode,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_linux_script_type_0 import BackupServerBackupJobLinuxScriptType0
-    from ..models.backup_server_backup_job_windows_script_type_0 import BackupServerBackupJobWindowsScriptType0
+    from ..models.backup_server_backup_job_linux_script_type_0 import (
+        BackupServerBackupJobLinuxScriptType0,
+    )
+    from ..models.backup_server_backup_job_windows_script_type_0 import (
+        BackupServerBackupJobWindowsScriptType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobScriptSettingsType0")
@@ -21,24 +29,28 @@ class BackupServerBackupJobScriptSettingsType0:
 
     Attributes:
         script_processing_mode (BackupServerBackupJobScriptProcessingMode): Scenario for scripts execution.
-        windows_scripts (Union['BackupServerBackupJobWindowsScriptType0', None, Unset]): Paths to pre-freeze and post-
-            thaw scripts for Microsoft Windows VMs.
-        linux_scripts (Union['BackupServerBackupJobLinuxScriptType0', None, Unset]): Paths to pre-freeze and post-thaw
-            scripts for Linux VMs.
+        windows_scripts (BackupServerBackupJobWindowsScriptType0 | None | Unset): Paths to pre-freeze and post-thaw
+            scripts for Microsoft Windows VMs.
+        linux_scripts (BackupServerBackupJobLinuxScriptType0 | None | Unset): Paths to pre-freeze and post-thaw scripts
+            for Linux VMs.
     """
 
     script_processing_mode: BackupServerBackupJobScriptProcessingMode
-    windows_scripts: Union["BackupServerBackupJobWindowsScriptType0", None, Unset] = UNSET
-    linux_scripts: Union["BackupServerBackupJobLinuxScriptType0", None, Unset] = UNSET
+    windows_scripts: BackupServerBackupJobWindowsScriptType0 | None | Unset = UNSET
+    linux_scripts: BackupServerBackupJobLinuxScriptType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.backup_server_backup_job_linux_script_type_0 import BackupServerBackupJobLinuxScriptType0
-        from ..models.backup_server_backup_job_windows_script_type_0 import BackupServerBackupJobWindowsScriptType0
+        from ..models.backup_server_backup_job_linux_script_type_0 import (
+            BackupServerBackupJobLinuxScriptType0,
+        )
+        from ..models.backup_server_backup_job_windows_script_type_0 import (
+            BackupServerBackupJobWindowsScriptType0,
+        )
 
         script_processing_mode = self.script_processing_mode.value
 
-        windows_scripts: Union[None, Unset, dict[str, Any]]
+        windows_scripts: dict[str, Any] | None | Unset
         if isinstance(self.windows_scripts, Unset):
             windows_scripts = UNSET
         elif isinstance(self.windows_scripts, BackupServerBackupJobWindowsScriptType0):
@@ -46,7 +58,7 @@ class BackupServerBackupJobScriptSettingsType0:
         else:
             windows_scripts = self.windows_scripts
 
-        linux_scripts: Union[None, Unset, dict[str, Any]]
+        linux_scripts: dict[str, Any] | None | Unset
         if isinstance(self.linux_scripts, Unset):
             linux_scripts = UNSET
         elif isinstance(self.linux_scripts, BackupServerBackupJobLinuxScriptType0):
@@ -69,14 +81,22 @@ class BackupServerBackupJobScriptSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_linux_script_type_0 import BackupServerBackupJobLinuxScriptType0
-        from ..models.backup_server_backup_job_windows_script_type_0 import BackupServerBackupJobWindowsScriptType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_linux_script_type_0 import (
+            BackupServerBackupJobLinuxScriptType0,
+        )
+        from ..models.backup_server_backup_job_windows_script_type_0 import (
+            BackupServerBackupJobWindowsScriptType0,
+        )
 
         d = dict(src_dict)
-        script_processing_mode = BackupServerBackupJobScriptProcessingMode(d.pop("scriptProcessingMode"))
+        script_processing_mode = BackupServerBackupJobScriptProcessingMode(
+            d.pop("scriptProcessingMode")
+        )
 
-        def _parse_windows_scripts(data: object) -> Union["BackupServerBackupJobWindowsScriptType0", None, Unset]:
+        def _parse_windows_scripts(
+            data: object,
+        ) -> BackupServerBackupJobWindowsScriptType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -89,13 +109,15 @@ class BackupServerBackupJobScriptSettingsType0:
                 )
 
                 return componentsschemas_backup_server_backup_job_windows_script_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobWindowsScriptType0", None, Unset], data)
+            return cast(BackupServerBackupJobWindowsScriptType0 | None | Unset, data)
 
         windows_scripts = _parse_windows_scripts(d.pop("windowsScripts", UNSET))
 
-        def _parse_linux_scripts(data: object) -> Union["BackupServerBackupJobLinuxScriptType0", None, Unset]:
+        def _parse_linux_scripts(
+            data: object,
+        ) -> BackupServerBackupJobLinuxScriptType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -108,9 +130,9 @@ class BackupServerBackupJobScriptSettingsType0:
                 )
 
                 return componentsschemas_backup_server_backup_job_linux_script_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobLinuxScriptType0", None, Unset], data)
+            return cast(BackupServerBackupJobLinuxScriptType0 | None | Unset, data)
 
         linux_scripts = _parse_linux_scripts(d.pop("linuxScripts", UNSET))
 

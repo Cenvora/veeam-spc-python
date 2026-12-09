@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.reseller_backup_agents_management import ResellerBackupAgentsManagement
+    from ..models.reseller_backup_agents_management import (
+        ResellerBackupAgentsManagement,
+    )
 
 
 T = TypeVar("T", bound="ResellerRemoteServices")
@@ -17,25 +21,25 @@ T = TypeVar("T", bound="ResellerRemoteServices")
 class ResellerRemoteServices:
     """
     Attributes:
-        backup_agents_management (Union[Unset, ResellerBackupAgentsManagement]):
-        vb_365_management_enabled (Union[Unset, bool]): Indicates whether a reseller is allowed to manage remote
-            Microsoft 365 servers.
+        backup_agents_management (ResellerBackupAgentsManagement | Unset):
+        vb_365_management_enabled (bool | Unset): Indicates whether a reseller is allowed to manage remote Microsoft 365
+            servers.
              Default: False.
-        backup_servers_management_enabled (Union[Unset, bool]): Indicates whether a reseller is allowed to manage remote
-            Veaam Backup & Replication servers.
+        backup_servers_management_enabled (bool | Unset): Indicates whether a reseller is allowed to manage remote Veaam
+            Backup & Replication servers.
              Default: False.
-        vb_public_cloud_management_enabled (Union[Unset, bool]): Indicates whether a reseller is alowed to manage remote
+        vb_public_cloud_management_enabled (bool | Unset): Indicates whether a reseller is alowed to manage remote
             public cloud appliances. Default: False.
     """
 
-    backup_agents_management: Union[Unset, "ResellerBackupAgentsManagement"] = UNSET
-    vb_365_management_enabled: Union[Unset, bool] = False
-    backup_servers_management_enabled: Union[Unset, bool] = False
-    vb_public_cloud_management_enabled: Union[Unset, bool] = False
+    backup_agents_management: ResellerBackupAgentsManagement | Unset = UNSET
+    vb_365_management_enabled: bool | Unset = False
+    backup_servers_management_enabled: bool | Unset = False
+    vb_public_cloud_management_enabled: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_agents_management: Union[Unset, dict[str, Any]] = UNSET
+        backup_agents_management: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_agents_management, Unset):
             backup_agents_management = self.backup_agents_management.to_dict()
 
@@ -53,29 +57,41 @@ class ResellerRemoteServices:
         if vb_365_management_enabled is not UNSET:
             field_dict["vb365ManagementEnabled"] = vb_365_management_enabled
         if backup_servers_management_enabled is not UNSET:
-            field_dict["backupServersManagementEnabled"] = backup_servers_management_enabled
+            field_dict["backupServersManagementEnabled"] = (
+                backup_servers_management_enabled
+            )
         if vb_public_cloud_management_enabled is not UNSET:
-            field_dict["vbPublicCloudManagementEnabled"] = vb_public_cloud_management_enabled
+            field_dict["vbPublicCloudManagementEnabled"] = (
+                vb_public_cloud_management_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.reseller_backup_agents_management import ResellerBackupAgentsManagement
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.reseller_backup_agents_management import (
+            ResellerBackupAgentsManagement,
+        )
 
         d = dict(src_dict)
         _backup_agents_management = d.pop("backupAgentsManagement", UNSET)
-        backup_agents_management: Union[Unset, ResellerBackupAgentsManagement]
+        backup_agents_management: ResellerBackupAgentsManagement | Unset
         if isinstance(_backup_agents_management, Unset):
             backup_agents_management = UNSET
         else:
-            backup_agents_management = ResellerBackupAgentsManagement.from_dict(_backup_agents_management)
+            backup_agents_management = ResellerBackupAgentsManagement.from_dict(
+                _backup_agents_management
+            )
 
         vb_365_management_enabled = d.pop("vb365ManagementEnabled", UNSET)
 
-        backup_servers_management_enabled = d.pop("backupServersManagementEnabled", UNSET)
+        backup_servers_management_enabled = d.pop(
+            "backupServersManagementEnabled", UNSET
+        )
 
-        vb_public_cloud_management_enabled = d.pop("vbPublicCloudManagementEnabled", UNSET)
+        vb_public_cloud_management_enabled = d.pop(
+            "vbPublicCloudManagementEnabled", UNSET
+        )
 
         reseller_remote_services = cls(
             backup_agents_management=backup_agents_management,

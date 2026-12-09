@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_vmware_disks_type_to_process import BackupServerBackupJobVmwareDisksTypeToProcess
+from ..models.backup_server_backup_job_vmware_disks_type_to_process import (
+    BackupServerBackupJobVmwareDisksTypeToProcess,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -61,13 +63,15 @@ class BackupServerBackupJobVmwareObjectDisk:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_vmware_object import BackupServerVmwareObject
 
         d = dict(src_dict)
         vm_object = BackupServerVmwareObject.from_dict(d.pop("vmObject"))
 
-        disks_to_process = BackupServerBackupJobVmwareDisksTypeToProcess(d.pop("disksToProcess"))
+        disks_to_process = BackupServerBackupJobVmwareDisksTypeToProcess(
+            d.pop("disksToProcess")
+        )
 
         disks = cast(list[str], d.pop("disks"))
 
@@ -78,7 +82,9 @@ class BackupServerBackupJobVmwareObjectDisk:
                 return data
             return cast(bool | None | Unset, data)
 
-        remove_from_vm_configuration = _parse_remove_from_vm_configuration(d.pop("removeFromVMConfiguration", UNSET))
+        remove_from_vm_configuration = _parse_remove_from_vm_configuration(
+            d.pop("removeFromVMConfiguration", UNSET)
+        )
 
         backup_server_backup_job_vmware_object_disk = cls(
             vm_object=vm_object,

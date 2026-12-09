@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_server_public_cloud_appliance_platform import BackupServerPublicCloudAppliancePlatform
+from ..models.backup_server_public_cloud_appliance_platform import (
+    BackupServerPublicCloudAppliancePlatform,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ProtectedCloudNetwork")
@@ -164,7 +165,7 @@ class ProtectedCloudNetwork:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         instance_id = d.pop("instanceId", UNSET)
 
@@ -259,7 +260,7 @@ class ProtectedCloudNetwork:
         if isinstance(_last_backup, Unset):
             last_backup = UNSET
         else:
-            last_backup = isoparse(_last_backup)
+            last_backup = datetime.datetime.fromisoformat(_last_backup)
 
         _location_uid = d.pop("locationUid", UNSET)
         location_uid: UUID | Unset

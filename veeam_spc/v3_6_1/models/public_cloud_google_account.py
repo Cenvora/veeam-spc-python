@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,43 +17,43 @@ class PublicCloudGoogleAccount:
     """
     Attributes:
         name (str): Name of a Google Cloud account.
-        instance_uid (Union[Unset, UUID]): UID assigned to a Google Cloud account.
-        credential_tag (Union[Unset, UUID]): Tag of Google Cloud account credentials.
-        description (Union[None, Unset, str]): Description of a Google Cloud account.
-        project_id (Union[Unset, str]): ID assigned to a project in which a Google Cloud account is created.
-        created_by (Union[Unset, str]): Name of a user that created a Google Cloud account.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site on which a Google Cloud account is
+        instance_uid (UUID | Unset): UID assigned to a Google Cloud account.
+        credential_tag (UUID | Unset): Tag of Google Cloud account credentials.
+        description (None | str | Unset): Description of a Google Cloud account.
+        project_id (str | Unset): ID assigned to a project in which a Google Cloud account is created.
+        created_by (str | Unset): Name of a user that created a Google Cloud account.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site on which a Google Cloud account is
             registered.
-        organization_uid (Union[Unset, UUID]): UID assigned to a mapped organization.
-        appliances (Union[Unset, list[UUID]]): Array of UIDs assigned to Veeam Backup for Public Clouds appliances to
-            which a Google Cloud account is assigned.
-        json_configuration (Union[None, Unset, str]): Configuration file of a Google Cloud account in the `JSON` format.
+        organization_uid (UUID | Unset): UID assigned to a mapped organization.
+        appliances (list[UUID] | Unset): Array of UIDs assigned to Veeam Backup for Public Clouds appliances to which a
+            Google Cloud account is assigned.
+        json_configuration (None | str | Unset): Configuration file of a Google Cloud account in the `JSON` format.
     """
 
     name: str
-    instance_uid: Union[Unset, UUID] = UNSET
-    credential_tag: Union[Unset, UUID] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    project_id: Union[Unset, str] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    appliances: Union[Unset, list[UUID]] = UNSET
-    json_configuration: Union[None, Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    credential_tag: UUID | Unset = UNSET
+    description: None | str | Unset = UNSET
+    project_id: str | Unset = UNSET
+    created_by: str | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    appliances: list[UUID] | Unset = UNSET
+    json_configuration: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        credential_tag: Union[Unset, str] = UNSET
+        credential_tag: str | Unset = UNSET
         if not isinstance(self.credential_tag, Unset):
             credential_tag = str(self.credential_tag)
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
@@ -61,22 +63,22 @@ class PublicCloudGoogleAccount:
 
         created_by = self.created_by
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        appliances: Union[Unset, list[str]] = UNSET
+        appliances: list[str] | Unset = UNSET
         if not isinstance(self.appliances, Unset):
             appliances = []
             for appliances_item_data in self.appliances:
                 appliances_item = str(appliances_item_data)
                 appliances.append(appliances_item)
 
-        json_configuration: Union[None, Unset, str]
+        json_configuration: None | str | Unset
         if isinstance(self.json_configuration, Unset):
             json_configuration = UNSET
         else:
@@ -111,30 +113,30 @@ class PublicCloudGoogleAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _credential_tag = d.pop("credentialTag", UNSET)
-        credential_tag: Union[Unset, UUID]
+        credential_tag: UUID | Unset
         if isinstance(_credential_tag, Unset):
             credential_tag = UNSET
         else:
             credential_tag = UUID(_credential_tag)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
@@ -143,34 +145,38 @@ class PublicCloudGoogleAccount:
         created_by = d.pop("createdBy", UNSET)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
-        appliances = []
         _appliances = d.pop("appliances", UNSET)
-        for appliances_item_data in _appliances or []:
-            appliances_item = UUID(appliances_item_data)
+        appliances: list[UUID] | Unset = UNSET
+        if _appliances is not UNSET:
+            appliances = []
+            for appliances_item_data in _appliances:
+                appliances_item = UUID(appliances_item_data)
 
-            appliances.append(appliances_item)
+                appliances.append(appliances_item)
 
-        def _parse_json_configuration(data: object) -> Union[None, Unset, str]:
+        def _parse_json_configuration(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        json_configuration = _parse_json_configuration(d.pop("jsonConfiguration", UNSET))
+        json_configuration = _parse_json_configuration(
+            d.pop("jsonConfiguration", UNSET)
+        )
 
         public_cloud_google_account = cls(
             name=name,

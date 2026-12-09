@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerFileJobObjectSourceType(str, Enum):
+class BackupServerFileJobObjectSourceType(StrEnum):
     DIRECTORY = "Directory"
     FILE = "File"
     UNKNOWN = "Unknown"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,28 +15,34 @@ T = TypeVar("T", bound="CompanyHostedServices")
 class CompanyHostedServices:
     """
     Attributes:
-        is_vb_public_cloud_management_enabled (Union[Unset, bool]): Indicates whether a company is allowed to manage
-            public cloud appliances. Default: False.
+        is_vb_public_cloud_management_enabled (bool | Unset): Indicates whether a company is allowed to manage public
+            cloud appliances. Default: False.
     """
 
-    is_vb_public_cloud_management_enabled: Union[Unset, bool] = False
+    is_vb_public_cloud_management_enabled: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        is_vb_public_cloud_management_enabled = self.is_vb_public_cloud_management_enabled
+        is_vb_public_cloud_management_enabled = (
+            self.is_vb_public_cloud_management_enabled
+        )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if is_vb_public_cloud_management_enabled is not UNSET:
-            field_dict["isVbPublicCloudManagementEnabled"] = is_vb_public_cloud_management_enabled
+            field_dict["isVbPublicCloudManagementEnabled"] = (
+                is_vb_public_cloud_management_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        is_vb_public_cloud_management_enabled = d.pop("isVbPublicCloudManagementEnabled", UNSET)
+        is_vb_public_cloud_management_enabled = d.pop(
+            "isVbPublicCloudManagementEnabled", UNSET
+        )
 
         company_hosted_services = cls(
             is_vb_public_cloud_management_enabled=is_vb_public_cloud_management_enabled,

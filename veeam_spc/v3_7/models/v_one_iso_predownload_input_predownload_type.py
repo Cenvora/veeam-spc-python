@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VOneIsoPredownloadInputPredownloadType(str, Enum):
+class VOneIsoPredownloadInputPredownloadType(StrEnum):
     PATCH = "Patch"
     REGULAR = "Regular"
 

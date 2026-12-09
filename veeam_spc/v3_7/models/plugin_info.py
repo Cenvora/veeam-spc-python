@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,8 +11,12 @@ from ..models.plugin_feature import PluginFeature
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.plugin_info_agent_permission_rules import PluginInfoAgentPermissionRules
-    from ..models.plugin_info_organization_permission_rules import PluginInfoOrganizationPermissionRules
+    from ..models.plugin_info_agent_permission_rules import (
+        PluginInfoAgentPermissionRules,
+    )
+    from ..models.plugin_info_organization_permission_rules import (
+        PluginInfoOrganizationPermissionRules,
+    )
 
 
 T = TypeVar("T", bound="PluginInfo")
@@ -115,9 +119,13 @@ class PluginInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.plugin_info_agent_permission_rules import PluginInfoAgentPermissionRules
-        from ..models.plugin_info_organization_permission_rules import PluginInfoOrganizationPermissionRules
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.plugin_info_agent_permission_rules import (
+            PluginInfoAgentPermissionRules,
+        )
+        from ..models.plugin_info_organization_permission_rules import (
+            PluginInfoOrganizationPermissionRules,
+        )
 
         d = dict(src_dict)
         _plugin_id = d.pop("pluginId", UNSET)
@@ -155,15 +163,19 @@ class PluginInfo:
         if isinstance(_agent_permission_rules, Unset):
             agent_permission_rules = UNSET
         else:
-            agent_permission_rules = PluginInfoAgentPermissionRules.from_dict(_agent_permission_rules)
+            agent_permission_rules = PluginInfoAgentPermissionRules.from_dict(
+                _agent_permission_rules
+            )
 
         _organization_permission_rules = d.pop("organizationPermissionRules", UNSET)
         organization_permission_rules: PluginInfoOrganizationPermissionRules | Unset
         if isinstance(_organization_permission_rules, Unset):
             organization_permission_rules = UNSET
         else:
-            organization_permission_rules = PluginInfoOrganizationPermissionRules.from_dict(
-                _organization_permission_rules
+            organization_permission_rules = (
+                PluginInfoOrganizationPermissionRules.from_dict(
+                    _organization_permission_rules
+                )
             )
 
         plugin_info = cls(

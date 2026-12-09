@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.saml_2_contact_person_configuration_type import Saml2ContactPersonConfigurationType
+from ..models.saml_2_contact_person_configuration_type import (
+    Saml2ContactPersonConfigurationType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Saml2ContactPersonConfiguration")
@@ -28,7 +30,9 @@ class Saml2ContactPersonConfiguration:
     """
 
     email: str
-    type_: Saml2ContactPersonConfigurationType | Unset = Saml2ContactPersonConfigurationType.OTHER
+    type_: Saml2ContactPersonConfigurationType | Unset = (
+        Saml2ContactPersonConfigurationType.OTHER
+    )
     company: None | str | Unset = UNSET
     given_name: None | str | Unset = UNSET
     surname: None | str | Unset = UNSET
@@ -87,7 +91,7 @@ class Saml2ContactPersonConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         email = d.pop("email")
 

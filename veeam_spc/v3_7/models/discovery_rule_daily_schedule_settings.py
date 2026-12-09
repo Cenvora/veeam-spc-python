@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -25,7 +25,9 @@ class DiscoveryRuleDailyScheduleSettings:
     """
 
     time: str | Unset = "0:30"
-    specific_days: list[DiscoveryRuleDailyScheduleSettingsSpecificDaysType0Item] | None | Unset = UNSET
+    specific_days: (
+        list[DiscoveryRuleDailyScheduleSettingsSpecificDaysType0Item] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -54,13 +56,15 @@ class DiscoveryRuleDailyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         time = d.pop("time", UNSET)
 
         def _parse_specific_days(
             data: object,
-        ) -> list[DiscoveryRuleDailyScheduleSettingsSpecificDaysType0Item] | None | Unset:
+        ) -> (
+            list[DiscoveryRuleDailyScheduleSettingsSpecificDaysType0Item] | None | Unset
+        ):
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -71,8 +75,10 @@ class DiscoveryRuleDailyScheduleSettings:
                 specific_days_type_0 = []
                 _specific_days_type_0 = data
                 for specific_days_type_0_item_data in _specific_days_type_0:
-                    specific_days_type_0_item = DiscoveryRuleDailyScheduleSettingsSpecificDaysType0Item(
-                        specific_days_type_0_item_data
+                    specific_days_type_0_item = (
+                        DiscoveryRuleDailyScheduleSettingsSpecificDaysType0Item(
+                            specific_days_type_0_item_data
+                        )
                     )
 
                     specific_days_type_0.append(specific_days_type_0_item)
@@ -80,7 +86,12 @@ class DiscoveryRuleDailyScheduleSettings:
                 return specific_days_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[DiscoveryRuleDailyScheduleSettingsSpecificDaysType0Item] | None | Unset, data)
+            return cast(
+                list[DiscoveryRuleDailyScheduleSettingsSpecificDaysType0Item]
+                | None
+                | Unset,
+                data,
+            )
 
         specific_days = _parse_specific_days(d.pop("specificDays", UNSET))
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    from ..models.embedded_for_backup_server_job_children_type_0 import (
+        EmbeddedForBackupServerJobChildrenType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerReplicationVmJob")
@@ -46,7 +48,9 @@ class BackupServerReplicationVmJob:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
         instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
@@ -125,8 +129,10 @@ class BackupServerReplicationVmJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
@@ -186,7 +192,9 @@ class BackupServerReplicationVmJob:
                 pass
             return cast(None | Unset | UUID, data)
 
-        source_wan_accelerator_uid = _parse_source_wan_accelerator_uid(d.pop("sourceWanAcceleratorUid", UNSET))
+        source_wan_accelerator_uid = _parse_source_wan_accelerator_uid(
+            d.pop("sourceWanAcceleratorUid", UNSET)
+        )
 
         def _parse_target_wan_accelerator_uid(data: object) -> None | Unset | UUID:
             if data is None:
@@ -203,11 +211,15 @@ class BackupServerReplicationVmJob:
                 pass
             return cast(None | Unset | UUID, data)
 
-        target_wan_accelerator_uid = _parse_target_wan_accelerator_uid(d.pop("targetWanAcceleratorUid", UNSET))
+        target_wan_accelerator_uid = _parse_target_wan_accelerator_uid(
+            d.pop("targetWanAcceleratorUid", UNSET)
+        )
 
         through_wan_accelerators = d.pop("throughWanAccelerators", UNSET)
 
-        def _parse_field_embedded(data: object) -> EmbeddedForBackupServerJobChildrenType0 | None | Unset:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForBackupServerJobChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LocalUserRuleRoleType(str, Enum):
+class LocalUserRuleRoleType(StrEnum):
     OPERATOR = "operator"
     PORTALADMINISTRATOR = "portalAdministrator"
     READONLYOPERATOR = "readonlyOperator"

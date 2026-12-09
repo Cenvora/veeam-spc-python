@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SiteLicenseUnitType(str, Enum):
+class SiteLicenseUnitType(StrEnum):
     INSTANCES = "Instances"
     POINTS = "Points"
     UNKNOWN = "Unknown"

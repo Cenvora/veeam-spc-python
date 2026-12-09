@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,25 +20,27 @@ T = TypeVar("T", bound="WindowsDiscoveryRuleDeploymentSettings")
 class WindowsDiscoveryRuleDeploymentSettings:
     """
     Attributes:
-        is_enabled (Union[Unset, bool]): Indicates whether Veeam backup agent is automatically installed on computers as
-            part of discovery. Default: False.
-        backup_policy_uid (Union[None, UUID, Unset]): UID of a discovery rule that must be assigned after Veeam Agent
-            for Microsoft Windows installation.
-        set_read_only_access (Union[Unset, bool]): Indicates whether the read-only access mode is enabled for Veeam
-            Agent for Microsoft Windows. Default: True.
-        backup_agent_settings (Union[Unset, BackupAgentSettings]):
+        is_enabled (bool | Unset): Indicates whether Veeam backup agent is automatically installed on computers as part
+            of discovery. Default: False.
+        backup_policy_uid (None | Unset | UUID): UID of a discovery rule that must be assigned after Veeam Agent for
+            Microsoft Windows installation.
+        set_read_only_access (bool | Unset): Indicates whether the read-only access mode is enabled for Veeam Agent for
+            Microsoft Windows. Default: True.
+        backup_agent_settings (BackupAgentSettings | None | Unset): Veeam backup agent settings.
     """
 
-    is_enabled: Union[Unset, bool] = False
-    backup_policy_uid: Union[None, UUID, Unset] = UNSET
-    set_read_only_access: Union[Unset, bool] = True
-    backup_agent_settings: Union[Unset, "BackupAgentSettings"] = UNSET
+    is_enabled: bool | Unset = False
+    backup_policy_uid: None | Unset | UUID = UNSET
+    set_read_only_access: bool | Unset = True
+    backup_agent_settings: BackupAgentSettings | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.backup_agent_settings import BackupAgentSettings
+
         is_enabled = self.is_enabled
 
-        backup_policy_uid: Union[None, Unset, str]
+        backup_policy_uid: None | str | Unset
         if isinstance(self.backup_policy_uid, Unset):
             backup_policy_uid = UNSET
         elif isinstance(self.backup_policy_uid, UUID):
@@ -46,9 +50,13 @@ class WindowsDiscoveryRuleDeploymentSettings:
 
         set_read_only_access = self.set_read_only_access
 
-        backup_agent_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.backup_agent_settings, Unset):
+        backup_agent_settings: dict[str, Any] | None | Unset
+        if isinstance(self.backup_agent_settings, Unset):
+            backup_agent_settings = UNSET
+        elif isinstance(self.backup_agent_settings, BackupAgentSettings):
             backup_agent_settings = self.backup_agent_settings.to_dict()
+        else:
+            backup_agent_settings = self.backup_agent_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -65,13 +73,13 @@ class WindowsDiscoveryRuleDeploymentSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_agent_settings import BackupAgentSettings
 
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled", UNSET)
 
-        def _parse_backup_policy_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_backup_policy_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -82,20 +90,34 @@ class WindowsDiscoveryRuleDeploymentSettings:
                 backup_policy_uid_type_0 = UUID(data)
 
                 return backup_policy_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         backup_policy_uid = _parse_backup_policy_uid(d.pop("backupPolicyUid", UNSET))
 
         set_read_only_access = d.pop("setReadOnlyAccess", UNSET)
 
-        _backup_agent_settings = d.pop("backupAgentSettings", UNSET)
-        backup_agent_settings: Union[Unset, BackupAgentSettings]
-        if isinstance(_backup_agent_settings, Unset):
-            backup_agent_settings = UNSET
-        else:
-            backup_agent_settings = BackupAgentSettings.from_dict(_backup_agent_settings)
+        def _parse_backup_agent_settings(
+            data: object,
+        ) -> BackupAgentSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                backup_agent_settings_type_0 = BackupAgentSettings.from_dict(data)
+
+                return backup_agent_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupAgentSettings | None | Unset, data)
+
+        backup_agent_settings = _parse_backup_agent_settings(
+            d.pop("backupAgentSettings", UNSET)
+        )
 
         windows_discovery_rule_deployment_settings = cls(
             is_enabled=is_enabled,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.subscription_plan_repository_label_charge import SubscriptionPlanRepositoryLabelCharge
+    from ..models.subscription_plan_repository_label_charge import (
+        SubscriptionPlanRepositoryLabelCharge,
+    )
 
 
 T = TypeVar("T", bound="SubscriptionPlanRepositoryUsageByLabel")
@@ -55,8 +57,10 @@ class SubscriptionPlanRepositoryUsageByLabel:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.subscription_plan_repository_label_charge import SubscriptionPlanRepositoryLabelCharge
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.subscription_plan_repository_label_charge import (
+            SubscriptionPlanRepositoryLabelCharge,
+        )
 
         d = dict(src_dict)
         _hosted = d.pop("hosted", UNSET)
@@ -64,7 +68,9 @@ class SubscriptionPlanRepositoryUsageByLabel:
         if _hosted is not UNSET:
             hosted = []
             for hosted_item_data in _hosted:
-                hosted_item = SubscriptionPlanRepositoryLabelCharge.from_dict(hosted_item_data)
+                hosted_item = SubscriptionPlanRepositoryLabelCharge.from_dict(
+                    hosted_item_data
+                )
 
                 hosted.append(hosted_item)
 
@@ -73,7 +79,9 @@ class SubscriptionPlanRepositoryUsageByLabel:
         if _remote is not UNSET:
             remote = []
             for remote_item_data in _remote:
-                remote_item = SubscriptionPlanRepositoryLabelCharge.from_dict(remote_item_data)
+                remote_item = SubscriptionPlanRepositoryLabelCharge.from_dict(
+                    remote_item_data
+                )
 
                 remote.append(remote_item)
 

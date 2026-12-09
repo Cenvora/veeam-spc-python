@@ -1,16 +1,19 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.protected_on_premises_file_share_source import ProtectedOnPremisesFileShareSource
+    from ..models.protected_on_premises_file_share_source import (
+        ProtectedOnPremisesFileShareSource,
+    )
 
 
 T = TypeVar("T", bound="ProtectedOnPremisesFileShareBackup")
@@ -20,58 +23,58 @@ T = TypeVar("T", bound="ProtectedOnPremisesFileShareBackup")
 class ProtectedOnPremisesFileShareBackup:
     """
     Attributes:
-        file_share_uid (Union[Unset, UUID]): UID assigned to a file share.
-        job_uid (Union[Unset, UUID]): UID assigned to a backup job that protects a file share.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a backup server.
-        backup_uid (Union[Unset, UUID]): UID assigned to a backup.
-        repository_uid (Union[Unset, UUID]): UID assigned to a backup repository.
-        archive_repository_uid (Union[Unset, UUID]): UID assigned to an archive repository.
-        archive_size (Union[Unset, int]): Size of archived file copies, in bytes.
-        short_term_backup_size (Union[Unset, int]): Size of recent file copies, in bytes.
-        archive_restore_points (Union[Unset, int]): Number of restore points for long-term retention.
-        restore_points (Union[Unset, int]): Number of restore points.
-        latest_restore_point_date (Union[Unset, datetime.datetime]): Date and time of the latest restore point creation.
-        source_size (Union[Unset, int]): Size of the protected data, in bytes.
-        sources (Union[Unset, list['ProtectedOnPremisesFileShareSource']]): File share backup scope.
+        file_share_uid (UUID | Unset): UID assigned to a file share.
+        job_uid (UUID | Unset): UID assigned to a backup job that protects a file share.
+        backup_server_uid (UUID | Unset): UID assigned to a backup server.
+        backup_uid (UUID | Unset): UID assigned to a backup.
+        repository_uid (UUID | Unset): UID assigned to a backup repository.
+        archive_repository_uid (UUID | Unset): UID assigned to an archive repository.
+        archive_size (int | Unset): Size of archived file copies, in bytes.
+        short_term_backup_size (int | Unset): Size of recent file copies, in bytes.
+        archive_restore_points (int | Unset): Number of restore points for long-term retention.
+        restore_points (int | Unset): Number of restore points.
+        latest_restore_point_date (datetime.datetime | Unset): Date and time of the latest restore point creation.
+        source_size (int | Unset): Size of the protected data, in bytes.
+        sources (list[ProtectedOnPremisesFileShareSource] | Unset): File share backup scope.
     """
 
-    file_share_uid: Union[Unset, UUID] = UNSET
-    job_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    backup_uid: Union[Unset, UUID] = UNSET
-    repository_uid: Union[Unset, UUID] = UNSET
-    archive_repository_uid: Union[Unset, UUID] = UNSET
-    archive_size: Union[Unset, int] = UNSET
-    short_term_backup_size: Union[Unset, int] = UNSET
-    archive_restore_points: Union[Unset, int] = UNSET
-    restore_points: Union[Unset, int] = UNSET
-    latest_restore_point_date: Union[Unset, datetime.datetime] = UNSET
-    source_size: Union[Unset, int] = UNSET
-    sources: Union[Unset, list["ProtectedOnPremisesFileShareSource"]] = UNSET
+    file_share_uid: UUID | Unset = UNSET
+    job_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    backup_uid: UUID | Unset = UNSET
+    repository_uid: UUID | Unset = UNSET
+    archive_repository_uid: UUID | Unset = UNSET
+    archive_size: int | Unset = UNSET
+    short_term_backup_size: int | Unset = UNSET
+    archive_restore_points: int | Unset = UNSET
+    restore_points: int | Unset = UNSET
+    latest_restore_point_date: datetime.datetime | Unset = UNSET
+    source_size: int | Unset = UNSET
+    sources: list[ProtectedOnPremisesFileShareSource] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        file_share_uid: Union[Unset, str] = UNSET
+        file_share_uid: str | Unset = UNSET
         if not isinstance(self.file_share_uid, Unset):
             file_share_uid = str(self.file_share_uid)
 
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        backup_uid: Union[Unset, str] = UNSET
+        backup_uid: str | Unset = UNSET
         if not isinstance(self.backup_uid, Unset):
             backup_uid = str(self.backup_uid)
 
-        repository_uid: Union[Unset, str] = UNSET
+        repository_uid: str | Unset = UNSET
         if not isinstance(self.repository_uid, Unset):
             repository_uid = str(self.repository_uid)
 
-        archive_repository_uid: Union[Unset, str] = UNSET
+        archive_repository_uid: str | Unset = UNSET
         if not isinstance(self.archive_repository_uid, Unset):
             archive_repository_uid = str(self.archive_repository_uid)
 
@@ -83,13 +86,13 @@ class ProtectedOnPremisesFileShareBackup:
 
         restore_points = self.restore_points
 
-        latest_restore_point_date: Union[Unset, str] = UNSET
+        latest_restore_point_date: str | Unset = UNSET
         if not isinstance(self.latest_restore_point_date, Unset):
             latest_restore_point_date = self.latest_restore_point_date.isoformat()
 
         source_size = self.source_size
 
-        sources: Union[Unset, list[dict[str, Any]]] = UNSET
+        sources: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sources, Unset):
             sources = []
             for sources_item_data in self.sources:
@@ -129,47 +132,49 @@ class ProtectedOnPremisesFileShareBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.protected_on_premises_file_share_source import ProtectedOnPremisesFileShareSource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.protected_on_premises_file_share_source import (
+            ProtectedOnPremisesFileShareSource,
+        )
 
         d = dict(src_dict)
         _file_share_uid = d.pop("fileShareUid", UNSET)
-        file_share_uid: Union[Unset, UUID]
+        file_share_uid: UUID | Unset
         if isinstance(_file_share_uid, Unset):
             file_share_uid = UNSET
         else:
             file_share_uid = UUID(_file_share_uid)
 
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
             job_uid = UUID(_job_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _backup_uid = d.pop("backupUid", UNSET)
-        backup_uid: Union[Unset, UUID]
+        backup_uid: UUID | Unset
         if isinstance(_backup_uid, Unset):
             backup_uid = UNSET
         else:
             backup_uid = UUID(_backup_uid)
 
         _repository_uid = d.pop("repositoryUid", UNSET)
-        repository_uid: Union[Unset, UUID]
+        repository_uid: UUID | Unset
         if isinstance(_repository_uid, Unset):
             repository_uid = UNSET
         else:
             repository_uid = UUID(_repository_uid)
 
         _archive_repository_uid = d.pop("archiveRepositoryUid", UNSET)
-        archive_repository_uid: Union[Unset, UUID]
+        archive_repository_uid: UUID | Unset
         if isinstance(_archive_repository_uid, Unset):
             archive_repository_uid = UNSET
         else:
@@ -184,20 +189,26 @@ class ProtectedOnPremisesFileShareBackup:
         restore_points = d.pop("restorePoints", UNSET)
 
         _latest_restore_point_date = d.pop("latestRestorePointDate", UNSET)
-        latest_restore_point_date: Union[Unset, datetime.datetime]
+        latest_restore_point_date: datetime.datetime | Unset
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         source_size = d.pop("sourceSize", UNSET)
 
-        sources = []
         _sources = d.pop("sources", UNSET)
-        for sources_item_data in _sources or []:
-            sources_item = ProtectedOnPremisesFileShareSource.from_dict(sources_item_data)
+        sources: list[ProtectedOnPremisesFileShareSource] | Unset = UNSET
+        if _sources is not UNSET:
+            sources = []
+            for sources_item_data in _sources:
+                sources_item = ProtectedOnPremisesFileShareSource.from_dict(
+                    sources_item_data
+                )
 
-            sources.append(sources_item)
+                sources.append(sources_item)
 
         protected_on_premises_file_share_backup = cls(
             file_share_uid=file_share_uid,

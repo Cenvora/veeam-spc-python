@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_v_power_nfs_port_settings import BackupServerVPowerNFSPortSettings
+    from ..models.backup_server_v_power_nfs_port_settings import (
+        BackupServerVPowerNFSPortSettings,
+    )
 
 
 T = TypeVar("T", bound="BackupServerMountServerOptions")
@@ -22,15 +24,19 @@ class BackupServerMountServerOptions:
         v_power_nfs_enabled (bool | None | Unset): Indicates whether the Veeam vPower NFS Service is allowed to access
             an object storage repository.
         write_cache_folder (str | Unset): Path to a write cache folder.
-        v_power_nfs_port_settings (BackupServerVPowerNFSPortSettings | Unset):
+        v_power_nfs_port_settings (BackupServerVPowerNFSPortSettings | None | Unset): vPower NFS port settings.
     """
 
     v_power_nfs_enabled: bool | None | Unset = UNSET
     write_cache_folder: str | Unset = UNSET
-    v_power_nfs_port_settings: BackupServerVPowerNFSPortSettings | Unset = UNSET
+    v_power_nfs_port_settings: BackupServerVPowerNFSPortSettings | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.backup_server_v_power_nfs_port_settings import (
+            BackupServerVPowerNFSPortSettings,
+        )
+
         v_power_nfs_enabled: bool | None | Unset
         if isinstance(self.v_power_nfs_enabled, Unset):
             v_power_nfs_enabled = UNSET
@@ -39,9 +45,15 @@ class BackupServerMountServerOptions:
 
         write_cache_folder = self.write_cache_folder
 
-        v_power_nfs_port_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.v_power_nfs_port_settings, Unset):
+        v_power_nfs_port_settings: dict[str, Any] | None | Unset
+        if isinstance(self.v_power_nfs_port_settings, Unset):
+            v_power_nfs_port_settings = UNSET
+        elif isinstance(
+            self.v_power_nfs_port_settings, BackupServerVPowerNFSPortSettings
+        ):
             v_power_nfs_port_settings = self.v_power_nfs_port_settings.to_dict()
+        else:
+            v_power_nfs_port_settings = self.v_power_nfs_port_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -56,8 +68,10 @@ class BackupServerMountServerOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_v_power_nfs_port_settings import BackupServerVPowerNFSPortSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_v_power_nfs_port_settings import (
+            BackupServerVPowerNFSPortSettings,
+        )
 
         d = dict(src_dict)
 
@@ -68,16 +82,34 @@ class BackupServerMountServerOptions:
                 return data
             return cast(bool | None | Unset, data)
 
-        v_power_nfs_enabled = _parse_v_power_nfs_enabled(d.pop("vPowerNFSEnabled", UNSET))
+        v_power_nfs_enabled = _parse_v_power_nfs_enabled(
+            d.pop("vPowerNFSEnabled", UNSET)
+        )
 
         write_cache_folder = d.pop("writeCacheFolder", UNSET)
 
-        _v_power_nfs_port_settings = d.pop("vPowerNFSPortSettings", UNSET)
-        v_power_nfs_port_settings: BackupServerVPowerNFSPortSettings | Unset
-        if isinstance(_v_power_nfs_port_settings, Unset):
-            v_power_nfs_port_settings = UNSET
-        else:
-            v_power_nfs_port_settings = BackupServerVPowerNFSPortSettings.from_dict(_v_power_nfs_port_settings)
+        def _parse_v_power_nfs_port_settings(
+            data: object,
+        ) -> BackupServerVPowerNFSPortSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                v_power_nfs_port_settings_type_0 = (
+                    BackupServerVPowerNFSPortSettings.from_dict(data)
+                )
+
+                return v_power_nfs_port_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerVPowerNFSPortSettings | None | Unset, data)
+
+        v_power_nfs_port_settings = _parse_v_power_nfs_port_settings(
+            d.pop("vPowerNFSPortSettings", UNSET)
+        )
 
         backup_server_mount_server_options = cls(
             v_power_nfs_enabled=v_power_nfs_enabled,

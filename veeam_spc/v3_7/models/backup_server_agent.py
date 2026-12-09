@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_agent_installation_status import BackupServerAgentInstallationStatus
+from ..models.backup_server_agent_installation_status import (
+    BackupServerAgentInstallationStatus,
+)
 from ..models.backup_server_agent_license import BackupServerAgentLicense
 from ..models.backup_server_agent_license_status import BackupServerAgentLicenseStatus
 from ..models.backup_server_agent_os_type import BackupServerAgentOsType
@@ -176,7 +178,7 @@ class BackupServerAgent:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_instance_uid(data: object) -> None | Unset | UUID:
@@ -277,7 +279,9 @@ class BackupServerAgent:
                 protection_groups_type_0 = []
                 _protection_groups_type_0 = data
                 for protection_groups_type_0_item_data in _protection_groups_type_0:
-                    protection_groups_type_0_item = UUID(protection_groups_type_0_item_data)
+                    protection_groups_type_0_item = UUID(
+                        protection_groups_type_0_item_data
+                    )
 
                     protection_groups_type_0.append(protection_groups_type_0_item)
 
@@ -309,7 +313,9 @@ class BackupServerAgent:
         if isinstance(_installation_status, Unset):
             installation_status = UNSET
         else:
-            installation_status = BackupServerAgentInstallationStatus(_installation_status)
+            installation_status = BackupServerAgentInstallationStatus(
+                _installation_status
+            )
 
         _license_ = d.pop("license", UNSET)
         license_: BackupServerAgentLicense | Unset

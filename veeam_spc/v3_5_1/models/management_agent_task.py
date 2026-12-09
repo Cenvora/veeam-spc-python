@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.management_agent_task_status import ManagementAgentTaskStatus
 from ..models.management_agent_task_type import ManagementAgentTaskType
@@ -18,48 +19,48 @@ T = TypeVar("T", bound="ManagementAgentTask")
 class ManagementAgentTask:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a management agent task.
-        task_type (Union[Unset, ManagementAgentTaskType]): Type of a management agent task.
-        status (Union[Unset, ManagementAgentTaskStatus]): Status of a management agent task.
-        description (Union[Unset, str]): Description of a management agent task.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent.
-        start_time (Union[Unset, datetime.datetime]): Start date and time of a management agent task.
-        end_time (Union[Unset, datetime.datetime]): End date and time of a management agent task.
+        instance_uid (UUID | Unset): UID assigned to a management agent task.
+        task_type (ManagementAgentTaskType | Unset): Type of a management agent task.
+        status (ManagementAgentTaskStatus | Unset): Status of a management agent task.
+        description (str | Unset): Description of a management agent task.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent.
+        start_time (datetime.datetime | Unset): Start date and time of a management agent task.
+        end_time (datetime.datetime | Unset): End date and time of a management agent task.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    task_type: Union[Unset, ManagementAgentTaskType] = UNSET
-    status: Union[Unset, ManagementAgentTaskStatus] = UNSET
-    description: Union[Unset, str] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    start_time: Union[Unset, datetime.datetime] = UNSET
-    end_time: Union[Unset, datetime.datetime] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    task_type: ManagementAgentTaskType | Unset = UNSET
+    status: ManagementAgentTaskStatus | Unset = UNSET
+    description: str | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    start_time: datetime.datetime | Unset = UNSET
+    end_time: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        task_type: Union[Unset, str] = UNSET
+        task_type: str | Unset = UNSET
         if not isinstance(self.task_type, Unset):
             task_type = self.task_type.value
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
         description = self.description
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
-        start_time: Union[Unset, str] = UNSET
+        start_time: str | Unset = UNSET
         if not isinstance(self.start_time, Unset):
             start_time = self.start_time.isoformat()
 
-        end_time: Union[Unset, str] = UNSET
+        end_time: str | Unset = UNSET
         if not isinstance(self.end_time, Unset):
             end_time = self.end_time.isoformat()
 
@@ -84,24 +85,24 @@ class ManagementAgentTask:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _task_type = d.pop("taskType", UNSET)
-        task_type: Union[Unset, ManagementAgentTaskType]
+        task_type: ManagementAgentTaskType | Unset
         if isinstance(_task_type, Unset):
             task_type = UNSET
         else:
             task_type = ManagementAgentTaskType(_task_type)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, ManagementAgentTaskStatus]
+        status: ManagementAgentTaskStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -110,25 +111,25 @@ class ManagementAgentTask:
         description = d.pop("description", UNSET)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
             management_agent_uid = UUID(_management_agent_uid)
 
         _start_time = d.pop("startTime", UNSET)
-        start_time: Union[Unset, datetime.datetime]
+        start_time: datetime.datetime | Unset
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         _end_time = d.pop("endTime", UNSET)
-        end_time: Union[Unset, datetime.datetime]
+        end_time: datetime.datetime | Unset
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         management_agent_task = cls(
             instance_uid=instance_uid,

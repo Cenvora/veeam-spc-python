@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,30 +18,30 @@ T = TypeVar("T", bound="BackupServerCdpReplicationJobLastDay")
 class BackupServerCdpReplicationJobLastDay:
     """
     Attributes:
-        success_count (Union[Unset, int]): Number of task sessions that have completed with the `Success` status.
-        warning_count (Union[Unset, int]): Number of task sessions that have completed with the `Warning` status.
-        errors_count (Union[Unset, int]): Number of task sessions that have completed with the `Error` status.
-        total_size (Union[None, Unset, int]): Total size of the processed data, in kilobytes.
-        read_data (Union[None, Unset, int]): Amount of data read from the datastore prior to applying compression and
+        success_count (int | Unset): Number of task sessions that have completed with the `Success` status.
+        warning_count (int | Unset): Number of task sessions that have completed with the `Warning` status.
+        errors_count (int | Unset): Number of task sessions that have completed with the `Error` status.
+        total_size (int | None | Unset): Total size of the processed data, in kilobytes.
+        read_data (int | None | Unset): Amount of data read from the datastore prior to applying compression and
             deduplication, in kilobytes.
-        transferred_data (Union[None, Unset, int]): Amount of data transferred from the source proxy to the target
-            proxy, in kilobytes.
-        sla (Union[None, Unset, int]): Percentage of sessions completed within the configured RPO.
-        max_delay (Union[None, Unset, int]): Difference between the configured RPO and time required to transfer and
-            save data.
-        bottleneck (Union[Unset, BackupServerCdpReplicationJobLastDayBottleneck]): Bottleneck in the data transmission
+        transferred_data (int | None | Unset): Amount of data transferred from the source proxy to the target proxy, in
+            kilobytes.
+        sla (int | None | Unset): Percentage of sessions completed within the configured RPO.
+        max_delay (int | None | Unset): Difference between the configured RPO and time required to transfer and save
+            data.
+        bottleneck (BackupServerCdpReplicationJobLastDayBottleneck | Unset): Bottleneck in the data transmission
             process.
     """
 
-    success_count: Union[Unset, int] = UNSET
-    warning_count: Union[Unset, int] = UNSET
-    errors_count: Union[Unset, int] = UNSET
-    total_size: Union[None, Unset, int] = UNSET
-    read_data: Union[None, Unset, int] = UNSET
-    transferred_data: Union[None, Unset, int] = UNSET
-    sla: Union[None, Unset, int] = UNSET
-    max_delay: Union[None, Unset, int] = UNSET
-    bottleneck: Union[Unset, BackupServerCdpReplicationJobLastDayBottleneck] = UNSET
+    success_count: int | Unset = UNSET
+    warning_count: int | Unset = UNSET
+    errors_count: int | Unset = UNSET
+    total_size: int | None | Unset = UNSET
+    read_data: int | None | Unset = UNSET
+    transferred_data: int | None | Unset = UNSET
+    sla: int | None | Unset = UNSET
+    max_delay: int | None | Unset = UNSET
+    bottleneck: BackupServerCdpReplicationJobLastDayBottleneck | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,37 +51,37 @@ class BackupServerCdpReplicationJobLastDay:
 
         errors_count = self.errors_count
 
-        total_size: Union[None, Unset, int]
+        total_size: int | None | Unset
         if isinstance(self.total_size, Unset):
             total_size = UNSET
         else:
             total_size = self.total_size
 
-        read_data: Union[None, Unset, int]
+        read_data: int | None | Unset
         if isinstance(self.read_data, Unset):
             read_data = UNSET
         else:
             read_data = self.read_data
 
-        transferred_data: Union[None, Unset, int]
+        transferred_data: int | None | Unset
         if isinstance(self.transferred_data, Unset):
             transferred_data = UNSET
         else:
             transferred_data = self.transferred_data
 
-        sla: Union[None, Unset, int]
+        sla: int | None | Unset
         if isinstance(self.sla, Unset):
             sla = UNSET
         else:
             sla = self.sla
 
-        max_delay: Union[None, Unset, int]
+        max_delay: int | None | Unset
         if isinstance(self.max_delay, Unset):
             max_delay = UNSET
         else:
             max_delay = self.max_delay
 
-        bottleneck: Union[Unset, str] = UNSET
+        bottleneck: str | Unset = UNSET
         if not isinstance(self.bottleneck, Unset):
             bottleneck = self.bottleneck.value
 
@@ -108,7 +110,7 @@ class BackupServerCdpReplicationJobLastDay:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         success_count = d.pop("successCount", UNSET)
 
@@ -116,53 +118,53 @@ class BackupServerCdpReplicationJobLastDay:
 
         errors_count = d.pop("errorsCount", UNSET)
 
-        def _parse_total_size(data: object) -> Union[None, Unset, int]:
+        def _parse_total_size(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         total_size = _parse_total_size(d.pop("totalSize", UNSET))
 
-        def _parse_read_data(data: object) -> Union[None, Unset, int]:
+        def _parse_read_data(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         read_data = _parse_read_data(d.pop("readData", UNSET))
 
-        def _parse_transferred_data(data: object) -> Union[None, Unset, int]:
+        def _parse_transferred_data(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         transferred_data = _parse_transferred_data(d.pop("transferredData", UNSET))
 
-        def _parse_sla(data: object) -> Union[None, Unset, int]:
+        def _parse_sla(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         sla = _parse_sla(d.pop("sla", UNSET))
 
-        def _parse_max_delay(data: object) -> Union[None, Unset, int]:
+        def _parse_max_delay(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         max_delay = _parse_max_delay(d.pop("maxDelay", UNSET))
 
         _bottleneck = d.pop("bottleneck", UNSET)
-        bottleneck: Union[Unset, BackupServerCdpReplicationJobLastDayBottleneck]
+        bottleneck: BackupServerCdpReplicationJobLastDayBottleneck | Unset
         if isinstance(_bottleneck, Unset):
             bottleneck = UNSET
         else:

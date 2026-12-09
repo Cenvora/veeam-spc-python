@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupProxyStatus(str, Enum):
+class BackupProxyStatus(StrEnum):
     ERROR = "Error"
     HEALTHY = "Healthy"
     UNKNOWN = "Unknown"

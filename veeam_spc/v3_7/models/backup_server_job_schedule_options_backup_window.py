@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -47,12 +47,14 @@ class BackupServerJobScheduleOptionsBackupWindow:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_job_time_period import BackupServerJobTimePeriod
 
         d = dict(src_dict)
 
-        def _parse_time_periods(data: object) -> list[BackupServerJobTimePeriod] | None | Unset:
+        def _parse_time_periods(
+            data: object,
+        ) -> list[BackupServerJobTimePeriod] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -63,7 +65,9 @@ class BackupServerJobScheduleOptionsBackupWindow:
                 time_periods_type_0 = []
                 _time_periods_type_0 = data
                 for time_periods_type_0_item_data in _time_periods_type_0:
-                    time_periods_type_0_item = BackupServerJobTimePeriod.from_dict(time_periods_type_0_item_data)
+                    time_periods_type_0_item = BackupServerJobTimePeriod.from_dict(
+                        time_periods_type_0_item_data
+                    )
 
                     time_periods_type_0.append(time_periods_type_0_item)
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.async_action_request_data_query_parameters import AsyncActionRequestDataQueryParameters
+    from ..models.async_action_request_data_query_parameters import (
+        AsyncActionRequestDataQueryParameters,
+    )
 
 
 T = TypeVar("T", bound="AsyncActionRequestData")
@@ -17,19 +21,19 @@ T = TypeVar("T", bound="AsyncActionRequestData")
 class AsyncActionRequestData:
     """
     Attributes:
-        request_body (Union[Unset, str]): Content of a request body of the operation that initiated an async action.
-        query_parameters (Union[Unset, AsyncActionRequestDataQueryParameters]): Key-value map containing query
-            parameters of the operation that initiated an async action.
+        request_body (str | Unset): Content of a request body of the operation that initiated an async action.
+        query_parameters (AsyncActionRequestDataQueryParameters | Unset): Key-value map containing query parameters of
+            the operation that initiated an async action.
     """
 
-    request_body: Union[Unset, str] = UNSET
-    query_parameters: Union[Unset, "AsyncActionRequestDataQueryParameters"] = UNSET
+    request_body: str | Unset = UNSET
+    query_parameters: AsyncActionRequestDataQueryParameters | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         request_body = self.request_body
 
-        query_parameters: Union[Unset, dict[str, Any]] = UNSET
+        query_parameters: dict[str, Any] | Unset = UNSET
         if not isinstance(self.query_parameters, Unset):
             query_parameters = self.query_parameters.to_dict()
 
@@ -44,18 +48,22 @@ class AsyncActionRequestData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.async_action_request_data_query_parameters import AsyncActionRequestDataQueryParameters
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.async_action_request_data_query_parameters import (
+            AsyncActionRequestDataQueryParameters,
+        )
 
         d = dict(src_dict)
         request_body = d.pop("requestBody", UNSET)
 
         _query_parameters = d.pop("queryParameters", UNSET)
-        query_parameters: Union[Unset, AsyncActionRequestDataQueryParameters]
+        query_parameters: AsyncActionRequestDataQueryParameters | Unset
         if isinstance(_query_parameters, Unset):
             query_parameters = UNSET
         else:
-            query_parameters = AsyncActionRequestDataQueryParameters.from_dict(_query_parameters)
+            query_parameters = AsyncActionRequestDataQueryParameters.from_dict(
+                _query_parameters
+            )
 
         async_action_request_data = cls(
             request_body=request_body,

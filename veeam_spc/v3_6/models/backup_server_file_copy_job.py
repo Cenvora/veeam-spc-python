@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -8,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_backup_server_job_children import EmbeddedForBackupServerJobChildren
+    from ..models.embedded_for_backup_server_job_children import (
+        EmbeddedForBackupServerJobChildren,
+    )
 
 
 T = TypeVar("T", bound="BackupServerFileCopyJob")
@@ -19,30 +23,30 @@ class BackupServerFileCopyJob:
     """
     Attributes:
         instance_uid (UUID): UID assigned to a job in Veeam Backup & Replication.
-        unique_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Service Provider Console.
-        target_host_uid (Union[Unset, UUID]): UID assigned to a target host.
-        target_path (Union[Unset, str]): Path to a location on a target repository where copied files reside.
-        source_size (Union[Unset, int]): Size of a job source, in bytes.
-        field_embedded (Union[Unset, EmbeddedForBackupServerJobChildren]): Resource representation of the related Veeam
-            Backup & Replication server job entity.
+        unique_uid (UUID | Unset): UID assigned to a job in Veeam Service Provider Console.
+        target_host_uid (UUID | Unset): UID assigned to a target host.
+        target_path (str | Unset): Path to a location on a target repository where copied files reside.
+        source_size (int | Unset): Size of a job source, in bytes.
+        field_embedded (EmbeddedForBackupServerJobChildren | Unset): Resource representation of the related Veeam Backup
+            & Replication server job entity.
     """
 
     instance_uid: UUID
-    unique_uid: Union[Unset, UUID] = UNSET
-    target_host_uid: Union[Unset, UUID] = UNSET
-    target_path: Union[Unset, str] = UNSET
-    source_size: Union[Unset, int] = UNSET
-    field_embedded: Union[Unset, "EmbeddedForBackupServerJobChildren"] = UNSET
+    unique_uid: UUID | Unset = UNSET
+    target_host_uid: UUID | Unset = UNSET
+    target_path: str | Unset = UNSET
+    source_size: int | Unset = UNSET
+    field_embedded: EmbeddedForBackupServerJobChildren | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         instance_uid = str(self.instance_uid)
 
-        unique_uid: Union[Unset, str] = UNSET
+        unique_uid: str | Unset = UNSET
         if not isinstance(self.unique_uid, Unset):
             unique_uid = str(self.unique_uid)
 
-        target_host_uid: Union[Unset, str] = UNSET
+        target_host_uid: str | Unset = UNSET
         if not isinstance(self.target_host_uid, Unset):
             target_host_uid = str(self.target_host_uid)
 
@@ -50,7 +54,7 @@ class BackupServerFileCopyJob:
 
         source_size = self.source_size
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -75,21 +79,23 @@ class BackupServerFileCopyJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_backup_server_job_children import EmbeddedForBackupServerJobChildren
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_backup_server_job_children import (
+            EmbeddedForBackupServerJobChildren,
+        )
 
         d = dict(src_dict)
         instance_uid = UUID(d.pop("instanceUid"))
 
         _unique_uid = d.pop("uniqueUid", UNSET)
-        unique_uid: Union[Unset, UUID]
+        unique_uid: UUID | Unset
         if isinstance(_unique_uid, Unset):
             unique_uid = UNSET
         else:
             unique_uid = UUID(_unique_uid)
 
         _target_host_uid = d.pop("targetHostUid", UNSET)
-        target_host_uid: Union[Unset, UUID]
+        target_host_uid: UUID | Unset
         if isinstance(_target_host_uid, Unset):
             target_host_uid = UNSET
         else:
@@ -100,11 +106,13 @@ class BackupServerFileCopyJob:
         source_size = d.pop("sourceSize", UNSET)
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, EmbeddedForBackupServerJobChildren]
+        field_embedded: EmbeddedForBackupServerJobChildren | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:
-            field_embedded = EmbeddedForBackupServerJobChildren.from_dict(_field_embedded)
+            field_embedded = EmbeddedForBackupServerJobChildren.from_dict(
+                _field_embedded
+            )
 
         backup_server_file_copy_job = cls(
             instance_uid=instance_uid,

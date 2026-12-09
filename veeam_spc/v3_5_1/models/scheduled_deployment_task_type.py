@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ScheduledDeploymentTaskType(str, Enum):
+class ScheduledDeploymentTaskType(StrEnum):
     DEPLOYVBR = "deployVbr"
     PATCHVBR = "patchVbr"
     UNKNOWN = "unknown"

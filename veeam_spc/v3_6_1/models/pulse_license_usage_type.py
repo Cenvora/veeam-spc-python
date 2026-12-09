@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PulseLicenseUsageType(str, Enum):
+class PulseLicenseUsageType(StrEnum):
     INTERNALUSE = "InternalUse"
     MULTICUSTOMERUSE = "MultiCustomerUse"
     SINGLECUSTOMERUSE = "SingleCustomerUse"

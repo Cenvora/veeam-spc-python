@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,11 +16,11 @@ class LinuxJobScript:
     """
     Attributes:
         file_name (str): Script file name.
-        content (Union[Unset, str]): Script content in the Base64 format. The property is write-only.
+        content (str | Unset): Script content in the Base64 format. The property is write-only.
     """
 
     file_name: str
-    content: Union[Unset, str] = UNSET
+    content: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,7 +41,7 @@ class LinuxJobScript:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         file_name = d.pop("fileName")
 

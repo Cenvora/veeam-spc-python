@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,59 +20,56 @@ T = TypeVar("T", bound="AutoDeploymentSettings")
 class AutoDeploymentSettings:
     """
     Attributes:
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization that manages Veeam backup agent auto
+        organization_uid (UUID | Unset): UID assigned to an organization that manages Veeam backup agent auto
             deployment.
-        is_enabled (Union[Unset, bool]): Indicates whether auto deployment is enabled. Default: False.
-        windows_backup_policy_uid (Union[Unset, UUID]): UID of a backup policy that must be assigned to a Veeam Agent
-            for Microsoft Windows.
-        linux_backup_policy_uid (Union[Unset, UUID]): UID of a backup policy that must be assigned to a Veeam Agent for
-            Linux.
-        mac_backup_policy_uid (Union[Unset, UUID]): UID of a backup policy that must be assigned to a Veeam Agent for
-            Mac.
-        is_retry_enabled (Union[Unset, bool]): Indicates whether retry is enabled in case deployment session fails.
-            Default: False.
-        retry_count (Union[Unset, int]): Number of allowed retries. Default: 3.
-        retry_interval (Union[Unset, int]): Time interval in minutes after which the next deployment attempt starts.
-            Default: 7.
-        accept_new_connections (Union[Unset, bool]): Indicates whether Veeam Service Provider Console accepts
-            connections from new management agents. Default: True.
-        install_driver (Union[Unset, bool]): Indicates whether CBT driver is installed during auto deployment. Default:
+        is_enabled (bool | Unset): Indicates whether auto deployment is enabled. Default: False.
+        windows_backup_policy_uid (UUID | Unset): UID of a backup policy that must be assigned to a Veeam Agent for
+            Microsoft Windows.
+        linux_backup_policy_uid (UUID | Unset): UID of a backup policy that must be assigned to a Veeam Agent for Linux.
+        mac_backup_policy_uid (UUID | Unset): UID of a backup policy that must be assigned to a Veeam Agent for Mac.
+        is_retry_enabled (bool | Unset): Indicates whether retry is enabled in case deployment session fails. Default:
             False.
-        set_read_only_access (Union[Unset, bool]): Indicates whether the read-only access mode is enabled for Veeam
-            backup agent. Default: True.
-        backup_agent_settings (Union[Unset, BackupAgentSettings]):
+        retry_count (int | Unset): Number of allowed retries. Default: 3.
+        retry_interval (int | Unset): Time interval in minutes after which the next deployment attempt starts. Default:
+            7.
+        accept_new_connections (bool | Unset): Indicates whether Veeam Service Provider Console accepts connections from
+            new management agents. Default: True.
+        install_driver (bool | Unset): Indicates whether CBT driver is installed during auto deployment. Default: False.
+        set_read_only_access (bool | Unset): Indicates whether the read-only access mode is enabled for Veeam backup
+            agent. Default: True.
+        backup_agent_settings (BackupAgentSettings | Unset):
     """
 
-    organization_uid: Union[Unset, UUID] = UNSET
-    is_enabled: Union[Unset, bool] = False
-    windows_backup_policy_uid: Union[Unset, UUID] = UNSET
-    linux_backup_policy_uid: Union[Unset, UUID] = UNSET
-    mac_backup_policy_uid: Union[Unset, UUID] = UNSET
-    is_retry_enabled: Union[Unset, bool] = False
-    retry_count: Union[Unset, int] = 3
-    retry_interval: Union[Unset, int] = 7
-    accept_new_connections: Union[Unset, bool] = True
-    install_driver: Union[Unset, bool] = False
-    set_read_only_access: Union[Unset, bool] = True
-    backup_agent_settings: Union[Unset, "BackupAgentSettings"] = UNSET
+    organization_uid: UUID | Unset = UNSET
+    is_enabled: bool | Unset = False
+    windows_backup_policy_uid: UUID | Unset = UNSET
+    linux_backup_policy_uid: UUID | Unset = UNSET
+    mac_backup_policy_uid: UUID | Unset = UNSET
+    is_retry_enabled: bool | Unset = False
+    retry_count: int | Unset = 3
+    retry_interval: int | Unset = 7
+    accept_new_connections: bool | Unset = True
+    install_driver: bool | Unset = False
+    set_read_only_access: bool | Unset = True
+    backup_agent_settings: BackupAgentSettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
         is_enabled = self.is_enabled
 
-        windows_backup_policy_uid: Union[Unset, str] = UNSET
+        windows_backup_policy_uid: str | Unset = UNSET
         if not isinstance(self.windows_backup_policy_uid, Unset):
             windows_backup_policy_uid = str(self.windows_backup_policy_uid)
 
-        linux_backup_policy_uid: Union[Unset, str] = UNSET
+        linux_backup_policy_uid: str | Unset = UNSET
         if not isinstance(self.linux_backup_policy_uid, Unset):
             linux_backup_policy_uid = str(self.linux_backup_policy_uid)
 
-        mac_backup_policy_uid: Union[Unset, str] = UNSET
+        mac_backup_policy_uid: str | Unset = UNSET
         if not isinstance(self.mac_backup_policy_uid, Unset):
             mac_backup_policy_uid = str(self.mac_backup_policy_uid)
 
@@ -86,7 +85,7 @@ class AutoDeploymentSettings:
 
         set_read_only_access = self.set_read_only_access
 
-        backup_agent_settings: Union[Unset, dict[str, Any]] = UNSET
+        backup_agent_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_agent_settings, Unset):
             backup_agent_settings = self.backup_agent_settings.to_dict()
 
@@ -121,12 +120,12 @@ class AutoDeploymentSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_agent_settings import BackupAgentSettings
 
         d = dict(src_dict)
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -135,21 +134,21 @@ class AutoDeploymentSettings:
         is_enabled = d.pop("isEnabled", UNSET)
 
         _windows_backup_policy_uid = d.pop("windowsBackupPolicyUid", UNSET)
-        windows_backup_policy_uid: Union[Unset, UUID]
+        windows_backup_policy_uid: UUID | Unset
         if isinstance(_windows_backup_policy_uid, Unset):
             windows_backup_policy_uid = UNSET
         else:
             windows_backup_policy_uid = UUID(_windows_backup_policy_uid)
 
         _linux_backup_policy_uid = d.pop("linuxBackupPolicyUid", UNSET)
-        linux_backup_policy_uid: Union[Unset, UUID]
+        linux_backup_policy_uid: UUID | Unset
         if isinstance(_linux_backup_policy_uid, Unset):
             linux_backup_policy_uid = UNSET
         else:
             linux_backup_policy_uid = UUID(_linux_backup_policy_uid)
 
         _mac_backup_policy_uid = d.pop("macBackupPolicyUid", UNSET)
-        mac_backup_policy_uid: Union[Unset, UUID]
+        mac_backup_policy_uid: UUID | Unset
         if isinstance(_mac_backup_policy_uid, Unset):
             mac_backup_policy_uid = UNSET
         else:
@@ -168,11 +167,13 @@ class AutoDeploymentSettings:
         set_read_only_access = d.pop("setReadOnlyAccess", UNSET)
 
         _backup_agent_settings = d.pop("backupAgentSettings", UNSET)
-        backup_agent_settings: Union[Unset, BackupAgentSettings]
+        backup_agent_settings: BackupAgentSettings | Unset
         if isinstance(_backup_agent_settings, Unset):
             backup_agent_settings = UNSET
         else:
-            backup_agent_settings = BackupAgentSettings.from_dict(_backup_agent_settings)
+            backup_agent_settings = BackupAgentSettings.from_dict(
+                _backup_agent_settings
+            )
 
         auto_deployment_settings = cls(
             organization_uid=organization_uid,

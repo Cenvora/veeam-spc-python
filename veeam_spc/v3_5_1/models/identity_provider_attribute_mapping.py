@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.identity_provider_attribute_mapping_attribute import IdentityProviderAttributeMappingAttribute
+from ..models.identity_provider_attribute_mapping_attribute import (
+    IdentityProviderAttributeMappingAttribute,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="IdentityProviderAttributeMapping")
@@ -16,15 +20,15 @@ class IdentityProviderAttributeMapping:
     Attributes:
         claim_type (str): Mapping claim type.
         attribute (IdentityProviderAttributeMappingAttribute): User parameter to which a claim type is mapped.
-        allow_aliases (Union[Unset, bool]): Indicates whether mapping claim name can be identified automatically.
-            Default: True.
-        default_value (Union[Unset, str]): Default attribute value.
+        allow_aliases (bool | Unset): Indicates whether mapping claim name can be identified automatically. Default:
+            True.
+        default_value (str | Unset): Default attribute value.
     """
 
     claim_type: str
     attribute: IdentityProviderAttributeMappingAttribute
-    allow_aliases: Union[Unset, bool] = True
-    default_value: Union[Unset, str] = UNSET
+    allow_aliases: bool | Unset = True
+    default_value: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -52,7 +56,7 @@ class IdentityProviderAttributeMapping:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         claim_type = d.pop("claimType")
 

@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.v_one_server_license_status import VOneServerLicenseStatus
 from ..models.v_one_server_license_type import VOneServerLicenseType
@@ -20,41 +21,41 @@ class VOneServerLicense:
     """
     Attributes:
         auto_update_enabled (bool): Indicates whether license updates automatically.
-        v_one_server_uid (Union[Unset, UUID]): UID assigned to a Veeam ONE server.
-        company (Union[Unset, str]): Name of an organization to which a license is issued.
-        email (Union[Unset, str]): Email address of an organization to which a license is issued.
-        expiration_date (Union[Unset, datetime.datetime]): License expiration date and time.
-        support_expiration_date (Union[Unset, datetime.datetime]): Support expiration date and time.
-        license_id (Union[Unset, UUID]): License ID.
-        support_id (Union[Unset, str]): License ID required to contact Veeam Support.
-        status (Union[Unset, VOneServerLicenseStatus]): Current status of the license.
-        status_message (Union[Unset, str]): Status message.
-        units (Union[Unset, float]): Number of available license units.
-        used_units (Union[Unset, float]): Number of used license units.
-        unit_type (Union[Unset, VOneServerLicenseUnitType]): Type of license units.
-        type_ (Union[Unset, VOneServerLicenseType]): Type of the license.
+        v_one_server_uid (UUID | Unset): UID assigned to a Veeam ONE server.
+        company (str | Unset): Name of an organization to which a license is issued.
+        email (str | Unset): Email address of an organization to which a license is issued.
+        expiration_date (datetime.datetime | Unset): License expiration date and time.
+        support_expiration_date (datetime.datetime | Unset): Support expiration date and time.
+        license_id (UUID | Unset): License ID.
+        support_id (str | Unset): License ID required to contact Veeam Support.
+        status (VOneServerLicenseStatus | Unset): Current status of the license.
+        status_message (str | Unset): Status message.
+        units (float | Unset): Number of available license units.
+        used_units (float | Unset): Number of used license units.
+        unit_type (VOneServerLicenseUnitType | Unset): Type of license units.
+        type_ (VOneServerLicenseType | Unset): Type of the license.
     """
 
     auto_update_enabled: bool
-    v_one_server_uid: Union[Unset, UUID] = UNSET
-    company: Union[Unset, str] = UNSET
-    email: Union[Unset, str] = UNSET
-    expiration_date: Union[Unset, datetime.datetime] = UNSET
-    support_expiration_date: Union[Unset, datetime.datetime] = UNSET
-    license_id: Union[Unset, UUID] = UNSET
-    support_id: Union[Unset, str] = UNSET
-    status: Union[Unset, VOneServerLicenseStatus] = UNSET
-    status_message: Union[Unset, str] = UNSET
-    units: Union[Unset, float] = UNSET
-    used_units: Union[Unset, float] = UNSET
-    unit_type: Union[Unset, VOneServerLicenseUnitType] = UNSET
-    type_: Union[Unset, VOneServerLicenseType] = UNSET
+    v_one_server_uid: UUID | Unset = UNSET
+    company: str | Unset = UNSET
+    email: str | Unset = UNSET
+    expiration_date: datetime.datetime | Unset = UNSET
+    support_expiration_date: datetime.datetime | Unset = UNSET
+    license_id: UUID | Unset = UNSET
+    support_id: str | Unset = UNSET
+    status: VOneServerLicenseStatus | Unset = UNSET
+    status_message: str | Unset = UNSET
+    units: float | Unset = UNSET
+    used_units: float | Unset = UNSET
+    unit_type: VOneServerLicenseUnitType | Unset = UNSET
+    type_: VOneServerLicenseType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         auto_update_enabled = self.auto_update_enabled
 
-        v_one_server_uid: Union[Unset, str] = UNSET
+        v_one_server_uid: str | Unset = UNSET
         if not isinstance(self.v_one_server_uid, Unset):
             v_one_server_uid = str(self.v_one_server_uid)
 
@@ -62,21 +63,21 @@ class VOneServerLicense:
 
         email = self.email
 
-        expiration_date: Union[Unset, str] = UNSET
+        expiration_date: str | Unset = UNSET
         if not isinstance(self.expiration_date, Unset):
             expiration_date = self.expiration_date.isoformat()
 
-        support_expiration_date: Union[Unset, str] = UNSET
+        support_expiration_date: str | Unset = UNSET
         if not isinstance(self.support_expiration_date, Unset):
             support_expiration_date = self.support_expiration_date.isoformat()
 
-        license_id: Union[Unset, str] = UNSET
+        license_id: str | Unset = UNSET
         if not isinstance(self.license_id, Unset):
             license_id = str(self.license_id)
 
         support_id = self.support_id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -86,11 +87,11 @@ class VOneServerLicense:
 
         used_units = self.used_units
 
-        unit_type: Union[Unset, str] = UNSET
+        unit_type: str | Unset = UNSET
         if not isinstance(self.unit_type, Unset):
             unit_type = self.unit_type.value
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -131,12 +132,12 @@ class VOneServerLicense:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         auto_update_enabled = d.pop("autoUpdateEnabled")
 
         _v_one_server_uid = d.pop("vOneServerUid", UNSET)
-        v_one_server_uid: Union[Unset, UUID]
+        v_one_server_uid: UUID | Unset
         if isinstance(_v_one_server_uid, Unset):
             v_one_server_uid = UNSET
         else:
@@ -147,21 +148,23 @@ class VOneServerLicense:
         email = d.pop("email", UNSET)
 
         _expiration_date = d.pop("expirationDate", UNSET)
-        expiration_date: Union[Unset, datetime.datetime]
+        expiration_date: datetime.datetime | Unset
         if isinstance(_expiration_date, Unset):
             expiration_date = UNSET
         else:
-            expiration_date = isoparse(_expiration_date)
+            expiration_date = datetime.datetime.fromisoformat(_expiration_date)
 
         _support_expiration_date = d.pop("supportExpirationDate", UNSET)
-        support_expiration_date: Union[Unset, datetime.datetime]
+        support_expiration_date: datetime.datetime | Unset
         if isinstance(_support_expiration_date, Unset):
             support_expiration_date = UNSET
         else:
-            support_expiration_date = isoparse(_support_expiration_date)
+            support_expiration_date = datetime.datetime.fromisoformat(
+                _support_expiration_date
+            )
 
         _license_id = d.pop("licenseId", UNSET)
-        license_id: Union[Unset, UUID]
+        license_id: UUID | Unset
         if isinstance(_license_id, Unset):
             license_id = UNSET
         else:
@@ -170,7 +173,7 @@ class VOneServerLicense:
         support_id = d.pop("supportId", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, VOneServerLicenseStatus]
+        status: VOneServerLicenseStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -183,14 +186,14 @@ class VOneServerLicense:
         used_units = d.pop("usedUnits", UNSET)
 
         _unit_type = d.pop("unitType", UNSET)
-        unit_type: Union[Unset, VOneServerLicenseUnitType]
+        unit_type: VOneServerLicenseUnitType | Unset
         if isinstance(_unit_type, Unset):
             unit_type = UNSET
         else:
             unit_type = VOneServerLicenseUnitType(_unit_type)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, VOneServerLicenseType]
+        type_: VOneServerLicenseType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

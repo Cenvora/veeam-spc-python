@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,28 +16,28 @@ T = TypeVar("T", bound="ResellerSiteReplicationResourceUsage")
 class ResellerSiteReplicationResourceUsage:
     """
     Attributes:
-        replication_resource_uid (Union[Unset, UUID]): UID assigned to a cloud replication resource.
-        reseller_uid (Union[Unset, UUID]): UID assigned to a reseller.
-        hardware_plan_uid (Union[Unset, UUID]): UID assigned to a hardware plan.
-        tenants_per_plan_usage (Union[Unset, int]): Number of companies that are subscribe to a hardware plan.
+        replication_resource_uid (UUID | Unset): UID assigned to a cloud replication resource.
+        reseller_uid (UUID | Unset): UID assigned to a reseller.
+        hardware_plan_uid (UUID | Unset): UID assigned to a hardware plan.
+        tenants_per_plan_usage (int | Unset): Number of companies that are subscribe to a hardware plan.
     """
 
-    replication_resource_uid: Union[Unset, UUID] = UNSET
-    reseller_uid: Union[Unset, UUID] = UNSET
-    hardware_plan_uid: Union[Unset, UUID] = UNSET
-    tenants_per_plan_usage: Union[Unset, int] = UNSET
+    replication_resource_uid: UUID | Unset = UNSET
+    reseller_uid: UUID | Unset = UNSET
+    hardware_plan_uid: UUID | Unset = UNSET
+    tenants_per_plan_usage: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        replication_resource_uid: Union[Unset, str] = UNSET
+        replication_resource_uid: str | Unset = UNSET
         if not isinstance(self.replication_resource_uid, Unset):
             replication_resource_uid = str(self.replication_resource_uid)
 
-        reseller_uid: Union[Unset, str] = UNSET
+        reseller_uid: str | Unset = UNSET
         if not isinstance(self.reseller_uid, Unset):
             reseller_uid = str(self.reseller_uid)
 
-        hardware_plan_uid: Union[Unset, str] = UNSET
+        hardware_plan_uid: str | Unset = UNSET
         if not isinstance(self.hardware_plan_uid, Unset):
             hardware_plan_uid = str(self.hardware_plan_uid)
 
@@ -56,24 +58,24 @@ class ResellerSiteReplicationResourceUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _replication_resource_uid = d.pop("replicationResourceUid", UNSET)
-        replication_resource_uid: Union[Unset, UUID]
+        replication_resource_uid: UUID | Unset
         if isinstance(_replication_resource_uid, Unset):
             replication_resource_uid = UNSET
         else:
             replication_resource_uid = UUID(_replication_resource_uid)
 
         _reseller_uid = d.pop("resellerUid", UNSET)
-        reseller_uid: Union[Unset, UUID]
+        reseller_uid: UUID | Unset
         if isinstance(_reseller_uid, Unset):
             reseller_uid = UNSET
         else:
             reseller_uid = UUID(_reseller_uid)
 
         _hardware_plan_uid = d.pop("hardwarePlanUid", UNSET)
-        hardware_plan_uid: Union[Unset, UUID]
+        hardware_plan_uid: UUID | Unset
         if isinstance(_hardware_plan_uid, Unset):
             hardware_plan_uid = UNSET
         else:

@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.console_license_cloud_connect import ConsoleLicenseCloudConnect
 from ..models.console_license_last_update_status import ConsoleLicenseLastUpdateStatus
@@ -179,7 +178,7 @@ class ConsoleLicense:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         license_id = d.pop("licenseId", UNSET)
 
@@ -208,7 +207,7 @@ class ConsoleLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expiration_date_type_0 = isoparse(data)
+                expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expiration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -217,7 +216,9 @@ class ConsoleLicense:
 
         expiration_date = _parse_expiration_date(d.pop("expirationDate", UNSET))
 
-        def _parse_support_expiration_date(data: object) -> datetime.datetime | None | Unset:
+        def _parse_support_expiration_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -225,14 +226,16 @@ class ConsoleLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                support_expiration_date_type_0 = isoparse(data)
+                support_expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return support_expiration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        support_expiration_date = _parse_support_expiration_date(d.pop("supportExpirationDate", UNSET))
+        support_expiration_date = _parse_support_expiration_date(
+            d.pop("supportExpirationDate", UNSET)
+        )
 
         support_id = d.pop("supportId", UNSET)
 
@@ -269,7 +272,7 @@ class ConsoleLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_update_date_type_0 = isoparse(data)
+                last_update_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_update_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

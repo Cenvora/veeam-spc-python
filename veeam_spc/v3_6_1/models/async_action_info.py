@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,7 +11,9 @@ from ..models.async_action_status import AsyncActionStatus
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.async_action_info_query_parameters import AsyncActionInfoQueryParameters
+    from ..models.async_action_info_query_parameters import (
+        AsyncActionInfoQueryParameters,
+    )
 
 
 T = TypeVar("T", bound="AsyncActionInfo")
@@ -25,16 +29,15 @@ class AsyncActionInfo:
         status (AsyncActionStatus):
         query_parameters (AsyncActionInfoQueryParameters): Key-value map containing query parameters of the operation
             that initiated an async action.
-        request_body (Union[None, Unset, str]): Content of a request body of the operation that initiated an async
-            action.
+        request_body (None | str | Unset): Content of a request body of the operation that initiated an async action.
     """
 
     id: UUID
     initiator_uid: UUID
     action_name: str
     status: AsyncActionStatus
-    query_parameters: "AsyncActionInfoQueryParameters"
-    request_body: Union[None, Unset, str] = UNSET
+    query_parameters: AsyncActionInfoQueryParameters
+    request_body: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -48,7 +51,7 @@ class AsyncActionInfo:
 
         query_parameters = self.query_parameters.to_dict()
 
-        request_body: Union[None, Unset, str]
+        request_body: None | str | Unset
         if isinstance(self.request_body, Unset):
             request_body = UNSET
         else:
@@ -71,8 +74,10 @@ class AsyncActionInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.async_action_info_query_parameters import AsyncActionInfoQueryParameters
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.async_action_info_query_parameters import (
+            AsyncActionInfoQueryParameters,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -83,14 +88,16 @@ class AsyncActionInfo:
 
         status = AsyncActionStatus(d.pop("status"))
 
-        query_parameters = AsyncActionInfoQueryParameters.from_dict(d.pop("queryParameters"))
+        query_parameters = AsyncActionInfoQueryParameters.from_dict(
+            d.pop("queryParameters")
+        )
 
-        def _parse_request_body(data: object) -> Union[None, Unset, str]:
+        def _parse_request_body(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         request_body = _parse_request_body(d.pop("requestBody", UNSET))
 

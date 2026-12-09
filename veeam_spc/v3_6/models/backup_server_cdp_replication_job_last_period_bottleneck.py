@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerCdpReplicationJobLastPeriodBottleneck(str, Enum):
+class BackupServerCdpReplicationJobLastPeriodBottleneck(StrEnum):
     NETWORK = "Network"
     NONE = "None"
     NOTDEFINED = "NotDefined"

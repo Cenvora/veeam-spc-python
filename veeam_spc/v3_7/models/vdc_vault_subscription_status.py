@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VdcVaultSubscriptionStatus(str, Enum):
+class VdcVaultSubscriptionStatus(StrEnum):
     ACTIVE = "Active"
     SUSPENDED = "Suspended"
     TERMINATED = "Terminated"

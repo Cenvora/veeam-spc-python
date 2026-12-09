@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetOrganizationsLicenseUsageOrganizationType(str, Enum):
+class GetOrganizationsLicenseUsageOrganizationType(StrEnum):
     COMPANY = "Company"
     PROVIDER = "Provider"
     RESELLER = "Reseller"

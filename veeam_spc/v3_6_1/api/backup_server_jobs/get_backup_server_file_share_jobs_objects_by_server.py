@@ -1,8 +1,9 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
@@ -15,10 +16,10 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     backup_server_uid: UUID,
     *,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -37,7 +38,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/infrastructure/backupServers/{backup_server_uid}/jobs/fileShareJobs/objects",
+        "url": "/infrastructure/backupServers/{backup_server_uid}/jobs/fileShareJobs/objects".format(
+            backup_server_uid=quote(str(backup_server_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -46,10 +49,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetBackupServerFileShareJobsObjectsByServerResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetBackupServerFileShareJobsObjectsByServerResponse200:
     if response.status_code == 200:
-        response_200 = GetBackupServerFileShareJobsObjectsByServerResponse200.from_dict(response.json())
+        response_200 = GetBackupServerFileShareJobsObjectsByServerResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -63,8 +68,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetBackupServerFileShareJobsObjectsByServerResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any | ErrorResponse | GetBackupServerFileShareJobsObjectsByServerResponse200
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -76,12 +83,14 @@ def _build_response(
 def sync_detailed(
     backup_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetBackupServerFileShareJobsObjectsByServerResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[
+    Any | ErrorResponse | GetBackupServerFileShareJobsObjectsByServerResponse200
+]:
     """Get All Objects of File Share Jobs Configured on Backup Server
 
      Returns a collection resource representation of all objects of file share jobs configured on a Veeam
@@ -89,17 +98,17 @@ def sync_detailed(
 
     Args:
         backup_server_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetBackupServerFileShareJobsObjectsByServerResponse200]]
+        Response[Any | ErrorResponse | GetBackupServerFileShareJobsObjectsByServerResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -120,12 +129,14 @@ def sync_detailed(
 def sync(
     backup_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetBackupServerFileShareJobsObjectsByServerResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> (
+    Any | ErrorResponse | GetBackupServerFileShareJobsObjectsByServerResponse200 | None
+):
     """Get All Objects of File Share Jobs Configured on Backup Server
 
      Returns a collection resource representation of all objects of file share jobs configured on a Veeam
@@ -133,17 +144,17 @@ def sync(
 
     Args:
         backup_server_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetBackupServerFileShareJobsObjectsByServerResponse200]
+        Any | ErrorResponse | GetBackupServerFileShareJobsObjectsByServerResponse200
     """
 
     return sync_detailed(
@@ -159,12 +170,14 @@ def sync(
 async def asyncio_detailed(
     backup_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetBackupServerFileShareJobsObjectsByServerResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[
+    Any | ErrorResponse | GetBackupServerFileShareJobsObjectsByServerResponse200
+]:
     """Get All Objects of File Share Jobs Configured on Backup Server
 
      Returns a collection resource representation of all objects of file share jobs configured on a Veeam
@@ -172,17 +185,17 @@ async def asyncio_detailed(
 
     Args:
         backup_server_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetBackupServerFileShareJobsObjectsByServerResponse200]]
+        Response[Any | ErrorResponse | GetBackupServerFileShareJobsObjectsByServerResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -201,12 +214,14 @@ async def asyncio_detailed(
 async def asyncio(
     backup_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetBackupServerFileShareJobsObjectsByServerResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> (
+    Any | ErrorResponse | GetBackupServerFileShareJobsObjectsByServerResponse200 | None
+):
     """Get All Objects of File Share Jobs Configured on Backup Server
 
      Returns a collection resource representation of all objects of file share jobs configured on a Veeam
@@ -214,17 +229,17 @@ async def asyncio(
 
     Args:
         backup_server_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetBackupServerFileShareJobsObjectsByServerResponse200]
+        Any | ErrorResponse | GetBackupServerFileShareJobsObjectsByServerResponse200
     """
 
     return (

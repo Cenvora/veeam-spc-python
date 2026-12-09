@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,28 +15,28 @@ T = TypeVar("T", bound="LinuxFileLevelBackupSource")
 class LinuxFileLevelBackupSource:
     """
     Attributes:
-        directories (Union[None, list[str]]): Array of paths to folders containing the files that must be protected.
-        inclusion_masks (Union[None, Unset, list[str]]): Array of inclusion masks.
+        directories (list[str] | None): Array of paths to folders containing the files that must be protected.
+        inclusion_masks (list[str] | None | Unset): Array of inclusion masks.
             > Use `*` to represent any amount of letters, and `?` to represent a single letter.
-        exclusion_masks (Union[None, Unset, list[str]]): Array of exclusion masks.
+        exclusion_masks (list[str] | None | Unset): Array of exclusion masks.
             > Use `*` to represent any amount of letters, and `?` to represent a single letter. You can additionally specify
             path to a folder.
     """
 
-    directories: Union[None, list[str]]
-    inclusion_masks: Union[None, Unset, list[str]] = UNSET
-    exclusion_masks: Union[None, Unset, list[str]] = UNSET
+    directories: list[str] | None
+    inclusion_masks: list[str] | None | Unset = UNSET
+    exclusion_masks: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        directories: Union[None, list[str]]
+        directories: list[str] | None
         if isinstance(self.directories, list):
             directories = self.directories
 
         else:
             directories = self.directories
 
-        inclusion_masks: Union[None, Unset, list[str]]
+        inclusion_masks: list[str] | None | Unset
         if isinstance(self.inclusion_masks, Unset):
             inclusion_masks = UNSET
         elif isinstance(self.inclusion_masks, list):
@@ -43,7 +45,7 @@ class LinuxFileLevelBackupSource:
         else:
             inclusion_masks = self.inclusion_masks
 
-        exclusion_masks: Union[None, Unset, list[str]]
+        exclusion_masks: list[str] | None | Unset
         if isinstance(self.exclusion_masks, Unset):
             exclusion_masks = UNSET
         elif isinstance(self.exclusion_masks, list):
@@ -67,10 +69,10 @@ class LinuxFileLevelBackupSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_directories(data: object) -> Union[None, list[str]]:
+        def _parse_directories(data: object) -> list[str] | None:
             if data is None:
                 return data
             try:
@@ -79,13 +81,13 @@ class LinuxFileLevelBackupSource:
                 directories_type_0 = cast(list[str], data)
 
                 return directories_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, list[str]], data)
+            return cast(list[str] | None, data)
 
         directories = _parse_directories(d.pop("directories"))
 
-        def _parse_inclusion_masks(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_inclusion_masks(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -96,13 +98,13 @@ class LinuxFileLevelBackupSource:
                 inclusion_masks_type_0 = cast(list[str], data)
 
                 return inclusion_masks_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
         inclusion_masks = _parse_inclusion_masks(d.pop("inclusionMasks", UNSET))
 
-        def _parse_exclusion_masks(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_exclusion_masks(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -113,9 +115,9 @@ class LinuxFileLevelBackupSource:
                 exclusion_masks_type_0 = cast(list[str], data)
 
                 return exclusion_masks_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
         exclusion_masks = _parse_exclusion_masks(d.pop("exclusionMasks", UNSET))
 

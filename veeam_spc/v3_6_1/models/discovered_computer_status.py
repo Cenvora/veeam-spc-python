@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveredComputerStatus(str, Enum):
+class DiscoveredComputerStatus(StrEnum):
     ERROR = "Error"
     OFFLINE = "Offline"
     ONLINE = "Online"

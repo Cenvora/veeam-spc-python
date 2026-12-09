@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.v_one_deployment_license_settings_license_source import VOneDeploymentLicenseSettingsLicenseSource
+from ..models.v_one_deployment_license_settings_license_source import (
+    VOneDeploymentLicenseSettingsLicenseSource,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="VOneDeploymentLicenseSettings")
@@ -16,25 +20,25 @@ class VOneDeploymentLicenseSettings:
     """
     Attributes:
         license_source (VOneDeploymentLicenseSettingsLicenseSource): Source of a license file.
-        license_file_content (Union[None, Unset, str]): License file content in the Base64 format.
-        license_uid (Union[None, UUID, Unset]): UID assigned to a license.
+        license_file_content (None | str | Unset): License file content in the Base64 format.
+        license_uid (None | Unset | UUID): UID assigned to a license.
     """
 
     license_source: VOneDeploymentLicenseSettingsLicenseSource
-    license_file_content: Union[None, Unset, str] = UNSET
-    license_uid: Union[None, UUID, Unset] = UNSET
+    license_file_content: None | str | Unset = UNSET
+    license_uid: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         license_source = self.license_source.value
 
-        license_file_content: Union[None, Unset, str]
+        license_file_content: None | str | Unset
         if isinstance(self.license_file_content, Unset):
             license_file_content = UNSET
         else:
             license_file_content = self.license_file_content
 
-        license_uid: Union[None, Unset, str]
+        license_uid: None | str | Unset
         if isinstance(self.license_uid, Unset):
             license_uid = UNSET
         elif isinstance(self.license_uid, UUID):
@@ -57,20 +61,24 @@ class VOneDeploymentLicenseSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        license_source = VOneDeploymentLicenseSettingsLicenseSource(d.pop("licenseSource"))
+        license_source = VOneDeploymentLicenseSettingsLicenseSource(
+            d.pop("licenseSource")
+        )
 
-        def _parse_license_file_content(data: object) -> Union[None, Unset, str]:
+        def _parse_license_file_content(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        license_file_content = _parse_license_file_content(d.pop("licenseFileContent", UNSET))
+        license_file_content = _parse_license_file_content(
+            d.pop("licenseFileContent", UNSET)
+        )
 
-        def _parse_license_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_license_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -81,9 +89,9 @@ class VOneDeploymentLicenseSettings:
                 license_uid_type_0 = UUID(data)
 
                 return license_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         license_uid = _parse_license_uid(d.pop("licenseUid", UNSET))
 

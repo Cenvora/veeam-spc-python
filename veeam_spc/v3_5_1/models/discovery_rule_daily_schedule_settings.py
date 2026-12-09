@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,20 +18,22 @@ T = TypeVar("T", bound="DiscoveryRuleDailyScheduleSettings")
 class DiscoveryRuleDailyScheduleSettings:
     """
     Attributes:
-        time (Union[Unset, str]): Time of the day when discovery must run in the `hh:mm` format. Default: '0:30'.
-        specific_days (Union[Unset, list[DiscoveryRuleDailyScheduleSettingsSpecificDaysItem]]): Week days on which
-            discovery must be performed.
+        time (str | Unset): Time of the day when discovery must run in the `hh:mm` format. Default: '0:30'.
+        specific_days (list[DiscoveryRuleDailyScheduleSettingsSpecificDaysItem] | Unset): Week days on which discovery
+            must be performed.
             > Required for the `SpecificDay` schedule type.
     """
 
-    time: Union[Unset, str] = "0:30"
-    specific_days: Union[Unset, list[DiscoveryRuleDailyScheduleSettingsSpecificDaysItem]] = UNSET
+    time: str | Unset = "0:30"
+    specific_days: list[DiscoveryRuleDailyScheduleSettingsSpecificDaysItem] | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         time = self.time
 
-        specific_days: Union[Unset, list[str]] = UNSET
+        specific_days: list[str] | Unset = UNSET
         if not isinstance(self.specific_days, Unset):
             specific_days = []
             for specific_days_item_data in self.specific_days:
@@ -47,16 +51,22 @@ class DiscoveryRuleDailyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         time = d.pop("time", UNSET)
 
-        specific_days = []
         _specific_days = d.pop("specificDays", UNSET)
-        for specific_days_item_data in _specific_days or []:
-            specific_days_item = DiscoveryRuleDailyScheduleSettingsSpecificDaysItem(specific_days_item_data)
+        specific_days: (
+            list[DiscoveryRuleDailyScheduleSettingsSpecificDaysItem] | Unset
+        ) = UNSET
+        if _specific_days is not UNSET:
+            specific_days = []
+            for specific_days_item_data in _specific_days:
+                specific_days_item = DiscoveryRuleDailyScheduleSettingsSpecificDaysItem(
+                    specific_days_item_data
+                )
 
-            specific_days.append(specific_days_item)
+                specific_days.append(specific_days_item)
 
         discovery_rule_daily_schedule_settings = cls(
             time=time,

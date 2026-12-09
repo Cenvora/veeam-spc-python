@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_agent_job_source_backup_mode import BackupServerAgentJobSourceBackupMode
+from ..models.backup_server_agent_job_source_backup_mode import (
+    BackupServerAgentJobSourceBackupMode,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -20,18 +24,19 @@ T = TypeVar("T", bound="BackupServerAgentJobSource")
 class BackupServerAgentJobSource:
     """
     Attributes:
-        backup_mode (Union[Unset, BackupServerAgentJobSourceBackupMode]): Backup mode.
-        backup_user_folders (Union[Unset, bool]): Indicates whether a backup job protects individual folders.
-        backup_operating_system (Union[Unset, bool]): Indicates whether agent operating system is included in a backup
-            scope.
-        file_system_items (Union['BackupServerAgentJobSourceFileSystemItemsType0', None, Unset]): Files and folders of
-            an agent computer are included in a backup scope.
+        backup_mode (BackupServerAgentJobSourceBackupMode | Unset): Backup mode.
+        backup_user_folders (bool | Unset): Indicates whether a backup job protects individual folders.
+        backup_operating_system (bool | Unset): Indicates whether agent operating system is included in a backup scope.
+        file_system_items (BackupServerAgentJobSourceFileSystemItemsType0 | None | Unset): Files and folders of an agent
+            computer are included in a backup scope.
     """
 
-    backup_mode: Union[Unset, BackupServerAgentJobSourceBackupMode] = UNSET
-    backup_user_folders: Union[Unset, bool] = UNSET
-    backup_operating_system: Union[Unset, bool] = UNSET
-    file_system_items: Union["BackupServerAgentJobSourceFileSystemItemsType0", None, Unset] = UNSET
+    backup_mode: BackupServerAgentJobSourceBackupMode | Unset = UNSET
+    backup_user_folders: bool | Unset = UNSET
+    backup_operating_system: bool | Unset = UNSET
+    file_system_items: BackupServerAgentJobSourceFileSystemItemsType0 | None | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,7 +44,7 @@ class BackupServerAgentJobSource:
             BackupServerAgentJobSourceFileSystemItemsType0,
         )
 
-        backup_mode: Union[Unset, str] = UNSET
+        backup_mode: str | Unset = UNSET
         if not isinstance(self.backup_mode, Unset):
             backup_mode = self.backup_mode.value
 
@@ -47,10 +52,12 @@ class BackupServerAgentJobSource:
 
         backup_operating_system = self.backup_operating_system
 
-        file_system_items: Union[None, Unset, dict[str, Any]]
+        file_system_items: dict[str, Any] | None | Unset
         if isinstance(self.file_system_items, Unset):
             file_system_items = UNSET
-        elif isinstance(self.file_system_items, BackupServerAgentJobSourceFileSystemItemsType0):
+        elif isinstance(
+            self.file_system_items, BackupServerAgentJobSourceFileSystemItemsType0
+        ):
             file_system_items = self.file_system_items.to_dict()
         else:
             file_system_items = self.file_system_items
@@ -70,14 +77,14 @@ class BackupServerAgentJobSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_agent_job_source_file_system_items_type_0 import (
             BackupServerAgentJobSourceFileSystemItemsType0,
         )
 
         d = dict(src_dict)
         _backup_mode = d.pop("backupMode", UNSET)
-        backup_mode: Union[Unset, BackupServerAgentJobSourceBackupMode]
+        backup_mode: BackupServerAgentJobSourceBackupMode | Unset
         if isinstance(_backup_mode, Unset):
             backup_mode = UNSET
         else:
@@ -89,7 +96,7 @@ class BackupServerAgentJobSource:
 
         def _parse_file_system_items(
             data: object,
-        ) -> Union["BackupServerAgentJobSourceFileSystemItemsType0", None, Unset]:
+        ) -> BackupServerAgentJobSourceFileSystemItemsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -97,12 +104,16 @@ class BackupServerAgentJobSource:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                file_system_items_type_0 = BackupServerAgentJobSourceFileSystemItemsType0.from_dict(data)
+                file_system_items_type_0 = (
+                    BackupServerAgentJobSourceFileSystemItemsType0.from_dict(data)
+                )
 
                 return file_system_items_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerAgentJobSourceFileSystemItemsType0", None, Unset], data)
+            return cast(
+                BackupServerAgentJobSourceFileSystemItemsType0 | None | Unset, data
+            )
 
         file_system_items = _parse_file_system_items(d.pop("fileSystemItems", UNSET))
 

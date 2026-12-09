@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -29,23 +31,23 @@ class Alarm:
     Attributes:
         name (str): Name of an alarm template.
         is_enabled (bool):  Indicates whether an alarm template is enabled.
-        instance_uid (Union[Unset, UUID]): UID assigned to an alarm template.
-        category (Union[Unset, AlarmCategory]): Category of an alarm template.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        internal_id (Union[Unset, int]): ID assigned to an alarm template in Veeam Service Provider Console internal
-            alarm database.
-        knowledge (Union[Unset, AlarmKnowledge]): Knowledge base for an alarm template.
-        is_predifined (Union[Unset, bool]): Indicates whether an alarm template is predefined.
+        instance_uid (UUID | Unset): UID assigned to an alarm template.
+        category (AlarmCategory | Unset): Category of an alarm template.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        internal_id (int | Unset): ID assigned to an alarm template in Veeam Service Provider Console internal alarm
+            database.
+        knowledge (AlarmKnowledge | Unset): Knowledge base for an alarm template.
+        is_predifined (bool | Unset): Indicates whether an alarm template is predefined.
     """
 
     name: str
     is_enabled: bool
-    instance_uid: Union[Unset, UUID] = UNSET
-    category: Union[Unset, AlarmCategory] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    internal_id: Union[Unset, int] = UNSET
-    knowledge: Union[Unset, "AlarmKnowledge"] = UNSET
-    is_predifined: Union[Unset, bool] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    category: AlarmCategory | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    internal_id: int | Unset = UNSET
+    knowledge: AlarmKnowledge | Unset = UNSET
+    is_predifined: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,21 +55,21 @@ class Alarm:
 
         is_enabled = self.is_enabled
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        category: Union[Unset, str] = UNSET
+        category: str | Unset = UNSET
         if not isinstance(self.category, Unset):
             category = self.category.value
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
         internal_id = self.internal_id
 
-        knowledge: Union[Unset, dict[str, Any]] = UNSET
+        knowledge: dict[str, Any] | Unset = UNSET
         if not isinstance(self.knowledge, Unset):
             knowledge = self.knowledge.to_dict()
 
@@ -97,7 +99,7 @@ class Alarm:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.alarm_knowledge import AlarmKnowledge
 
         d = dict(src_dict)
@@ -106,21 +108,21 @@ class Alarm:
         is_enabled = d.pop("isEnabled")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _category = d.pop("category", UNSET)
-        category: Union[Unset, AlarmCategory]
+        category: AlarmCategory | Unset
         if isinstance(_category, Unset):
             category = UNSET
         else:
             category = AlarmCategory(_category)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -129,7 +131,7 @@ class Alarm:
         internal_id = d.pop("internalId", UNSET)
 
         _knowledge = d.pop("knowledge", UNSET)
-        knowledge: Union[Unset, AlarmKnowledge]
+        knowledge: AlarmKnowledge | Unset
         if isinstance(_knowledge, Unset):
             knowledge = UNSET
         else:

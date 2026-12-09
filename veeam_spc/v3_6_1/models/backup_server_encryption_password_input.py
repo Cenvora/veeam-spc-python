@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,19 +18,18 @@ class BackupServerEncryptionPasswordInput:
     Attributes:
         password (str): Veeam Backup & Replication encryption password.
         hint (str): Hint for a Veeam Backup & Replication server encryption password.
-        unique_id (Union[None, Unset, str]): Unique ID assigned to a Veeam Backup & Replication server encryption
-            password.
-        mapped_organization_uid (Union[None, UUID, Unset]): UID of a company to whom a Veeam Backup & Replication server
+        unique_id (None | str | Unset): Unique ID assigned to a Veeam Backup & Replication server encryption password.
+        mapped_organization_uid (None | Unset | UUID): UID of a company to whom a Veeam Backup & Replication server
             encryption password is assigned.
-        mapped_organization_name (Union[None, Unset, str]): Name of a company to whom a Veeam Backup & Replication
-            server encryption password is assigned.
+        mapped_organization_name (None | str | Unset): Name of a company to whom a Veeam Backup & Replication server
+            encryption password is assigned.
     """
 
     password: str
     hint: str
-    unique_id: Union[None, Unset, str] = UNSET
-    mapped_organization_uid: Union[None, UUID, Unset] = UNSET
-    mapped_organization_name: Union[None, Unset, str] = UNSET
+    unique_id: None | str | Unset = UNSET
+    mapped_organization_uid: None | Unset | UUID = UNSET
+    mapped_organization_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,13 +37,13 @@ class BackupServerEncryptionPasswordInput:
 
         hint = self.hint
 
-        unique_id: Union[None, Unset, str]
+        unique_id: None | str | Unset
         if isinstance(self.unique_id, Unset):
             unique_id = UNSET
         else:
             unique_id = self.unique_id
 
-        mapped_organization_uid: Union[None, Unset, str]
+        mapped_organization_uid: None | str | Unset
         if isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         elif isinstance(self.mapped_organization_uid, UUID):
@@ -50,7 +51,7 @@ class BackupServerEncryptionPasswordInput:
         else:
             mapped_organization_uid = self.mapped_organization_uid
 
-        mapped_organization_name: Union[None, Unset, str]
+        mapped_organization_name: None | str | Unset
         if isinstance(self.mapped_organization_name, Unset):
             mapped_organization_name = UNSET
         else:
@@ -74,22 +75,22 @@ class BackupServerEncryptionPasswordInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         password = d.pop("password")
 
         hint = d.pop("hint")
 
-        def _parse_unique_id(data: object) -> Union[None, Unset, str]:
+        def _parse_unique_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         unique_id = _parse_unique_id(d.pop("uniqueId", UNSET))
 
-        def _parse_mapped_organization_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_mapped_organization_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -100,20 +101,24 @@ class BackupServerEncryptionPasswordInput:
                 mapped_organization_uid_type_0 = UUID(data)
 
                 return mapped_organization_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
-        def _parse_mapped_organization_name(data: object) -> Union[None, Unset, str]:
+        def _parse_mapped_organization_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        mapped_organization_name = _parse_mapped_organization_name(d.pop("mappedOrganizationName", UNSET))
+        mapped_organization_name = _parse_mapped_organization_name(
+            d.pop("mappedOrganizationName", UNSET)
+        )
 
         backup_server_encryption_password_input = cls(
             password=password,

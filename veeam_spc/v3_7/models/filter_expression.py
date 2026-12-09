@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -91,7 +91,7 @@ class FilterExpression:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.filter_expression_value_type_0 import FilterExpressionValueType0
 
         d = dict(src_dict)
@@ -117,7 +117,9 @@ class FilterExpression:
                 items_type_0 = []
                 _items_type_0 = data
                 for items_type_0_item_data in _items_type_0:
-                    items_type_0_item = FilterExpression.from_dict(items_type_0_item_data)
+                    items_type_0_item = FilterExpression.from_dict(
+                        items_type_0_item_data
+                    )
 
                     items_type_0.append(items_type_0_item)
 

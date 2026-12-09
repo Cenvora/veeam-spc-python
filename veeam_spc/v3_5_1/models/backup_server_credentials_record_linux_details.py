@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,23 +16,23 @@ class BackupServerCredentialsRecordLinuxDetails:
     """Details of credentials used to access Linux computers.
 
     Attributes:
-        ssh_port (Union[Unset, int]): SSH port used to connect to a Linux server. Default: 22.
-        auto_elevated (Union[Unset, bool]): Indicates whether the account that owns credentials has permissions of a
-            root user. Default: False.
-        add_to_sudoers (Union[Unset, bool]): Indicates whether the account that owns credentials is added to the sudoers
-            file. Default: False.
-        use_su (Union[Unset, bool]): Indicates whether the `su` command is used for Linux distributions where the `sudo`
+        ssh_port (int | Unset): SSH port used to connect to a Linux server. Default: 22.
+        auto_elevated (bool | Unset): Indicates whether the account that owns credentials has permissions of a root
+            user. Default: False.
+        add_to_sudoers (bool | Unset): Indicates whether the account that owns credentials is added to the sudoers file.
+            Default: False.
+        use_su (bool | Unset): Indicates whether the `su` command is used for Linux distributions where the `sudo`
             command is not available. Default: False.
-        private_key (Union[Unset, str]): Private key.
-        passphrase (Union[Unset, str]): Passphrase for the private key.
+        private_key (str | Unset): Private key.
+        passphrase (str | Unset): Passphrase for the private key.
     """
 
-    ssh_port: Union[Unset, int] = 22
-    auto_elevated: Union[Unset, bool] = False
-    add_to_sudoers: Union[Unset, bool] = False
-    use_su: Union[Unset, bool] = False
-    private_key: Union[Unset, str] = UNSET
-    passphrase: Union[Unset, str] = UNSET
+    ssh_port: int | Unset = 22
+    auto_elevated: bool | Unset = False
+    add_to_sudoers: bool | Unset = False
+    use_su: bool | Unset = False
+    private_key: str | Unset = UNSET
+    passphrase: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,7 +67,7 @@ class BackupServerCredentialsRecordLinuxDetails:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         ssh_port = d.pop("sshPort", UNSET)
 

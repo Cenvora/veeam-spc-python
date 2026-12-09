@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -8,8 +10,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_file_job_object_source import BackupServerFileJobObjectSource
-    from ..models.backup_server_file_share_job_object_last_session import BackupServerFileShareJobObjectLastSession
+    from ..models.backup_server_file_job_object_source import (
+        BackupServerFileJobObjectSource,
+    )
+    from ..models.backup_server_file_share_job_object_last_session import (
+        BackupServerFileShareJobObjectLastSession,
+    )
 
 
 T = TypeVar("T", bound="BackupServerFileShareJobObject")
@@ -19,45 +25,45 @@ T = TypeVar("T", bound="BackupServerFileShareJobObject")
 class BackupServerFileShareJobObject:
     """
     Attributes:
-        job_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Backup & Replication.
-        unique_job_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Service Provider Console.
-        file_share_uid (Union[Unset, UUID]): UID assigned to a file share server.
-        name (Union[Unset, str]): Name of a file share.
-        sources (Union[Unset, list['BackupServerFileJobObjectSource']]): Processed files and folders.
-        last_session (Union[Unset, BackupServerFileShareJobObjectLastSession]):
+        job_uid (UUID | Unset): UID assigned to a job in Veeam Backup & Replication.
+        unique_job_uid (UUID | Unset): UID assigned to a job in Veeam Service Provider Console.
+        file_share_uid (UUID | Unset): UID assigned to a file share server.
+        name (str | Unset): Name of a file share.
+        sources (list[BackupServerFileJobObjectSource] | Unset): Processed files and folders.
+        last_session (BackupServerFileShareJobObjectLastSession | Unset):
     """
 
-    job_uid: Union[Unset, UUID] = UNSET
-    unique_job_uid: Union[Unset, UUID] = UNSET
-    file_share_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    sources: Union[Unset, list["BackupServerFileJobObjectSource"]] = UNSET
-    last_session: Union[Unset, "BackupServerFileShareJobObjectLastSession"] = UNSET
+    job_uid: UUID | Unset = UNSET
+    unique_job_uid: UUID | Unset = UNSET
+    file_share_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    sources: list[BackupServerFileJobObjectSource] | Unset = UNSET
+    last_session: BackupServerFileShareJobObjectLastSession | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
-        unique_job_uid: Union[Unset, str] = UNSET
+        unique_job_uid: str | Unset = UNSET
         if not isinstance(self.unique_job_uid, Unset):
             unique_job_uid = str(self.unique_job_uid)
 
-        file_share_uid: Union[Unset, str] = UNSET
+        file_share_uid: str | Unset = UNSET
         if not isinstance(self.file_share_uid, Unset):
             file_share_uid = str(self.file_share_uid)
 
         name = self.name
 
-        sources: Union[Unset, list[dict[str, Any]]] = UNSET
+        sources: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sources, Unset):
             sources = []
             for sources_item_data in self.sources:
                 sources_item = sources_item_data.to_dict()
                 sources.append(sources_item)
 
-        last_session: Union[Unset, dict[str, Any]] = UNSET
+        last_session: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_session, Unset):
             last_session = self.last_session.to_dict()
 
@@ -80,27 +86,31 @@ class BackupServerFileShareJobObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_file_job_object_source import BackupServerFileJobObjectSource
-        from ..models.backup_server_file_share_job_object_last_session import BackupServerFileShareJobObjectLastSession
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_file_job_object_source import (
+            BackupServerFileJobObjectSource,
+        )
+        from ..models.backup_server_file_share_job_object_last_session import (
+            BackupServerFileShareJobObjectLastSession,
+        )
 
         d = dict(src_dict)
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
             job_uid = UUID(_job_uid)
 
         _unique_job_uid = d.pop("uniqueJobUid", UNSET)
-        unique_job_uid: Union[Unset, UUID]
+        unique_job_uid: UUID | Unset
         if isinstance(_unique_job_uid, Unset):
             unique_job_uid = UNSET
         else:
             unique_job_uid = UUID(_unique_job_uid)
 
         _file_share_uid = d.pop("fileShareUid", UNSET)
-        file_share_uid: Union[Unset, UUID]
+        file_share_uid: UUID | Unset
         if isinstance(_file_share_uid, Unset):
             file_share_uid = UNSET
         else:
@@ -108,19 +118,25 @@ class BackupServerFileShareJobObject:
 
         name = d.pop("name", UNSET)
 
-        sources = []
         _sources = d.pop("sources", UNSET)
-        for sources_item_data in _sources or []:
-            sources_item = BackupServerFileJobObjectSource.from_dict(sources_item_data)
+        sources: list[BackupServerFileJobObjectSource] | Unset = UNSET
+        if _sources is not UNSET:
+            sources = []
+            for sources_item_data in _sources:
+                sources_item = BackupServerFileJobObjectSource.from_dict(
+                    sources_item_data
+                )
 
-            sources.append(sources_item)
+                sources.append(sources_item)
 
         _last_session = d.pop("lastSession", UNSET)
-        last_session: Union[Unset, BackupServerFileShareJobObjectLastSession]
+        last_session: BackupServerFileShareJobObjectLastSession | Unset
         if isinstance(_last_session, Unset):
             last_session = UNSET
         else:
-            last_session = BackupServerFileShareJobObjectLastSession.from_dict(_last_session)
+            last_session = BackupServerFileShareJobObjectLastSession.from_dict(
+                _last_session
+            )
 
         backup_server_file_share_job_object = cls(
             job_uid=job_uid,

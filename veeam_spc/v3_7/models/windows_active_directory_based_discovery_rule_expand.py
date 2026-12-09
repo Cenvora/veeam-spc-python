@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsActiveDirectoryBasedDiscoveryRuleExpand(str, Enum):
+class WindowsActiveDirectoryBasedDiscoveryRuleExpand(StrEnum):
     DISCOVERYRULE = "DiscoveryRule"
     WINDOWSDISCOVERYRULE = "WindowsDiscoveryRule"
 

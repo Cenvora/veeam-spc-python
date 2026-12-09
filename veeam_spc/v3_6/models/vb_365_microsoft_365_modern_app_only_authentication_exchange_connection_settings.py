@@ -1,29 +1,33 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-T = TypeVar("T", bound="Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings")
+T = TypeVar(
+    "T", bound="Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings"
+)
 
 
 @_attrs_define
 class Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings:
     """
     Attributes:
-        office_organization_name (Union[Unset, str]): Name of a Microsoft Exchange Online organization in the following
+        office_organization_name (str | Unset): Name of a Microsoft Exchange Online organization in the following
             format: `<name>.onmicrosoft.com`.
             > Required only for an existing Azure AD application.
-        account (Union[Unset, str]): Name of a Microsoft Exchange Online organization account.
+        account (str | Unset): Name of a Microsoft Exchange Online organization account.
             > Required only for an existing Azure AD application.
             > Is not required if Microsoft SharePoint Online connection settings and the `officeOrganizationName` property
             value are specified.
     """
 
-    office_organization_name: Union[Unset, str] = UNSET
-    account: Union[Unset, str] = UNSET
+    office_organization_name: str | Unset = UNSET
+    account: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,7 +46,7 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         office_organization_name = d.pop("officeOrganizationName", UNSET)
 

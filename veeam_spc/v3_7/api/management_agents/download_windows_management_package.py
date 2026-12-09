@@ -3,10 +3,12 @@ from io import BytesIO
 from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.download_windows_management_package_package_type import DownloadWindowsManagementPackagePackageType
+from ...models.download_windows_management_package_package_type import (
+    DownloadWindowsManagementPackagePackageType,
+)
 from ...models.error_response import ErrorResponse
 from ...types import UNSET, File, Response, Unset
 
@@ -17,7 +19,8 @@ def _get_kwargs(
     location_uid: UUID | Unset = UNSET,
     cloud_tenant_uid: UUID | Unset = UNSET,
     token_expiry_period_days: int | Unset = 365,
-    package_type: DownloadWindowsManagementPackagePackageType | Unset = DownloadWindowsManagementPackagePackageType.EXE,
+    package_type: DownloadWindowsManagementPackagePackageType
+    | Unset = DownloadWindowsManagementPackagePackageType.EXE,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
@@ -65,7 +68,9 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | ErrorResponse | File:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | File:
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -86,7 +91,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | ErrorResponse | File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -103,7 +108,8 @@ def sync_detailed(
     location_uid: UUID | Unset = UNSET,
     cloud_tenant_uid: UUID | Unset = UNSET,
     token_expiry_period_days: int | Unset = 365,
-    package_type: DownloadWindowsManagementPackagePackageType | Unset = DownloadWindowsManagementPackagePackageType.EXE,
+    package_type: DownloadWindowsManagementPackagePackageType
+    | Unset = DownloadWindowsManagementPackagePackageType.EXE,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | ErrorResponse | File]:
@@ -124,7 +130,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | File]
@@ -154,7 +160,8 @@ def sync(
     location_uid: UUID | Unset = UNSET,
     cloud_tenant_uid: UUID | Unset = UNSET,
     token_expiry_period_days: int | Unset = 365,
-    package_type: DownloadWindowsManagementPackagePackageType | Unset = DownloadWindowsManagementPackagePackageType.EXE,
+    package_type: DownloadWindowsManagementPackagePackageType
+    | Unset = DownloadWindowsManagementPackagePackageType.EXE,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | ErrorResponse | File | None:
@@ -175,7 +182,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | File
@@ -200,7 +207,8 @@ async def asyncio_detailed(
     location_uid: UUID | Unset = UNSET,
     cloud_tenant_uid: UUID | Unset = UNSET,
     token_expiry_period_days: int | Unset = 365,
-    package_type: DownloadWindowsManagementPackagePackageType | Unset = DownloadWindowsManagementPackagePackageType.EXE,
+    package_type: DownloadWindowsManagementPackagePackageType
+    | Unset = DownloadWindowsManagementPackagePackageType.EXE,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | ErrorResponse | File]:
@@ -221,7 +229,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | File]
@@ -249,7 +257,8 @@ async def asyncio(
     location_uid: UUID | Unset = UNSET,
     cloud_tenant_uid: UUID | Unset = UNSET,
     token_expiry_period_days: int | Unset = 365,
-    package_type: DownloadWindowsManagementPackagePackageType | Unset = DownloadWindowsManagementPackagePackageType.EXE,
+    package_type: DownloadWindowsManagementPackagePackageType
+    | Unset = DownloadWindowsManagementPackagePackageType.EXE,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | ErrorResponse | File | None:
@@ -270,7 +279,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | File

@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.linux_backup_volume_source_settings import LinuxBackupVolumeSourceSettings
+    from ..models.linux_backup_volume_source_settings import (
+        LinuxBackupVolumeSourceSettings,
+    )
 
 
 T = TypeVar("T", bound="LinuxVolumeLevelBackupSource")
@@ -15,10 +19,10 @@ T = TypeVar("T", bound="LinuxVolumeLevelBackupSource")
 class LinuxVolumeLevelBackupSource:
     """
     Attributes:
-        volumes (list['LinuxBackupVolumeSourceSettings']): Array of source directories.
+        volumes (list[LinuxBackupVolumeSourceSettings]): Array of source directories.
     """
 
-    volumes: list["LinuxBackupVolumeSourceSettings"]
+    volumes: list[LinuxBackupVolumeSourceSettings]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,8 +42,10 @@ class LinuxVolumeLevelBackupSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.linux_backup_volume_source_settings import LinuxBackupVolumeSourceSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.linux_backup_volume_source_settings import (
+            LinuxBackupVolumeSourceSettings,
+        )
 
         d = dict(src_dict)
         volumes = []

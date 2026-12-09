@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerLicensePackagesItem(str, Enum):
+class BackupServerLicensePackagesItem(StrEnum):
     ADVANCED = "Advanced"
     BACKUP = "Backup"
     ESSENTIALS = "Essentials"

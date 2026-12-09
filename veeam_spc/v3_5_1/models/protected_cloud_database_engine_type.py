@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedCloudDatabaseEngineType(str, Enum):
+class ProtectedCloudDatabaseEngineType(StrEnum):
     AURORADBMYSQL = "AuroraDbMySql"
     AURORADBPOSTGRES = "AuroraDbPostgres"
     AWSREDSHIFT = "AwsRedshift"

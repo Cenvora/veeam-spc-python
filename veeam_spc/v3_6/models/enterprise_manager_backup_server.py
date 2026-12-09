@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,22 +20,22 @@ T = TypeVar("T", bound="EnterpriseManagerBackupServer")
 class EnterpriseManagerBackupServer:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        address (Union[Unset, str]): DNS name or IP address of a Veeam Backup & Replication server.
-        port (Union[Unset, int]): Port used by Veeam Backup Service.
-        backup_server (Union[Unset, BackupServer]):  Example: {'instanceUid': 'DF997BD3-4AE9-4841-8152-8FF5CC703EAB',
-            'name': 'VBR', 'managementAgentUid': '8BDD0D87-D160-40B5-88D3-E77A6F912AF6', 'version': '9.5.4.1000',
-            'installationUid': 'C42C94E9-DB8A-4CF4-AF57-911EFA7FEE87'}.
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        address (str | Unset): DNS name or IP address of a Veeam Backup & Replication server.
+        port (int | Unset): Port used by Veeam Backup Service.
+        backup_server (BackupServer | Unset):  Example: {'instanceUid': 'DF997BD3-4AE9-4841-8152-8FF5CC703EAB', 'name':
+            'VBR', 'managementAgentUid': '8BDD0D87-D160-40B5-88D3-E77A6F912AF6', 'version': '9.5.4.1000', 'installationUid':
+            'C42C94E9-DB8A-4CF4-AF57-911EFA7FEE87'}.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    address: Union[Unset, str] = UNSET
-    port: Union[Unset, int] = UNSET
-    backup_server: Union[Unset, "BackupServer"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    address: str | Unset = UNSET
+    port: int | Unset = UNSET
+    backup_server: BackupServer | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -41,7 +43,7 @@ class EnterpriseManagerBackupServer:
 
         port = self.port
 
-        backup_server: Union[Unset, dict[str, Any]] = UNSET
+        backup_server: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_server, Unset):
             backup_server = self.backup_server.to_dict()
 
@@ -60,12 +62,12 @@ class EnterpriseManagerBackupServer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server import BackupServer
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -76,7 +78,7 @@ class EnterpriseManagerBackupServer:
         port = d.pop("port", UNSET)
 
         _backup_server = d.pop("backupServer", UNSET)
-        backup_server: Union[Unset, BackupServer]
+        backup_server: BackupServer | Unset
         if isinstance(_backup_server, Unset):
             backup_server = UNSET
         else:

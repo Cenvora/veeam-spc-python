@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -27,19 +27,31 @@ class WindowsBackupTarget:
             > The `OneDrive` and `ObjectStorage` target locations cannot be assigned using REST API.
         local_path (None | str | Unset): Path to the folder where backup files must be stored.
             > Required for the `LocalFolder` target location.
-        shared_folder (WindowsSharedFolderTarget | Unset):
-        backup_repository (WindowsBackupRepositoryTarget | Unset):
-        cloud_repository (WindowsCloudRepositoryTarget | Unset):
+        shared_folder (None | Unset | WindowsSharedFolderTarget): Shared folder settings.
+            > Required for the `SharedFolder` target location.
+        backup_repository (None | Unset | WindowsBackupRepositoryTarget): Veeam Backup & Replication repository
+            settings.
+            > Required for the `BackupRepository` target location.
+        cloud_repository (None | Unset | WindowsCloudRepositoryTarget): Cloud repository settings.
+            > Optional for the `CloudRepository` target location.
     """
 
     target_type: WindowsBackupTargetTargetType
     local_path: None | str | Unset = UNSET
-    shared_folder: WindowsSharedFolderTarget | Unset = UNSET
-    backup_repository: WindowsBackupRepositoryTarget | Unset = UNSET
-    cloud_repository: WindowsCloudRepositoryTarget | Unset = UNSET
+    shared_folder: None | Unset | WindowsSharedFolderTarget = UNSET
+    backup_repository: None | Unset | WindowsBackupRepositoryTarget = UNSET
+    cloud_repository: None | Unset | WindowsCloudRepositoryTarget = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.windows_backup_repository_target import (
+            WindowsBackupRepositoryTarget,
+        )
+        from ..models.windows_cloud_repository_target import (
+            WindowsCloudRepositoryTarget,
+        )
+        from ..models.windows_shared_folder_target import WindowsSharedFolderTarget
+
         target_type = self.target_type.value
 
         local_path: None | str | Unset
@@ -48,17 +60,29 @@ class WindowsBackupTarget:
         else:
             local_path = self.local_path
 
-        shared_folder: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.shared_folder, Unset):
+        shared_folder: dict[str, Any] | None | Unset
+        if isinstance(self.shared_folder, Unset):
+            shared_folder = UNSET
+        elif isinstance(self.shared_folder, WindowsSharedFolderTarget):
             shared_folder = self.shared_folder.to_dict()
+        else:
+            shared_folder = self.shared_folder
 
-        backup_repository: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.backup_repository, Unset):
+        backup_repository: dict[str, Any] | None | Unset
+        if isinstance(self.backup_repository, Unset):
+            backup_repository = UNSET
+        elif isinstance(self.backup_repository, WindowsBackupRepositoryTarget):
             backup_repository = self.backup_repository.to_dict()
+        else:
+            backup_repository = self.backup_repository
 
-        cloud_repository: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.cloud_repository, Unset):
+        cloud_repository: dict[str, Any] | None | Unset
+        if isinstance(self.cloud_repository, Unset):
+            cloud_repository = UNSET
+        elif isinstance(self.cloud_repository, WindowsCloudRepositoryTarget):
             cloud_repository = self.cloud_repository.to_dict()
+        else:
+            cloud_repository = self.cloud_repository
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -79,9 +103,13 @@ class WindowsBackupTarget:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_backup_repository_target import WindowsBackupRepositoryTarget
-        from ..models.windows_cloud_repository_target import WindowsCloudRepositoryTarget
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_backup_repository_target import (
+            WindowsBackupRepositoryTarget,
+        )
+        from ..models.windows_cloud_repository_target import (
+            WindowsCloudRepositoryTarget,
+        )
         from ..models.windows_shared_folder_target import WindowsSharedFolderTarget
 
         d = dict(src_dict)
@@ -96,26 +124,62 @@ class WindowsBackupTarget:
 
         local_path = _parse_local_path(d.pop("localPath", UNSET))
 
-        _shared_folder = d.pop("sharedFolder", UNSET)
-        shared_folder: WindowsSharedFolderTarget | Unset
-        if isinstance(_shared_folder, Unset):
-            shared_folder = UNSET
-        else:
-            shared_folder = WindowsSharedFolderTarget.from_dict(_shared_folder)
+        def _parse_shared_folder(
+            data: object,
+        ) -> None | Unset | WindowsSharedFolderTarget:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                shared_folder_type_0 = WindowsSharedFolderTarget.from_dict(data)
 
-        _backup_repository = d.pop("backupRepository", UNSET)
-        backup_repository: WindowsBackupRepositoryTarget | Unset
-        if isinstance(_backup_repository, Unset):
-            backup_repository = UNSET
-        else:
-            backup_repository = WindowsBackupRepositoryTarget.from_dict(_backup_repository)
+                return shared_folder_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsSharedFolderTarget, data)
 
-        _cloud_repository = d.pop("cloudRepository", UNSET)
-        cloud_repository: WindowsCloudRepositoryTarget | Unset
-        if isinstance(_cloud_repository, Unset):
-            cloud_repository = UNSET
-        else:
-            cloud_repository = WindowsCloudRepositoryTarget.from_dict(_cloud_repository)
+        shared_folder = _parse_shared_folder(d.pop("sharedFolder", UNSET))
+
+        def _parse_backup_repository(
+            data: object,
+        ) -> None | Unset | WindowsBackupRepositoryTarget:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                backup_repository_type_0 = WindowsBackupRepositoryTarget.from_dict(data)
+
+                return backup_repository_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsBackupRepositoryTarget, data)
+
+        backup_repository = _parse_backup_repository(d.pop("backupRepository", UNSET))
+
+        def _parse_cloud_repository(
+            data: object,
+        ) -> None | Unset | WindowsCloudRepositoryTarget:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                cloud_repository_type_0 = WindowsCloudRepositoryTarget.from_dict(data)
+
+                return cloud_repository_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsCloudRepositoryTarget, data)
+
+        cloud_repository = _parse_cloud_repository(d.pop("cloudRepository", UNSET))
 
         windows_backup_target = cls(
             target_type=target_type,

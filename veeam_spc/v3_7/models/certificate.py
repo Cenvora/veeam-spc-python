@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="Certificate")
 
@@ -60,7 +59,7 @@ class Certificate:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         issued_to = d.pop("issuedTo")
 
@@ -72,7 +71,7 @@ class Certificate:
 
         serial_number = d.pop("serialNumber")
 
-        expiration_date = isoparse(d.pop("expirationDate"))
+        expiration_date = datetime.datetime.fromisoformat(d.pop("expirationDate"))
 
         certificate = cls(
             issued_to=issued_to,

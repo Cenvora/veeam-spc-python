@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,60 +17,62 @@ T = TypeVar("T", bound="ResellerQuota")
 class ResellerQuota:
     """
     Attributes:
-        reseller_uid (Union[Unset, UUID]): UID assigned to a reseller.
-        servers_quota (Union[Unset, int]): Maximum number of client servers that a reseller can manage.
+        reseller_uid (UUID | Unset): UID assigned to a reseller.
+        servers_quota (int | Unset): Maximum number of client servers that a reseller can manage.
             > If quota is unlimited, the property value is 0.
-        is_servers_quota_unlimited (Union[Unset, bool]): Indicates whether a reseller can manage an unlimited number of
+        is_servers_quota_unlimited (bool | Unset): Indicates whether a reseller can manage an unlimited number of
             company servers. Default: True.
-        workstations_quota (Union[Unset, int]): Maximum number of client workstations that a reseller can manage.
+        workstations_quota (int | Unset): Maximum number of client workstations that a reseller can manage.
             > If quota is unlimited, the property value is 0.
-        is_workstations_quota_unlimited (Union[Unset, bool]): Indicates whether a reseller can manage an unlimited
-            number of company workstations. Default: True.
-        data_transfer_out_quota (Union[Unset, int]): Maximum amount of data transfer out traffic available to a
-            reseller, in bytes.
+        is_workstations_quota_unlimited (bool | Unset): Indicates whether a reseller can manage an unlimited number of
+            company workstations. Default: True.
+        data_transfer_out_quota (int | Unset): Maximum amount of data transfer out traffic available to a reseller, in
+            bytes.
             > If quota is unlimited, the property value is 0.'
-        is_data_transfer_out_quota_unlimited (Union[Unset, bool]): Indicates whether the amount of data transfer out
-            traffic available to a reseller is unlimited. Default: True.
-        insider_protection_quota (Union[Unset, int]): Number of days during which deleted backup files of reseller
-            clients must be kept in the recycle bin by the service provider. Default: 0.
-        is_wan_acceleration_enabled (Union[Unset, bool]): Indicates whether WAN acceleration is enabled for replication
-            jobs of reseller clients. Default: False.
-        is_file_level_restore_enabled (Union[Unset, bool]): Indicates whether file-level restore is available to
-            reseller clients. Default: False.
-        is_throttling_enabled (Union[Unset, bool]): Indicates whether incoming network traffic accepted from reseller
-            clients is limited. Default: False.
-        throttling_value (Union[Unset, int]): Maximum amount of incoming network traffic accepted from reseller clients.
+        is_data_transfer_out_quota_unlimited (bool | Unset): Indicates whether the amount of data transfer out traffic
+            available to a reseller is unlimited. Default: True.
+        insider_protection_quota (int | Unset): Number of days during which deleted backup files of reseller clients
+            must be kept in the recycle bin by the service provider. Default: 0.
+        is_wan_acceleration_enabled (bool | Unset): Indicates whether WAN acceleration is enabled for replication jobs
+            of reseller clients. Default: False.
+        is_file_level_restore_enabled (bool | Unset): Indicates whether file-level restore is available to reseller
+            clients. Default: False.
+        is_throttling_enabled (bool | Unset): Indicates whether incoming network traffic accepted from reseller clients
+            is limited. Default: False.
+        throttling_value (int | Unset): Maximum amount of incoming network traffic accepted from reseller clients.
             Default: 1.
-        throttling_unit (Union[Unset, ResellerQuotaThrottlingUnit]): Measurement units of the amount of incoming network
+        throttling_unit (ResellerQuotaThrottlingUnit | Unset): Measurement units of the amount of incoming network
             traffic accepted from reseller clients. Default: ResellerQuotaThrottlingUnit.MBYTEPERSEC.
-        is_bandwidth_unlimited (Union[Unset, bool]): Indicates whether a number of concurrent tasks performed by
-            reseller clients is limited. Default: True.
-        max_concurrent_task (Union[Unset, int]): Maximum number of concurrent tasks that reseller clients can perform.
+        is_bandwidth_unlimited (bool | Unset): Indicates whether a number of concurrent tasks performed by reseller
+            clients is limited. Default: True.
+        max_concurrent_task (int | Unset): Maximum number of concurrent tasks that reseller clients can perform.
             Default: 1.
-        is_vb_public_cloud_management_enabled (Union[Unset, bool]): Indicates whether integration with Veeam products
-            for public cloud protection is available to users. Default: True.
+        is_vb_public_cloud_management_enabled (bool | Unset): Indicates whether integration with Veeam products for
+            public cloud protection is available to users. Default: True.
     """
 
-    reseller_uid: Union[Unset, UUID] = UNSET
-    servers_quota: Union[Unset, int] = UNSET
-    is_servers_quota_unlimited: Union[Unset, bool] = True
-    workstations_quota: Union[Unset, int] = UNSET
-    is_workstations_quota_unlimited: Union[Unset, bool] = True
-    data_transfer_out_quota: Union[Unset, int] = UNSET
-    is_data_transfer_out_quota_unlimited: Union[Unset, bool] = True
-    insider_protection_quota: Union[Unset, int] = 0
-    is_wan_acceleration_enabled: Union[Unset, bool] = False
-    is_file_level_restore_enabled: Union[Unset, bool] = False
-    is_throttling_enabled: Union[Unset, bool] = False
-    throttling_value: Union[Unset, int] = 1
-    throttling_unit: Union[Unset, ResellerQuotaThrottlingUnit] = ResellerQuotaThrottlingUnit.MBYTEPERSEC
-    is_bandwidth_unlimited: Union[Unset, bool] = True
-    max_concurrent_task: Union[Unset, int] = 1
-    is_vb_public_cloud_management_enabled: Union[Unset, bool] = True
+    reseller_uid: UUID | Unset = UNSET
+    servers_quota: int | Unset = UNSET
+    is_servers_quota_unlimited: bool | Unset = True
+    workstations_quota: int | Unset = UNSET
+    is_workstations_quota_unlimited: bool | Unset = True
+    data_transfer_out_quota: int | Unset = UNSET
+    is_data_transfer_out_quota_unlimited: bool | Unset = True
+    insider_protection_quota: int | Unset = 0
+    is_wan_acceleration_enabled: bool | Unset = False
+    is_file_level_restore_enabled: bool | Unset = False
+    is_throttling_enabled: bool | Unset = False
+    throttling_value: int | Unset = 1
+    throttling_unit: ResellerQuotaThrottlingUnit | Unset = (
+        ResellerQuotaThrottlingUnit.MBYTEPERSEC
+    )
+    is_bandwidth_unlimited: bool | Unset = True
+    max_concurrent_task: int | Unset = 1
+    is_vb_public_cloud_management_enabled: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        reseller_uid: Union[Unset, str] = UNSET
+        reseller_uid: str | Unset = UNSET
         if not isinstance(self.reseller_uid, Unset):
             reseller_uid = str(self.reseller_uid)
 
@@ -94,7 +98,7 @@ class ResellerQuota:
 
         throttling_value = self.throttling_value
 
-        throttling_unit: Union[Unset, str] = UNSET
+        throttling_unit: str | Unset = UNSET
         if not isinstance(self.throttling_unit, Unset):
             throttling_unit = self.throttling_unit.value
 
@@ -102,7 +106,9 @@ class ResellerQuota:
 
         max_concurrent_task = self.max_concurrent_task
 
-        is_vb_public_cloud_management_enabled = self.is_vb_public_cloud_management_enabled
+        is_vb_public_cloud_management_enabled = (
+            self.is_vb_public_cloud_management_enabled
+        )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -120,7 +126,9 @@ class ResellerQuota:
         if data_transfer_out_quota is not UNSET:
             field_dict["dataTransferOutQuota"] = data_transfer_out_quota
         if is_data_transfer_out_quota_unlimited is not UNSET:
-            field_dict["isDataTransferOutQuotaUnlimited"] = is_data_transfer_out_quota_unlimited
+            field_dict["isDataTransferOutQuotaUnlimited"] = (
+                is_data_transfer_out_quota_unlimited
+            )
         if insider_protection_quota is not UNSET:
             field_dict["insiderProtectionQuota"] = insider_protection_quota
         if is_wan_acceleration_enabled is not UNSET:
@@ -138,15 +146,17 @@ class ResellerQuota:
         if max_concurrent_task is not UNSET:
             field_dict["maxConcurrentTask"] = max_concurrent_task
         if is_vb_public_cloud_management_enabled is not UNSET:
-            field_dict["isVbPublicCloudManagementEnabled"] = is_vb_public_cloud_management_enabled
+            field_dict["isVbPublicCloudManagementEnabled"] = (
+                is_vb_public_cloud_management_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _reseller_uid = d.pop("resellerUid", UNSET)
-        reseller_uid: Union[Unset, UUID]
+        reseller_uid: UUID | Unset
         if isinstance(_reseller_uid, Unset):
             reseller_uid = UNSET
         else:
@@ -162,7 +172,9 @@ class ResellerQuota:
 
         data_transfer_out_quota = d.pop("dataTransferOutQuota", UNSET)
 
-        is_data_transfer_out_quota_unlimited = d.pop("isDataTransferOutQuotaUnlimited", UNSET)
+        is_data_transfer_out_quota_unlimited = d.pop(
+            "isDataTransferOutQuotaUnlimited", UNSET
+        )
 
         insider_protection_quota = d.pop("insiderProtectionQuota", UNSET)
 
@@ -175,7 +187,7 @@ class ResellerQuota:
         throttling_value = d.pop("throttlingValue", UNSET)
 
         _throttling_unit = d.pop("throttlingUnit", UNSET)
-        throttling_unit: Union[Unset, ResellerQuotaThrottlingUnit]
+        throttling_unit: ResellerQuotaThrottlingUnit | Unset
         if isinstance(_throttling_unit, Unset):
             throttling_unit = UNSET
         else:
@@ -185,7 +197,9 @@ class ResellerQuota:
 
         max_concurrent_task = d.pop("maxConcurrentTask", UNSET)
 
-        is_vb_public_cloud_management_enabled = d.pop("isVbPublicCloudManagementEnabled", UNSET)
+        is_vb_public_cloud_management_enabled = d.pop(
+            "isVbPublicCloudManagementEnabled", UNSET
+        )
 
         reseller_quota = cls(
             reseller_uid=reseller_uid,

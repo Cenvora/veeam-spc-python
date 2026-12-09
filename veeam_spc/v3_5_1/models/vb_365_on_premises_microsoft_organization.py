@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -8,9 +10,15 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.vb_365_on_premises_microsoft_exchange_settings import Vb365OnPremisesMicrosoftExchangeSettings
-    from ..models.vb_365_on_premises_microsoft_share_point_settings import Vb365OnPremisesMicrosoftSharePointSettings
-    from ..models.vb_365_organization_children_embedded import Vb365OrganizationChildrenEmbedded
+    from ..models.vb_365_on_premises_microsoft_exchange_settings import (
+        Vb365OnPremisesMicrosoftExchangeSettings,
+    )
+    from ..models.vb_365_on_premises_microsoft_share_point_settings import (
+        Vb365OnPremisesMicrosoftSharePointSettings,
+    )
+    from ..models.vb_365_organization_children_embedded import (
+        Vb365OrganizationChildrenEmbedded,
+    )
 
 
 T = TypeVar("T", bound="Vb365OnPremisesMicrosoftOrganization")
@@ -21,36 +29,36 @@ class Vb365OnPremisesMicrosoftOrganization:
     """
     Attributes:
         name (str): Name of an on-premises Microsoft organization.
-        instance_uid (Union[Unset, UUID]): UID assigned to an on-premises Microsoft organization in Veeam Service
-            Provider Console.
-        share_point_settings (Union[Unset, Vb365OnPremisesMicrosoftSharePointSettings]):
-        exchange_settings (Union[Unset, Vb365OnPremisesMicrosoftExchangeSettings]):
-        field_embedded (Union[Unset, Vb365OrganizationChildrenEmbedded]):
+        instance_uid (UUID | Unset): UID assigned to an on-premises Microsoft organization in Veeam Service Provider
+            Console.
+        share_point_settings (Vb365OnPremisesMicrosoftSharePointSettings | Unset):
+        exchange_settings (Vb365OnPremisesMicrosoftExchangeSettings | Unset):
+        field_embedded (Vb365OrganizationChildrenEmbedded | Unset):
     """
 
     name: str
-    instance_uid: Union[Unset, UUID] = UNSET
-    share_point_settings: Union[Unset, "Vb365OnPremisesMicrosoftSharePointSettings"] = UNSET
-    exchange_settings: Union[Unset, "Vb365OnPremisesMicrosoftExchangeSettings"] = UNSET
-    field_embedded: Union[Unset, "Vb365OrganizationChildrenEmbedded"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    share_point_settings: Vb365OnPremisesMicrosoftSharePointSettings | Unset = UNSET
+    exchange_settings: Vb365OnPremisesMicrosoftExchangeSettings | Unset = UNSET
+    field_embedded: Vb365OrganizationChildrenEmbedded | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        share_point_settings: Union[Unset, dict[str, Any]] = UNSET
+        share_point_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.share_point_settings, Unset):
             share_point_settings = self.share_point_settings.to_dict()
 
-        exchange_settings: Union[Unset, dict[str, Any]] = UNSET
+        exchange_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.exchange_settings, Unset):
             exchange_settings = self.exchange_settings.to_dict()
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -73,43 +81,53 @@ class Vb365OnPremisesMicrosoftOrganization:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.vb_365_on_premises_microsoft_exchange_settings import Vb365OnPremisesMicrosoftExchangeSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.vb_365_on_premises_microsoft_exchange_settings import (
+            Vb365OnPremisesMicrosoftExchangeSettings,
+        )
         from ..models.vb_365_on_premises_microsoft_share_point_settings import (
             Vb365OnPremisesMicrosoftSharePointSettings,
         )
-        from ..models.vb_365_organization_children_embedded import Vb365OrganizationChildrenEmbedded
+        from ..models.vb_365_organization_children_embedded import (
+            Vb365OrganizationChildrenEmbedded,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _share_point_settings = d.pop("sharePointSettings", UNSET)
-        share_point_settings: Union[Unset, Vb365OnPremisesMicrosoftSharePointSettings]
+        share_point_settings: Vb365OnPremisesMicrosoftSharePointSettings | Unset
         if isinstance(_share_point_settings, Unset):
             share_point_settings = UNSET
         else:
-            share_point_settings = Vb365OnPremisesMicrosoftSharePointSettings.from_dict(_share_point_settings)
+            share_point_settings = Vb365OnPremisesMicrosoftSharePointSettings.from_dict(
+                _share_point_settings
+            )
 
         _exchange_settings = d.pop("exchangeSettings", UNSET)
-        exchange_settings: Union[Unset, Vb365OnPremisesMicrosoftExchangeSettings]
+        exchange_settings: Vb365OnPremisesMicrosoftExchangeSettings | Unset
         if isinstance(_exchange_settings, Unset):
             exchange_settings = UNSET
         else:
-            exchange_settings = Vb365OnPremisesMicrosoftExchangeSettings.from_dict(_exchange_settings)
+            exchange_settings = Vb365OnPremisesMicrosoftExchangeSettings.from_dict(
+                _exchange_settings
+            )
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, Vb365OrganizationChildrenEmbedded]
+        field_embedded: Vb365OrganizationChildrenEmbedded | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:
-            field_embedded = Vb365OrganizationChildrenEmbedded.from_dict(_field_embedded)
+            field_embedded = Vb365OrganizationChildrenEmbedded.from_dict(
+                _field_embedded
+            )
 
         vb_365_on_premises_microsoft_organization = cls(
             name=name,

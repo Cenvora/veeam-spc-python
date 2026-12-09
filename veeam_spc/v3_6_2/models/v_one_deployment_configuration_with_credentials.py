@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -45,14 +45,18 @@ class VOneDeploymentConfigurationWithCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.v_one_deployment_configuration import VOneDeploymentConfiguration
-        from ..models.v_one_deployment_license_settings import VOneDeploymentLicenseSettings
+        from ..models.v_one_deployment_license_settings import (
+            VOneDeploymentLicenseSettings,
+        )
 
         d = dict(src_dict)
         configuration = VOneDeploymentConfiguration.from_dict(d.pop("configuration"))
 
-        license_settings = VOneDeploymentLicenseSettings.from_dict(d.pop("licenseSettings"))
+        license_settings = VOneDeploymentLicenseSettings.from_dict(
+            d.pop("licenseSettings")
+        )
 
         v_one_deployment_configuration_with_credentials = cls(
             configuration=configuration,

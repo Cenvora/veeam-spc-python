@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,35 +19,35 @@ class LinuxDiscoveryCredentials:
     Attributes:
         username (str): User name.
         type_ (LinuxDiscoveryCredentialsType): Type of Linux credentials.
-        instance_uid (Union[Unset, UUID]): UID assigned to a credentials record.
-        password (Union[Unset, str]): Password.
-        priority (Union[Unset, int]): Priority level of credentials. Default: 0.
-        description (Union[Unset, str]): Credentials description.
-        ssh_port (Union[Unset, int]): SSH port that must be used to connect to a Linux server. Default: 22.
-        elevate_account_privileges (Union[Unset, bool]): Indicates whether a non-root account must be provided with root
+        instance_uid (UUID | Unset): UID assigned to a credentials record.
+        password (str | Unset): Password.
+        priority (int | Unset): Priority level of credentials. Default: 0.
+        description (str | Unset): Credentials description.
+        ssh_port (int | Unset): SSH port that must be used to connect to a Linux server. Default: 22.
+        elevate_account_privileges (bool | Unset): Indicates whether a non-root account must be provided with root
             account privileges. Default: False.
-        add_account_to_sudoers_file (Union[Unset, bool]): Indicates whether an account must be added to sudoers file.
-            Default: False.
-        use_su_ifsudo_fails (Union[Unset, bool]): Indicates whether the `su` command can be used instead of the `sudo`
+        add_account_to_sudoers_file (bool | Unset): Indicates whether an account must be added to sudoers file. Default:
+            False.
+        use_su_ifsudo_fails (bool | Unset): Indicates whether the `su` command can be used instead of the `sudo`
             command. Default: False.
-        root_password (Union[Unset, str]): Password for a root account.
-        ssh_private_key (Union[Unset, str]): SSH private key.
-        passphrase (Union[Unset, str]): Passphrase for the private key.
+        root_password (str | Unset): Password for a root account.
+        ssh_private_key (str | Unset): SSH private key.
+        passphrase (str | Unset): Passphrase for the private key.
     """
 
     username: str
     type_: LinuxDiscoveryCredentialsType
-    instance_uid: Union[Unset, UUID] = UNSET
-    password: Union[Unset, str] = UNSET
-    priority: Union[Unset, int] = 0
-    description: Union[Unset, str] = UNSET
-    ssh_port: Union[Unset, int] = 22
-    elevate_account_privileges: Union[Unset, bool] = False
-    add_account_to_sudoers_file: Union[Unset, bool] = False
-    use_su_ifsudo_fails: Union[Unset, bool] = False
-    root_password: Union[Unset, str] = UNSET
-    ssh_private_key: Union[Unset, str] = UNSET
-    passphrase: Union[Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    password: str | Unset = UNSET
+    priority: int | Unset = 0
+    description: str | Unset = UNSET
+    ssh_port: int | Unset = 22
+    elevate_account_privileges: bool | Unset = False
+    add_account_to_sudoers_file: bool | Unset = False
+    use_su_ifsudo_fails: bool | Unset = False
+    root_password: str | Unset = UNSET
+    ssh_private_key: str | Unset = UNSET
+    passphrase: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,7 +55,7 @@ class LinuxDiscoveryCredentials:
 
         type_ = self.type_.value
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -111,14 +113,14 @@ class LinuxDiscoveryCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         username = d.pop("username")
 
         type_ = LinuxDiscoveryCredentialsType(d.pop("type"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:

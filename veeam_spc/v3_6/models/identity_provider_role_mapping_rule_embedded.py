@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,16 +20,16 @@ class IdentityProviderRoleMappingRuleEmbedded:
     """Resource representation of the related identity provider entity.
 
     Attributes:
-        provider_info (Union[Unset, IdentityProvider]):  Example: {'name': 'adfs', 'displayName': 'Microsoft Entra ID
+        provider_info (IdentityProvider | Unset):  Example: {'name': 'adfs', 'displayName': 'Microsoft Entra ID
             Federation Services', 'template': 'ADFS', 'type': 'SAML2', 'organizationUid':
             '0242e3ca-1cc2-4d90-8285-0e7a9b375418', 'enabled': True}.
     """
 
-    provider_info: Union[Unset, "IdentityProvider"] = UNSET
+    provider_info: IdentityProvider | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        provider_info: Union[Unset, dict[str, Any]] = UNSET
+        provider_info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.provider_info, Unset):
             provider_info = self.provider_info.to_dict()
 
@@ -40,12 +42,12 @@ class IdentityProviderRoleMappingRuleEmbedded:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.identity_provider import IdentityProvider
 
         d = dict(src_dict)
         _provider_info = d.pop("providerInfo", UNSET)
-        provider_info: Union[Unset, IdentityProvider]
+        provider_info: IdentityProvider | Unset
         if isinstance(_provider_info, Unset):
             provider_info = UNSET
         else:

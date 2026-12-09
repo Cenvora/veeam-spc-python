@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveryRuleScheduleSettingsScheduleType(str, Enum):
+class DiscoveryRuleScheduleSettingsScheduleType(StrEnum):
     CONTINUOUSLY = "Continuously"
     DAILY = "Daily"
     MONTHLY = "Monthly"

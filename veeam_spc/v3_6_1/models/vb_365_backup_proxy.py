@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,32 +18,32 @@ T = TypeVar("T", bound="Vb365BackupProxy")
 class Vb365BackupProxy:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a backup proxy.
-        proxy_type (Union[Unset, Vb365BackupProxyProxyType]): Type of a backup proxy.
-        status (Union[Unset, Vb365BackupProxyStatus]): Status of a backup proxy.
-        host_name (Union[Unset, str]): Host name of a backup proxy.
-        description (Union[Unset, str]): Description of a backup proxy.
-        port (Union[Unset, int]): Port that is used to connect to a backup proxy.
+        instance_uid (UUID | Unset): UID assigned to a backup proxy.
+        proxy_type (Vb365BackupProxyProxyType | Unset): Type of a backup proxy.
+        status (Vb365BackupProxyStatus | Unset): Status of a backup proxy.
+        host_name (str | Unset): Host name of a backup proxy.
+        description (str | Unset): Description of a backup proxy.
+        port (int | Unset): Port that is used to connect to a backup proxy.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    proxy_type: Union[Unset, Vb365BackupProxyProxyType] = UNSET
-    status: Union[Unset, Vb365BackupProxyStatus] = UNSET
-    host_name: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    port: Union[Unset, int] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    proxy_type: Vb365BackupProxyProxyType | Unset = UNSET
+    status: Vb365BackupProxyStatus | Unset = UNSET
+    host_name: str | Unset = UNSET
+    description: str | Unset = UNSET
+    port: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        proxy_type: Union[Unset, str] = UNSET
+        proxy_type: str | Unset = UNSET
         if not isinstance(self.proxy_type, Unset):
             proxy_type = self.proxy_type.value
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -70,24 +72,24 @@ class Vb365BackupProxy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _proxy_type = d.pop("proxyType", UNSET)
-        proxy_type: Union[Unset, Vb365BackupProxyProxyType]
+        proxy_type: Vb365BackupProxyProxyType | Unset
         if isinstance(_proxy_type, Unset):
             proxy_type = UNSET
         else:
             proxy_type = Vb365BackupProxyProxyType(_proxy_type)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, Vb365BackupProxyStatus]
+        status: Vb365BackupProxyStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:

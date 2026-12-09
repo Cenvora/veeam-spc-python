@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CurrentLicenseUsageWorkloadUnitType(str, Enum):
+class CurrentLicenseUsageWorkloadUnitType(StrEnum):
     INSTANCES = "Instances"
     POINTS = "Points"
     UNKNOWN = "Unknown"

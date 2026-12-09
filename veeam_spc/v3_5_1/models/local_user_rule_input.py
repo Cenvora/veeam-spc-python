@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -24,25 +26,25 @@ class LocalUserRuleInput:
         sid (str): SID of a user or group.
         name (str): Name of a user or group.
         context_type (WinContextType): Type of a location where an account is stored.
-        scope (list['LocalUserRuleObject']): Array of services available to a user or group.
+        scope (list[LocalUserRuleObject]): Array of services available to a user or group.
         type_ (LocalUserRuleTypeReadOnly): Type of a user or group.
         mfa_policy_status (LocalUserRuleMfaPolicyStatus): Status of MFA configuration requirement for a user or group.
-        description (Union[Unset, str]): Description of a user or group.
-        enabled (Union[Unset, bool]): Indicates whether a user or group is enabled. Default: True.
-        role_type (Union[Unset, LocalUserRuleRoleType]): Role of a user or group users.
-        has_access_to_provider (Union[Unset, bool]):
+        description (str | Unset): Description of a user or group.
+        enabled (bool | Unset): Indicates whether a user or group is enabled. Default: True.
+        role_type (LocalUserRuleRoleType | Unset): Role of a user or group users.
+        has_access_to_provider (bool | Unset):
     """
 
     sid: str
     name: str
     context_type: WinContextType
-    scope: list["LocalUserRuleObject"]
+    scope: list[LocalUserRuleObject]
     type_: LocalUserRuleTypeReadOnly
     mfa_policy_status: LocalUserRuleMfaPolicyStatus
-    description: Union[Unset, str] = UNSET
-    enabled: Union[Unset, bool] = True
-    role_type: Union[Unset, LocalUserRuleRoleType] = UNSET
-    has_access_to_provider: Union[Unset, bool] = UNSET
+    description: str | Unset = UNSET
+    enabled: bool | Unset = True
+    role_type: LocalUserRuleRoleType | Unset = UNSET
+    has_access_to_provider: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,7 +67,7 @@ class LocalUserRuleInput:
 
         enabled = self.enabled
 
-        role_type: Union[Unset, str] = UNSET
+        role_type: str | Unset = UNSET
         if not isinstance(self.role_type, Unset):
             role_type = self.role_type.value
 
@@ -95,7 +97,7 @@ class LocalUserRuleInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.local_user_rule_object import LocalUserRuleObject
 
         d = dict(src_dict)
@@ -121,7 +123,7 @@ class LocalUserRuleInput:
         enabled = d.pop("enabled", UNSET)
 
         _role_type = d.pop("roleType", UNSET)
-        role_type: Union[Unset, LocalUserRuleRoleType]
+        role_type: LocalUserRuleRoleType | Unset
         if isinstance(_role_type, Unset):
             role_type = UNSET
         else:

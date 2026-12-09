@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CloudGatewayStatus(str, Enum):
+class CloudGatewayStatus(StrEnum):
     ERROR = "Error"
     HEALTHY = "Healthy"
     UNKNOWN = "Unknown"

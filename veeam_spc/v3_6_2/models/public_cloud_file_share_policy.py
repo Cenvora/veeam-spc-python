@@ -2,15 +2,18 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_server_public_cloud_appliance_management_type import BackupServerPublicCloudApplianceManagementType
-from ..models.backup_server_public_cloud_appliance_platform import BackupServerPublicCloudAppliancePlatform
+from ..models.backup_server_public_cloud_appliance_management_type import (
+    BackupServerPublicCloudApplianceManagementType,
+)
+from ..models.backup_server_public_cloud_appliance_platform import (
+    BackupServerPublicCloudAppliancePlatform,
+)
 from ..models.public_cloud_policy_state import PublicCloudPolicyState
 from ..models.public_cloud_policy_status import PublicCloudPolicyStatus
 from ..types import UNSET, Unset
@@ -46,7 +49,9 @@ class PublicCloudFileSharePolicy:
     appliance_uid: None | Unset | UUID = UNSET
     status: PublicCloudPolicyStatus | Unset = UNSET
     state: PublicCloudPolicyState | Unset = UNSET
-    appliance_management_type: BackupServerPublicCloudApplianceManagementType | Unset = UNSET
+    appliance_management_type: (
+        BackupServerPublicCloudApplianceManagementType | Unset
+    ) = UNSET
     management_agent_uid: UUID | Unset = UNSET
     backup_server_uid: UUID | Unset = UNSET
     organization_uid: None | Unset | UUID = UNSET
@@ -172,7 +177,7 @@ class PublicCloudFileSharePolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -215,11 +220,15 @@ class PublicCloudFileSharePolicy:
             state = PublicCloudPolicyState(_state)
 
         _appliance_management_type = d.pop("applianceManagementType", UNSET)
-        appliance_management_type: BackupServerPublicCloudApplianceManagementType | Unset
+        appliance_management_type: (
+            BackupServerPublicCloudApplianceManagementType | Unset
+        )
         if isinstance(_appliance_management_type, Unset):
             appliance_management_type = UNSET
         else:
-            appliance_management_type = BackupServerPublicCloudApplianceManagementType(_appliance_management_type)
+            appliance_management_type = BackupServerPublicCloudApplianceManagementType(
+                _appliance_management_type
+            )
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
         management_agent_uid: UUID | Unset
@@ -286,7 +295,7 @@ class PublicCloudFileSharePolicy:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_run_type_0 = isoparse(data)
+                next_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -302,7 +311,9 @@ class PublicCloudFileSharePolicy:
                 return data
             return cast(None | str | Unset, data)
 
-        backup_target_vault_name = _parse_backup_target_vault_name(d.pop("backupTargetVaultName", UNSET))
+        backup_target_vault_name = _parse_backup_target_vault_name(
+            d.pop("backupTargetVaultName", UNSET)
+        )
 
         def _parse_backup_copy_target_vault_name(data: object) -> None | str | Unset:
             if data is None:
@@ -311,7 +322,9 @@ class PublicCloudFileSharePolicy:
                 return data
             return cast(None | str | Unset, data)
 
-        backup_copy_target_vault_name = _parse_backup_copy_target_vault_name(d.pop("backupCopyTargetVaultName", UNSET))
+        backup_copy_target_vault_name = _parse_backup_copy_target_vault_name(
+            d.pop("backupCopyTargetVaultName", UNSET)
+        )
 
         public_cloud_file_share_policy = cls(
             instance_uid=instance_uid,

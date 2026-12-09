@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentManagementAgentStatus(str, Enum):
+class BackupAgentManagementAgentStatus(StrEnum):
     ERROR = "Error"
     FAILEDTOUPDATE = "FailedToUpdate"
     HEALTHY = "Healthy"

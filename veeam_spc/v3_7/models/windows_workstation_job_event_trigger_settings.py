@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -39,9 +39,9 @@ class WindowsWorkstationJobEventTriggerSettings:
     backup_on_target_connection: bool | Unset = False
     eject_target_on_backup_complete: bool | Unset = False
     backup_not_often: int | Unset = 2
-    not_often_time_unit: WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit | Unset = (
-        WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit.HOURS
-    )
+    not_often_time_unit: (
+        WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit | Unset
+    ) = WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit.HOURS
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -78,7 +78,7 @@ class WindowsWorkstationJobEventTriggerSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backup_on_lock = d.pop("backupOnLock", UNSET)
 
@@ -91,11 +91,17 @@ class WindowsWorkstationJobEventTriggerSettings:
         backup_not_often = d.pop("backupNotOften", UNSET)
 
         _not_often_time_unit = d.pop("notOftenTimeUnit", UNSET)
-        not_often_time_unit: WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit | Unset
+        not_often_time_unit: (
+            WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit | Unset
+        )
         if isinstance(_not_often_time_unit, Unset):
             not_often_time_unit = UNSET
         else:
-            not_often_time_unit = WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit(_not_often_time_unit)
+            not_often_time_unit = (
+                WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit(
+                    _not_often_time_unit
+                )
+            )
 
         windows_workstation_job_event_trigger_settings = cls(
             backup_on_lock=backup_on_lock,

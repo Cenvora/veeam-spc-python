@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -18,18 +19,18 @@ class BackupServerCredentialsStandard:
     Attributes:
         instance_uid (UUID): UID assigned to a credentials record.
         username (str): User name.
-        description (Union[Unset, str]): Description of credentials.'
-        creation_time (Union[Unset, datetime.datetime]): Date and time when credentials were created.
-        mapped_organization_uid (Union[Unset, UUID]): UID of a company to whom credentials are assigned.
-        mapped_organization_name (Union[Unset, str]): Name of a company to whom credentials are assigned.
+        description (str | Unset): Description of credentials.'
+        creation_time (datetime.datetime | Unset): Date and time when credentials were created.
+        mapped_organization_uid (UUID | Unset): UID of a company to whom credentials are assigned.
+        mapped_organization_name (str | Unset): Name of a company to whom credentials are assigned.
     """
 
     instance_uid: UUID
     username: str
-    description: Union[Unset, str] = UNSET
-    creation_time: Union[Unset, datetime.datetime] = UNSET
-    mapped_organization_uid: Union[Unset, UUID] = UNSET
-    mapped_organization_name: Union[Unset, str] = UNSET
+    description: str | Unset = UNSET
+    creation_time: datetime.datetime | Unset = UNSET
+    mapped_organization_uid: UUID | Unset = UNSET
+    mapped_organization_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,11 +40,11 @@ class BackupServerCredentialsStandard:
 
         description = self.description
 
-        creation_time: Union[Unset, str] = UNSET
+        creation_time: str | Unset = UNSET
         if not isinstance(self.creation_time, Unset):
             creation_time = self.creation_time.isoformat()
 
-        mapped_organization_uid: Union[Unset, str] = UNSET
+        mapped_organization_uid: str | Unset = UNSET
         if not isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = str(self.mapped_organization_uid)
 
@@ -69,7 +70,7 @@ class BackupServerCredentialsStandard:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         instance_uid = UUID(d.pop("instanceUid"))
 
@@ -78,14 +79,14 @@ class BackupServerCredentialsStandard:
         description = d.pop("description", UNSET)
 
         _creation_time = d.pop("creationTime", UNSET)
-        creation_time: Union[Unset, datetime.datetime]
+        creation_time: datetime.datetime | Unset
         if isinstance(_creation_time, Unset):
             creation_time = UNSET
         else:
-            creation_time = isoparse(_creation_time)
+            creation_time = datetime.datetime.fromisoformat(_creation_time)
 
         _mapped_organization_uid = d.pop("mappedOrganizationUid", UNSET)
-        mapped_organization_uid: Union[Unset, UUID]
+        mapped_organization_uid: UUID | Unset
         if isinstance(_mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         else:

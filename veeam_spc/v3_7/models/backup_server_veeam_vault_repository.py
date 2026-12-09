@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,9 +10,15 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_mount_servers_settings import BackupServerMountServersSettings
-    from ..models.backup_server_veeam_data_cloud_storage_account import BackupServerVeeamDataCloudStorageAccount
-    from ..models.backup_server_veeam_data_cloud_storage_container import BackupServerVeeamDataCloudStorageContainer
+    from ..models.backup_server_mount_servers_settings import (
+        BackupServerMountServersSettings,
+    )
+    from ..models.backup_server_veeam_data_cloud_storage_account import (
+        BackupServerVeeamDataCloudStorageAccount,
+    )
+    from ..models.backup_server_veeam_data_cloud_storage_container import (
+        BackupServerVeeamDataCloudStorageContainer,
+    )
     from ..models.embedded_for_backup_server_repository_children_type_0 import (
         EmbeddedForBackupServerRepositoryChildrenType0,
     )
@@ -23,18 +29,19 @@ T = TypeVar("T", bound="BackupServerVeeamVaultRepository")
 
 @_attrs_define
 class BackupServerVeeamVaultRepository:
-    r"""
+    """
     Example:
-        {'description': 'Created by Veeam Service Provider Console VSPC1\\Administrator at 3/17/2026 2:03:57 PM.',
+        {'description': 'Created by Veeam Service Provider Console VSPC1\\\\Administrator at 3/17/2026 2:03:57 PM.',
             'name': 'ALpha Vault Repository', 'uniqueId': 'F4B1ABA32F964CC5A5DF156E3DF5146E', 'taskLimitEnabled': False,
             'maxTaskCount': 2, 'mountServer': {'type': 'Windows', 'windows': {'mountServerId':
             '6745a759-2205-4cd2-b172-8ec8f7e60ef8', 'vPowerNFSEnabled': True, 'writeCacheFolder':
-            'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': None}, 'linux': None}, 'account':
-            {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8', 'vaultName': 'vault1', 'storageContainerName':
-            'immutable-vbr', 'isInitialized': True, 'folders': []}, 'connectionSettings': {'connectionType': 'Direct',
-            'gatewayServerIds': ['6745a759-2205-4cd2-b172-8ec8f7e60ef8']}}, 'container': {'folder': 'backup',
-            'storageConsumptionLimit': {'consumptionLimitCount': 10, 'isEnabled': False, 'consumptionLimitKind': 'TB'},
-            'immutability': {'isEnabled': True, 'daysCount': 10, 'immutabilityMode': 'RepositorySettings'}}}
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings': None}, 'linux': None},
+            'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8', 'vaultName': 'vault1',
+            'storageContainerName': 'immutable-vbr', 'isInitialized': True, 'folders': []}, 'connectionSettings':
+            {'connectionType': 'Direct', 'gatewayServerIds': ['6745a759-2205-4cd2-b172-8ec8f7e60ef8']}}, 'container':
+            {'folder': 'backup', 'storageConsumptionLimit': {'consumptionLimitCount': 10, 'isEnabled': False,
+            'consumptionLimitKind': 'TB'}, 'immutability': {'isEnabled': True, 'daysCount': 10, 'immutabilityMode':
+            'RepositorySettings'}}}
 
     Attributes:
         name (str): Name of a repository.
@@ -45,7 +52,8 @@ class BackupServerVeeamVaultRepository:
         unique_id (None | str | Unset): Unique identifier assigned to a repository.
         task_limit_enabled (bool | None | Unset): Indicates whether the number of concurrent task is limited.
         max_task_count (int | None | Unset): Maximum number of concurrent tasks.
-        mount_server (BackupServerMountServersSettings | Unset):
+        mount_server (BackupServerMountServersSettings | None | Unset): Mount server settings. If no property value is
+            provided, the default Veeam Backup & Replication mount server will be used.
         field_embedded (EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset): Resource representation of the
             related backup repository.
     """
@@ -58,11 +66,16 @@ class BackupServerVeeamVaultRepository:
     unique_id: None | str | Unset = UNSET
     task_limit_enabled: bool | None | Unset = UNSET
     max_task_count: int | None | Unset = UNSET
-    mount_server: BackupServerMountServersSettings | Unset = UNSET
-    field_embedded: EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset = UNSET
+    mount_server: BackupServerMountServersSettings | None | Unset = UNSET
+    field_embedded: EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.backup_server_mount_servers_settings import (
+            BackupServerMountServersSettings,
+        )
         from ..models.embedded_for_backup_server_repository_children_type_0 import (
             EmbeddedForBackupServerRepositoryChildrenType0,
         )
@@ -101,14 +114,20 @@ class BackupServerVeeamVaultRepository:
         else:
             max_task_count = self.max_task_count
 
-        mount_server: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.mount_server, Unset):
+        mount_server: dict[str, Any] | None | Unset
+        if isinstance(self.mount_server, Unset):
+            mount_server = UNSET
+        elif isinstance(self.mount_server, BackupServerMountServersSettings):
             mount_server = self.mount_server.to_dict()
+        else:
+            mount_server = self.mount_server
 
         field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
-        elif isinstance(self.field_embedded, EmbeddedForBackupServerRepositoryChildrenType0):
+        elif isinstance(
+            self.field_embedded, EmbeddedForBackupServerRepositoryChildrenType0
+        ):
             field_embedded = self.field_embedded.to_dict()
         else:
             field_embedded = self.field_embedded
@@ -140,10 +159,16 @@ class BackupServerVeeamVaultRepository:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_mount_servers_settings import BackupServerMountServersSettings
-        from ..models.backup_server_veeam_data_cloud_storage_account import BackupServerVeeamDataCloudStorageAccount
-        from ..models.backup_server_veeam_data_cloud_storage_container import BackupServerVeeamDataCloudStorageContainer
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_mount_servers_settings import (
+            BackupServerMountServersSettings,
+        )
+        from ..models.backup_server_veeam_data_cloud_storage_account import (
+            BackupServerVeeamDataCloudStorageAccount,
+        )
+        from ..models.backup_server_veeam_data_cloud_storage_container import (
+            BackupServerVeeamDataCloudStorageContainer,
+        )
         from ..models.embedded_for_backup_server_repository_children_type_0 import (
             EmbeddedForBackupServerRepositoryChildrenType0,
         )
@@ -153,7 +178,9 @@ class BackupServerVeeamVaultRepository:
 
         account = BackupServerVeeamDataCloudStorageAccount.from_dict(d.pop("account"))
 
-        container = BackupServerVeeamDataCloudStorageContainer.from_dict(d.pop("container"))
+        container = BackupServerVeeamDataCloudStorageContainer.from_dict(
+            d.pop("container")
+        )
 
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -198,14 +225,9 @@ class BackupServerVeeamVaultRepository:
 
         max_task_count = _parse_max_task_count(d.pop("maxTaskCount", UNSET))
 
-        _mount_server = d.pop("mountServer", UNSET)
-        mount_server: BackupServerMountServersSettings | Unset
-        if isinstance(_mount_server, Unset):
-            mount_server = UNSET
-        else:
-            mount_server = BackupServerMountServersSettings.from_dict(_mount_server)
-
-        def _parse_field_embedded(data: object) -> EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset:
+        def _parse_mount_server(
+            data: object,
+        ) -> BackupServerMountServersSettings | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -213,14 +235,35 @@ class BackupServerVeeamVaultRepository:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_embedded_for_backup_server_repository_children_type_0 = (
-                    EmbeddedForBackupServerRepositoryChildrenType0.from_dict(data)
+                mount_server_type_0 = BackupServerMountServersSettings.from_dict(data)
+
+                return mount_server_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerMountServersSettings | None | Unset, data)
+
+        mount_server = _parse_mount_server(d.pop("mountServer", UNSET))
+
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_embedded_for_backup_server_repository_children_type_0 = EmbeddedForBackupServerRepositoryChildrenType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_embedded_for_backup_server_repository_children_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset, data)
+            return cast(
+                EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset, data
+            )
 
         field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 

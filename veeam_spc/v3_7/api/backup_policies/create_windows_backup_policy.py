@@ -2,10 +2,12 @@ from http import HTTPStatus
 from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.create_windows_backup_policy_response_200 import CreateWindowsBackupPolicyResponse200
+from ...models.create_windows_backup_policy_response_200 import (
+    CreateWindowsBackupPolicyResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...models.windows_backup_policy_input import WindowsBackupPolicyInput
 from ...types import UNSET, Response, Unset
@@ -47,7 +49,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse:
     if response.status_code == 200:
         response_200 = CreateWindowsBackupPolicyResponse200.from_dict(response.json())
@@ -64,7 +66,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -82,7 +84,7 @@ def sync_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse]:
-    r"""Create Backup Policy for Windows Computers
+    """Create Backup Policy for Windows Computers
 
      Creates a backup policy for Microsoft Windows computers.
 
@@ -97,7 +99,7 @@ def sync_detailed(
             'EntireComputer', 'computerLevelOptions': {'includeUsbDrives': True},
             'volumeLevelOptions': None, 'fileLevelOptions': None}, 'backupTarget': {'targetType':
             'CloudRepository', 'localPath': None, 'sharedFolder': None, 'backupRepository': None,
-            'cloudRepository': {'backupCacheSettings': {'location': 'C:\\string', 'maximumSizeGb':
+            'cloudRepository': {'backupCacheSettings': {'location': 'C:\\\\string', 'maximumSizeGb':
             1}}}, 'serverModeSettings': {'retentionSettings': {'retentionMode': 'RestorePoints',
             'retentionCount': 7}, 'scheduleSetting': {'scheduleType': 'Daily',
             'dailyScheduleSettings': {'time': '00:30', 'dailyMode': 'Everyday', 'specificDays': None},
@@ -122,7 +124,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse]
@@ -150,7 +152,7 @@ def sync(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse | None:
-    r"""Create Backup Policy for Windows Computers
+    """Create Backup Policy for Windows Computers
 
      Creates a backup policy for Microsoft Windows computers.
 
@@ -165,7 +167,7 @@ def sync(
             'EntireComputer', 'computerLevelOptions': {'includeUsbDrives': True},
             'volumeLevelOptions': None, 'fileLevelOptions': None}, 'backupTarget': {'targetType':
             'CloudRepository', 'localPath': None, 'sharedFolder': None, 'backupRepository': None,
-            'cloudRepository': {'backupCacheSettings': {'location': 'C:\\string', 'maximumSizeGb':
+            'cloudRepository': {'backupCacheSettings': {'location': 'C:\\\\string', 'maximumSizeGb':
             1}}}, 'serverModeSettings': {'retentionSettings': {'retentionMode': 'RestorePoints',
             'retentionCount': 7}, 'scheduleSetting': {'scheduleType': 'Daily',
             'dailyScheduleSettings': {'time': '00:30', 'dailyMode': 'Everyday', 'specificDays': None},
@@ -190,7 +192,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse
@@ -213,7 +215,7 @@ async def asyncio_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse]:
-    r"""Create Backup Policy for Windows Computers
+    """Create Backup Policy for Windows Computers
 
      Creates a backup policy for Microsoft Windows computers.
 
@@ -228,7 +230,7 @@ async def asyncio_detailed(
             'EntireComputer', 'computerLevelOptions': {'includeUsbDrives': True},
             'volumeLevelOptions': None, 'fileLevelOptions': None}, 'backupTarget': {'targetType':
             'CloudRepository', 'localPath': None, 'sharedFolder': None, 'backupRepository': None,
-            'cloudRepository': {'backupCacheSettings': {'location': 'C:\\string', 'maximumSizeGb':
+            'cloudRepository': {'backupCacheSettings': {'location': 'C:\\\\string', 'maximumSizeGb':
             1}}}, 'serverModeSettings': {'retentionSettings': {'retentionMode': 'RestorePoints',
             'retentionCount': 7}, 'scheduleSetting': {'scheduleType': 'Daily',
             'dailyScheduleSettings': {'time': '00:30', 'dailyMode': 'Everyday', 'specificDays': None},
@@ -253,7 +255,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse]
@@ -279,7 +281,7 @@ async def asyncio(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse | None:
-    r"""Create Backup Policy for Windows Computers
+    """Create Backup Policy for Windows Computers
 
      Creates a backup policy for Microsoft Windows computers.
 
@@ -294,7 +296,7 @@ async def asyncio(
             'EntireComputer', 'computerLevelOptions': {'includeUsbDrives': True},
             'volumeLevelOptions': None, 'fileLevelOptions': None}, 'backupTarget': {'targetType':
             'CloudRepository', 'localPath': None, 'sharedFolder': None, 'backupRepository': None,
-            'cloudRepository': {'backupCacheSettings': {'location': 'C:\\string', 'maximumSizeGb':
+            'cloudRepository': {'backupCacheSettings': {'location': 'C:\\\\string', 'maximumSizeGb':
             1}}}, 'serverModeSettings': {'retentionSettings': {'retentionMode': 'RestorePoints',
             'retentionCount': 7}, 'scheduleSetting': {'scheduleType': 'Daily',
             'dailyScheduleSettings': {'time': '00:30', 'dailyMode': 'Everyday', 'specificDays': None},
@@ -319,7 +321,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse

@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.discovery_rule_status import DiscoveryRuleStatus
 from ..models.discovery_rule_system_type import DiscoveryRuleSystemType
@@ -13,7 +14,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.discovery_rule_filter import DiscoveryRuleFilter
-    from ..models.discovery_rule_notification_settings import DiscoveryRuleNotificationSettings
+    from ..models.discovery_rule_notification_settings import (
+        DiscoveryRuleNotificationSettings,
+    )
     from ..models.discovery_rule_schedule_settings import DiscoveryRuleScheduleSettings
 
 
@@ -26,36 +29,36 @@ class DiscoveryRule:
     Attributes:
         name (str): Name of a discovery rule
         master_agent_uid (UUID): UID assigned to a master agent.
-        instance_uid (Union[Unset, UUID]): UID assigned to a discovery rule.
-        location_uid (Union[Unset, UUID]): UID assigned to a location for which a discovery rule is configured.
-        company_uid (Union[Unset, UUID]): UID assigned to a company for which a discovery rule is configured.
-        system_type (Union[Unset, DiscoveryRuleSystemType]): Type of guest OS.
-        status (Union[Unset, DiscoveryRuleStatus]): Current status of a discovery rule.
-        last_run (Union[Unset, datetime.datetime]): Date and time of the latest discovery session.
-        filter_ (Union[Unset, DiscoveryRuleFilter]):
-        notification_settings (Union[Unset, DiscoveryRuleNotificationSettings]):  Example: {'isEnabled': True,
-            'scheduleType': 'Days', 'scheduleTime': '12:30', 'scheduleDay': 'Sunday', 'to': 'administrator@vac.com',
-            'subject': 'VSPC Discovery Results', 'notifyOnTheFirstRun': False}.
-        schedule_settings (Union[Unset, DiscoveryRuleScheduleSettings]):
-        total_computers_count (Union[Unset, int]): Number of discovered computers.
-        online_computers_count (Union[Unset, int]): Number of online computers.
-        offline_computers_count (Union[Unset, int]): Number of offline computers.
+        instance_uid (UUID | Unset): UID assigned to a discovery rule.
+        location_uid (UUID | Unset): UID assigned to a location for which a discovery rule is configured.
+        company_uid (UUID | Unset): UID assigned to a company for which a discovery rule is configured.
+        system_type (DiscoveryRuleSystemType | Unset): Type of guest OS.
+        status (DiscoveryRuleStatus | Unset): Current status of a discovery rule.
+        last_run (datetime.datetime | Unset): Date and time of the latest discovery session.
+        filter_ (DiscoveryRuleFilter | Unset):
+        notification_settings (DiscoveryRuleNotificationSettings | Unset):  Example: {'isEnabled': True, 'scheduleType':
+            'Days', 'scheduleTime': '12:30', 'scheduleDay': 'Sunday', 'to': 'administrator@vac.com', 'subject': 'VSPC
+            Discovery Results', 'notifyOnTheFirstRun': False}.
+        schedule_settings (DiscoveryRuleScheduleSettings | Unset):
+        total_computers_count (int | Unset): Number of discovered computers.
+        online_computers_count (int | Unset): Number of online computers.
+        offline_computers_count (int | Unset): Number of offline computers.
     """
 
     name: str
     master_agent_uid: UUID
-    instance_uid: Union[Unset, UUID] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    company_uid: Union[Unset, UUID] = UNSET
-    system_type: Union[Unset, DiscoveryRuleSystemType] = UNSET
-    status: Union[Unset, DiscoveryRuleStatus] = UNSET
-    last_run: Union[Unset, datetime.datetime] = UNSET
-    filter_: Union[Unset, "DiscoveryRuleFilter"] = UNSET
-    notification_settings: Union[Unset, "DiscoveryRuleNotificationSettings"] = UNSET
-    schedule_settings: Union[Unset, "DiscoveryRuleScheduleSettings"] = UNSET
-    total_computers_count: Union[Unset, int] = UNSET
-    online_computers_count: Union[Unset, int] = UNSET
-    offline_computers_count: Union[Unset, int] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    location_uid: UUID | Unset = UNSET
+    company_uid: UUID | Unset = UNSET
+    system_type: DiscoveryRuleSystemType | Unset = UNSET
+    status: DiscoveryRuleStatus | Unset = UNSET
+    last_run: datetime.datetime | Unset = UNSET
+    filter_: DiscoveryRuleFilter | Unset = UNSET
+    notification_settings: DiscoveryRuleNotificationSettings | Unset = UNSET
+    schedule_settings: DiscoveryRuleScheduleSettings | Unset = UNSET
+    total_computers_count: int | Unset = UNSET
+    online_computers_count: int | Unset = UNSET
+    offline_computers_count: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -63,39 +66,39 @@ class DiscoveryRule:
 
         master_agent_uid = str(self.master_agent_uid)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
-        company_uid: Union[Unset, str] = UNSET
+        company_uid: str | Unset = UNSET
         if not isinstance(self.company_uid, Unset):
             company_uid = str(self.company_uid)
 
-        system_type: Union[Unset, str] = UNSET
+        system_type: str | Unset = UNSET
         if not isinstance(self.system_type, Unset):
             system_type = self.system_type.value
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        last_run: Union[Unset, str] = UNSET
+        last_run: str | Unset = UNSET
         if not isinstance(self.last_run, Unset):
             last_run = self.last_run.isoformat()
 
-        filter_: Union[Unset, dict[str, Any]] = UNSET
+        filter_: dict[str, Any] | Unset = UNSET
         if not isinstance(self.filter_, Unset):
             filter_ = self.filter_.to_dict()
 
-        notification_settings: Union[Unset, dict[str, Any]] = UNSET
+        notification_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.notification_settings, Unset):
             notification_settings = self.notification_settings.to_dict()
 
-        schedule_settings: Union[Unset, dict[str, Any]] = UNSET
+        schedule_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.schedule_settings, Unset):
             schedule_settings = self.schedule_settings.to_dict()
 
@@ -141,10 +144,14 @@ class DiscoveryRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_filter import DiscoveryRuleFilter
-        from ..models.discovery_rule_notification_settings import DiscoveryRuleNotificationSettings
-        from ..models.discovery_rule_schedule_settings import DiscoveryRuleScheduleSettings
+        from ..models.discovery_rule_notification_settings import (
+            DiscoveryRuleNotificationSettings,
+        )
+        from ..models.discovery_rule_schedule_settings import (
+            DiscoveryRuleScheduleSettings,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -152,67 +159,71 @@ class DiscoveryRule:
         master_agent_uid = UUID(d.pop("masterAgentUid"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:
             location_uid = UUID(_location_uid)
 
         _company_uid = d.pop("companyUid", UNSET)
-        company_uid: Union[Unset, UUID]
+        company_uid: UUID | Unset
         if isinstance(_company_uid, Unset):
             company_uid = UNSET
         else:
             company_uid = UUID(_company_uid)
 
         _system_type = d.pop("systemType", UNSET)
-        system_type: Union[Unset, DiscoveryRuleSystemType]
+        system_type: DiscoveryRuleSystemType | Unset
         if isinstance(_system_type, Unset):
             system_type = UNSET
         else:
             system_type = DiscoveryRuleSystemType(_system_type)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, DiscoveryRuleStatus]
+        status: DiscoveryRuleStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = DiscoveryRuleStatus(_status)
 
         _last_run = d.pop("lastRun", UNSET)
-        last_run: Union[Unset, datetime.datetime]
+        last_run: datetime.datetime | Unset
         if isinstance(_last_run, Unset):
             last_run = UNSET
         else:
-            last_run = isoparse(_last_run)
+            last_run = datetime.datetime.fromisoformat(_last_run)
 
         _filter_ = d.pop("filter", UNSET)
-        filter_: Union[Unset, DiscoveryRuleFilter]
+        filter_: DiscoveryRuleFilter | Unset
         if isinstance(_filter_, Unset):
             filter_ = UNSET
         else:
             filter_ = DiscoveryRuleFilter.from_dict(_filter_)
 
         _notification_settings = d.pop("notificationSettings", UNSET)
-        notification_settings: Union[Unset, DiscoveryRuleNotificationSettings]
+        notification_settings: DiscoveryRuleNotificationSettings | Unset
         if isinstance(_notification_settings, Unset):
             notification_settings = UNSET
         else:
-            notification_settings = DiscoveryRuleNotificationSettings.from_dict(_notification_settings)
+            notification_settings = DiscoveryRuleNotificationSettings.from_dict(
+                _notification_settings
+            )
 
         _schedule_settings = d.pop("scheduleSettings", UNSET)
-        schedule_settings: Union[Unset, DiscoveryRuleScheduleSettings]
+        schedule_settings: DiscoveryRuleScheduleSettings | Unset
         if isinstance(_schedule_settings, Unset):
             schedule_settings = UNSET
         else:
-            schedule_settings = DiscoveryRuleScheduleSettings.from_dict(_schedule_settings)
+            schedule_settings = DiscoveryRuleScheduleSettings.from_dict(
+                _schedule_settings
+            )
 
         total_computers_count = d.pop("totalComputersCount", UNSET)
 

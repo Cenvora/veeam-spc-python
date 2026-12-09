@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class NotificationAlarmsSettingsDailySorting(str, Enum):
+class NotificationAlarmsSettingsDailySorting(StrEnum):
     BYALARMNAME = "ByAlarmName"
     BYOBJECTNAME = "ByObjectName"
     BYSTATUS = "ByStatus"

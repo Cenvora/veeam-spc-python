@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerApplicationSettingsVSS(str, Enum):
+class BackupServerApplicationSettingsVSS(StrEnum):
     DISABLED = "disabled"
     IGNOREFAILURES = "ignoreFailures"
     REQUIRESUCCESS = "requireSuccess"

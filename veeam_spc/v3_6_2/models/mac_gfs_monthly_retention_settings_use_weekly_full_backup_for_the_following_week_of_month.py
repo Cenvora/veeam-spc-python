@@ -1,7 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MacGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth(str, Enum):
+class MacGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth(
+    StrEnum
+):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

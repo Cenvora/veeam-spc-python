@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,11 +20,11 @@ class MacPersonalFilesBackupAdvancedSettings:
     Attributes:
         inclusions (list[MacPersonalFilesBackupAdvancedSettingsInclusionsItem]): Profile folders that must be included
             in the backup scope.
-        exclude_network_account (Union[Unset, bool]): Exclude roaming user profiles from backup. Default: False.
+        exclude_network_account (bool | Unset): Exclude roaming user profiles from backup. Default: False.
     """
 
     inclusions: list[MacPersonalFilesBackupAdvancedSettingsInclusionsItem]
-    exclude_network_account: Union[Unset, bool] = False
+    exclude_network_account: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,12 +48,14 @@ class MacPersonalFilesBackupAdvancedSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         inclusions = []
         _inclusions = d.pop("inclusions")
         for inclusions_item_data in _inclusions:
-            inclusions_item = MacPersonalFilesBackupAdvancedSettingsInclusionsItem(inclusions_item_data)
+            inclusions_item = MacPersonalFilesBackupAdvancedSettingsInclusionsItem(
+                inclusions_item_data
+            )
 
             inclusions.append(inclusions_item)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Saml2RequestedAttributeNameFormat(str, Enum):
+class Saml2RequestedAttributeNameFormat(StrEnum):
     BASIC = "Basic"
     UNSPECIFIED = "Unspecified"
     URI = "Uri"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,13 +19,13 @@ class PublicCloudAzureAccountInput:
         account_name (str): Name of an account.
         environment (EAzureAccountEnvironmentId): Type of a Microsoft Azure cloud environment.
         user_code (str): User code.
-        description (Union[Unset, str]): Description of an account.
+        description (str | Unset): Description of an account.
     """
 
     account_name: str
     environment: EAzureAccountEnvironmentId
     user_code: str
-    description: Union[Unset, str] = UNSET
+    description: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,7 +52,7 @@ class PublicCloudAzureAccountInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         account_name = d.pop("accountName")
 

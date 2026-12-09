@@ -1,24 +1,27 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.company_expand import CompanyExpand
 from ...models.error_response import ErrorResponse
-from ...models.get_companies_by_reseller_response_200 import GetCompaniesByResellerResponse200
+from ...models.get_companies_by_reseller_response_200 import (
+    GetCompaniesByResellerResponse200,
+)
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     reseller_uid: UUID,
     *,
-    expand: Union[Unset, list[CompanyExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    expand: list[CompanyExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -29,7 +32,7 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_expand: Union[Unset, list[str]] = UNSET
+    json_expand: list[str] | Unset = UNSET
     if not isinstance(expand, Unset):
         json_expand = []
         for expand_item_data in expand:
@@ -46,7 +49,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/organizations/resellers/{reseller_uid}/companies",
+        "url": "/organizations/resellers/{reseller_uid}/companies".format(
+            reseller_uid=quote(str(reseller_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -55,8 +60,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetCompaniesByResellerResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetCompaniesByResellerResponse200:
     if response.status_code == 200:
         response_200 = GetCompaniesByResellerResponse200.from_dict(response.json())
 
@@ -72,8 +77,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetCompaniesByResellerResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetCompaniesByResellerResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,13 +90,13 @@ def _build_response(
 def sync_detailed(
     reseller_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[CompanyExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetCompaniesByResellerResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[CompanyExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetCompaniesByResellerResponse200]:
     """Get All Companies Managed by Reseller
 
      Returns a collection resource representation of companies managed by a reseller with the specified
@@ -99,18 +104,18 @@ def sync_detailed(
 
     Args:
         reseller_uid (UUID):
-        expand (Union[Unset, list[CompanyExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[CompanyExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetCompaniesByResellerResponse200]]
+        Response[Any | ErrorResponse | GetCompaniesByResellerResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -132,13 +137,13 @@ def sync_detailed(
 def sync(
     reseller_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[CompanyExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetCompaniesByResellerResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[CompanyExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetCompaniesByResellerResponse200 | None:
     """Get All Companies Managed by Reseller
 
      Returns a collection resource representation of companies managed by a reseller with the specified
@@ -146,18 +151,18 @@ def sync(
 
     Args:
         reseller_uid (UUID):
-        expand (Union[Unset, list[CompanyExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[CompanyExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetCompaniesByResellerResponse200]
+        Any | ErrorResponse | GetCompaniesByResellerResponse200
     """
 
     return sync_detailed(
@@ -174,13 +179,13 @@ def sync(
 async def asyncio_detailed(
     reseller_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[CompanyExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetCompaniesByResellerResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[CompanyExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetCompaniesByResellerResponse200]:
     """Get All Companies Managed by Reseller
 
      Returns a collection resource representation of companies managed by a reseller with the specified
@@ -188,18 +193,18 @@ async def asyncio_detailed(
 
     Args:
         reseller_uid (UUID):
-        expand (Union[Unset, list[CompanyExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[CompanyExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetCompaniesByResellerResponse200]]
+        Response[Any | ErrorResponse | GetCompaniesByResellerResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -219,13 +224,13 @@ async def asyncio_detailed(
 async def asyncio(
     reseller_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[CompanyExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetCompaniesByResellerResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[CompanyExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetCompaniesByResellerResponse200 | None:
     """Get All Companies Managed by Reseller
 
      Returns a collection resource representation of companies managed by a reseller with the specified
@@ -233,18 +238,18 @@ async def asyncio(
 
     Args:
         reseller_uid (UUID):
-        expand (Union[Unset, list[CompanyExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[CompanyExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetCompaniesByResellerResponse200]
+        Any | ErrorResponse | GetCompaniesByResellerResponse200
     """
 
     return (

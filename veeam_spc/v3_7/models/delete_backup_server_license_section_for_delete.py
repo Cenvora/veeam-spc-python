@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DeleteBackupServerLicenseSectionForDelete(str, Enum):
+class DeleteBackupServerLicenseSectionForDelete(StrEnum):
     ALL = "All"
     INSTANCE = "Instance"
     SOCKET = "Socket"

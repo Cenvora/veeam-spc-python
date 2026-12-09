@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +12,9 @@ if TYPE_CHECKING:
     from ..models.backup_server_cloud_director_backup_job_exclusions_type_0 import (
         BackupServerCloudDirectorBackupJobExclusionsType0,
     )
-    from ..models.backup_server_cloud_director_object import BackupServerCloudDirectorObject
+    from ..models.backup_server_cloud_director_object import (
+        BackupServerCloudDirectorObject,
+    )
 
 
 T = TypeVar("T", bound="BackupServerCloudDirectorBackupJobVirtualMachines")
@@ -21,14 +25,14 @@ class BackupServerCloudDirectorBackupJobVirtualMachines:
     """Backup scope of a VMware Cloud Director backup job.
 
     Attributes:
-        includes (list['BackupServerCloudDirectorObject']): Array of VMware Cloud Director objects included in a backup
+        includes (list[BackupServerCloudDirectorObject]): Array of VMware Cloud Director objects included in a backup
             job.
-        excludes (Union['BackupServerCloudDirectorBackupJobExclusionsType0', None, Unset]): Array of objects excluded
-            from a backup job.
+        excludes (BackupServerCloudDirectorBackupJobExclusionsType0 | None | Unset): Array of objects excluded from a
+            backup job.
     """
 
-    includes: list["BackupServerCloudDirectorObject"]
-    excludes: Union["BackupServerCloudDirectorBackupJobExclusionsType0", None, Unset] = UNSET
+    includes: list[BackupServerCloudDirectorObject]
+    excludes: BackupServerCloudDirectorBackupJobExclusionsType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,10 +45,12 @@ class BackupServerCloudDirectorBackupJobVirtualMachines:
             includes_item = includes_item_data.to_dict()
             includes.append(includes_item)
 
-        excludes: Union[None, Unset, dict[str, Any]]
+        excludes: dict[str, Any] | None | Unset
         if isinstance(self.excludes, Unset):
             excludes = UNSET
-        elif isinstance(self.excludes, BackupServerCloudDirectorBackupJobExclusionsType0):
+        elif isinstance(
+            self.excludes, BackupServerCloudDirectorBackupJobExclusionsType0
+        ):
             excludes = self.excludes.to_dict()
         else:
             excludes = self.excludes
@@ -62,21 +68,27 @@ class BackupServerCloudDirectorBackupJobVirtualMachines:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_cloud_director_backup_job_exclusions_type_0 import (
             BackupServerCloudDirectorBackupJobExclusionsType0,
         )
-        from ..models.backup_server_cloud_director_object import BackupServerCloudDirectorObject
+        from ..models.backup_server_cloud_director_object import (
+            BackupServerCloudDirectorObject,
+        )
 
         d = dict(src_dict)
         includes = []
         _includes = d.pop("includes")
         for includes_item_data in _includes:
-            includes_item = BackupServerCloudDirectorObject.from_dict(includes_item_data)
+            includes_item = BackupServerCloudDirectorObject.from_dict(
+                includes_item_data
+            )
 
             includes.append(includes_item)
 
-        def _parse_excludes(data: object) -> Union["BackupServerCloudDirectorBackupJobExclusionsType0", None, Unset]:
+        def _parse_excludes(
+            data: object,
+        ) -> BackupServerCloudDirectorBackupJobExclusionsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -84,14 +96,16 @@ class BackupServerCloudDirectorBackupJobVirtualMachines:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_cloud_director_backup_job_exclusions_type_0 = (
-                    BackupServerCloudDirectorBackupJobExclusionsType0.from_dict(data)
+                componentsschemas_backup_server_cloud_director_backup_job_exclusions_type_0 = BackupServerCloudDirectorBackupJobExclusionsType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_cloud_director_backup_job_exclusions_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerCloudDirectorBackupJobExclusionsType0", None, Unset], data)
+            return cast(
+                BackupServerCloudDirectorBackupJobExclusionsType0 | None | Unset, data
+            )
 
         excludes = _parse_excludes(d.pop("excludes", UNSET))
 

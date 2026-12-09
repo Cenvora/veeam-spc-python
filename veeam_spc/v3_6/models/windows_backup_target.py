@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,18 +25,18 @@ class WindowsBackupTarget:
         target_type (WindowsBackupTargetTargetType): Target location for the created backup.
             > To store entire computer backups on the `LocalFolder` target location, you must use an external drive.
             > The `OneDrive` and `ObjectStorage` target locations cannot be assigned using RESTful API.
-        local_path (Union[Unset, str]): Path to the folder where backup files must be stored.
+        local_path (str | Unset): Path to the folder where backup files must be stored.
             > Required for the `LocalFolder` target location.
-        shared_folder (Union[Unset, WindowsSharedFolderTarget]):
-        backup_repository (Union[Unset, WindowsBackupRepositoryTarget]):
-        cloud_repository (Union[Unset, WindowsCloudRepositoryTarget]):
+        shared_folder (WindowsSharedFolderTarget | Unset):
+        backup_repository (WindowsBackupRepositoryTarget | Unset):
+        cloud_repository (WindowsCloudRepositoryTarget | Unset):
     """
 
     target_type: WindowsBackupTargetTargetType
-    local_path: Union[Unset, str] = UNSET
-    shared_folder: Union[Unset, "WindowsSharedFolderTarget"] = UNSET
-    backup_repository: Union[Unset, "WindowsBackupRepositoryTarget"] = UNSET
-    cloud_repository: Union[Unset, "WindowsCloudRepositoryTarget"] = UNSET
+    local_path: str | Unset = UNSET
+    shared_folder: WindowsSharedFolderTarget | Unset = UNSET
+    backup_repository: WindowsBackupRepositoryTarget | Unset = UNSET
+    cloud_repository: WindowsCloudRepositoryTarget | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,15 +44,15 @@ class WindowsBackupTarget:
 
         local_path = self.local_path
 
-        shared_folder: Union[Unset, dict[str, Any]] = UNSET
+        shared_folder: dict[str, Any] | Unset = UNSET
         if not isinstance(self.shared_folder, Unset):
             shared_folder = self.shared_folder.to_dict()
 
-        backup_repository: Union[Unset, dict[str, Any]] = UNSET
+        backup_repository: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_repository, Unset):
             backup_repository = self.backup_repository.to_dict()
 
-        cloud_repository: Union[Unset, dict[str, Any]] = UNSET
+        cloud_repository: dict[str, Any] | Unset = UNSET
         if not isinstance(self.cloud_repository, Unset):
             cloud_repository = self.cloud_repository.to_dict()
 
@@ -73,9 +75,13 @@ class WindowsBackupTarget:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_backup_repository_target import WindowsBackupRepositoryTarget
-        from ..models.windows_cloud_repository_target import WindowsCloudRepositoryTarget
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_backup_repository_target import (
+            WindowsBackupRepositoryTarget,
+        )
+        from ..models.windows_cloud_repository_target import (
+            WindowsCloudRepositoryTarget,
+        )
         from ..models.windows_shared_folder_target import WindowsSharedFolderTarget
 
         d = dict(src_dict)
@@ -84,21 +90,23 @@ class WindowsBackupTarget:
         local_path = d.pop("localPath", UNSET)
 
         _shared_folder = d.pop("sharedFolder", UNSET)
-        shared_folder: Union[Unset, WindowsSharedFolderTarget]
+        shared_folder: WindowsSharedFolderTarget | Unset
         if isinstance(_shared_folder, Unset):
             shared_folder = UNSET
         else:
             shared_folder = WindowsSharedFolderTarget.from_dict(_shared_folder)
 
         _backup_repository = d.pop("backupRepository", UNSET)
-        backup_repository: Union[Unset, WindowsBackupRepositoryTarget]
+        backup_repository: WindowsBackupRepositoryTarget | Unset
         if isinstance(_backup_repository, Unset):
             backup_repository = UNSET
         else:
-            backup_repository = WindowsBackupRepositoryTarget.from_dict(_backup_repository)
+            backup_repository = WindowsBackupRepositoryTarget.from_dict(
+                _backup_repository
+            )
 
         _cloud_repository = d.pop("cloudRepository", UNSET)
-        cloud_repository: Union[Unset, WindowsCloudRepositoryTarget]
+        cloud_repository: WindowsCloudRepositoryTarget | Unset
         if isinstance(_cloud_repository, Unset):
             cloud_repository = UNSET
         else:

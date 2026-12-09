@@ -1,15 +1,21 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_public_cloud_appliance_management_type import BackupServerPublicCloudApplianceManagementType
-from ..models.backup_server_public_cloud_appliance_platform import BackupServerPublicCloudAppliancePlatform
-from ..models.backup_server_public_cloud_appliance_status import BackupServerPublicCloudApplianceStatus
+from ..models.backup_server_public_cloud_appliance_management_type import (
+    BackupServerPublicCloudApplianceManagementType,
+)
+from ..models.backup_server_public_cloud_appliance_platform import (
+    BackupServerPublicCloudAppliancePlatform,
+)
+from ..models.backup_server_public_cloud_appliance_status import (
+    BackupServerPublicCloudApplianceStatus,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerPublicCloudAppliance")
@@ -168,7 +174,7 @@ class BackupServerPublicCloudAppliance:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -220,7 +226,9 @@ class BackupServerPublicCloudAppliance:
                 pass
             return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
         _location_uid = d.pop("locationUid", UNSET)
         location_uid: UUID | Unset
@@ -259,7 +267,9 @@ class BackupServerPublicCloudAppliance:
         if isinstance(_management_type, Unset):
             management_type = UNSET
         else:
-            management_type = BackupServerPublicCloudApplianceManagementType(_management_type)
+            management_type = BackupServerPublicCloudApplianceManagementType(
+                _management_type
+            )
 
         backup_server_public_cloud_appliance = cls(
             instance_uid=instance_uid,

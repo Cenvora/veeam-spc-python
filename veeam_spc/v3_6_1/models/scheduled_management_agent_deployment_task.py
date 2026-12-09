@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.scheduled_deployment_task_type import ScheduledDeploymentTaskType
 from ..types import UNSET, Unset
@@ -18,23 +19,23 @@ class ScheduledManagementAgentDeploymentTask:
     """
     Attributes:
         date_time (datetime.datetime): Date and time when the scheduled deployment must start.
-        task_uid (Union[Unset, UUID]): UID assigned to a scheduled deployment task.
-        task_type (Union[Unset, ScheduledDeploymentTaskType]): Type of a scheduled deployment task.
+        task_uid (UUID | Unset): UID assigned to a scheduled deployment task.
+        task_type (ScheduledDeploymentTaskType | Unset): Type of a scheduled deployment task.
     """
 
     date_time: datetime.datetime
-    task_uid: Union[Unset, UUID] = UNSET
-    task_type: Union[Unset, ScheduledDeploymentTaskType] = UNSET
+    task_uid: UUID | Unset = UNSET
+    task_type: ScheduledDeploymentTaskType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         date_time = self.date_time.isoformat()
 
-        task_uid: Union[Unset, str] = UNSET
+        task_uid: str | Unset = UNSET
         if not isinstance(self.task_uid, Unset):
             task_uid = str(self.task_uid)
 
-        task_type: Union[Unset, str] = UNSET
+        task_type: str | Unset = UNSET
         if not isinstance(self.task_type, Unset):
             task_type = self.task_type.value
 
@@ -53,19 +54,19 @@ class ScheduledManagementAgentDeploymentTask:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        date_time = isoparse(d.pop("dateTime"))
+        date_time = datetime.datetime.fromisoformat(d.pop("dateTime"))
 
         _task_uid = d.pop("taskUid", UNSET)
-        task_uid: Union[Unset, UUID]
+        task_uid: UUID | Unset
         if isinstance(_task_uid, Unset):
             task_uid = UNSET
         else:
             task_uid = UUID(_task_uid)
 
         _task_type = d.pop("taskType", UNSET)
-        task_type: Union[Unset, ScheduledDeploymentTaskType]
+        task_type: ScheduledDeploymentTaskType | Unset
         if isinstance(_task_type, Unset):
             task_type = UNSET
         else:

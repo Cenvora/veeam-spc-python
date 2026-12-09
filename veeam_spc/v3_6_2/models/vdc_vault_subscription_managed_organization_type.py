@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VdcVaultSubscriptionManagedOrganizationType(str, Enum):
+class VdcVaultSubscriptionManagedOrganizationType(StrEnum):
     CLIENT = "Client"
     PROVIDER = "Provider"
     UNKNOWN = "Unknown"

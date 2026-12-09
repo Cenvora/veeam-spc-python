@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MacMonthlyScheduleSettingsMonthlyMode(str, Enum):
+class MacMonthlyScheduleSettingsMonthlyMode(StrEnum):
     DAY = "Day"
     DAYOFWEEK = "DayOfWeek"
     LASTDAYOFMONTH = "LastDayOfMonth"

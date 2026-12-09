@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,43 +18,43 @@ class CompanySiteBackupResource:
     Attributes:
         cloud_repository_name (str): Name of a cloud backup repository.
         storage_quota (int): Amount of space allocated to a company on a cloud repository, in bytes.
-        instance_uid (Union[Unset, UUID]): UID assigned to a site backup resource allocated to a company.
-        company_uid (Union[Unset, UUID]): UID assigned to a company.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        repository_uid (Union[Unset, UUID]): UID assigned to a cloud repository.
-        used_space (Union[Unset, int]): Amount of used space on a cloud repository, in bytes.
-        servers_quota (Union[Unset, int]): Maximum number of Veeam backup agents in the Server mode that a company is
-            allowed to store on a cloud repository.
-        is_servers_quota_unlimited (Union[Unset, bool]): Indicates whether a company is allowed to store an unlimited
-            number of Veeam backup agents in the Server mode on a cloud repository. Default: True.
-        workstations_quota (Union[Unset, int]): Maximum number of Veeam backup agents in the Workstation mode that a
-            company is allowed to store on a cloud repository.
-        is_workstations_quota_unlimited (Union[Unset, bool]): Indicates whether a company is allowed to store an
-            unlimited number of Veeam backup agents in the Workstation mode on a cloud repository. Default: True.
-        vms_quota (Union[Unset, int]): Maximum number of VMs that a company is allowed to store on a cloud repository.
-        is_vms_quota_unlimited (Union[Unset, bool]): Indicates whether a company is allowed to store an unlimited number
-            of VMs on a cloud repository. Default: True.
-        is_wan_acceleration_enabled (Union[Unset, bool]): Indicates whether WAN acceleration is enabled. Default: False.
-        wan_accelerator_uid (Union[Unset, UUID]): UID assigned to a WAN accelerator.
-        is_default (Union[Unset, bool]): Indicates whether the repository is used by default. Default: False.
+        instance_uid (UUID | Unset): UID assigned to a site backup resource allocated to a company.
+        company_uid (UUID | Unset): UID assigned to a company.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        repository_uid (UUID | Unset): UID assigned to a cloud repository.
+        used_space (int | Unset): Amount of used space on a cloud repository, in bytes.
+        servers_quota (int | Unset): Maximum number of Veeam backup agents in the Server mode that a company is allowed
+            to store on a cloud repository.
+        is_servers_quota_unlimited (bool | Unset): Indicates whether a company is allowed to store an unlimited number
+            of Veeam backup agents in the Server mode on a cloud repository. Default: True.
+        workstations_quota (int | Unset): Maximum number of Veeam backup agents in the Workstation mode that a company
+            is allowed to store on a cloud repository.
+        is_workstations_quota_unlimited (bool | Unset): Indicates whether a company is allowed to store an unlimited
+            number of Veeam backup agents in the Workstation mode on a cloud repository. Default: True.
+        vms_quota (int | Unset): Maximum number of VMs that a company is allowed to store on a cloud repository.
+        is_vms_quota_unlimited (bool | Unset): Indicates whether a company is allowed to store an unlimited number of
+            VMs on a cloud repository. Default: True.
+        is_wan_acceleration_enabled (bool | Unset): Indicates whether WAN acceleration is enabled. Default: False.
+        wan_accelerator_uid (UUID | Unset): UID assigned to a WAN accelerator.
+        is_default (bool | Unset): Indicates whether the repository is used by default. Default: False.
     """
 
     cloud_repository_name: str
     storage_quota: int
-    instance_uid: Union[Unset, UUID] = UNSET
-    company_uid: Union[Unset, UUID] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    repository_uid: Union[Unset, UUID] = UNSET
-    used_space: Union[Unset, int] = UNSET
-    servers_quota: Union[Unset, int] = UNSET
-    is_servers_quota_unlimited: Union[Unset, bool] = True
-    workstations_quota: Union[Unset, int] = UNSET
-    is_workstations_quota_unlimited: Union[Unset, bool] = True
-    vms_quota: Union[Unset, int] = UNSET
-    is_vms_quota_unlimited: Union[Unset, bool] = True
-    is_wan_acceleration_enabled: Union[Unset, bool] = False
-    wan_accelerator_uid: Union[Unset, UUID] = UNSET
-    is_default: Union[Unset, bool] = False
+    instance_uid: UUID | Unset = UNSET
+    company_uid: UUID | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    repository_uid: UUID | Unset = UNSET
+    used_space: int | Unset = UNSET
+    servers_quota: int | Unset = UNSET
+    is_servers_quota_unlimited: bool | Unset = True
+    workstations_quota: int | Unset = UNSET
+    is_workstations_quota_unlimited: bool | Unset = True
+    vms_quota: int | Unset = UNSET
+    is_vms_quota_unlimited: bool | Unset = True
+    is_wan_acceleration_enabled: bool | Unset = False
+    wan_accelerator_uid: UUID | Unset = UNSET
+    is_default: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -60,19 +62,19 @@ class CompanySiteBackupResource:
 
         storage_quota = self.storage_quota
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        company_uid: Union[Unset, str] = UNSET
+        company_uid: str | Unset = UNSET
         if not isinstance(self.company_uid, Unset):
             company_uid = str(self.company_uid)
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        repository_uid: Union[Unset, str] = UNSET
+        repository_uid: str | Unset = UNSET
         if not isinstance(self.repository_uid, Unset):
             repository_uid = str(self.repository_uid)
 
@@ -92,7 +94,7 @@ class CompanySiteBackupResource:
 
         is_wan_acceleration_enabled = self.is_wan_acceleration_enabled
 
-        wan_accelerator_uid: Union[Unset, str] = UNSET
+        wan_accelerator_uid: str | Unset = UNSET
         if not isinstance(self.wan_accelerator_uid, Unset):
             wan_accelerator_uid = str(self.wan_accelerator_uid)
 
@@ -138,35 +140,35 @@ class CompanySiteBackupResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         cloud_repository_name = d.pop("cloudRepositoryName")
 
         storage_quota = d.pop("storageQuota")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _company_uid = d.pop("companyUid", UNSET)
-        company_uid: Union[Unset, UUID]
+        company_uid: UUID | Unset
         if isinstance(_company_uid, Unset):
             company_uid = UNSET
         else:
             company_uid = UUID(_company_uid)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
         _repository_uid = d.pop("repositoryUid", UNSET)
-        repository_uid: Union[Unset, UUID]
+        repository_uid: UUID | Unset
         if isinstance(_repository_uid, Unset):
             repository_uid = UNSET
         else:
@@ -189,7 +191,7 @@ class CompanySiteBackupResource:
         is_wan_acceleration_enabled = d.pop("isWanAccelerationEnabled", UNSET)
 
         _wan_accelerator_uid = d.pop("wanAcceleratorUid", UNSET)
-        wan_accelerator_uid: Union[Unset, UUID]
+        wan_accelerator_uid: UUID | Unset
         if isinstance(_wan_accelerator_uid, Unset):
             wan_accelerator_uid = UNSET
         else:

@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.v_one_iso_predownload_input_predownload_type import VOneIsoPredownloadInputPredownloadType
+from ..models.v_one_iso_predownload_input_predownload_type import (
+    VOneIsoPredownloadInputPredownloadType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="VOneIsoPredownloadInput")
@@ -16,17 +20,17 @@ class VOneIsoPredownloadInput:
 
     Attributes:
         path (str): Path to a target folder.
-        predownload_type (Union[Unset, VOneIsoPredownloadInputPredownloadType]): Veeam ONE distribution type.
+        predownload_type (VOneIsoPredownloadInputPredownloadType | Unset): Veeam ONE distribution type.
     """
 
     path: str
-    predownload_type: Union[Unset, VOneIsoPredownloadInputPredownloadType] = UNSET
+    predownload_type: VOneIsoPredownloadInputPredownloadType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         path = self.path
 
-        predownload_type: Union[Unset, str] = UNSET
+        predownload_type: str | Unset = UNSET
         if not isinstance(self.predownload_type, Unset):
             predownload_type = self.predownload_type.value
 
@@ -43,12 +47,12 @@ class VOneIsoPredownloadInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         path = d.pop("path")
 
         _predownload_type = d.pop("predownloadType", UNSET)
-        predownload_type: Union[Unset, VOneIsoPredownloadInputPredownloadType]
+        predownload_type: VOneIsoPredownloadInputPredownloadType | Unset
         if isinstance(_predownload_type, Unset):
             predownload_type = UNSET
         else:

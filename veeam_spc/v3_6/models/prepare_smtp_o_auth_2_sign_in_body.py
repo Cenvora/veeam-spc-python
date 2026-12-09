@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,13 +22,13 @@ class PrepareSmtpOAuth2SignInBody:
         client_settings (OAuth2ClientSettings):
         redirect_url (str): Redirect URI. For details, see
             [RFC6749](https://datatracker.ietf.org/doc/html/rfc6749#section-3.1.2).
-        state (Union[Unset, str]): Request state returned to a client. For details, see
+        state (str | Unset): Request state returned to a client. For details, see
             [RFC6749](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1.1).
     """
 
-    client_settings: "OAuth2ClientSettings"
+    client_settings: OAuth2ClientSettings
     redirect_url: str
-    state: Union[Unset, str] = UNSET
+    state: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,7 +52,7 @@ class PrepareSmtpOAuth2SignInBody:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.o_auth_2_client_settings import OAuth2ClientSettings
 
         d = dict(src_dict)

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class OAuth2ClientSettingsKind(str, Enum):
+class OAuth2ClientSettingsKind(StrEnum):
     AZURE = "Azure"
     GOOGLE = "Google"
 

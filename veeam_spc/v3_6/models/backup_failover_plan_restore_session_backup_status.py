@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupFailoverPlanRestoreSessionBackupStatus(str, Enum):
+class BackupFailoverPlanRestoreSessionBackupStatus(StrEnum):
     FAILED = "Failed"
     RUNNING = "Running"
     SUCCESS = "Success"

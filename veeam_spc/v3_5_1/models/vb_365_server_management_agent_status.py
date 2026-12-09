@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365ServerManagementAgentStatus(str, Enum):
+class Vb365ServerManagementAgentStatus(StrEnum):
     ERROR = "Error"
     FAILEDTOUPDATE = "FailedToUpdate"
     HEALTHY = "Healthy"

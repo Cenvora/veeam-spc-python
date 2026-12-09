@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,21 +16,21 @@ T = TypeVar("T", bound="PublicCloudApplianceDeploymentTask")
 class PublicCloudApplianceDeploymentTask:
     """
     Attributes:
-        task_uid (Union[Unset, UUID]): UID assigned to a deployment task.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to management agent installed on server where Veeam
-            Backup for Public Clouds appliance will be deployed.
+        task_uid (UUID | Unset): UID assigned to a deployment task.
+        management_agent_uid (UUID | Unset): UID assigned to management agent installed on server where Veeam Backup for
+            Public Clouds appliance will be deployed.
     """
 
-    task_uid: Union[Unset, UUID] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
+    task_uid: UUID | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        task_uid: Union[Unset, str] = UNSET
+        task_uid: str | Unset = UNSET
         if not isinstance(self.task_uid, Unset):
             task_uid = str(self.task_uid)
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
@@ -43,17 +45,17 @@ class PublicCloudApplianceDeploymentTask:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _task_uid = d.pop("taskUid", UNSET)
-        task_uid: Union[Unset, UUID]
+        task_uid: UUID | Unset
         if isinstance(_task_uid, Unset):
             task_uid = UNSET
         else:
             task_uid = UUID(_task_uid)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:

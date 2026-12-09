@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_job_schedule_options_daily_kind import BackupServerJobScheduleOptionsDailyKind
+from ..models.backup_server_job_schedule_options_daily_kind import (
+    BackupServerJobScheduleOptionsDailyKind,
+)
 from ..models.days_of_week import DaysOfWeek
 from ..types import UNSET, Unset
 
@@ -15,24 +19,24 @@ T = TypeVar("T", bound="BackupServerJobScheduleOptionsDaily")
 class BackupServerJobScheduleOptionsDaily:
     """
     Attributes:
-        kind (Union[Unset, BackupServerJobScheduleOptionsDailyKind]): Type of daily schedule.
-        days (Union[None, Unset, list[DaysOfWeek]]): Days of the week when a job must start.
-        time (Union[None, Unset, str]): Time of the day when a job must start.
-        time_utc (Union[None, Unset, str]): Time of the day when a job must start, in UTC.
+        kind (BackupServerJobScheduleOptionsDailyKind | Unset): Type of daily schedule.
+        days (list[DaysOfWeek] | None | Unset): Days of the week when a job must start.
+        time (None | str | Unset): Time of the day when a job must start.
+        time_utc (None | str | Unset): Time of the day when a job must start, in UTC.
     """
 
-    kind: Union[Unset, BackupServerJobScheduleOptionsDailyKind] = UNSET
-    days: Union[None, Unset, list[DaysOfWeek]] = UNSET
-    time: Union[None, Unset, str] = UNSET
-    time_utc: Union[None, Unset, str] = UNSET
+    kind: BackupServerJobScheduleOptionsDailyKind | Unset = UNSET
+    days: list[DaysOfWeek] | None | Unset = UNSET
+    time: None | str | Unset = UNSET
+    time_utc: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        kind: Union[Unset, str] = UNSET
+        kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind.value
 
-        days: Union[None, Unset, list[str]]
+        days: list[str] | None | Unset
         if isinstance(self.days, Unset):
             days = UNSET
         elif isinstance(self.days, list):
@@ -44,13 +48,13 @@ class BackupServerJobScheduleOptionsDaily:
         else:
             days = self.days
 
-        time: Union[None, Unset, str]
+        time: None | str | Unset
         if isinstance(self.time, Unset):
             time = UNSET
         else:
             time = self.time
 
-        time_utc: Union[None, Unset, str]
+        time_utc: None | str | Unset
         if isinstance(self.time_utc, Unset):
             time_utc = UNSET
         else:
@@ -71,16 +75,16 @@ class BackupServerJobScheduleOptionsDaily:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
-        kind: Union[Unset, BackupServerJobScheduleOptionsDailyKind]
+        kind: BackupServerJobScheduleOptionsDailyKind | Unset
         if isinstance(_kind, Unset):
             kind = UNSET
         else:
             kind = BackupServerJobScheduleOptionsDailyKind(_kind)
 
-        def _parse_days(data: object) -> Union[None, Unset, list[DaysOfWeek]]:
+        def _parse_days(data: object) -> list[DaysOfWeek] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -96,27 +100,27 @@ class BackupServerJobScheduleOptionsDaily:
                     days_type_0.append(days_type_0_item)
 
                 return days_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[DaysOfWeek]], data)
+            return cast(list[DaysOfWeek] | None | Unset, data)
 
         days = _parse_days(d.pop("days", UNSET))
 
-        def _parse_time(data: object) -> Union[None, Unset, str]:
+        def _parse_time(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         time = _parse_time(d.pop("time", UNSET))
 
-        def _parse_time_utc(data: object) -> Union[None, Unset, str]:
+        def _parse_time_utc(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         time_utc = _parse_time_utc(d.pop("timeUtc", UNSET))
 

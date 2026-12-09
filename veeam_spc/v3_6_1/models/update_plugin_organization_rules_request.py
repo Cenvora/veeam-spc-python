@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,22 +15,22 @@ T = TypeVar("T", bound="UpdatePluginOrganizationRulesRequest")
 class UpdatePluginOrganizationRulesRequest:
     """
     Attributes:
-        allow_organization_ids (Union[None, Unset, list[str]]): Array of IDs assigned to organizations that are
-            permitted to access plugin.
-        deny_organization_ids (Union[None, Unset, list[str]]): Array of IDs assigned to organizations that are not
-            permitted to access plugin.
-        allow_organizations_by_default (Union[None, Unset, bool]): Defines whether all other organizations are permitted
-            to access plugin by default.
+        allow_organization_ids (list[str] | None | Unset): Array of IDs assigned to organizations that are permitted to
+            access plugin.
+        deny_organization_ids (list[str] | None | Unset): Array of IDs assigned to organizations that are not permitted
+            to access plugin.
+        allow_organizations_by_default (bool | None | Unset): Defines whether all other organizations are permitted to
+            access plugin by default.
             > Provide the `null` value to keep the current settings.
     """
 
-    allow_organization_ids: Union[None, Unset, list[str]] = UNSET
-    deny_organization_ids: Union[None, Unset, list[str]] = UNSET
-    allow_organizations_by_default: Union[None, Unset, bool] = UNSET
+    allow_organization_ids: list[str] | None | Unset = UNSET
+    deny_organization_ids: list[str] | None | Unset = UNSET
+    allow_organizations_by_default: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        allow_organization_ids: Union[None, Unset, list[str]]
+        allow_organization_ids: list[str] | None | Unset
         if isinstance(self.allow_organization_ids, Unset):
             allow_organization_ids = UNSET
         elif isinstance(self.allow_organization_ids, list):
@@ -37,7 +39,7 @@ class UpdatePluginOrganizationRulesRequest:
         else:
             allow_organization_ids = self.allow_organization_ids
 
-        deny_organization_ids: Union[None, Unset, list[str]]
+        deny_organization_ids: list[str] | None | Unset
         if isinstance(self.deny_organization_ids, Unset):
             deny_organization_ids = UNSET
         elif isinstance(self.deny_organization_ids, list):
@@ -46,7 +48,7 @@ class UpdatePluginOrganizationRulesRequest:
         else:
             deny_organization_ids = self.deny_organization_ids
 
-        allow_organizations_by_default: Union[None, Unset, bool]
+        allow_organizations_by_default: bool | None | Unset
         if isinstance(self.allow_organizations_by_default, Unset):
             allow_organizations_by_default = UNSET
         else:
@@ -65,10 +67,10 @@ class UpdatePluginOrganizationRulesRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_allow_organization_ids(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_allow_organization_ids(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -79,13 +81,15 @@ class UpdatePluginOrganizationRulesRequest:
                 allow_organization_ids_type_0 = cast(list[str], data)
 
                 return allow_organization_ids_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
-        allow_organization_ids = _parse_allow_organization_ids(d.pop("allowOrganizationIds", UNSET))
+        allow_organization_ids = _parse_allow_organization_ids(
+            d.pop("allowOrganizationIds", UNSET)
+        )
 
-        def _parse_deny_organization_ids(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_deny_organization_ids(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -96,18 +100,20 @@ class UpdatePluginOrganizationRulesRequest:
                 deny_organization_ids_type_0 = cast(list[str], data)
 
                 return deny_organization_ids_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
-        deny_organization_ids = _parse_deny_organization_ids(d.pop("denyOrganizationIds", UNSET))
+        deny_organization_ids = _parse_deny_organization_ids(
+            d.pop("denyOrganizationIds", UNSET)
+        )
 
-        def _parse_allow_organizations_by_default(data: object) -> Union[None, Unset, bool]:
+        def _parse_allow_organizations_by_default(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         allow_organizations_by_default = _parse_allow_organizations_by_default(
             d.pop("allowOrganizationsByDefault", UNSET)

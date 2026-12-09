@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentVersionStatus(str, Enum):
+class BackupAgentVersionStatus(StrEnum):
     OUTOFDATE = "OutOfDate"
     UNKNOWN = "Unknown"
     UPTODATE = "UpToDate"

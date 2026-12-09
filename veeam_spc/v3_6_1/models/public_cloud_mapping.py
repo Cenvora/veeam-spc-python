@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -13,25 +15,25 @@ class PublicCloudMapping:
     """
     Attributes:
         appliance_uid (UUID): UID assigned to a Veeam Backup for Public Clouds appliance.
-        company_uid (Union[None, UUID]): UID assigned to a company.
-        guest_os_credentials_uid (Union[None, UUID]): UID assigned to guest OS credentials record.
+        company_uid (None | UUID): UID assigned to a company.
+        guest_os_credentials_uid (None | UUID): UID assigned to guest OS credentials record.
     """
 
     appliance_uid: UUID
-    company_uid: Union[None, UUID]
-    guest_os_credentials_uid: Union[None, UUID]
+    company_uid: None | UUID
+    guest_os_credentials_uid: None | UUID
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         appliance_uid = str(self.appliance_uid)
 
-        company_uid: Union[None, str]
+        company_uid: None | str
         if isinstance(self.company_uid, UUID):
             company_uid = str(self.company_uid)
         else:
             company_uid = self.company_uid
 
-        guest_os_credentials_uid: Union[None, str]
+        guest_os_credentials_uid: None | str
         if isinstance(self.guest_os_credentials_uid, UUID):
             guest_os_credentials_uid = str(self.guest_os_credentials_uid)
         else:
@@ -50,11 +52,11 @@ class PublicCloudMapping:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         appliance_uid = UUID(d.pop("applianceUid"))
 
-        def _parse_company_uid(data: object) -> Union[None, UUID]:
+        def _parse_company_uid(data: object) -> None | UUID:
             if data is None:
                 return data
             try:
@@ -63,13 +65,13 @@ class PublicCloudMapping:
                 company_uid_type_0 = UUID(data)
 
                 return company_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID], data)
+            return cast(None | UUID, data)
 
         company_uid = _parse_company_uid(d.pop("companyUid"))
 
-        def _parse_guest_os_credentials_uid(data: object) -> Union[None, UUID]:
+        def _parse_guest_os_credentials_uid(data: object) -> None | UUID:
             if data is None:
                 return data
             try:
@@ -78,11 +80,13 @@ class PublicCloudMapping:
                 guest_os_credentials_uid_type_0 = UUID(data)
 
                 return guest_os_credentials_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID], data)
+            return cast(None | UUID, data)
 
-        guest_os_credentials_uid = _parse_guest_os_credentials_uid(d.pop("guestOsCredentialsUid"))
+        guest_os_credentials_uid = _parse_guest_os_credentials_uid(
+            d.pop("guestOsCredentialsUid")
+        )
 
         public_cloud_mapping = cls(
             appliance_uid=appliance_uid,

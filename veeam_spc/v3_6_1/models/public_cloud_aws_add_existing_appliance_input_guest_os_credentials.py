@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,18 +17,18 @@ class PublicCloudAwsAddExistingApplianceInputGuestOsCredentials:
     """
     Attributes:
         guest_os_credentials_uid (UUID): UID assigned to guest OS credentials record.
-        certificate_thumbprint (Union[None, Unset, str]): Thumbprint of a Veeam Backup for Public Clouds appliance
-            security certificate.
+        certificate_thumbprint (None | str | Unset): Thumbprint of a Veeam Backup for Public Clouds appliance security
+            certificate.
     """
 
     guest_os_credentials_uid: UUID
-    certificate_thumbprint: Union[None, Unset, str] = UNSET
+    certificate_thumbprint: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         guest_os_credentials_uid = str(self.guest_os_credentials_uid)
 
-        certificate_thumbprint: Union[None, Unset, str]
+        certificate_thumbprint: None | str | Unset
         if isinstance(self.certificate_thumbprint, Unset):
             certificate_thumbprint = UNSET
         else:
@@ -45,18 +47,20 @@ class PublicCloudAwsAddExistingApplianceInputGuestOsCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         guest_os_credentials_uid = UUID(d.pop("guestOsCredentialsUid"))
 
-        def _parse_certificate_thumbprint(data: object) -> Union[None, Unset, str]:
+        def _parse_certificate_thumbprint(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        certificate_thumbprint = _parse_certificate_thumbprint(d.pop("certificateThumbprint", UNSET))
+        certificate_thumbprint = _parse_certificate_thumbprint(
+            d.pop("certificateThumbprint", UNSET)
+        )
 
         public_cloud_aws_add_existing_appliance_input_guest_os_credentials = cls(
             guest_os_credentials_uid=guest_os_credentials_uid,

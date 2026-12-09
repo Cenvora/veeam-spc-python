@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxBackupStorageCompressionLevel(str, Enum):
+class LinuxBackupStorageCompressionLevel(StrEnum):
     DEDUPE = "Dedupe"
     EXTREME = "Extreme"
     HIGH = "High"

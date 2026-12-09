@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,11 +15,11 @@ T = TypeVar("T", bound="SubscriptionPlanVeeamOneLicenses")
 class SubscriptionPlanVeeamOneLicenses:
     """
     Attributes:
-        monitored_object_price (Union[Unset, float]): Monthly charge rate for a licensed object monitored in Veeam ONE.
+        monitored_object_price (float | Unset): Monthly charge rate for a licensed object monitored in Veeam ONE.
             Default: 0.0.
     """
 
-    monitored_object_price: Union[Unset, float] = 0.0
+    monitored_object_price: float | Unset = 0.0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -32,7 +34,7 @@ class SubscriptionPlanVeeamOneLicenses:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         monitored_object_price = d.pop("monitoredObjectPrice", UNSET)
 

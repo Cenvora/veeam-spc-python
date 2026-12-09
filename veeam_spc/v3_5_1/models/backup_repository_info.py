@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,54 +18,53 @@ T = TypeVar("T", bound="BackupRepositoryInfo")
 class BackupRepositoryInfo:
     """
     Attributes:
-        parent_repository_uid (Union[Unset, UUID]): UID assigned to a scale-out backup repository which includes the
-            backup repository as an extent.
-        per_vm_backup_files (Union[Unset, bool]): Indicates whether the per-VM backup job option is enabled in the
-            backup repository settings. VM backup files option in the repository settings is enabled. Displays if the per-VM
-            backup job option is enabled or not in the backup repository settings.
-        capacity (Union[Unset, int]): Total disk space of backup repository, in bytes.
-        is_capacity_available (Union[Unset, bool]): Indicates whether information about total disk space is available.
-        free_space (Union[Unset, int]): Free disk space of a backup repository, in bytes.
-        is_free_space_available (Union[Unset, bool]): Indicates whether a backup repository has free space.
-        used_space (Union[Unset, int]): Amount of used space on a backup repository, in bytes.
-        is_used_space_available (Union[Unset, bool]): Indicates whether information about used space is available.
-        backup_size (Union[Unset, int]): Total size of all restore points, in bytes.
-        is_immutability_enabled (Union[Unset, bool]): Indicates whether immutability is enabled.
-        immutability_interval (Union[Unset, int]): Duration of an immutability period, in seconds.
-        type_ (Union[Unset, BackupRepositoryInfoType]): Type of a backup repository.
-        cloud_repository_uid (Union[Unset, UUID]): UID assigned to a backup repository if it is used as a cloud
-            repository.
-        path (Union[Unset, str]): Path to the folder where backup files are stored.
-        host_name (Union[Unset, str]): Name of a computer that performs a role of a backup repository.
-        host_uid (Union[Unset, UUID]): UID assigned to a computer that performs a role of a backup repository.
-        is_out_of_date (Union[Unset, bool]): Indicates whether a backup repository service is outdated.
-        status (Union[Unset, BackupRepositoryInfoStatus]): Status of a backup repository.
-        is_cloud (Union[Unset, bool]): Indicates whether a backup repository is used as a cloud repository.
+        parent_repository_uid (UUID | Unset): UID assigned to a scale-out backup repository which includes the backup
+            repository as an extent.
+        per_vm_backup_files (bool | Unset): Indicates whether the per-VM backup job option is enabled in the backup
+            repository settings. VM backup files option in the repository settings is enabled. Displays if the per-VM backup
+            job option is enabled or not in the backup repository settings.
+        capacity (int | Unset): Total disk space of backup repository, in bytes.
+        is_capacity_available (bool | Unset): Indicates whether information about total disk space is available.
+        free_space (int | Unset): Free disk space of a backup repository, in bytes.
+        is_free_space_available (bool | Unset): Indicates whether a backup repository has free space.
+        used_space (int | Unset): Amount of used space on a backup repository, in bytes.
+        is_used_space_available (bool | Unset): Indicates whether information about used space is available.
+        backup_size (int | Unset): Total size of all restore points, in bytes.
+        is_immutability_enabled (bool | Unset): Indicates whether immutability is enabled.
+        immutability_interval (int | Unset): Duration of an immutability period, in seconds.
+        type_ (BackupRepositoryInfoType | Unset): Type of a backup repository.
+        cloud_repository_uid (UUID | Unset): UID assigned to a backup repository if it is used as a cloud repository.
+        path (str | Unset): Path to the folder where backup files are stored.
+        host_name (str | Unset): Name of a computer that performs a role of a backup repository.
+        host_uid (UUID | Unset): UID assigned to a computer that performs a role of a backup repository.
+        is_out_of_date (bool | Unset): Indicates whether a backup repository service is outdated.
+        status (BackupRepositoryInfoStatus | Unset): Status of a backup repository.
+        is_cloud (bool | Unset): Indicates whether a backup repository is used as a cloud repository.
     """
 
-    parent_repository_uid: Union[Unset, UUID] = UNSET
-    per_vm_backup_files: Union[Unset, bool] = UNSET
-    capacity: Union[Unset, int] = UNSET
-    is_capacity_available: Union[Unset, bool] = UNSET
-    free_space: Union[Unset, int] = UNSET
-    is_free_space_available: Union[Unset, bool] = UNSET
-    used_space: Union[Unset, int] = UNSET
-    is_used_space_available: Union[Unset, bool] = UNSET
-    backup_size: Union[Unset, int] = UNSET
-    is_immutability_enabled: Union[Unset, bool] = UNSET
-    immutability_interval: Union[Unset, int] = UNSET
-    type_: Union[Unset, BackupRepositoryInfoType] = UNSET
-    cloud_repository_uid: Union[Unset, UUID] = UNSET
-    path: Union[Unset, str] = UNSET
-    host_name: Union[Unset, str] = UNSET
-    host_uid: Union[Unset, UUID] = UNSET
-    is_out_of_date: Union[Unset, bool] = UNSET
-    status: Union[Unset, BackupRepositoryInfoStatus] = UNSET
-    is_cloud: Union[Unset, bool] = UNSET
+    parent_repository_uid: UUID | Unset = UNSET
+    per_vm_backup_files: bool | Unset = UNSET
+    capacity: int | Unset = UNSET
+    is_capacity_available: bool | Unset = UNSET
+    free_space: int | Unset = UNSET
+    is_free_space_available: bool | Unset = UNSET
+    used_space: int | Unset = UNSET
+    is_used_space_available: bool | Unset = UNSET
+    backup_size: int | Unset = UNSET
+    is_immutability_enabled: bool | Unset = UNSET
+    immutability_interval: int | Unset = UNSET
+    type_: BackupRepositoryInfoType | Unset = UNSET
+    cloud_repository_uid: UUID | Unset = UNSET
+    path: str | Unset = UNSET
+    host_name: str | Unset = UNSET
+    host_uid: UUID | Unset = UNSET
+    is_out_of_date: bool | Unset = UNSET
+    status: BackupRepositoryInfoStatus | Unset = UNSET
+    is_cloud: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        parent_repository_uid: Union[Unset, str] = UNSET
+        parent_repository_uid: str | Unset = UNSET
         if not isinstance(self.parent_repository_uid, Unset):
             parent_repository_uid = str(self.parent_repository_uid)
 
@@ -87,11 +88,11 @@ class BackupRepositoryInfo:
 
         immutability_interval = self.immutability_interval
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        cloud_repository_uid: Union[Unset, str] = UNSET
+        cloud_repository_uid: str | Unset = UNSET
         if not isinstance(self.cloud_repository_uid, Unset):
             cloud_repository_uid = str(self.cloud_repository_uid)
 
@@ -99,13 +100,13 @@ class BackupRepositoryInfo:
 
         host_name = self.host_name
 
-        host_uid: Union[Unset, str] = UNSET
+        host_uid: str | Unset = UNSET
         if not isinstance(self.host_uid, Unset):
             host_uid = str(self.host_uid)
 
         is_out_of_date = self.is_out_of_date
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -156,10 +157,10 @@ class BackupRepositoryInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _parent_repository_uid = d.pop("parentRepositoryUid", UNSET)
-        parent_repository_uid: Union[Unset, UUID]
+        parent_repository_uid: UUID | Unset
         if isinstance(_parent_repository_uid, Unset):
             parent_repository_uid = UNSET
         else:
@@ -186,14 +187,14 @@ class BackupRepositoryInfo:
         immutability_interval = d.pop("immutabilityInterval", UNSET)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, BackupRepositoryInfoType]
+        type_: BackupRepositoryInfoType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = BackupRepositoryInfoType(_type_)
 
         _cloud_repository_uid = d.pop("cloudRepositoryUid", UNSET)
-        cloud_repository_uid: Union[Unset, UUID]
+        cloud_repository_uid: UUID | Unset
         if isinstance(_cloud_repository_uid, Unset):
             cloud_repository_uid = UNSET
         else:
@@ -204,7 +205,7 @@ class BackupRepositoryInfo:
         host_name = d.pop("hostName", UNSET)
 
         _host_uid = d.pop("hostUid", UNSET)
-        host_uid: Union[Unset, UUID]
+        host_uid: UUID | Unset
         if isinstance(_host_uid, Unset):
             host_uid = UNSET
         else:
@@ -213,7 +214,7 @@ class BackupRepositoryInfo:
         is_out_of_date = d.pop("isOutOfDate", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BackupRepositoryInfoStatus]
+        status: BackupRepositoryInfoStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:

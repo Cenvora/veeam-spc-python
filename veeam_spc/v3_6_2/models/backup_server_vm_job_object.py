@@ -1,17 +1,21 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_vm_job_object_platform import BackupServerVmJobObjectPlatform
+from ..models.backup_server_vm_job_object_platform import (
+    BackupServerVmJobObjectPlatform,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_job_object_last_session import BackupServerJobObjectLastSession
+    from ..models.backup_server_job_object_last_session import (
+        BackupServerJobObjectLastSession,
+    )
 
 
 T = TypeVar("T", bound="BackupServerVmJobObject")
@@ -28,7 +32,7 @@ class BackupServerVmJobObject:
         platform (BackupServerVmJobObjectPlatform | Unset): VM platform.
         hierarchy_ref (str | Unset): Reference ID of a VM.
         is_excluded (bool | Unset): Indicates whether the VM is excluded from a job.
-        last_session (BackupServerJobObjectLastSession | Unset):
+        last_session (BackupServerJobObjectLastSession | None | Unset): Information about the latest job session.
     """
 
     job_uid: UUID | Unset = UNSET
@@ -38,10 +42,14 @@ class BackupServerVmJobObject:
     platform: BackupServerVmJobObjectPlatform | Unset = UNSET
     hierarchy_ref: str | Unset = UNSET
     is_excluded: bool | Unset = UNSET
-    last_session: BackupServerJobObjectLastSession | Unset = UNSET
+    last_session: BackupServerJobObjectLastSession | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.backup_server_job_object_last_session import (
+            BackupServerJobObjectLastSession,
+        )
+
         job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
@@ -64,9 +72,13 @@ class BackupServerVmJobObject:
 
         is_excluded = self.is_excluded
 
-        last_session: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.last_session, Unset):
+        last_session: dict[str, Any] | None | Unset
+        if isinstance(self.last_session, Unset):
+            last_session = UNSET
+        elif isinstance(self.last_session, BackupServerJobObjectLastSession):
             last_session = self.last_session.to_dict()
+        else:
+            last_session = self.last_session
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -91,8 +103,10 @@ class BackupServerVmJobObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_job_object_last_session import BackupServerJobObjectLastSession
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_job_object_last_session import (
+            BackupServerJobObjectLastSession,
+        )
 
         d = dict(src_dict)
         _job_uid = d.pop("jobUid", UNSET)
@@ -129,12 +143,24 @@ class BackupServerVmJobObject:
 
         is_excluded = d.pop("isExcluded", UNSET)
 
-        _last_session = d.pop("lastSession", UNSET)
-        last_session: BackupServerJobObjectLastSession | Unset
-        if isinstance(_last_session, Unset):
-            last_session = UNSET
-        else:
-            last_session = BackupServerJobObjectLastSession.from_dict(_last_session)
+        def _parse_last_session(
+            data: object,
+        ) -> BackupServerJobObjectLastSession | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                last_session_type_0 = BackupServerJobObjectLastSession.from_dict(data)
+
+                return last_session_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerJobObjectLastSession | None | Unset, data)
+
+        last_session = _parse_last_session(d.pop("lastSession", UNSET))
 
         backup_server_vm_job_object = cls(
             job_uid=job_uid,

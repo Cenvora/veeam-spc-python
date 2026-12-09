@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,13 +19,13 @@ class Vb365JobItemTeam:
         id (UUID): ID assigned to a team.
         display_name (str): Display name of a team.
         mail (str): Email address of a team.
-        description (Union[Unset, str]): Description of a team. Default: ''.
+        description (str | Unset): Description of a team. Default: ''.
     """
 
     id: UUID
     display_name: str
     mail: str
-    description: Union[Unset, str] = ""
+    description: str | Unset = ""
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,7 +52,7 @@ class Vb365JobItemTeam:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 

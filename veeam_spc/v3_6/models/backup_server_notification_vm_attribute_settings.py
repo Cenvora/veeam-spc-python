@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,14 +18,14 @@ class BackupServerNotificationVmAttributeSettings:
     Attributes:
         is_enabled (bool): Indicates whether information about successfully performed backup is written to a VM
             attribute.
-        notes (Union[Unset, str]): Name of a VM attribute.
-        append_to_existing_value (Union[Unset, bool]): Indicates whether information about successfully performed backup
-            is appended to the existing value of the attribute added by the user. Default: True.
+        notes (str | Unset): Name of a VM attribute.
+        append_to_existing_value (bool | Unset): Indicates whether information about successfully performed backup is
+            appended to the existing value of the attribute added by the user. Default: True.
     """
 
     is_enabled: bool
-    notes: Union[Unset, str] = UNSET
-    append_to_existing_value: Union[Unset, bool] = True
+    notes: str | Unset = UNSET
+    append_to_existing_value: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -48,7 +50,7 @@ class BackupServerNotificationVmAttributeSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 

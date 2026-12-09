@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxMySqlApplicationAwareProcessingSettingsProcessingType(str, Enum):
+class LinuxMySqlApplicationAwareProcessingSettingsProcessingType(StrEnum):
     DISABLEPROCESS = "DisableProcess"
     REQUIRESUCCESS = "RequireSuccess"
     TRYPROCESS = "TryProcess"

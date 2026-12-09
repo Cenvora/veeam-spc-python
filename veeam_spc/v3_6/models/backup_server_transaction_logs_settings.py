@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerTransactionLogsSettings(str, Enum):
+class BackupServerTransactionLogsSettings(StrEnum):
     COPYONLY = "copyOnly"
     PROCESS = "process"
 

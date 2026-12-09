@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveredComputerBackupAgentInstallationStatus(str, Enum):
+class DiscoveredComputerBackupAgentInstallationStatus(StrEnum):
     INSTALLED = "Installed"
     NOTINSTALLED = "NotInstalled"
     UNKNOWN = "Unknown"

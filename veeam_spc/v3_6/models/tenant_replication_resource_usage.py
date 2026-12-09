@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,43 +16,42 @@ T = TypeVar("T", bound="TenantReplicationResourceUsage")
 class TenantReplicationResourceUsage:
     """
     Attributes:
-        hardware_plan_uid (Union[Unset, UUID]): UID assigned to a hardware plan.
-        company_uid (Union[Unset, UUID]): UID assigned to a company.
-        tenant_uid (Union[Unset, UUID]): UID assigned to a tenant.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect server on which a management agent is
-            installed.
-        v_cp_us_consumed (Union[Unset, int]): Number of replicated VMs vCPUs.
-        memory_usage (Union[Unset, int]): Amount of RAM consumed by company replicas, in bytes.
-        storage_usage (Union[Unset, int]): Amount of cloud storage space consumed by company replicas, in bytes.
-        hosts_cores_count (Union[Unset, int]): Number of physical cores in cloud hosts.
-        number_of_vms (Union[Unset, int]): Number of replicated VMs.
+        hardware_plan_uid (UUID | Unset): UID assigned to a hardware plan.
+        company_uid (UUID | Unset): UID assigned to a company.
+        tenant_uid (UUID | Unset): UID assigned to a tenant.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect server on which a management agent is installed.
+        v_cp_us_consumed (int | Unset): Number of replicated VMs vCPUs.
+        memory_usage (int | Unset): Amount of RAM consumed by company replicas, in bytes.
+        storage_usage (int | Unset): Amount of cloud storage space consumed by company replicas, in bytes.
+        hosts_cores_count (int | Unset): Number of physical cores in cloud hosts.
+        number_of_vms (int | Unset): Number of replicated VMs.
     """
 
-    hardware_plan_uid: Union[Unset, UUID] = UNSET
-    company_uid: Union[Unset, UUID] = UNSET
-    tenant_uid: Union[Unset, UUID] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    v_cp_us_consumed: Union[Unset, int] = UNSET
-    memory_usage: Union[Unset, int] = UNSET
-    storage_usage: Union[Unset, int] = UNSET
-    hosts_cores_count: Union[Unset, int] = UNSET
-    number_of_vms: Union[Unset, int] = UNSET
+    hardware_plan_uid: UUID | Unset = UNSET
+    company_uid: UUID | Unset = UNSET
+    tenant_uid: UUID | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    v_cp_us_consumed: int | Unset = UNSET
+    memory_usage: int | Unset = UNSET
+    storage_usage: int | Unset = UNSET
+    hosts_cores_count: int | Unset = UNSET
+    number_of_vms: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        hardware_plan_uid: Union[Unset, str] = UNSET
+        hardware_plan_uid: str | Unset = UNSET
         if not isinstance(self.hardware_plan_uid, Unset):
             hardware_plan_uid = str(self.hardware_plan_uid)
 
-        company_uid: Union[Unset, str] = UNSET
+        company_uid: str | Unset = UNSET
         if not isinstance(self.company_uid, Unset):
             company_uid = str(self.company_uid)
 
-        tenant_uid: Union[Unset, str] = UNSET
+        tenant_uid: str | Unset = UNSET
         if not isinstance(self.tenant_uid, Unset):
             tenant_uid = str(self.tenant_uid)
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
@@ -89,31 +90,31 @@ class TenantReplicationResourceUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _hardware_plan_uid = d.pop("hardwarePlanUid", UNSET)
-        hardware_plan_uid: Union[Unset, UUID]
+        hardware_plan_uid: UUID | Unset
         if isinstance(_hardware_plan_uid, Unset):
             hardware_plan_uid = UNSET
         else:
             hardware_plan_uid = UUID(_hardware_plan_uid)
 
         _company_uid = d.pop("companyUid", UNSET)
-        company_uid: Union[Unset, UUID]
+        company_uid: UUID | Unset
         if isinstance(_company_uid, Unset):
             company_uid = UNSET
         else:
             company_uid = UUID(_company_uid)
 
         _tenant_uid = d.pop("tenantUid", UNSET)
-        tenant_uid: Union[Unset, UUID]
+        tenant_uid: UUID | Unset
         if isinstance(_tenant_uid, Unset):
             tenant_uid = UNSET
         else:
             tenant_uid = UUID(_tenant_uid)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:

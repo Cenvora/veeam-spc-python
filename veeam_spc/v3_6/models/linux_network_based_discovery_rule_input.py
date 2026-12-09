@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,10 +12,16 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.discovery_rule_filter import DiscoveryRuleFilter
     from ..models.discovery_rule_network import DiscoveryRuleNetwork
-    from ..models.discovery_rule_notification_settings import DiscoveryRuleNotificationSettings
+    from ..models.discovery_rule_notification_settings import (
+        DiscoveryRuleNotificationSettings,
+    )
     from ..models.discovery_rule_schedule_settings import DiscoveryRuleScheduleSettings
-    from ..models.linux_discovery_credentials_input import LinuxDiscoveryCredentialsInput
-    from ..models.linux_discovery_rule_deployment_settings import LinuxDiscoveryRuleDeploymentSettings
+    from ..models.linux_discovery_credentials_input import (
+        LinuxDiscoveryCredentialsInput,
+    )
+    from ..models.linux_discovery_rule_deployment_settings import (
+        LinuxDiscoveryRuleDeploymentSettings,
+    )
 
 
 T = TypeVar("T", bound="LinuxNetworkBasedDiscoveryRuleInput")
@@ -25,24 +33,24 @@ class LinuxNetworkBasedDiscoveryRuleInput:
     Attributes:
         name (str): Name of a network-based discovery rule.
         master_agent_uid (UUID): UID assigned to a master agent.
-        networks (list['DiscoveryRuleNetwork']): Range of IP addresses.
-        credentials (list['LinuxDiscoveryCredentialsInput']): Credentials required to access discovered computers.
-        filter_ (Union[Unset, DiscoveryRuleFilter]):
-        notification_settings (Union[Unset, DiscoveryRuleNotificationSettings]):  Example: {'isEnabled': True,
-            'scheduleType': 'Days', 'scheduleTime': '12:30', 'scheduleDay': 'Sunday', 'to': 'administrator@vac.com',
-            'subject': 'VSPC Discovery Results', 'notifyOnTheFirstRun': False}.
-        deployment_settings (Union[Unset, LinuxDiscoveryRuleDeploymentSettings]):
-        schedule_settings (Union[Unset, DiscoveryRuleScheduleSettings]):
+        networks (list[DiscoveryRuleNetwork]): Range of IP addresses.
+        credentials (list[LinuxDiscoveryCredentialsInput]): Credentials required to access discovered computers.
+        filter_ (DiscoveryRuleFilter | Unset):
+        notification_settings (DiscoveryRuleNotificationSettings | Unset):  Example: {'isEnabled': True, 'scheduleType':
+            'Days', 'scheduleTime': '12:30', 'scheduleDay': 'Sunday', 'to': 'administrator@vac.com', 'subject': 'VSPC
+            Discovery Results', 'notifyOnTheFirstRun': False}.
+        deployment_settings (LinuxDiscoveryRuleDeploymentSettings | Unset):
+        schedule_settings (DiscoveryRuleScheduleSettings | Unset):
     """
 
     name: str
     master_agent_uid: UUID
-    networks: list["DiscoveryRuleNetwork"]
-    credentials: list["LinuxDiscoveryCredentialsInput"]
-    filter_: Union[Unset, "DiscoveryRuleFilter"] = UNSET
-    notification_settings: Union[Unset, "DiscoveryRuleNotificationSettings"] = UNSET
-    deployment_settings: Union[Unset, "LinuxDiscoveryRuleDeploymentSettings"] = UNSET
-    schedule_settings: Union[Unset, "DiscoveryRuleScheduleSettings"] = UNSET
+    networks: list[DiscoveryRuleNetwork]
+    credentials: list[LinuxDiscoveryCredentialsInput]
+    filter_: DiscoveryRuleFilter | Unset = UNSET
+    notification_settings: DiscoveryRuleNotificationSettings | Unset = UNSET
+    deployment_settings: LinuxDiscoveryRuleDeploymentSettings | Unset = UNSET
+    schedule_settings: DiscoveryRuleScheduleSettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -60,19 +68,19 @@ class LinuxNetworkBasedDiscoveryRuleInput:
             credentials_item = credentials_item_data.to_dict()
             credentials.append(credentials_item)
 
-        filter_: Union[Unset, dict[str, Any]] = UNSET
+        filter_: dict[str, Any] | Unset = UNSET
         if not isinstance(self.filter_, Unset):
             filter_ = self.filter_.to_dict()
 
-        notification_settings: Union[Unset, dict[str, Any]] = UNSET
+        notification_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.notification_settings, Unset):
             notification_settings = self.notification_settings.to_dict()
 
-        deployment_settings: Union[Unset, dict[str, Any]] = UNSET
+        deployment_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.deployment_settings, Unset):
             deployment_settings = self.deployment_settings.to_dict()
 
-        schedule_settings: Union[Unset, dict[str, Any]] = UNSET
+        schedule_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.schedule_settings, Unset):
             schedule_settings = self.schedule_settings.to_dict()
 
@@ -98,13 +106,21 @@ class LinuxNetworkBasedDiscoveryRuleInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_filter import DiscoveryRuleFilter
         from ..models.discovery_rule_network import DiscoveryRuleNetwork
-        from ..models.discovery_rule_notification_settings import DiscoveryRuleNotificationSettings
-        from ..models.discovery_rule_schedule_settings import DiscoveryRuleScheduleSettings
-        from ..models.linux_discovery_credentials_input import LinuxDiscoveryCredentialsInput
-        from ..models.linux_discovery_rule_deployment_settings import LinuxDiscoveryRuleDeploymentSettings
+        from ..models.discovery_rule_notification_settings import (
+            DiscoveryRuleNotificationSettings,
+        )
+        from ..models.discovery_rule_schedule_settings import (
+            DiscoveryRuleScheduleSettings,
+        )
+        from ..models.linux_discovery_credentials_input import (
+            LinuxDiscoveryCredentialsInput,
+        )
+        from ..models.linux_discovery_rule_deployment_settings import (
+            LinuxDiscoveryRuleDeploymentSettings,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -121,37 +137,45 @@ class LinuxNetworkBasedDiscoveryRuleInput:
         credentials = []
         _credentials = d.pop("credentials")
         for credentials_item_data in _credentials:
-            credentials_item = LinuxDiscoveryCredentialsInput.from_dict(credentials_item_data)
+            credentials_item = LinuxDiscoveryCredentialsInput.from_dict(
+                credentials_item_data
+            )
 
             credentials.append(credentials_item)
 
         _filter_ = d.pop("filter", UNSET)
-        filter_: Union[Unset, DiscoveryRuleFilter]
+        filter_: DiscoveryRuleFilter | Unset
         if isinstance(_filter_, Unset):
             filter_ = UNSET
         else:
             filter_ = DiscoveryRuleFilter.from_dict(_filter_)
 
         _notification_settings = d.pop("notificationSettings", UNSET)
-        notification_settings: Union[Unset, DiscoveryRuleNotificationSettings]
+        notification_settings: DiscoveryRuleNotificationSettings | Unset
         if isinstance(_notification_settings, Unset):
             notification_settings = UNSET
         else:
-            notification_settings = DiscoveryRuleNotificationSettings.from_dict(_notification_settings)
+            notification_settings = DiscoveryRuleNotificationSettings.from_dict(
+                _notification_settings
+            )
 
         _deployment_settings = d.pop("deploymentSettings", UNSET)
-        deployment_settings: Union[Unset, LinuxDiscoveryRuleDeploymentSettings]
+        deployment_settings: LinuxDiscoveryRuleDeploymentSettings | Unset
         if isinstance(_deployment_settings, Unset):
             deployment_settings = UNSET
         else:
-            deployment_settings = LinuxDiscoveryRuleDeploymentSettings.from_dict(_deployment_settings)
+            deployment_settings = LinuxDiscoveryRuleDeploymentSettings.from_dict(
+                _deployment_settings
+            )
 
         _schedule_settings = d.pop("scheduleSettings", UNSET)
-        schedule_settings: Union[Unset, DiscoveryRuleScheduleSettings]
+        schedule_settings: DiscoveryRuleScheduleSettings | Unset
         if isinstance(_schedule_settings, Unset):
             schedule_settings = UNSET
         else:
-            schedule_settings = DiscoveryRuleScheduleSettings.from_dict(_schedule_settings)
+            schedule_settings = DiscoveryRuleScheduleSettings.from_dict(
+                _schedule_settings
+            )
 
         linux_network_based_discovery_rule_input = cls(
             name=name,

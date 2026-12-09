@@ -1,14 +1,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.linux_monthly_schedule_settings_day_of_week import LinuxMonthlyScheduleSettingsDayOfWeek
-from ..models.linux_monthly_schedule_settings_monthly_mode import LinuxMonthlyScheduleSettingsMonthlyMode
-from ..models.linux_monthly_schedule_settings_week_day_number import LinuxMonthlyScheduleSettingsWeekDayNumber
+from ..models.linux_monthly_schedule_settings_day_of_week import (
+    LinuxMonthlyScheduleSettingsDayOfWeek,
+)
+from ..models.linux_monthly_schedule_settings_monthly_mode import (
+    LinuxMonthlyScheduleSettingsMonthlyMode,
+)
+from ..models.linux_monthly_schedule_settings_week_day_number import (
+    LinuxMonthlyScheduleSettingsWeekDayNumber,
+)
 from ..models.month import Month
 from ..types import UNSET, Unset
 
@@ -32,7 +38,9 @@ class LinuxMonthlyScheduleSettings:
     monthly_mode: LinuxMonthlyScheduleSettingsMonthlyMode
     week_day_number: LinuxMonthlyScheduleSettingsWeekDayNumber | Unset = UNSET
     day_of_month: int | None | Unset = UNSET
-    day_of_week: LinuxMonthlyScheduleSettingsDayOfWeek | Unset = LinuxMonthlyScheduleSettingsDayOfWeek.SUNDAY
+    day_of_week: LinuxMonthlyScheduleSettingsDayOfWeek | Unset = (
+        LinuxMonthlyScheduleSettingsDayOfWeek.SUNDAY
+    )
     months: list[Month] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -84,7 +92,7 @@ class LinuxMonthlyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         monthly_mode = LinuxMonthlyScheduleSettingsMonthlyMode(d.pop("monthlyMode"))
 
@@ -93,7 +101,9 @@ class LinuxMonthlyScheduleSettings:
         if isinstance(_week_day_number, Unset):
             week_day_number = UNSET
         else:
-            week_day_number = LinuxMonthlyScheduleSettingsWeekDayNumber(_week_day_number)
+            week_day_number = LinuxMonthlyScheduleSettingsWeekDayNumber(
+                _week_day_number
+            )
 
         def _parse_day_of_month(data: object) -> int | None | Unset:
             if data is None:

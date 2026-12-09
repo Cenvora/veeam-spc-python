@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupRepositoryExpand(str, Enum):
+class BackupRepositoryExpand(StrEnum):
     BACKUPREPOSITORYINFO = "BackupRepositoryInfo"
 
     def __str__(self) -> str:

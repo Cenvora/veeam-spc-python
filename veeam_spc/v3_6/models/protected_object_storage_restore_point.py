@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -16,49 +17,48 @@ T = TypeVar("T", bound="ProtectedObjectStorageRestorePoint")
 class ProtectedObjectStorageRestorePoint:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a restore point.
-        object_storage_uid (Union[Unset, UUID]): UID assigned to an object storage.
-        bucket_uid (Union[Unset, UUID]): UID assigned to an object storage bucket.
-        backup_uid (Union[Unset, UUID]): UID assigned to a backup.
-        job_uid (Union[Unset, UUID]): UID assigned to a job.
-        restore_point_date (Union[Unset, datetime.datetime]): Date and time of the restore point creation.
-        size (Union[Unset, int]): Size of a restore point.
-        is_archive (Union[Unset, bool]): Indicates whether an restore point is stored in an archive repository. Default:
-            True.
+        instance_uid (UUID | Unset): UID assigned to a restore point.
+        object_storage_uid (UUID | Unset): UID assigned to an object storage.
+        bucket_uid (UUID | Unset): UID assigned to an object storage bucket.
+        backup_uid (UUID | Unset): UID assigned to a backup.
+        job_uid (UUID | Unset): UID assigned to a job.
+        restore_point_date (datetime.datetime | Unset): Date and time of the restore point creation.
+        size (int | Unset): Size of a restore point.
+        is_archive (bool | Unset): Indicates whether an restore point is stored in an archive repository. Default: True.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    object_storage_uid: Union[Unset, UUID] = UNSET
-    bucket_uid: Union[Unset, UUID] = UNSET
-    backup_uid: Union[Unset, UUID] = UNSET
-    job_uid: Union[Unset, UUID] = UNSET
-    restore_point_date: Union[Unset, datetime.datetime] = UNSET
-    size: Union[Unset, int] = UNSET
-    is_archive: Union[Unset, bool] = True
+    instance_uid: UUID | Unset = UNSET
+    object_storage_uid: UUID | Unset = UNSET
+    bucket_uid: UUID | Unset = UNSET
+    backup_uid: UUID | Unset = UNSET
+    job_uid: UUID | Unset = UNSET
+    restore_point_date: datetime.datetime | Unset = UNSET
+    size: int | Unset = UNSET
+    is_archive: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        object_storage_uid: Union[Unset, str] = UNSET
+        object_storage_uid: str | Unset = UNSET
         if not isinstance(self.object_storage_uid, Unset):
             object_storage_uid = str(self.object_storage_uid)
 
-        bucket_uid: Union[Unset, str] = UNSET
+        bucket_uid: str | Unset = UNSET
         if not isinstance(self.bucket_uid, Unset):
             bucket_uid = str(self.bucket_uid)
 
-        backup_uid: Union[Unset, str] = UNSET
+        backup_uid: str | Unset = UNSET
         if not isinstance(self.backup_uid, Unset):
             backup_uid = str(self.backup_uid)
 
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
-        restore_point_date: Union[Unset, str] = UNSET
+        restore_point_date: str | Unset = UNSET
         if not isinstance(self.restore_point_date, Unset):
             restore_point_date = self.restore_point_date.isoformat()
 
@@ -89,49 +89,49 @@ class ProtectedObjectStorageRestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _object_storage_uid = d.pop("objectStorageUid", UNSET)
-        object_storage_uid: Union[Unset, UUID]
+        object_storage_uid: UUID | Unset
         if isinstance(_object_storage_uid, Unset):
             object_storage_uid = UNSET
         else:
             object_storage_uid = UUID(_object_storage_uid)
 
         _bucket_uid = d.pop("bucketUid", UNSET)
-        bucket_uid: Union[Unset, UUID]
+        bucket_uid: UUID | Unset
         if isinstance(_bucket_uid, Unset):
             bucket_uid = UNSET
         else:
             bucket_uid = UUID(_bucket_uid)
 
         _backup_uid = d.pop("backupUid", UNSET)
-        backup_uid: Union[Unset, UUID]
+        backup_uid: UUID | Unset
         if isinstance(_backup_uid, Unset):
             backup_uid = UNSET
         else:
             backup_uid = UUID(_backup_uid)
 
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
             job_uid = UUID(_job_uid)
 
         _restore_point_date = d.pop("restorePointDate", UNSET)
-        restore_point_date: Union[Unset, datetime.datetime]
+        restore_point_date: datetime.datetime | Unset
         if isinstance(_restore_point_date, Unset):
             restore_point_date = UNSET
         else:
-            restore_point_date = isoparse(_restore_point_date)
+            restore_point_date = datetime.datetime.fromisoformat(_restore_point_date)
 
         size = d.pop("size", UNSET)
 

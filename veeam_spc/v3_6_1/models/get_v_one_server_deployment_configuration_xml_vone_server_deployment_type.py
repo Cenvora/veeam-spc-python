@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetVOneServerDeploymentConfigurationXmlVoneServerDeploymentType(str, Enum):
+class GetVOneServerDeploymentConfigurationXmlVoneServerDeploymentType(StrEnum):
     INSTALLATION = "installation"
     UPGRADE = "upgrade"
 

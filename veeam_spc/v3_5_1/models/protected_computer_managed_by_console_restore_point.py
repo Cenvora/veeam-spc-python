@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -16,38 +17,38 @@ T = TypeVar("T", bound="ProtectedComputerManagedByConsoleRestorePoint")
 class ProtectedComputerManagedByConsoleRestorePoint:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a restore point.
-        backup_agent_uid (Union[Unset, UUID]): UID assigned to a Veeam backup agent.
-        job_uid (Union[Unset, UUID]): UID assigned to a backup job that created the restore point.
-        backedup_items (Union[Unset, str]): Protected objects.
-        destination (Union[Unset, str]): Path to the protected object locations.
-        size (Union[Unset, int]): Size of the restore point, in bytes.
-        increment_raw_data_size (Union[Unset, int]): Size of backup increment, in bytes.
-        source_size (Union[Unset, int]): Size of the protected data, in bytes.
-        creation_date (Union[Unset, datetime.datetime]): Date of the restore point creation.
+        instance_uid (UUID | Unset): UID assigned to a restore point.
+        backup_agent_uid (UUID | Unset): UID assigned to a Veeam backup agent.
+        job_uid (UUID | Unset): UID assigned to a backup job that created the restore point.
+        backedup_items (str | Unset): Protected objects.
+        destination (str | Unset): Path to the protected object locations.
+        size (int | Unset): Size of the restore point, in bytes.
+        increment_raw_data_size (int | Unset): Size of backup increment, in bytes.
+        source_size (int | Unset): Size of the protected data, in bytes.
+        creation_date (datetime.datetime | Unset): Date of the restore point creation.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    backup_agent_uid: Union[Unset, UUID] = UNSET
-    job_uid: Union[Unset, UUID] = UNSET
-    backedup_items: Union[Unset, str] = UNSET
-    destination: Union[Unset, str] = UNSET
-    size: Union[Unset, int] = UNSET
-    increment_raw_data_size: Union[Unset, int] = UNSET
-    source_size: Union[Unset, int] = UNSET
-    creation_date: Union[Unset, datetime.datetime] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    backup_agent_uid: UUID | Unset = UNSET
+    job_uid: UUID | Unset = UNSET
+    backedup_items: str | Unset = UNSET
+    destination: str | Unset = UNSET
+    size: int | Unset = UNSET
+    increment_raw_data_size: int | Unset = UNSET
+    source_size: int | Unset = UNSET
+    creation_date: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        backup_agent_uid: Union[Unset, str] = UNSET
+        backup_agent_uid: str | Unset = UNSET
         if not isinstance(self.backup_agent_uid, Unset):
             backup_agent_uid = str(self.backup_agent_uid)
 
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
@@ -61,7 +62,7 @@ class ProtectedComputerManagedByConsoleRestorePoint:
 
         source_size = self.source_size
 
-        creation_date: Union[Unset, str] = UNSET
+        creation_date: str | Unset = UNSET
         if not isinstance(self.creation_date, Unset):
             creation_date = self.creation_date.isoformat()
 
@@ -90,24 +91,24 @@ class ProtectedComputerManagedByConsoleRestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _backup_agent_uid = d.pop("backupAgentUid", UNSET)
-        backup_agent_uid: Union[Unset, UUID]
+        backup_agent_uid: UUID | Unset
         if isinstance(_backup_agent_uid, Unset):
             backup_agent_uid = UNSET
         else:
             backup_agent_uid = UUID(_backup_agent_uid)
 
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
@@ -124,11 +125,11 @@ class ProtectedComputerManagedByConsoleRestorePoint:
         source_size = d.pop("sourceSize", UNSET)
 
         _creation_date = d.pop("creationDate", UNSET)
-        creation_date: Union[Unset, datetime.datetime]
+        creation_date: datetime.datetime | Unset
         if isinstance(_creation_date, Unset):
             creation_date = UNSET
         else:
-            creation_date = isoparse(_creation_date)
+            creation_date = datetime.datetime.fromisoformat(_creation_date)
 
         protected_computer_managed_by_console_restore_point = cls(
             instance_uid=instance_uid,

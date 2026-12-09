@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class NotificationAlarmsSettingsDailyStatusFilterType0Item(str, Enum):
+class NotificationAlarmsSettingsDailyStatusFilterType0Item(StrEnum):
     ACKNOWLEDGED = "Acknowledged"
     ERROR = "Error"
     INFO = "Info"

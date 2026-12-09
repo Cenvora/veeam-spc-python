@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,18 +16,18 @@ class BackupServerBackupJobScheduleRetry:
     """Job retry settings.
 
     Attributes:
-        is_enabled (Union[Unset, bool]): Indicates whether job retries are enabled. Default: False.
-        retry_count (Union[Unset, int]): Number of retries set for the job.
+        is_enabled (bool | Unset): Indicates whether job retries are enabled. Default: False.
+        retry_count (int | Unset): Number of retries set for the job.
             >Must be greater than zero.
              Default: 3.
-        await_minutes (Union[Unset, int]): Time interval between job retries, in minutes.
+        await_minutes (int | Unset): Time interval between job retries, in minutes.
             >Must be greater than zero.
              Default: 10.
     """
 
-    is_enabled: Union[Unset, bool] = False
-    retry_count: Union[Unset, int] = 3
-    await_minutes: Union[Unset, int] = 10
+    is_enabled: bool | Unset = False
+    retry_count: int | Unset = 3
+    await_minutes: int | Unset = 10
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -48,7 +50,7 @@ class BackupServerBackupJobScheduleRetry:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled", UNSET)
 

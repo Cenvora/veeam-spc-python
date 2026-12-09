@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -47,7 +47,9 @@ class WindowsCustomDiscoveryRule:
         field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
-        elif isinstance(self.field_embedded, EmbeddedForWindowsDiscoveryRuleChildrenType0):
+        elif isinstance(
+            self.field_embedded, EmbeddedForWindowsDiscoveryRuleChildrenType0
+        ):
             field_embedded = self.field_embedded.to_dict()
         else:
             field_embedded = self.field_embedded
@@ -67,7 +69,7 @@ class WindowsCustomDiscoveryRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.embedded_for_windows_discovery_rule_children_type_0 import (
             EmbeddedForWindowsDiscoveryRuleChildrenType0,
         )
@@ -82,7 +84,9 @@ class WindowsCustomDiscoveryRule:
         else:
             instance_uid = UUID(_instance_uid)
 
-        def _parse_field_embedded(data: object) -> EmbeddedForWindowsDiscoveryRuleChildrenType0 | None | Unset:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForWindowsDiscoveryRuleChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -90,14 +94,16 @@ class WindowsCustomDiscoveryRule:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_embedded_for_windows_discovery_rule_children_type_0 = (
-                    EmbeddedForWindowsDiscoveryRuleChildrenType0.from_dict(data)
+                componentsschemas_embedded_for_windows_discovery_rule_children_type_0 = EmbeddedForWindowsDiscoveryRuleChildrenType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_embedded_for_windows_discovery_rule_children_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(EmbeddedForWindowsDiscoveryRuleChildrenType0 | None | Unset, data)
+            return cast(
+                EmbeddedForWindowsDiscoveryRuleChildrenType0 | None | Unset, data
+            )
 
         field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 

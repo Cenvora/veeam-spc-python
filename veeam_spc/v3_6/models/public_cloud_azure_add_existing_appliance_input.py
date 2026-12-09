@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -31,13 +33,13 @@ class PublicCloudAzureAddExistingApplianceInput:
         account (PublicCloudAzureAddExistingApplianceInputAccount):
         virtual_machine (PublicCloudAzureAddExistingApplianceInputVirtualMachine):
         guest_os_credentials (PublicCloudAzureAddExistingApplianceInputGuestOsCredentials):
-        network (Union[Unset, PublicCloudAzureAddExistingApplianceInputNetwork]):
+        network (PublicCloudAzureAddExistingApplianceInputNetwork | Unset):
     """
 
-    account: "PublicCloudAzureAddExistingApplianceInputAccount"
-    virtual_machine: "PublicCloudAzureAddExistingApplianceInputVirtualMachine"
-    guest_os_credentials: "PublicCloudAzureAddExistingApplianceInputGuestOsCredentials"
-    network: Union[Unset, "PublicCloudAzureAddExistingApplianceInputNetwork"] = UNSET
+    account: PublicCloudAzureAddExistingApplianceInputAccount
+    virtual_machine: PublicCloudAzureAddExistingApplianceInputVirtualMachine
+    guest_os_credentials: PublicCloudAzureAddExistingApplianceInputGuestOsCredentials
+    network: PublicCloudAzureAddExistingApplianceInputNetwork | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -47,7 +49,7 @@ class PublicCloudAzureAddExistingApplianceInput:
 
         guest_os_credentials = self.guest_os_credentials.to_dict()
 
-        network: Union[Unset, dict[str, Any]] = UNSET
+        network: dict[str, Any] | Unset = UNSET
         if not isinstance(self.network, Unset):
             network = self.network.to_dict()
 
@@ -66,7 +68,7 @@ class PublicCloudAzureAddExistingApplianceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.public_cloud_azure_add_existing_appliance_input_account import (
             PublicCloudAzureAddExistingApplianceInputAccount,
         )
@@ -81,20 +83,30 @@ class PublicCloudAzureAddExistingApplianceInput:
         )
 
         d = dict(src_dict)
-        account = PublicCloudAzureAddExistingApplianceInputAccount.from_dict(d.pop("account"))
+        account = PublicCloudAzureAddExistingApplianceInputAccount.from_dict(
+            d.pop("account")
+        )
 
-        virtual_machine = PublicCloudAzureAddExistingApplianceInputVirtualMachine.from_dict(d.pop("virtualMachine"))
+        virtual_machine = (
+            PublicCloudAzureAddExistingApplianceInputVirtualMachine.from_dict(
+                d.pop("virtualMachine")
+            )
+        )
 
-        guest_os_credentials = PublicCloudAzureAddExistingApplianceInputGuestOsCredentials.from_dict(
-            d.pop("guestOsCredentials")
+        guest_os_credentials = (
+            PublicCloudAzureAddExistingApplianceInputGuestOsCredentials.from_dict(
+                d.pop("guestOsCredentials")
+            )
         )
 
         _network = d.pop("network", UNSET)
-        network: Union[Unset, PublicCloudAzureAddExistingApplianceInputNetwork]
+        network: PublicCloudAzureAddExistingApplianceInputNetwork | Unset
         if isinstance(_network, Unset):
             network = UNSET
         else:
-            network = PublicCloudAzureAddExistingApplianceInputNetwork.from_dict(_network)
+            network = PublicCloudAzureAddExistingApplianceInputNetwork.from_dict(
+                _network
+            )
 
         public_cloud_azure_add_existing_appliance_input = cls(
             account=account,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AsyncActionStatus(str, Enum):
+class AsyncActionStatus(StrEnum):
     CANCELED = "canceled"
     FAILED = "failed"
     RUNNING = "running"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class IdentityProviderTemplate(str, Enum):
+class IdentityProviderTemplate(StrEnum):
     ADFS = "ADFS"
     CUSTOM = "Custom"
     KEYCLOAK = "Keycloak"

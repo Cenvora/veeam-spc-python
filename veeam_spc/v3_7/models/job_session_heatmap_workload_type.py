@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class JobSessionHeatmapWorkloadType(str, Enum):
+class JobSessionHeatmapWorkloadType(StrEnum):
     CLOUDDATABASE = "CloudDatabase"
     CLOUDFILESHARE = "CloudFileShare"
     CLOUDNETWORK = "CloudNetwork"

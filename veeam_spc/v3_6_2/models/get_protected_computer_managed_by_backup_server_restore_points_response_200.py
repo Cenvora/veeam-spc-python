@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,7 +16,9 @@ if TYPE_CHECKING:
     from ..models.response_metadata_type_0 import ResponseMetadataType0
 
 
-T = TypeVar("T", bound="GetProtectedComputerManagedByBackupServerRestorePointsResponse200")
+T = TypeVar(
+    "T", bound="GetProtectedComputerManagedByBackupServerRestorePointsResponse200"
+)
 
 
 @_attrs_define
@@ -76,7 +78,7 @@ class GetProtectedComputerManagedByBackupServerRestorePointsResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.protected_computer_managed_by_backup_server_restore_point import (
             ProtectedComputerManagedByBackupServerRestorePoint,
         )
@@ -87,7 +89,9 @@ class GetProtectedComputerManagedByBackupServerRestorePointsResponse200:
         data = []
         _data = d.pop("data")
         for data_item_data in _data:
-            data_item = ProtectedComputerManagedByBackupServerRestorePoint.from_dict(data_item_data)
+            data_item = ProtectedComputerManagedByBackupServerRestorePoint.from_dict(
+                data_item_data
+            )
 
             data.append(data_item)
 
@@ -99,7 +103,9 @@ class GetProtectedComputerManagedByBackupServerRestorePointsResponse200:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_response_metadata_type_0 = ResponseMetadataType0.from_dict(data)
+                componentsschemas_response_metadata_type_0 = (
+                    ResponseMetadataType0.from_dict(data)
+                )
 
                 return componentsschemas_response_metadata_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -119,7 +125,9 @@ class GetProtectedComputerManagedByBackupServerRestorePointsResponse200:
                 errors_type_0 = []
                 _errors_type_0 = data
                 for errors_type_0_item_data in _errors_type_0:
-                    errors_type_0_item = ResponseError.from_dict(errors_type_0_item_data)
+                    errors_type_0_item = ResponseError.from_dict(
+                        errors_type_0_item_data
+                    )
 
                     errors_type_0.append(errors_type_0_item)
 
@@ -130,14 +138,18 @@ class GetProtectedComputerManagedByBackupServerRestorePointsResponse200:
 
         errors = _parse_errors(d.pop("errors", UNSET))
 
-        get_protected_computer_managed_by_backup_server_restore_points_response_200 = cls(
-            data=data,
-            meta=meta,
-            errors=errors,
+        get_protected_computer_managed_by_backup_server_restore_points_response_200 = (
+            cls(
+                data=data,
+                meta=meta,
+                errors=errors,
+            )
         )
 
         get_protected_computer_managed_by_backup_server_restore_points_response_200.additional_properties = d
-        return get_protected_computer_managed_by_backup_server_restore_points_response_200
+        return (
+            get_protected_computer_managed_by_backup_server_restore_points_response_200
+        )
 
     @property
     def additional_keys(self) -> list[str]:

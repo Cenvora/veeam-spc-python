@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -113,7 +113,7 @@ class PublicCloudGoogleAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
@@ -174,7 +174,9 @@ class PublicCloudGoogleAccount:
                 return data
             return cast(None | str | Unset, data)
 
-        json_configuration = _parse_json_configuration(d.pop("jsonConfiguration", UNSET))
+        json_configuration = _parse_json_configuration(
+            d.pop("jsonConfiguration", UNSET)
+        )
 
         public_cloud_google_account = cls(
             name=name,

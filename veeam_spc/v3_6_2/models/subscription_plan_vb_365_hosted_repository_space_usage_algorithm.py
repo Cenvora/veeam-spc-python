@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionPlanVb365HostedRepositorySpaceUsageAlgorithm(str, Enum):
+class SubscriptionPlanVb365HostedRepositorySpaceUsageAlgorithm(StrEnum):
     ALLOCATED = "Allocated"
     CONSUMED = "Consumed"
     GRANULAR = "Granular"

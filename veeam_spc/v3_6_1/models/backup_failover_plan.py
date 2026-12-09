@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +12,9 @@ from ..models.backup_failover_plan_type import BackupFailoverPlanType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_failover_plan_last_session_type_0 import BackupFailoverPlanLastSessionType0
+    from ..models.backup_failover_plan_last_session_type_0 import (
+        BackupFailoverPlanLastSessionType0,
+    )
 
 
 T = TypeVar("T", bound="BackupFailoverPlan")
@@ -20,68 +24,70 @@ T = TypeVar("T", bound="BackupFailoverPlan")
 class BackupFailoverPlan:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a failover plan.
-        original_uid (Union[Unset, UUID]): UID assigned to a failover plan in Veeam Backup & Replication.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server on which a failover
-            plan is configured.
-        name (Union[Unset, str]): Name of a failover plan.
-        type_ (Union[Unset, BackupFailoverPlanType]): Type of a failover plan.
-        status (Union[Unset, BackupFailoverPlanStatus]): Status of a failover plan.
-        tenant_uid (Union[None, UUID, Unset]): UID assigned to a tenant for which a failover plan is configured.
-        objects_count (Union[Unset, int]): Number of objects in a job.
-        pre_failover_script_enabled (Union[None, Unset, bool]): Indicates whether a custom script must be executed
-            before a failover plan.
-        pre_failover_command (Union[None, Unset, str]): Path to a script file that is executed before a failover.
+        instance_uid (UUID | Unset): UID assigned to a failover plan.
+        original_uid (UUID | Unset): UID assigned to a failover plan in Veeam Backup & Replication.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server on which a failover plan
+            is configured.
+        name (str | Unset): Name of a failover plan.
+        type_ (BackupFailoverPlanType | Unset): Type of a failover plan.
+        status (BackupFailoverPlanStatus | Unset): Status of a failover plan.
+        tenant_uid (None | Unset | UUID): UID assigned to a tenant for which a failover plan is configured.
+        objects_count (int | Unset): Number of objects in a job.
+        pre_failover_script_enabled (bool | None | Unset): Indicates whether a custom script must be executed before a
+            failover plan.
+        pre_failover_command (None | str | Unset): Path to a script file that is executed before a failover.
             > Property modification is performed asynchronously and cannot be tracked.
-        post_failover_command (Union[None, Unset, str]): Path to a script file that is executed after a failover.
+        post_failover_command (None | str | Unset): Path to a script file that is executed after a failover.
             > Property modification is performed asynchronously and cannot be tracked.
-        post_failover_script_enabled (Union[None, Unset, bool]): Indicates whether a custom script must be executed
-            after a failover plan.
-        last_session (Union['BackupFailoverPlanLastSessionType0', None, Unset]): Information on the latest failover plan
+        post_failover_script_enabled (bool | None | Unset): Indicates whether a custom script must be executed after a
+            failover plan.
+        last_session (BackupFailoverPlanLastSessionType0 | None | Unset): Information on the latest failover plan
             session.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    original_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    type_: Union[Unset, BackupFailoverPlanType] = UNSET
-    status: Union[Unset, BackupFailoverPlanStatus] = UNSET
-    tenant_uid: Union[None, UUID, Unset] = UNSET
-    objects_count: Union[Unset, int] = UNSET
-    pre_failover_script_enabled: Union[None, Unset, bool] = UNSET
-    pre_failover_command: Union[None, Unset, str] = UNSET
-    post_failover_command: Union[None, Unset, str] = UNSET
-    post_failover_script_enabled: Union[None, Unset, bool] = UNSET
-    last_session: Union["BackupFailoverPlanLastSessionType0", None, Unset] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    original_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    type_: BackupFailoverPlanType | Unset = UNSET
+    status: BackupFailoverPlanStatus | Unset = UNSET
+    tenant_uid: None | Unset | UUID = UNSET
+    objects_count: int | Unset = UNSET
+    pre_failover_script_enabled: bool | None | Unset = UNSET
+    pre_failover_command: None | str | Unset = UNSET
+    post_failover_command: None | str | Unset = UNSET
+    post_failover_script_enabled: bool | None | Unset = UNSET
+    last_session: BackupFailoverPlanLastSessionType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.backup_failover_plan_last_session_type_0 import BackupFailoverPlanLastSessionType0
+        from ..models.backup_failover_plan_last_session_type_0 import (
+            BackupFailoverPlanLastSessionType0,
+        )
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        original_uid: Union[Unset, str] = UNSET
+        original_uid: str | Unset = UNSET
         if not isinstance(self.original_uid, Unset):
             original_uid = str(self.original_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
         name = self.name
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        tenant_uid: Union[None, Unset, str]
+        tenant_uid: None | str | Unset
         if isinstance(self.tenant_uid, Unset):
             tenant_uid = UNSET
         elif isinstance(self.tenant_uid, UUID):
@@ -91,31 +97,31 @@ class BackupFailoverPlan:
 
         objects_count = self.objects_count
 
-        pre_failover_script_enabled: Union[None, Unset, bool]
+        pre_failover_script_enabled: bool | None | Unset
         if isinstance(self.pre_failover_script_enabled, Unset):
             pre_failover_script_enabled = UNSET
         else:
             pre_failover_script_enabled = self.pre_failover_script_enabled
 
-        pre_failover_command: Union[None, Unset, str]
+        pre_failover_command: None | str | Unset
         if isinstance(self.pre_failover_command, Unset):
             pre_failover_command = UNSET
         else:
             pre_failover_command = self.pre_failover_command
 
-        post_failover_command: Union[None, Unset, str]
+        post_failover_command: None | str | Unset
         if isinstance(self.post_failover_command, Unset):
             post_failover_command = UNSET
         else:
             post_failover_command = self.post_failover_command
 
-        post_failover_script_enabled: Union[None, Unset, bool]
+        post_failover_script_enabled: bool | None | Unset
         if isinstance(self.post_failover_script_enabled, Unset):
             post_failover_script_enabled = UNSET
         else:
             post_failover_script_enabled = self.post_failover_script_enabled
 
-        last_session: Union[None, Unset, dict[str, Any]]
+        last_session: dict[str, Any] | None | Unset
         if isinstance(self.last_session, Unset):
             last_session = UNSET
         elif isinstance(self.last_session, BackupFailoverPlanLastSessionType0):
@@ -156,26 +162,28 @@ class BackupFailoverPlan:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_failover_plan_last_session_type_0 import BackupFailoverPlanLastSessionType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_failover_plan_last_session_type_0 import (
+            BackupFailoverPlanLastSessionType0,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _original_uid = d.pop("originalUid", UNSET)
-        original_uid: Union[Unset, UUID]
+        original_uid: UUID | Unset
         if isinstance(_original_uid, Unset):
             original_uid = UNSET
         else:
             original_uid = UUID(_original_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
@@ -184,20 +192,20 @@ class BackupFailoverPlan:
         name = d.pop("name", UNSET)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, BackupFailoverPlanType]
+        type_: BackupFailoverPlanType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = BackupFailoverPlanType(_type_)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BackupFailoverPlanStatus]
+        status: BackupFailoverPlanStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = BackupFailoverPlanStatus(_status)
 
-        def _parse_tenant_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_tenant_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -208,51 +216,61 @@ class BackupFailoverPlan:
                 tenant_uid_type_0 = UUID(data)
 
                 return tenant_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         tenant_uid = _parse_tenant_uid(d.pop("tenantUid", UNSET))
 
         objects_count = d.pop("objectsCount", UNSET)
 
-        def _parse_pre_failover_script_enabled(data: object) -> Union[None, Unset, bool]:
+        def _parse_pre_failover_script_enabled(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
-        pre_failover_script_enabled = _parse_pre_failover_script_enabled(d.pop("preFailoverScriptEnabled", UNSET))
+        pre_failover_script_enabled = _parse_pre_failover_script_enabled(
+            d.pop("preFailoverScriptEnabled", UNSET)
+        )
 
-        def _parse_pre_failover_command(data: object) -> Union[None, Unset, str]:
+        def _parse_pre_failover_command(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        pre_failover_command = _parse_pre_failover_command(d.pop("preFailoverCommand", UNSET))
+        pre_failover_command = _parse_pre_failover_command(
+            d.pop("preFailoverCommand", UNSET)
+        )
 
-        def _parse_post_failover_command(data: object) -> Union[None, Unset, str]:
+        def _parse_post_failover_command(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        post_failover_command = _parse_post_failover_command(d.pop("postFailoverCommand", UNSET))
+        post_failover_command = _parse_post_failover_command(
+            d.pop("postFailoverCommand", UNSET)
+        )
 
-        def _parse_post_failover_script_enabled(data: object) -> Union[None, Unset, bool]:
+        def _parse_post_failover_script_enabled(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
-        post_failover_script_enabled = _parse_post_failover_script_enabled(d.pop("postFailoverScriptEnabled", UNSET))
+        post_failover_script_enabled = _parse_post_failover_script_enabled(
+            d.pop("postFailoverScriptEnabled", UNSET)
+        )
 
-        def _parse_last_session(data: object) -> Union["BackupFailoverPlanLastSessionType0", None, Unset]:
+        def _parse_last_session(
+            data: object,
+        ) -> BackupFailoverPlanLastSessionType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -265,9 +283,9 @@ class BackupFailoverPlan:
                 )
 
                 return componentsschemas_backup_failover_plan_last_session_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupFailoverPlanLastSessionType0", None, Unset], data)
+            return cast(BackupFailoverPlanLastSessionType0 | None | Unset, data)
 
         last_session = _parse_last_session(d.pop("lastSession", UNSET))
 

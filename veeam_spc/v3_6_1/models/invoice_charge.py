@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,58 +17,58 @@ T = TypeVar("T", bound="InvoiceCharge")
 class InvoiceCharge:
     """
     Attributes:
-        category (Union[Unset, InvoiceChargeCategory]): Type of consumed service.
-        measure (Union[Unset, InvoiceChargeMeasure]): Measurement units of consumed service.
-        quantity (Union[None, Unset, float]): Amount of consumed service units.
-        net (Union[None, Unset, float]): Final cost of consumed service.
-        gross (Union[None, Unset, float]): Cost of consumed service before applying descount and taxes.
-        discount (Union[None, Unset, float]): Discounted amount.
-        tax (Union[None, Unset, float]): Sales tax amount.
+        category (InvoiceChargeCategory | Unset): Type of consumed service.
+        measure (InvoiceChargeMeasure | Unset): Measurement units of consumed service.
+        quantity (float | None | Unset): Amount of consumed service units.
+        net (float | None | Unset): Final cost of consumed service.
+        gross (float | None | Unset): Cost of consumed service before applying descount and taxes.
+        discount (float | None | Unset): Discounted amount.
+        tax (float | None | Unset): Sales tax amount.
     """
 
-    category: Union[Unset, InvoiceChargeCategory] = UNSET
-    measure: Union[Unset, InvoiceChargeMeasure] = UNSET
-    quantity: Union[None, Unset, float] = UNSET
-    net: Union[None, Unset, float] = UNSET
-    gross: Union[None, Unset, float] = UNSET
-    discount: Union[None, Unset, float] = UNSET
-    tax: Union[None, Unset, float] = UNSET
+    category: InvoiceChargeCategory | Unset = UNSET
+    measure: InvoiceChargeMeasure | Unset = UNSET
+    quantity: float | None | Unset = UNSET
+    net: float | None | Unset = UNSET
+    gross: float | None | Unset = UNSET
+    discount: float | None | Unset = UNSET
+    tax: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        category: Union[Unset, str] = UNSET
+        category: str | Unset = UNSET
         if not isinstance(self.category, Unset):
             category = self.category.value
 
-        measure: Union[Unset, str] = UNSET
+        measure: str | Unset = UNSET
         if not isinstance(self.measure, Unset):
             measure = self.measure.value
 
-        quantity: Union[None, Unset, float]
+        quantity: float | None | Unset
         if isinstance(self.quantity, Unset):
             quantity = UNSET
         else:
             quantity = self.quantity
 
-        net: Union[None, Unset, float]
+        net: float | None | Unset
         if isinstance(self.net, Unset):
             net = UNSET
         else:
             net = self.net
 
-        gross: Union[None, Unset, float]
+        gross: float | None | Unset
         if isinstance(self.gross, Unset):
             gross = UNSET
         else:
             gross = self.gross
 
-        discount: Union[None, Unset, float]
+        discount: float | None | Unset
         if isinstance(self.discount, Unset):
             discount = UNSET
         else:
             discount = self.discount
 
-        tax: Union[None, Unset, float]
+        tax: float | None | Unset
         if isinstance(self.tax, Unset):
             tax = UNSET
         else:
@@ -93,64 +95,64 @@ class InvoiceCharge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _category = d.pop("category", UNSET)
-        category: Union[Unset, InvoiceChargeCategory]
+        category: InvoiceChargeCategory | Unset
         if isinstance(_category, Unset):
             category = UNSET
         else:
             category = InvoiceChargeCategory(_category)
 
         _measure = d.pop("measure", UNSET)
-        measure: Union[Unset, InvoiceChargeMeasure]
+        measure: InvoiceChargeMeasure | Unset
         if isinstance(_measure, Unset):
             measure = UNSET
         else:
             measure = InvoiceChargeMeasure(_measure)
 
-        def _parse_quantity(data: object) -> Union[None, Unset, float]:
+        def _parse_quantity(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         quantity = _parse_quantity(d.pop("quantity", UNSET))
 
-        def _parse_net(data: object) -> Union[None, Unset, float]:
+        def _parse_net(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         net = _parse_net(d.pop("net", UNSET))
 
-        def _parse_gross(data: object) -> Union[None, Unset, float]:
+        def _parse_gross(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         gross = _parse_gross(d.pop("gross", UNSET))
 
-        def _parse_discount(data: object) -> Union[None, Unset, float]:
+        def _parse_discount(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         discount = _parse_discount(d.pop("discount", UNSET))
 
-        def _parse_tax(data: object) -> Union[None, Unset, float]:
+        def _parse_tax(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         tax = _parse_tax(d.pop("tax", UNSET))
 

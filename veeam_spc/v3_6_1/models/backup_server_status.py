@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerStatus(str, Enum):
+class BackupServerStatus(StrEnum):
     HEALTHY = "Healthy"
     INACCESSIBLE = "Inaccessible"
     UNKNOWN = "Unknown"

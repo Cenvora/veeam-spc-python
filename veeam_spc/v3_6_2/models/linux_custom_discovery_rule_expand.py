@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxCustomDiscoveryRuleExpand(str, Enum):
+class LinuxCustomDiscoveryRuleExpand(StrEnum):
     DISCOVERYRULE = "DiscoveryRule"
     LINUXDISCOVERYRULE = "LinuxDiscoveryRule"
 

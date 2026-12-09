@@ -3,10 +3,12 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.create_public_cloud_aws_account_response_200 import CreatePublicCloudAwsAccountResponse200
+from ...models.create_public_cloud_aws_account_response_200 import (
+    CreatePublicCloudAwsAccountResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...models.public_cloud_aws_account_input import PublicCloudAwsAccountInput
 from ...types import UNSET, Response, Unset
@@ -50,7 +52,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreatePublicCloudAwsAccountResponse200 | ErrorResponse:
     if response.status_code == 200:
         response_200 = CreatePublicCloudAwsAccountResponse200.from_dict(response.json())
@@ -67,7 +69,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | CreatePublicCloudAwsAccountResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -86,7 +88,7 @@ def sync_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreatePublicCloudAwsAccountResponse200 | ErrorResponse]:
-    r"""Create AWS Account
+    """Create AWS Account
 
      Creates an AWS account in a Veeam Cloud Connect site with the specified UID.
 
@@ -97,11 +99,11 @@ def sync_detailed(
         x_client_version (str | Unset):
         body (PublicCloudAwsAccountInput):  Example: {'accessKey': 'AKIAIOSYFWMCY6EPFODNN',
             'secretKey': 'IARGqk4zm1W0CILr3BMu2y9ylvtI6OkGq7Vc9jVw', 'description': 'Created by Veeam
-            Service Provider Console. My Company: BM-1\\Administrator'}.
+            Service Provider Console. My Company: BM-1\\\\Administrator'}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreatePublicCloudAwsAccountResponse200 | ErrorResponse]
@@ -131,7 +133,7 @@ def sync(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreatePublicCloudAwsAccountResponse200 | ErrorResponse | None:
-    r"""Create AWS Account
+    """Create AWS Account
 
      Creates an AWS account in a Veeam Cloud Connect site with the specified UID.
 
@@ -142,11 +144,11 @@ def sync(
         x_client_version (str | Unset):
         body (PublicCloudAwsAccountInput):  Example: {'accessKey': 'AKIAIOSYFWMCY6EPFODNN',
             'secretKey': 'IARGqk4zm1W0CILr3BMu2y9ylvtI6OkGq7Vc9jVw', 'description': 'Created by Veeam
-            Service Provider Console. My Company: BM-1\\Administrator'}.
+            Service Provider Console. My Company: BM-1\\\\Administrator'}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreatePublicCloudAwsAccountResponse200 | ErrorResponse
@@ -171,7 +173,7 @@ async def asyncio_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreatePublicCloudAwsAccountResponse200 | ErrorResponse]:
-    r"""Create AWS Account
+    """Create AWS Account
 
      Creates an AWS account in a Veeam Cloud Connect site with the specified UID.
 
@@ -182,11 +184,11 @@ async def asyncio_detailed(
         x_client_version (str | Unset):
         body (PublicCloudAwsAccountInput):  Example: {'accessKey': 'AKIAIOSYFWMCY6EPFODNN',
             'secretKey': 'IARGqk4zm1W0CILr3BMu2y9ylvtI6OkGq7Vc9jVw', 'description': 'Created by Veeam
-            Service Provider Console. My Company: BM-1\\Administrator'}.
+            Service Provider Console. My Company: BM-1\\\\Administrator'}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreatePublicCloudAwsAccountResponse200 | ErrorResponse]
@@ -214,7 +216,7 @@ async def asyncio(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreatePublicCloudAwsAccountResponse200 | ErrorResponse | None:
-    r"""Create AWS Account
+    """Create AWS Account
 
      Creates an AWS account in a Veeam Cloud Connect site with the specified UID.
 
@@ -225,11 +227,11 @@ async def asyncio(
         x_client_version (str | Unset):
         body (PublicCloudAwsAccountInput):  Example: {'accessKey': 'AKIAIOSYFWMCY6EPFODNN',
             'secretKey': 'IARGqk4zm1W0CILr3BMu2y9ylvtI6OkGq7Vc9jVw', 'description': 'Created by Veeam
-            Service Provider Console. My Company: BM-1\\Administrator'}.
+            Service Provider Console. My Company: BM-1\\\\Administrator'}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreatePublicCloudAwsAccountResponse200 | ErrorResponse

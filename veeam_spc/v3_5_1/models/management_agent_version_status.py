@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ManagementAgentVersionStatus(str, Enum):
+class ManagementAgentVersionStatus(StrEnum):
     OUTOFDATE = "OutOfDate"
     PATCHAVAILABLE = "PatchAvailable"
     UNKNOWN = "Unknown"

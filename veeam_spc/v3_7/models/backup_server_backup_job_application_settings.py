@@ -1,22 +1,32 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_application_settings_vss import BackupServerApplicationSettingsVSS
-from ..models.backup_server_transaction_logs_settings import BackupServerTransactionLogsSettings
+from ..models.backup_server_application_settings_vss import (
+    BackupServerApplicationSettingsVSS,
+)
+from ..models.backup_server_transaction_logs_settings import (
+    BackupServerTransactionLogsSettings,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.backup_server_backup_job_backup_fs_exclusions_type_0 import (
         BackupServerBackupJobBackupFSExclusionsType0,
     )
-    from ..models.backup_server_backup_job_oracle_settings_type_0 import BackupServerBackupJobOracleSettingsType0
-    from ..models.backup_server_backup_job_script_settings_type_0 import BackupServerBackupJobScriptSettingsType0
-    from ..models.backup_server_backup_job_sql_settings_type_0 import BackupServerBackupJobSQLSettingsType0
+    from ..models.backup_server_backup_job_oracle_settings_type_0 import (
+        BackupServerBackupJobOracleSettingsType0,
+    )
+    from ..models.backup_server_backup_job_script_settings_type_0 import (
+        BackupServerBackupJobScriptSettingsType0,
+    )
+    from ..models.backup_server_backup_job_sql_settings_type_0 import (
+        BackupServerBackupJobSQLSettingsType0,
+    )
     from ..models.backup_server_vmware_object import BackupServerVmwareObject
 
 
@@ -53,9 +63,15 @@ class BackupServerBackupJobApplicationSettings:
         from ..models.backup_server_backup_job_backup_fs_exclusions_type_0 import (
             BackupServerBackupJobBackupFSExclusionsType0,
         )
-        from ..models.backup_server_backup_job_oracle_settings_type_0 import BackupServerBackupJobOracleSettingsType0
-        from ..models.backup_server_backup_job_script_settings_type_0 import BackupServerBackupJobScriptSettingsType0
-        from ..models.backup_server_backup_job_sql_settings_type_0 import BackupServerBackupJobSQLSettingsType0
+        from ..models.backup_server_backup_job_oracle_settings_type_0 import (
+            BackupServerBackupJobOracleSettingsType0,
+        )
+        from ..models.backup_server_backup_job_script_settings_type_0 import (
+            BackupServerBackupJobScriptSettingsType0,
+        )
+        from ..models.backup_server_backup_job_sql_settings_type_0 import (
+            BackupServerBackupJobSQLSettingsType0,
+        )
 
         vm_object = self.vm_object.to_dict()
 
@@ -126,13 +142,19 @@ class BackupServerBackupJobApplicationSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_backup_fs_exclusions_type_0 import (
             BackupServerBackupJobBackupFSExclusionsType0,
         )
-        from ..models.backup_server_backup_job_oracle_settings_type_0 import BackupServerBackupJobOracleSettingsType0
-        from ..models.backup_server_backup_job_script_settings_type_0 import BackupServerBackupJobScriptSettingsType0
-        from ..models.backup_server_backup_job_sql_settings_type_0 import BackupServerBackupJobSQLSettingsType0
+        from ..models.backup_server_backup_job_oracle_settings_type_0 import (
+            BackupServerBackupJobOracleSettingsType0,
+        )
+        from ..models.backup_server_backup_job_script_settings_type_0 import (
+            BackupServerBackupJobScriptSettingsType0,
+        )
+        from ..models.backup_server_backup_job_sql_settings_type_0 import (
+            BackupServerBackupJobSQLSettingsType0,
+        )
         from ..models.backup_server_vmware_object import BackupServerVmwareObject
 
         d = dict(src_dict)
@@ -154,7 +176,9 @@ class BackupServerBackupJobApplicationSettings:
         else:
             transaction_logs = BackupServerTransactionLogsSettings(_transaction_logs)
 
-        def _parse_sql(data: object) -> BackupServerBackupJobSQLSettingsType0 | None | Unset:
+        def _parse_sql(
+            data: object,
+        ) -> BackupServerBackupJobSQLSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -173,7 +197,9 @@ class BackupServerBackupJobApplicationSettings:
 
         sql = _parse_sql(d.pop("sql", UNSET))
 
-        def _parse_oracle(data: object) -> BackupServerBackupJobOracleSettingsType0 | None | Unset:
+        def _parse_oracle(
+            data: object,
+        ) -> BackupServerBackupJobOracleSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -192,7 +218,9 @@ class BackupServerBackupJobApplicationSettings:
 
         oracle = _parse_oracle(d.pop("oracle", UNSET))
 
-        def _parse_exclusions(data: object) -> BackupServerBackupJobBackupFSExclusionsType0 | None | Unset:
+        def _parse_exclusions(
+            data: object,
+        ) -> BackupServerBackupJobBackupFSExclusionsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -200,18 +228,22 @@ class BackupServerBackupJobApplicationSettings:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_backup_fs_exclusions_type_0 = (
-                    BackupServerBackupJobBackupFSExclusionsType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_backup_fs_exclusions_type_0 = BackupServerBackupJobBackupFSExclusionsType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_backup_fs_exclusions_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerBackupJobBackupFSExclusionsType0 | None | Unset, data)
+            return cast(
+                BackupServerBackupJobBackupFSExclusionsType0 | None | Unset, data
+            )
 
         exclusions = _parse_exclusions(d.pop("exclusions", UNSET))
 
-        def _parse_scripts(data: object) -> BackupServerBackupJobScriptSettingsType0 | None | Unset:
+        def _parse_scripts(
+            data: object,
+        ) -> BackupServerBackupJobScriptSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

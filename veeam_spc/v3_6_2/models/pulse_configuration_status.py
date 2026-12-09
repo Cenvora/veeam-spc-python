@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PulseConfigurationStatus(str, Enum):
+class PulseConfigurationStatus(StrEnum):
     CONFIGURED = "Configured"
     ERROR = "Error"
     NOTCONFIGURED = "NotConfigured"

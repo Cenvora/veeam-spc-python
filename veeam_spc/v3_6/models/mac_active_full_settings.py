@@ -1,11 +1,17 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.mac_active_full_settings_schedule_type import MacActiveFullSettingsScheduleType
-from ..models.mac_active_full_settings_weekly_on_days_item import MacActiveFullSettingsWeeklyOnDaysItem
+from ..models.mac_active_full_settings_schedule_type import (
+    MacActiveFullSettingsScheduleType,
+)
+from ..models.mac_active_full_settings_weekly_on_days_item import (
+    MacActiveFullSettingsWeeklyOnDaysItem,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -19,28 +25,30 @@ T = TypeVar("T", bound="MacActiveFullSettings")
 class MacActiveFullSettings:
     """
     Attributes:
-        schedule_type (Union[Unset, MacActiveFullSettingsScheduleType]): Type of periodicity. Default:
+        schedule_type (MacActiveFullSettingsScheduleType | Unset): Type of periodicity. Default:
             MacActiveFullSettingsScheduleType.NOTSCHEDULED.
-        monthly (Union[Unset, MacMonthlyScheduleSettings]):
-        weekly_on_days (Union[Unset, list[MacActiveFullSettingsWeeklyOnDaysItem]]): Array of the week days on which
-            active full backups must be created.
+        monthly (MacMonthlyScheduleSettings | Unset):
+        weekly_on_days (list[MacActiveFullSettingsWeeklyOnDaysItem] | Unset): Array of the week days on which active
+            full backups must be created.
     """
 
-    schedule_type: Union[Unset, MacActiveFullSettingsScheduleType] = MacActiveFullSettingsScheduleType.NOTSCHEDULED
-    monthly: Union[Unset, "MacMonthlyScheduleSettings"] = UNSET
-    weekly_on_days: Union[Unset, list[MacActiveFullSettingsWeeklyOnDaysItem]] = UNSET
+    schedule_type: MacActiveFullSettingsScheduleType | Unset = (
+        MacActiveFullSettingsScheduleType.NOTSCHEDULED
+    )
+    monthly: MacMonthlyScheduleSettings | Unset = UNSET
+    weekly_on_days: list[MacActiveFullSettingsWeeklyOnDaysItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        schedule_type: Union[Unset, str] = UNSET
+        schedule_type: str | Unset = UNSET
         if not isinstance(self.schedule_type, Unset):
             schedule_type = self.schedule_type.value
 
-        monthly: Union[Unset, dict[str, Any]] = UNSET
+        monthly: dict[str, Any] | Unset = UNSET
         if not isinstance(self.monthly, Unset):
             monthly = self.monthly.to_dict()
 
-        weekly_on_days: Union[Unset, list[str]] = UNSET
+        weekly_on_days: list[str] | Unset = UNSET
         if not isinstance(self.weekly_on_days, Unset):
             weekly_on_days = []
             for weekly_on_days_item_data in self.weekly_on_days:
@@ -60,30 +68,34 @@ class MacActiveFullSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mac_monthly_schedule_settings import MacMonthlyScheduleSettings
 
         d = dict(src_dict)
         _schedule_type = d.pop("scheduleType", UNSET)
-        schedule_type: Union[Unset, MacActiveFullSettingsScheduleType]
+        schedule_type: MacActiveFullSettingsScheduleType | Unset
         if isinstance(_schedule_type, Unset):
             schedule_type = UNSET
         else:
             schedule_type = MacActiveFullSettingsScheduleType(_schedule_type)
 
         _monthly = d.pop("monthly", UNSET)
-        monthly: Union[Unset, MacMonthlyScheduleSettings]
+        monthly: MacMonthlyScheduleSettings | Unset
         if isinstance(_monthly, Unset):
             monthly = UNSET
         else:
             monthly = MacMonthlyScheduleSettings.from_dict(_monthly)
 
-        weekly_on_days = []
         _weekly_on_days = d.pop("weeklyOnDays", UNSET)
-        for weekly_on_days_item_data in _weekly_on_days or []:
-            weekly_on_days_item = MacActiveFullSettingsWeeklyOnDaysItem(weekly_on_days_item_data)
+        weekly_on_days: list[MacActiveFullSettingsWeeklyOnDaysItem] | Unset = UNSET
+        if _weekly_on_days is not UNSET:
+            weekly_on_days = []
+            for weekly_on_days_item_data in _weekly_on_days:
+                weekly_on_days_item = MacActiveFullSettingsWeeklyOnDaysItem(
+                    weekly_on_days_item_data
+                )
 
-            weekly_on_days.append(weekly_on_days_item)
+                weekly_on_days.append(weekly_on_days_item)
 
         mac_active_full_settings = cls(
             schedule_type=schedule_type,

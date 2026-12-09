@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,11 +15,11 @@ T = TypeVar("T", bound="WindowsWorkstationJobRetentionSettings")
 class WindowsWorkstationJobRetentionSettings:
     """
     Attributes:
-        retention_days (Union[Unset, int]): Number of days for which backup files must be stored in the target location.
-            Days without backups are not included. Default: 7.
+        retention_days (int | Unset): Number of days for which backup files must be stored in the target location. Days
+            without backups are not included. Default: 7.
     """
 
-    retention_days: Union[Unset, int] = 7
+    retention_days: int | Unset = 7
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -32,7 +34,7 @@ class WindowsWorkstationJobRetentionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         retention_days = d.pop("retentionDays", UNSET)
 

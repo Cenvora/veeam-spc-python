@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.malware_state import MalwareState
 from ..models.protected_computer_managed_by_backup_server_operation_mode import (
@@ -138,7 +137,7 @@ class ProtectedComputerManagedByBackupServer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -188,16 +187,22 @@ class ProtectedComputerManagedByBackupServer:
         if isinstance(_platform_type, Unset):
             platform_type = UNSET
         else:
-            platform_type = ProtectedComputerManagedByBackupServerPlatformType(_platform_type)
+            platform_type = ProtectedComputerManagedByBackupServerPlatformType(
+                _platform_type
+            )
 
         _operation_mode = d.pop("operationMode", UNSET)
         operation_mode: ProtectedComputerManagedByBackupServerOperationMode | Unset
         if isinstance(_operation_mode, Unset):
             operation_mode = UNSET
         else:
-            operation_mode = ProtectedComputerManagedByBackupServerOperationMode(_operation_mode)
+            operation_mode = ProtectedComputerManagedByBackupServerOperationMode(
+                _operation_mode
+            )
 
-        def _parse_latest_restore_point_date(data: object) -> datetime.datetime | None | Unset:
+        def _parse_latest_restore_point_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -205,14 +210,16 @@ class ProtectedComputerManagedByBackupServer:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                latest_restore_point_date_type_0 = isoparse(data)
+                latest_restore_point_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return latest_restore_point_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        latest_restore_point_date = _parse_latest_restore_point_date(d.pop("latestRestorePointDate", UNSET))
+        latest_restore_point_date = _parse_latest_restore_point_date(
+            d.pop("latestRestorePointDate", UNSET)
+        )
 
         _malware_state = d.pop("malwareState", UNSET)
         malware_state: MalwareState | Unset

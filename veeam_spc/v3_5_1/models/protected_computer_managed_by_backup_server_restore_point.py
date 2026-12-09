@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.malware_state import MalwareState
 from ..models.protected_computer_managed_by_backup_server_restore_point_target_type import (
@@ -20,61 +21,62 @@ T = TypeVar("T", bound="ProtectedComputerManagedByBackupServerRestorePoint")
 class ProtectedComputerManagedByBackupServerRestorePoint:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a restore point.
-        backup_agent_uid (Union[Unset, UUID]): UID assigned to a Veeam backup agent.
-        backup_uid (Union[Unset, UUID]): UID assigned to a backup chain.
-        job_uid (Union[Unset, UUID]): UID assigned to a backup job that created the restore point.
-        repository_uid (Union[Unset, UUID]): UID assigned to a target repository
-        size (Union[Unset, int]): Size of the restore point, in bytes.
-        provisioned_source_size (Union[Unset, int]): Total size of protected computer disks, in bytes.
-        used_source_size (Union[Unset, int]): Used space on protected computer disks, in bytes.
-        increment_raw_data_size (Union[Unset, int]): Size of the backup increment, in bytes.
-        source_size (Union[Unset, int]): Size of protected data, in bytes.
-        cpu_cores (Union[Unset, int]): Number of protected computer CPU cores.
-        memory (Union[Unset, int]): Protected computer memory, in bytes.
-        target_type (Union[Unset, ProtectedComputerManagedByBackupServerRestorePointTargetType]): Type of a target
-            repository.
-        backup_creation_time (Union[Unset, datetime.datetime]): Date and time when backup was created.
-        file_creation_time (Union[Unset, datetime.datetime]): Date and time when a restore point was created.
-        malware_state (Union[Unset, MalwareState]): Malware status.
+        instance_uid (UUID | Unset): UID assigned to a restore point.
+        backup_agent_uid (UUID | Unset): UID assigned to a Veeam backup agent.
+        backup_uid (UUID | Unset): UID assigned to a backup chain.
+        job_uid (UUID | Unset): UID assigned to a backup job that created the restore point.
+        repository_uid (UUID | Unset): UID assigned to a target repository
+        size (int | Unset): Size of the restore point, in bytes.
+        provisioned_source_size (int | Unset): Total size of protected computer disks, in bytes.
+        used_source_size (int | Unset): Used space on protected computer disks, in bytes.
+        increment_raw_data_size (int | Unset): Size of the backup increment, in bytes.
+        source_size (int | Unset): Size of protected data, in bytes.
+        cpu_cores (int | Unset): Number of protected computer CPU cores.
+        memory (int | Unset): Protected computer memory, in bytes.
+        target_type (ProtectedComputerManagedByBackupServerRestorePointTargetType | Unset): Type of a target repository.
+        backup_creation_time (datetime.datetime | Unset): Date and time when backup was created.
+        file_creation_time (datetime.datetime | Unset): Date and time when a restore point was created.
+        malware_state (MalwareState | Unset): Malware status.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    backup_agent_uid: Union[Unset, UUID] = UNSET
-    backup_uid: Union[Unset, UUID] = UNSET
-    job_uid: Union[Unset, UUID] = UNSET
-    repository_uid: Union[Unset, UUID] = UNSET
-    size: Union[Unset, int] = UNSET
-    provisioned_source_size: Union[Unset, int] = UNSET
-    used_source_size: Union[Unset, int] = UNSET
-    increment_raw_data_size: Union[Unset, int] = UNSET
-    source_size: Union[Unset, int] = UNSET
-    cpu_cores: Union[Unset, int] = UNSET
-    memory: Union[Unset, int] = UNSET
-    target_type: Union[Unset, ProtectedComputerManagedByBackupServerRestorePointTargetType] = UNSET
-    backup_creation_time: Union[Unset, datetime.datetime] = UNSET
-    file_creation_time: Union[Unset, datetime.datetime] = UNSET
-    malware_state: Union[Unset, MalwareState] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    backup_agent_uid: UUID | Unset = UNSET
+    backup_uid: UUID | Unset = UNSET
+    job_uid: UUID | Unset = UNSET
+    repository_uid: UUID | Unset = UNSET
+    size: int | Unset = UNSET
+    provisioned_source_size: int | Unset = UNSET
+    used_source_size: int | Unset = UNSET
+    increment_raw_data_size: int | Unset = UNSET
+    source_size: int | Unset = UNSET
+    cpu_cores: int | Unset = UNSET
+    memory: int | Unset = UNSET
+    target_type: (
+        ProtectedComputerManagedByBackupServerRestorePointTargetType | Unset
+    ) = UNSET
+    backup_creation_time: datetime.datetime | Unset = UNSET
+    file_creation_time: datetime.datetime | Unset = UNSET
+    malware_state: MalwareState | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        backup_agent_uid: Union[Unset, str] = UNSET
+        backup_agent_uid: str | Unset = UNSET
         if not isinstance(self.backup_agent_uid, Unset):
             backup_agent_uid = str(self.backup_agent_uid)
 
-        backup_uid: Union[Unset, str] = UNSET
+        backup_uid: str | Unset = UNSET
         if not isinstance(self.backup_uid, Unset):
             backup_uid = str(self.backup_uid)
 
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
-        repository_uid: Union[Unset, str] = UNSET
+        repository_uid: str | Unset = UNSET
         if not isinstance(self.repository_uid, Unset):
             repository_uid = str(self.repository_uid)
 
@@ -92,19 +94,19 @@ class ProtectedComputerManagedByBackupServerRestorePoint:
 
         memory = self.memory
 
-        target_type: Union[Unset, str] = UNSET
+        target_type: str | Unset = UNSET
         if not isinstance(self.target_type, Unset):
             target_type = self.target_type.value
 
-        backup_creation_time: Union[Unset, str] = UNSET
+        backup_creation_time: str | Unset = UNSET
         if not isinstance(self.backup_creation_time, Unset):
             backup_creation_time = self.backup_creation_time.isoformat()
 
-        file_creation_time: Union[Unset, str] = UNSET
+        file_creation_time: str | Unset = UNSET
         if not isinstance(self.file_creation_time, Unset):
             file_creation_time = self.file_creation_time.isoformat()
 
-        malware_state: Union[Unset, str] = UNSET
+        malware_state: str | Unset = UNSET
         if not isinstance(self.malware_state, Unset):
             malware_state = self.malware_state.value
 
@@ -147,38 +149,38 @@ class ProtectedComputerManagedByBackupServerRestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _backup_agent_uid = d.pop("backupAgentUid", UNSET)
-        backup_agent_uid: Union[Unset, UUID]
+        backup_agent_uid: UUID | Unset
         if isinstance(_backup_agent_uid, Unset):
             backup_agent_uid = UNSET
         else:
             backup_agent_uid = UUID(_backup_agent_uid)
 
         _backup_uid = d.pop("backupUid", UNSET)
-        backup_uid: Union[Unset, UUID]
+        backup_uid: UUID | Unset
         if isinstance(_backup_uid, Unset):
             backup_uid = UNSET
         else:
             backup_uid = UUID(_backup_uid)
 
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
             job_uid = UUID(_job_uid)
 
         _repository_uid = d.pop("repositoryUid", UNSET)
-        repository_uid: Union[Unset, UUID]
+        repository_uid: UUID | Unset
         if isinstance(_repository_uid, Unset):
             repository_uid = UNSET
         else:
@@ -199,28 +201,34 @@ class ProtectedComputerManagedByBackupServerRestorePoint:
         memory = d.pop("memory", UNSET)
 
         _target_type = d.pop("targetType", UNSET)
-        target_type: Union[Unset, ProtectedComputerManagedByBackupServerRestorePointTargetType]
+        target_type: (
+            ProtectedComputerManagedByBackupServerRestorePointTargetType | Unset
+        )
         if isinstance(_target_type, Unset):
             target_type = UNSET
         else:
-            target_type = ProtectedComputerManagedByBackupServerRestorePointTargetType(_target_type)
+            target_type = ProtectedComputerManagedByBackupServerRestorePointTargetType(
+                _target_type
+            )
 
         _backup_creation_time = d.pop("backupCreationTime", UNSET)
-        backup_creation_time: Union[Unset, datetime.datetime]
+        backup_creation_time: datetime.datetime | Unset
         if isinstance(_backup_creation_time, Unset):
             backup_creation_time = UNSET
         else:
-            backup_creation_time = isoparse(_backup_creation_time)
+            backup_creation_time = datetime.datetime.fromisoformat(
+                _backup_creation_time
+            )
 
         _file_creation_time = d.pop("fileCreationTime", UNSET)
-        file_creation_time: Union[Unset, datetime.datetime]
+        file_creation_time: datetime.datetime | Unset
         if isinstance(_file_creation_time, Unset):
             file_creation_time = UNSET
         else:
-            file_creation_time = isoparse(_file_creation_time)
+            file_creation_time = datetime.datetime.fromisoformat(_file_creation_time)
 
         _malware_state = d.pop("malwareState", UNSET)
-        malware_state: Union[Unset, MalwareState]
+        malware_state: MalwareState | Unset
         if isinstance(_malware_state, Unset):
             malware_state = UNSET
         else:

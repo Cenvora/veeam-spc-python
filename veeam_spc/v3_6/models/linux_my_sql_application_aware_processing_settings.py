@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,34 +25,34 @@ T = TypeVar("T", bound="LinuxMySqlApplicationAwareProcessingSettings")
 class LinuxMySqlApplicationAwareProcessingSettings:
     """
     Attributes:
-        processing_type (Union[Unset, LinuxMySqlApplicationAwareProcessingSettingsProcessingType]): Transaction log
-            processing mode. Default: LinuxMySqlApplicationAwareProcessingSettingsProcessingType.DISABLEPROCESS.
-        credentials (Union[Unset, LinuxBaseCredentials]):
-        auth_type (Union[Unset, LinuxMySqlApplicationAwareProcessingSettingsAuthType]): Type of credentials format.
-            Default: LinuxMySqlApplicationAwareProcessingSettingsAuthType.MYSQLPASSWORD.
-        password_file_path (Union[Unset, str]): Path to the password file.
+        processing_type (LinuxMySqlApplicationAwareProcessingSettingsProcessingType | Unset): Transaction log processing
+            mode. Default: LinuxMySqlApplicationAwareProcessingSettingsProcessingType.DISABLEPROCESS.
+        credentials (LinuxBaseCredentials | Unset):
+        auth_type (LinuxMySqlApplicationAwareProcessingSettingsAuthType | Unset): Type of credentials format. Default:
+            LinuxMySqlApplicationAwareProcessingSettingsAuthType.MYSQLPASSWORD.
+        password_file_path (str | Unset): Path to the password file.
     """
 
-    processing_type: Union[Unset, LinuxMySqlApplicationAwareProcessingSettingsProcessingType] = (
-        LinuxMySqlApplicationAwareProcessingSettingsProcessingType.DISABLEPROCESS
-    )
-    credentials: Union[Unset, "LinuxBaseCredentials"] = UNSET
-    auth_type: Union[Unset, LinuxMySqlApplicationAwareProcessingSettingsAuthType] = (
+    processing_type: (
+        LinuxMySqlApplicationAwareProcessingSettingsProcessingType | Unset
+    ) = LinuxMySqlApplicationAwareProcessingSettingsProcessingType.DISABLEPROCESS
+    credentials: LinuxBaseCredentials | Unset = UNSET
+    auth_type: LinuxMySqlApplicationAwareProcessingSettingsAuthType | Unset = (
         LinuxMySqlApplicationAwareProcessingSettingsAuthType.MYSQLPASSWORD
     )
-    password_file_path: Union[Unset, str] = UNSET
+    password_file_path: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        processing_type: Union[Unset, str] = UNSET
+        processing_type: str | Unset = UNSET
         if not isinstance(self.processing_type, Unset):
             processing_type = self.processing_type.value
 
-        credentials: Union[Unset, dict[str, Any]] = UNSET
+        credentials: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credentials, Unset):
             credentials = self.credentials.to_dict()
 
-        auth_type: Union[Unset, str] = UNSET
+        auth_type: str | Unset = UNSET
         if not isinstance(self.auth_type, Unset):
             auth_type = self.auth_type.value
 
@@ -71,26 +73,32 @@ class LinuxMySqlApplicationAwareProcessingSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_base_credentials import LinuxBaseCredentials
 
         d = dict(src_dict)
         _processing_type = d.pop("processingType", UNSET)
-        processing_type: Union[Unset, LinuxMySqlApplicationAwareProcessingSettingsProcessingType]
+        processing_type: (
+            LinuxMySqlApplicationAwareProcessingSettingsProcessingType | Unset
+        )
         if isinstance(_processing_type, Unset):
             processing_type = UNSET
         else:
-            processing_type = LinuxMySqlApplicationAwareProcessingSettingsProcessingType(_processing_type)
+            processing_type = (
+                LinuxMySqlApplicationAwareProcessingSettingsProcessingType(
+                    _processing_type
+                )
+            )
 
         _credentials = d.pop("credentials", UNSET)
-        credentials: Union[Unset, LinuxBaseCredentials]
+        credentials: LinuxBaseCredentials | Unset
         if isinstance(_credentials, Unset):
             credentials = UNSET
         else:
             credentials = LinuxBaseCredentials.from_dict(_credentials)
 
         _auth_type = d.pop("authType", UNSET)
-        auth_type: Union[Unset, LinuxMySqlApplicationAwareProcessingSettingsAuthType]
+        auth_type: LinuxMySqlApplicationAwareProcessingSettingsAuthType | Unset
         if isinstance(_auth_type, Unset):
             auth_type = UNSET
         else:

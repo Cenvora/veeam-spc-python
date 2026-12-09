@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerAgentLicense(str, Enum):
+class BackupServerAgentLicense(StrEnum):
     LIMITED = "Limited"
     SERVER = "Server"
     UNKNOWN = "Unknown"

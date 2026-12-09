@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,36 +17,36 @@ class ResellerSiteReplicationResource:
     """
     Attributes:
         hardware_plan_uid (UUID): UID assigned to a hardware plan.
-        instance_uid (Union[Unset, UUID]): UID assigned to a cloud replication resource.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        reseller_uid (Union[Unset, UUID]): UID assigned to a reseller.
-        tenants_per_plan_quota (Union[Unset, int]): Maximum number of companies that a reseller can subscribe to a
-            hardware plan.
-        is_wan_acceleration_enabled (Union[Unset, bool]): Indicates whether WAN acceleration is enabled. Default: False.
-        wan_accelerator_uid (Union[Unset, UUID]): UID assigned to a WAN accelerator.
+        instance_uid (UUID | Unset): UID assigned to a cloud replication resource.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        reseller_uid (UUID | Unset): UID assigned to a reseller.
+        tenants_per_plan_quota (int | Unset): Maximum number of companies that a reseller can subscribe to a hardware
+            plan.
+        is_wan_acceleration_enabled (bool | Unset): Indicates whether WAN acceleration is enabled. Default: False.
+        wan_accelerator_uid (UUID | Unset): UID assigned to a WAN accelerator.
     """
 
     hardware_plan_uid: UUID
-    instance_uid: Union[Unset, UUID] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    reseller_uid: Union[Unset, UUID] = UNSET
-    tenants_per_plan_quota: Union[Unset, int] = UNSET
-    is_wan_acceleration_enabled: Union[Unset, bool] = False
-    wan_accelerator_uid: Union[Unset, UUID] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    reseller_uid: UUID | Unset = UNSET
+    tenants_per_plan_quota: int | Unset = UNSET
+    is_wan_acceleration_enabled: bool | Unset = False
+    wan_accelerator_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         hardware_plan_uid = str(self.hardware_plan_uid)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        reseller_uid: Union[Unset, str] = UNSET
+        reseller_uid: str | Unset = UNSET
         if not isinstance(self.reseller_uid, Unset):
             reseller_uid = str(self.reseller_uid)
 
@@ -52,7 +54,7 @@ class ResellerSiteReplicationResource:
 
         is_wan_acceleration_enabled = self.is_wan_acceleration_enabled
 
-        wan_accelerator_uid: Union[Unset, str] = UNSET
+        wan_accelerator_uid: str | Unset = UNSET
         if not isinstance(self.wan_accelerator_uid, Unset):
             wan_accelerator_uid = str(self.wan_accelerator_uid)
 
@@ -79,26 +81,26 @@ class ResellerSiteReplicationResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         hardware_plan_uid = UUID(d.pop("hardwarePlanUid"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
         _reseller_uid = d.pop("resellerUid", UNSET)
-        reseller_uid: Union[Unset, UUID]
+        reseller_uid: UUID | Unset
         if isinstance(_reseller_uid, Unset):
             reseller_uid = UNSET
         else:
@@ -109,7 +111,7 @@ class ResellerSiteReplicationResource:
         is_wan_acceleration_enabled = d.pop("isWanAccelerationEnabled", UNSET)
 
         _wan_accelerator_uid = d.pop("wanAcceleratorUid", UNSET)
-        wan_accelerator_uid: Union[Unset, UUID]
+        wan_accelerator_uid: UUID | Unset
         if isinstance(_wan_accelerator_uid, Unset):
             wan_accelerator_uid = UNSET
         else:

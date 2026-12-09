@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,8 +12,12 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.discovery_rule_credentials import DiscoveryRuleCredentials
-    from ..models.embedded_for_discovery_rule_children import EmbeddedForDiscoveryRuleChildren
-    from ..models.windows_discovery_rule_deployment_settings import WindowsDiscoveryRuleDeploymentSettings
+    from ..models.embedded_for_discovery_rule_children import (
+        EmbeddedForDiscoveryRuleChildren,
+    )
+    from ..models.windows_discovery_rule_deployment_settings import (
+        WindowsDiscoveryRuleDeploymentSettings,
+    )
 
 
 T = TypeVar("T", bound="WindowsDiscoveryRule")
@@ -22,42 +28,43 @@ class WindowsDiscoveryRule:
     """
     Attributes:
         access_account (DiscoveryRuleCredentials):
-        instance_uid (Union[Unset, UUID]): UID assigned to a discovery rule.
-        method (Union[Unset, WindowsDiscoveryRuleMethod]): Discovery method. Default:
-            WindowsDiscoveryRuleMethod.NETWORKBASED.
-        use_master_management_agent_credentials (Union[Unset, bool]): Indicates whether Veeam Service Provider Console
-            must use master agent credentials to connect discovered computers. Default: True.
-        deployment_settings (Union[Unset, WindowsDiscoveryRuleDeploymentSettings]):
-        field_embedded (Union[Unset, EmbeddedForDiscoveryRuleChildren]): Resource representation of the related
-            discovery rule entity.
+        instance_uid (UUID | Unset): UID assigned to a discovery rule.
+        method (WindowsDiscoveryRuleMethod | Unset): Discovery method. Default: WindowsDiscoveryRuleMethod.NETWORKBASED.
+        use_master_management_agent_credentials (bool | Unset): Indicates whether Veeam Service Provider Console must
+            use master agent credentials to connect discovered computers. Default: True.
+        deployment_settings (WindowsDiscoveryRuleDeploymentSettings | Unset):
+        field_embedded (EmbeddedForDiscoveryRuleChildren | Unset): Resource representation of the related discovery rule
+            entity.
     """
 
-    access_account: "DiscoveryRuleCredentials"
-    instance_uid: Union[Unset, UUID] = UNSET
-    method: Union[Unset, WindowsDiscoveryRuleMethod] = WindowsDiscoveryRuleMethod.NETWORKBASED
-    use_master_management_agent_credentials: Union[Unset, bool] = True
-    deployment_settings: Union[Unset, "WindowsDiscoveryRuleDeploymentSettings"] = UNSET
-    field_embedded: Union[Unset, "EmbeddedForDiscoveryRuleChildren"] = UNSET
+    access_account: DiscoveryRuleCredentials
+    instance_uid: UUID | Unset = UNSET
+    method: WindowsDiscoveryRuleMethod | Unset = WindowsDiscoveryRuleMethod.NETWORKBASED
+    use_master_management_agent_credentials: bool | Unset = True
+    deployment_settings: WindowsDiscoveryRuleDeploymentSettings | Unset = UNSET
+    field_embedded: EmbeddedForDiscoveryRuleChildren | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         access_account = self.access_account.to_dict()
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        method: Union[Unset, str] = UNSET
+        method: str | Unset = UNSET
         if not isinstance(self.method, Unset):
             method = self.method.value
 
-        use_master_management_agent_credentials = self.use_master_management_agent_credentials
+        use_master_management_agent_credentials = (
+            self.use_master_management_agent_credentials
+        )
 
-        deployment_settings: Union[Unset, dict[str, Any]] = UNSET
+        deployment_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.deployment_settings, Unset):
             deployment_settings = self.deployment_settings.to_dict()
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -73,7 +80,9 @@ class WindowsDiscoveryRule:
         if method is not UNSET:
             field_dict["method"] = method
         if use_master_management_agent_credentials is not UNSET:
-            field_dict["useMasterManagementAgentCredentials"] = use_master_management_agent_credentials
+            field_dict["useMasterManagementAgentCredentials"] = (
+                use_master_management_agent_credentials
+            )
         if deployment_settings is not UNSET:
             field_dict["deploymentSettings"] = deployment_settings
         if field_embedded is not UNSET:
@@ -82,39 +91,47 @@ class WindowsDiscoveryRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_credentials import DiscoveryRuleCredentials
-        from ..models.embedded_for_discovery_rule_children import EmbeddedForDiscoveryRuleChildren
-        from ..models.windows_discovery_rule_deployment_settings import WindowsDiscoveryRuleDeploymentSettings
+        from ..models.embedded_for_discovery_rule_children import (
+            EmbeddedForDiscoveryRuleChildren,
+        )
+        from ..models.windows_discovery_rule_deployment_settings import (
+            WindowsDiscoveryRuleDeploymentSettings,
+        )
 
         d = dict(src_dict)
         access_account = DiscoveryRuleCredentials.from_dict(d.pop("accessAccount"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _method = d.pop("method", UNSET)
-        method: Union[Unset, WindowsDiscoveryRuleMethod]
+        method: WindowsDiscoveryRuleMethod | Unset
         if isinstance(_method, Unset):
             method = UNSET
         else:
             method = WindowsDiscoveryRuleMethod(_method)
 
-        use_master_management_agent_credentials = d.pop("useMasterManagementAgentCredentials", UNSET)
+        use_master_management_agent_credentials = d.pop(
+            "useMasterManagementAgentCredentials", UNSET
+        )
 
         _deployment_settings = d.pop("deploymentSettings", UNSET)
-        deployment_settings: Union[Unset, WindowsDiscoveryRuleDeploymentSettings]
+        deployment_settings: WindowsDiscoveryRuleDeploymentSettings | Unset
         if isinstance(_deployment_settings, Unset):
             deployment_settings = UNSET
         else:
-            deployment_settings = WindowsDiscoveryRuleDeploymentSettings.from_dict(_deployment_settings)
+            deployment_settings = WindowsDiscoveryRuleDeploymentSettings.from_dict(
+                _deployment_settings
+            )
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, EmbeddedForDiscoveryRuleChildren]
+        field_embedded: EmbeddedForDiscoveryRuleChildren | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:

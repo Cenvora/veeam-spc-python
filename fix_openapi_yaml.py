@@ -67,7 +67,7 @@ def add_missing_multi_action_result(data: dict[str, Any]) -> None:
 
 
 def fix_response_keys(input_path: str, output_path: str) -> None:
-    with open(input_path, "r", encoding="utf-8") as f:
+    with open(input_path, encoding="utf-8") as f:
         content = f.read()
 
     def redact_secret_text(value: str) -> str:
@@ -89,9 +89,15 @@ def fix_response_keys(input_path: str, output_path: str) -> None:
 
     # For JSON OpenAPI specs, fix schema nodes that are null in schema positions
     # (for example, under properties) because openapi-python-client expects objects.
-    if input_path.lower().endswith(".json"):
+    # Decide by content, not extension: the 3.6.1 spec is JSON in a .yaml file.
+    try:
         data = json.loads(content)
-
+    except json.JSONDecodeError:
+        # A .json file must parse: skipping its fixes would generate a broken client
+        if input_path.lower().endswith(".json"):
+            raise
+        data = None
+    if isinstance(data, dict):
         unsupported_media_types = {
             "application/pdf",
             "application/csv",
@@ -141,6 +147,22 @@ def fix_response_keys(input_path: str, output_path: str) -> None:
                 # nullable field is generated as non-nullable.
                 if node_dict.pop("x-veeam-nullable", None) is True:
                     node_dict["nullable"] = True
+
+                # Nullable references are written as `allOf: [{$ref}]` plus
+                # `nullable: true`. openapi-python-client drops `nullable` on
+                # that form, so the API's nulls fail to parse. It keeps it on
+                # `anyOf`, which means the same thing for a single reference.
+                all_of_any = node_dict.get("allOf")
+                if (
+                    node_dict.get("nullable") is True
+                    and isinstance(all_of_any, list)
+                    and len(cast(list[Any], all_of_any)) == 1
+                    and isinstance(cast(list[Any], all_of_any)[0], dict)
+                    and "$ref" in cast(list[Any], all_of_any)[0]
+                ):
+                    node_dict["anyOf"] = node_dict.pop("allOf")
+                    if node_dict.get("type") == "object":
+                        node_dict.pop("type")
 
                 # Collapse JSON Schema nullable unions (e.g. ["string", "null"]) to
                 # OpenAPI-compatible representation for openapi-python-client.

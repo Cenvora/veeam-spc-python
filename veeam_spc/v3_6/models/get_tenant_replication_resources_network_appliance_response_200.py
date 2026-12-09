@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +11,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.response_error import ResponseError
     from ..models.response_metadata import ResponseMetadata
-    from ..models.tenant_replication_resource_network_appliance import TenantReplicationResourceNetworkAppliance
+    from ..models.tenant_replication_resource_network_appliance import (
+        TenantReplicationResourceNetworkAppliance,
+    )
 
 
 T = TypeVar("T", bound="GetTenantReplicationResourcesNetworkApplianceResponse200")
@@ -20,23 +24,23 @@ class GetTenantReplicationResourcesNetworkApplianceResponse200:
     """
     Attributes:
         data (TenantReplicationResourceNetworkAppliance):
-        meta (Union[Unset, ResponseMetadata]):
-        errors (Union[Unset, list['ResponseError']]):
+        meta (ResponseMetadata | Unset):
+        errors (list[ResponseError] | Unset):
     """
 
-    data: "TenantReplicationResourceNetworkAppliance"
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    data: TenantReplicationResourceNetworkAppliance
+    meta: ResponseMetadata | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         data = self.data.to_dict()
 
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -58,27 +62,31 @@ class GetTenantReplicationResourcesNetworkApplianceResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
-        from ..models.tenant_replication_resource_network_appliance import TenantReplicationResourceNetworkAppliance
+        from ..models.tenant_replication_resource_network_appliance import (
+            TenantReplicationResourceNetworkAppliance,
+        )
 
         d = dict(src_dict)
         data = TenantReplicationResourceNetworkAppliance.from_dict(d.pop("data"))
 
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         get_tenant_replication_resources_network_appliance_response_200 = cls(
             data=data,

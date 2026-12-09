@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionPlanFileShareBackupFileShareHostedBackupUsedSpaceUnits(str, Enum):
+class SubscriptionPlanFileShareBackupFileShareHostedBackupUsedSpaceUnits(StrEnum):
     GB = "GB"
     TB = "TB"
 

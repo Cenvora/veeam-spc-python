@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365BackupProxyProxyType(str, Enum):
+class Vb365BackupProxyProxyType(StrEnum):
     DOMAIN = "Domain"
     LOCAL = "Local"
     UNKNOWN = "Unknown"

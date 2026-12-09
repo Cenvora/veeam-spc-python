@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_backup_oracle_logs_settings import BackupServerBackupJobBackupOracleLogsSettings
-from ..models.backup_server_backup_job_retain_log_backups_type import BackupServerBackupJobRetainLogBackupsType
+from ..models.backup_server_backup_job_backup_oracle_logs_settings import (
+    BackupServerBackupJobBackupOracleLogsSettings,
+)
+from ..models.backup_server_backup_job_retain_log_backups_type import (
+    BackupServerBackupJobRetainLogBackupsType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -53,7 +57,9 @@ class BackupServerBackupJobOracleSettingsType0:
     backup_minutes_count: int | Unset = 15
     retain_log_backups: BackupServerBackupJobRetainLogBackupsType | Unset = UNSET
     keep_days_count: int | Unset = 15
-    log_shipping_servers: BackupServerBackupJobLogShippingServersType0 | None | Unset = UNSET
+    log_shipping_servers: (
+        BackupServerBackupJobLogShippingServersType0 | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -90,7 +96,9 @@ class BackupServerBackupJobOracleSettingsType0:
         log_shipping_servers: dict[str, Any] | None | Unset
         if isinstance(self.log_shipping_servers, Unset):
             log_shipping_servers = UNSET
-        elif isinstance(self.log_shipping_servers, BackupServerBackupJobLogShippingServersType0):
+        elif isinstance(
+            self.log_shipping_servers, BackupServerBackupJobLogShippingServersType0
+        ):
             log_shipping_servers = self.log_shipping_servers.to_dict()
         else:
             log_shipping_servers = self.log_shipping_servers
@@ -123,7 +131,7 @@ class BackupServerBackupJobOracleSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_log_shipping_servers_type_0 import (
             BackupServerBackupJobLogShippingServersType0,
         )
@@ -131,7 +139,9 @@ class BackupServerBackupJobOracleSettingsType0:
         d = dict(src_dict)
         use_guest_credentials = d.pop("useGuestCredentials")
 
-        archive_logs = BackupServerBackupJobBackupOracleLogsSettings(d.pop("archiveLogs"))
+        archive_logs = BackupServerBackupJobBackupOracleLogsSettings(
+            d.pop("archiveLogs")
+        )
 
         def _parse_credentials_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -163,11 +173,15 @@ class BackupServerBackupJobOracleSettingsType0:
         if isinstance(_retain_log_backups, Unset):
             retain_log_backups = UNSET
         else:
-            retain_log_backups = BackupServerBackupJobRetainLogBackupsType(_retain_log_backups)
+            retain_log_backups = BackupServerBackupJobRetainLogBackupsType(
+                _retain_log_backups
+            )
 
         keep_days_count = d.pop("keepDaysCount", UNSET)
 
-        def _parse_log_shipping_servers(data: object) -> BackupServerBackupJobLogShippingServersType0 | None | Unset:
+        def _parse_log_shipping_servers(
+            data: object,
+        ) -> BackupServerBackupJobLogShippingServersType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -175,16 +189,20 @@ class BackupServerBackupJobOracleSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_log_shipping_servers_type_0 = (
-                    BackupServerBackupJobLogShippingServersType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_log_shipping_servers_type_0 = BackupServerBackupJobLogShippingServersType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_log_shipping_servers_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerBackupJobLogShippingServersType0 | None | Unset, data)
+            return cast(
+                BackupServerBackupJobLogShippingServersType0 | None | Unset, data
+            )
 
-        log_shipping_servers = _parse_log_shipping_servers(d.pop("logShippingServers", UNSET))
+        log_shipping_servers = _parse_log_shipping_servers(
+            d.pop("logShippingServers", UNSET)
+        )
 
         backup_server_backup_job_oracle_settings_type_0 = cls(
             use_guest_credentials=use_guest_credentials,

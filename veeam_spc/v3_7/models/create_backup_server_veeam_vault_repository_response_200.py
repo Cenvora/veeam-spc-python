@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_veeam_vault_repository import BackupServerVeeamVaultRepository
+    from ..models.backup_server_veeam_vault_repository import (
+        BackupServerVeeamVaultRepository,
+    )
     from ..models.response_error import ResponseError
     from ..models.response_metadata_type_0 import ResponseMetadataType0
 
@@ -19,14 +21,14 @@ T = TypeVar("T", bound="CreateBackupServerVeeamVaultRepositoryResponse200")
 
 @_attrs_define
 class CreateBackupServerVeeamVaultRepositoryResponse200:
-    r"""
+    """
     Attributes:
         data (BackupServerVeeamVaultRepository):  Example: {'description': 'Created by Veeam Service Provider Console
-            VSPC1\\Administrator at 3/17/2026 2:03:57 PM.', 'name': 'ALpha Vault Repository', 'uniqueId':
+            VSPC1\\\\Administrator at 3/17/2026 2:03:57 PM.', 'name': 'ALpha Vault Repository', 'uniqueId':
             'F4B1ABA32F964CC5A5DF156E3DF5146E', 'taskLimitEnabled': False, 'maxTaskCount': 2, 'mountServer': {'type':
             'Windows', 'windows': {'mountServerId': '6745a759-2205-4cd2-b172-8ec8f7e60ef8', 'vPowerNFSEnabled': True,
-            'writeCacheFolder': 'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': None}, 'linux': None},
-            'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8', 'vaultName': 'vault1',
+            'writeCacheFolder': 'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings': None},
+            'linux': None}, 'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8', 'vaultName': 'vault1',
             'storageContainerName': 'immutable-vbr', 'isInitialized': True, 'folders': []}, 'connectionSettings':
             {'connectionType': 'Direct', 'gatewayServerIds': ['6745a759-2205-4cd2-b172-8ec8f7e60ef8']}}, 'container':
             {'folder': 'backup', 'storageConsumptionLimit': {'consumptionLimitCount': 10, 'isEnabled': False,
@@ -81,8 +83,10 @@ class CreateBackupServerVeeamVaultRepositoryResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_veeam_vault_repository import BackupServerVeeamVaultRepository
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_veeam_vault_repository import (
+            BackupServerVeeamVaultRepository,
+        )
         from ..models.response_error import ResponseError
         from ..models.response_metadata_type_0 import ResponseMetadataType0
 
@@ -97,7 +101,9 @@ class CreateBackupServerVeeamVaultRepositoryResponse200:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_response_metadata_type_0 = ResponseMetadataType0.from_dict(data)
+                componentsschemas_response_metadata_type_0 = (
+                    ResponseMetadataType0.from_dict(data)
+                )
 
                 return componentsschemas_response_metadata_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -117,7 +123,9 @@ class CreateBackupServerVeeamVaultRepositoryResponse200:
                 errors_type_0 = []
                 _errors_type_0 = data
                 for errors_type_0_item_data in _errors_type_0:
-                    errors_type_0_item = ResponseError.from_dict(errors_type_0_item_data)
+                    errors_type_0_item = ResponseError.from_dict(
+                        errors_type_0_item_data
+                    )
 
                     errors_type_0.append(errors_type_0_item)
 

@@ -2,14 +2,16 @@ from http import HTTPStatus
 from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.create_linux_network_based_discovery_rule_response_200 import (
     CreateLinuxNetworkBasedDiscoveryRuleResponse200,
 )
 from ...models.error_response import ErrorResponse
-from ...models.linux_network_based_discovery_rule_input import LinuxNetworkBasedDiscoveryRuleInput
+from ...models.linux_network_based_discovery_rule_input import (
+    LinuxNetworkBasedDiscoveryRuleInput,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -48,10 +50,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateLinuxNetworkBasedDiscoveryRuleResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateLinuxNetworkBasedDiscoveryRuleResponse200.from_dict(response.json())
+        response_200 = CreateLinuxNetworkBasedDiscoveryRuleResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -65,7 +69,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | CreateLinuxNetworkBasedDiscoveryRuleResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -83,7 +87,7 @@ def sync_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateLinuxNetworkBasedDiscoveryRuleResponse200 | ErrorResponse]:
-    r"""Create Network-Based Discovery Rule for Linux
+    """Create Network-Based Discovery Rule for Linux
 
      Creates a Linux network-based discovery rule.
 
@@ -98,31 +102,35 @@ def sync_detailed(
             [{'username': 'root', 'password': 'Password1', 'priority': 0, 'description': 'Network-
             based rule for Linux computers', 'sshPort': 22, 'elevateAccountPrivileges': True,
             'addAccountToSudoersFile': True, 'useSuIfsudoFails': True, 'rootPassword': 'Password1',
-            'sshPrivateKey': '-----BEGIN RSA PRIVATE KEY-----
-            \nMIIEogIBAAKCAQEArVMvwKOymfth5E0wq38d7svfmLVsVAHtIJYMlJBTx6Y+R2+3\nDcAqVLZG9neFJU2ivudafb
-            Znu1TykuM0sKRXRix+cpMUGevoY026m6lo0s7m3ft9\nF5oOrr1LefsSadI7MTRhCPrHBKt+G9taMhovnGHq/8JzUf
-            lX2k1v7Sjy+zhJzpGW\nmJckhHZ+Jyd28JCdAWNiSEZgoEKGdLBL8/nkEm8Su4SRRKiTxRSbHtof+tUjIdoL\ntmdT
-            9CiYM11eb46GMV8haaDEwpd0pL7iWZfXIo6ZZcKZ60JU70tYmz69JaYfVOLb\nasaI3ng22dzmt89Kk4C1i0ueVMH3
-            WE7MvndpzwIBJQKCAQAODantBlqW3Qfv6pU+\nVmo19NrHMU34+Ty9c/Muo+seBo9tk2+1Ab4+OErxY6MDBkt3QzDZ
-            wq52+Qy/zTuf\nnp9K4QNVZd8JBUoxkK5D+PqpTwvMzzOn08wAVImURMokQXprxfoHpaFvFNLfqgBk\n7V3OaM3dYs
-            sUfAA0S3fHHv7xxijIfW/F4EKGk7B1+WX1LIoka4OF3fRtktqlv0xV\nIDG1YqugiwEHL2cxVHmviqJOfP496JKzz9
-            TXS6TMWbRThykQjXf8irOfQsAbjmuO\nFFp+FCK8XITKuS9tBinpKpsUZoLiZ3r+uAO3gVWutdsdrJChYP87+Aaj82
-            PWr+tv\nfSNlAoGBAOynYVyFklx597Yg4jdVg6+TEMlQ8Ga4TK6Iba8NzGPt6qRq1UeRninF\ncw7jIVojtqdqzKnn
-            m+d5Ri4tS5rjLJjTwyePpR5HU3mwlDCpaJIS0XUptNOwwqso\n9Y/a92iwzAMA1Z4s3q+ye2tinP0WZb1B7RxMjrBN
-            Ouswnv3An7BFAoGBALt+eoI1\nNujkC/JXQVYgkkWtJJgu+d314qSate929cW8w37p/OevwcafOlocCvQPGOa7g6XP
-            \nyCtw6CQtv2jbiZ2RddyvTP8kYg71o4MtND5SGiJ+Q2B2PmDbCcPZ5IZ5PyNru6Wj\nClX/bFVh0lszbpWLPKKwdJ
-            whd+d6i3dJewUDAoGBALMW4eUmz5/tmNzanVpOjSrr\n1VoTvNgcxGhnPj9Itll1xlLpEBp8CP0EH7g9Lf8GRQkSjQ
-            r0dftHBK1StcFR+DxN\nOb0SwiTAWtihTYyb4G6KyAWjBWHtjGXZzpZgg+CFytHXHjKC0ghrZFFDtRKNfWyg\nl8Jj
-            cuZISENHY4+YsDJdAoGAfq9niGklGeYxleft4D+FbVlQE8y2qrrlPslmLC3I\nqDNvVcCxzPo20k/pKCDJIXH8EYWe
-            I+1CD4OjxWsEyk8lodD8nAe+ZzRCQXWKKDNM\n0Cmi9LYthl27ceAbWtF+u7m1ChhcMaWDhjb2K9pP3MHi72vqsx1H
-            3x2IXiJeO9ez\n/HcCgYEAvbcMG79y8Io4lm+c/emqnIPIL0fyrwo7SJ9qdojN63IV3YtQvct+V/Za\nOnLVizuPAy
-            e0Bk2qbc4nSt9Jj+E3PrOrZCyEtdQHwT90WM5fzb5OOk6sIwMJaajn\nY6mMXL0VW0XYI6PhfFPdwKhi2nPP07VzN3
-            02VWxTI3HeNT7Hg6A=\n-----END RSA PRIVATE KEY-----\n', 'passphrase': '', 'type':
-            'LinuxCertificate'}], 'filter': {'exclusionMask': [], 'ignoreInaccessibleMachine': True,
-            'osTypes': ['Debian', 'Ubuntu'], 'applications': [], 'customApplication': None,
-            'platforms': ['MicrosoftHyperVandVmWareVSphere', 'Physical']}, 'notificationSettings':
-            {'isEnabled': True, 'scheduleType': 'Weeks', 'scheduleTime': '05:00', 'weekSettings':
-            {'scheduleDay': 'Monday'}, 'to': 'admin@mycompany.com', 'subject': 'Linux Discovery',
+            'sshPrivateKey': '-----BEGIN RSA PRIVATE
+            KEY-----\\nMIIEogIBAAKCAQEArVMvwKOymfth5E0wq38d7svfmLVsVAHtIJYMlJBTx6Y+R2+3
+            \\nDcAqVLZG9neFJU2ivudafbZnu1TykuM0sKRXRix+cpMUGevoY026m6lo0s7m3ft9\\nF5oOrr
+            1LefsSadI7MTRhCPrHBKt+G9taMhovnGHq/8JzUflX2k1v7Sjy+zhJzpGW\\nmJckhHZ+Jyd28JC
+            dAWNiSEZgoEKGdLBL8/nkEm8Su4SRRKiTxRSbHtof+tUjIdoL\\ntmdT9CiYM11eb46GMV8haaDE
+            wpd0pL7iWZfXIo6ZZcKZ60JU70tYmz69JaYfVOLb\\nasaI3ng22dzmt89Kk4C1i0ueVMH3WE7Mv
+            ndpzwIBJQKCAQAODantBlqW3Qfv6pU+\\nVmo19NrHMU34+Ty9c/Muo+seBo9tk2+1Ab4+OErxY6
+            MDBkt3QzDZwq52+Qy/zTuf\\nnp9K4QNVZd8JBUoxkK5D+PqpTwvMzzOn08wAVImURMokQXprxfo
+            HpaFvFNLfqgBk\\n7V3OaM3dYssUfAA0S3fHHv7xxijIfW/F4EKGk7B1+WX1LIoka4OF3fRtktql
+            v0xV\\nIDG1YqugiwEHL2cxVHmviqJOfP496JKzz9TXS6TMWbRThykQjXf8irOfQsAbjmuO\\nFF
+            p+FCK8XITKuS9tBinpKpsUZoLiZ3r+uAO3gVWutdsdrJChYP87+Aaj82PWr+tv\\nfSNlAoGBAOy
+            nYVyFklx597Yg4jdVg6+TEMlQ8Ga4TK6Iba8NzGPt6qRq1UeRninF\\ncw7jIVojtqdqzKnnm+d5
+            Ri4tS5rjLJjTwyePpR5HU3mwlDCpaJIS0XUptNOwwqso\\n9Y/a92iwzAMA1Z4s3q+ye2tinP0WZ
+            b1B7RxMjrBNOuswnv3An7BFAoGBALt+eoI1\\nNujkC/JXQVYgkkWtJJgu+d314qSate929cW8w3
+            7p/OevwcafOlocCvQPGOa7g6XP\\nyCtw6CQtv2jbiZ2RddyvTP8kYg71o4MtND5SGiJ+Q2B2PmD
+            bCcPZ5IZ5PyNru6Wj\\nClX/bFVh0lszbpWLPKKwdJwhd+d6i3dJewUDAoGBALMW4eUmz5/tmNza
+            nVpOjSrr\\n1VoTvNgcxGhnPj9Itll1xlLpEBp8CP0EH7g9Lf8GRQkSjQr0dftHBK1StcFR+DxN
+            \\nOb0SwiTAWtihTYyb4G6KyAWjBWHtjGXZzpZgg+CFytHXHjKC0ghrZFFDtRKNfWyg\\nl8Jjcu
+            ZISENHY4+YsDJdAoGAfq9niGklGeYxleft4D+FbVlQE8y2qrrlPslmLC3I\\nqDNvVcCxzPo20k/
+            pKCDJIXH8EYWeI+1CD4OjxWsEyk8lodD8nAe+ZzRCQXWKKDNM\\n0Cmi9LYthl27ceAbWtF+u7m1
+            ChhcMaWDhjb2K9pP3MHi72vqsx1H3x2IXiJeO9ez\\n/HcCgYEAvbcMG79y8Io4lm+c/emqnIPIL
+            0fyrwo7SJ9qdojN63IV3YtQvct+V/Za\\nOnLVizuPAye0Bk2qbc4nSt9Jj+E3PrOrZCyEtdQHwT
+            90WM5fzb5OOk6sIwMJaajn\\nY6mMXL0VW0XYI6PhfFPdwKhi2nPP07VzN302VWxTI3HeNT7Hg6A
+            =\\n-----END RSA PRIVATE KEY-----\\n', 'passphrase': '', 'type': 'LinuxCertificate'}],
+            'filter': {'exclusionMask': [], 'ignoreInaccessibleMachine': True, 'osTypes': ['Debian',
+            'Ubuntu'], 'applications': [], 'customApplication': None, 'platforms':
+            ['MicrosoftHyperVandVmWareVSphere', 'Physical']}, 'notificationSettings': {'isEnabled':
+            True, 'scheduleType': 'Weeks', 'scheduleTime': '05:00', 'weekSettings': {'scheduleDay':
+            'Monday'}, 'to': 'admin@mycompany.com', 'subject': 'Linux Discovery',
             'notifyOnTheFirstRun': False}, 'deploymentSettings': {'isEnabled': False,
             'backupPolicyUid': None, 'setReadOnlyAccess': True}, 'scheduleSettings': {'scheduleType':
             'NotScheduled', 'timeZone': None, 'dailyScheduleSettings': None,
@@ -130,7 +138,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateLinuxNetworkBasedDiscoveryRuleResponse200 | ErrorResponse]
@@ -158,7 +166,7 @@ def sync(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateLinuxNetworkBasedDiscoveryRuleResponse200 | ErrorResponse | None:
-    r"""Create Network-Based Discovery Rule for Linux
+    """Create Network-Based Discovery Rule for Linux
 
      Creates a Linux network-based discovery rule.
 
@@ -173,31 +181,35 @@ def sync(
             [{'username': 'root', 'password': 'Password1', 'priority': 0, 'description': 'Network-
             based rule for Linux computers', 'sshPort': 22, 'elevateAccountPrivileges': True,
             'addAccountToSudoersFile': True, 'useSuIfsudoFails': True, 'rootPassword': 'Password1',
-            'sshPrivateKey': '-----BEGIN RSA PRIVATE KEY-----
-            \nMIIEogIBAAKCAQEArVMvwKOymfth5E0wq38d7svfmLVsVAHtIJYMlJBTx6Y+R2+3\nDcAqVLZG9neFJU2ivudafb
-            Znu1TykuM0sKRXRix+cpMUGevoY026m6lo0s7m3ft9\nF5oOrr1LefsSadI7MTRhCPrHBKt+G9taMhovnGHq/8JzUf
-            lX2k1v7Sjy+zhJzpGW\nmJckhHZ+Jyd28JCdAWNiSEZgoEKGdLBL8/nkEm8Su4SRRKiTxRSbHtof+tUjIdoL\ntmdT
-            9CiYM11eb46GMV8haaDEwpd0pL7iWZfXIo6ZZcKZ60JU70tYmz69JaYfVOLb\nasaI3ng22dzmt89Kk4C1i0ueVMH3
-            WE7MvndpzwIBJQKCAQAODantBlqW3Qfv6pU+\nVmo19NrHMU34+Ty9c/Muo+seBo9tk2+1Ab4+OErxY6MDBkt3QzDZ
-            wq52+Qy/zTuf\nnp9K4QNVZd8JBUoxkK5D+PqpTwvMzzOn08wAVImURMokQXprxfoHpaFvFNLfqgBk\n7V3OaM3dYs
-            sUfAA0S3fHHv7xxijIfW/F4EKGk7B1+WX1LIoka4OF3fRtktqlv0xV\nIDG1YqugiwEHL2cxVHmviqJOfP496JKzz9
-            TXS6TMWbRThykQjXf8irOfQsAbjmuO\nFFp+FCK8XITKuS9tBinpKpsUZoLiZ3r+uAO3gVWutdsdrJChYP87+Aaj82
-            PWr+tv\nfSNlAoGBAOynYVyFklx597Yg4jdVg6+TEMlQ8Ga4TK6Iba8NzGPt6qRq1UeRninF\ncw7jIVojtqdqzKnn
-            m+d5Ri4tS5rjLJjTwyePpR5HU3mwlDCpaJIS0XUptNOwwqso\n9Y/a92iwzAMA1Z4s3q+ye2tinP0WZb1B7RxMjrBN
-            Ouswnv3An7BFAoGBALt+eoI1\nNujkC/JXQVYgkkWtJJgu+d314qSate929cW8w37p/OevwcafOlocCvQPGOa7g6XP
-            \nyCtw6CQtv2jbiZ2RddyvTP8kYg71o4MtND5SGiJ+Q2B2PmDbCcPZ5IZ5PyNru6Wj\nClX/bFVh0lszbpWLPKKwdJ
-            whd+d6i3dJewUDAoGBALMW4eUmz5/tmNzanVpOjSrr\n1VoTvNgcxGhnPj9Itll1xlLpEBp8CP0EH7g9Lf8GRQkSjQ
-            r0dftHBK1StcFR+DxN\nOb0SwiTAWtihTYyb4G6KyAWjBWHtjGXZzpZgg+CFytHXHjKC0ghrZFFDtRKNfWyg\nl8Jj
-            cuZISENHY4+YsDJdAoGAfq9niGklGeYxleft4D+FbVlQE8y2qrrlPslmLC3I\nqDNvVcCxzPo20k/pKCDJIXH8EYWe
-            I+1CD4OjxWsEyk8lodD8nAe+ZzRCQXWKKDNM\n0Cmi9LYthl27ceAbWtF+u7m1ChhcMaWDhjb2K9pP3MHi72vqsx1H
-            3x2IXiJeO9ez\n/HcCgYEAvbcMG79y8Io4lm+c/emqnIPIL0fyrwo7SJ9qdojN63IV3YtQvct+V/Za\nOnLVizuPAy
-            e0Bk2qbc4nSt9Jj+E3PrOrZCyEtdQHwT90WM5fzb5OOk6sIwMJaajn\nY6mMXL0VW0XYI6PhfFPdwKhi2nPP07VzN3
-            02VWxTI3HeNT7Hg6A=\n-----END RSA PRIVATE KEY-----\n', 'passphrase': '', 'type':
-            'LinuxCertificate'}], 'filter': {'exclusionMask': [], 'ignoreInaccessibleMachine': True,
-            'osTypes': ['Debian', 'Ubuntu'], 'applications': [], 'customApplication': None,
-            'platforms': ['MicrosoftHyperVandVmWareVSphere', 'Physical']}, 'notificationSettings':
-            {'isEnabled': True, 'scheduleType': 'Weeks', 'scheduleTime': '05:00', 'weekSettings':
-            {'scheduleDay': 'Monday'}, 'to': 'admin@mycompany.com', 'subject': 'Linux Discovery',
+            'sshPrivateKey': '-----BEGIN RSA PRIVATE
+            KEY-----\\nMIIEogIBAAKCAQEArVMvwKOymfth5E0wq38d7svfmLVsVAHtIJYMlJBTx6Y+R2+3
+            \\nDcAqVLZG9neFJU2ivudafbZnu1TykuM0sKRXRix+cpMUGevoY026m6lo0s7m3ft9\\nF5oOrr
+            1LefsSadI7MTRhCPrHBKt+G9taMhovnGHq/8JzUflX2k1v7Sjy+zhJzpGW\\nmJckhHZ+Jyd28JC
+            dAWNiSEZgoEKGdLBL8/nkEm8Su4SRRKiTxRSbHtof+tUjIdoL\\ntmdT9CiYM11eb46GMV8haaDE
+            wpd0pL7iWZfXIo6ZZcKZ60JU70tYmz69JaYfVOLb\\nasaI3ng22dzmt89Kk4C1i0ueVMH3WE7Mv
+            ndpzwIBJQKCAQAODantBlqW3Qfv6pU+\\nVmo19NrHMU34+Ty9c/Muo+seBo9tk2+1Ab4+OErxY6
+            MDBkt3QzDZwq52+Qy/zTuf\\nnp9K4QNVZd8JBUoxkK5D+PqpTwvMzzOn08wAVImURMokQXprxfo
+            HpaFvFNLfqgBk\\n7V3OaM3dYssUfAA0S3fHHv7xxijIfW/F4EKGk7B1+WX1LIoka4OF3fRtktql
+            v0xV\\nIDG1YqugiwEHL2cxVHmviqJOfP496JKzz9TXS6TMWbRThykQjXf8irOfQsAbjmuO\\nFF
+            p+FCK8XITKuS9tBinpKpsUZoLiZ3r+uAO3gVWutdsdrJChYP87+Aaj82PWr+tv\\nfSNlAoGBAOy
+            nYVyFklx597Yg4jdVg6+TEMlQ8Ga4TK6Iba8NzGPt6qRq1UeRninF\\ncw7jIVojtqdqzKnnm+d5
+            Ri4tS5rjLJjTwyePpR5HU3mwlDCpaJIS0XUptNOwwqso\\n9Y/a92iwzAMA1Z4s3q+ye2tinP0WZ
+            b1B7RxMjrBNOuswnv3An7BFAoGBALt+eoI1\\nNujkC/JXQVYgkkWtJJgu+d314qSate929cW8w3
+            7p/OevwcafOlocCvQPGOa7g6XP\\nyCtw6CQtv2jbiZ2RddyvTP8kYg71o4MtND5SGiJ+Q2B2PmD
+            bCcPZ5IZ5PyNru6Wj\\nClX/bFVh0lszbpWLPKKwdJwhd+d6i3dJewUDAoGBALMW4eUmz5/tmNza
+            nVpOjSrr\\n1VoTvNgcxGhnPj9Itll1xlLpEBp8CP0EH7g9Lf8GRQkSjQr0dftHBK1StcFR+DxN
+            \\nOb0SwiTAWtihTYyb4G6KyAWjBWHtjGXZzpZgg+CFytHXHjKC0ghrZFFDtRKNfWyg\\nl8Jjcu
+            ZISENHY4+YsDJdAoGAfq9niGklGeYxleft4D+FbVlQE8y2qrrlPslmLC3I\\nqDNvVcCxzPo20k/
+            pKCDJIXH8EYWeI+1CD4OjxWsEyk8lodD8nAe+ZzRCQXWKKDNM\\n0Cmi9LYthl27ceAbWtF+u7m1
+            ChhcMaWDhjb2K9pP3MHi72vqsx1H3x2IXiJeO9ez\\n/HcCgYEAvbcMG79y8Io4lm+c/emqnIPIL
+            0fyrwo7SJ9qdojN63IV3YtQvct+V/Za\\nOnLVizuPAye0Bk2qbc4nSt9Jj+E3PrOrZCyEtdQHwT
+            90WM5fzb5OOk6sIwMJaajn\\nY6mMXL0VW0XYI6PhfFPdwKhi2nPP07VzN302VWxTI3HeNT7Hg6A
+            =\\n-----END RSA PRIVATE KEY-----\\n', 'passphrase': '', 'type': 'LinuxCertificate'}],
+            'filter': {'exclusionMask': [], 'ignoreInaccessibleMachine': True, 'osTypes': ['Debian',
+            'Ubuntu'], 'applications': [], 'customApplication': None, 'platforms':
+            ['MicrosoftHyperVandVmWareVSphere', 'Physical']}, 'notificationSettings': {'isEnabled':
+            True, 'scheduleType': 'Weeks', 'scheduleTime': '05:00', 'weekSettings': {'scheduleDay':
+            'Monday'}, 'to': 'admin@mycompany.com', 'subject': 'Linux Discovery',
             'notifyOnTheFirstRun': False}, 'deploymentSettings': {'isEnabled': False,
             'backupPolicyUid': None, 'setReadOnlyAccess': True}, 'scheduleSettings': {'scheduleType':
             'NotScheduled', 'timeZone': None, 'dailyScheduleSettings': None,
@@ -205,7 +217,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateLinuxNetworkBasedDiscoveryRuleResponse200 | ErrorResponse
@@ -228,7 +240,7 @@ async def asyncio_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateLinuxNetworkBasedDiscoveryRuleResponse200 | ErrorResponse]:
-    r"""Create Network-Based Discovery Rule for Linux
+    """Create Network-Based Discovery Rule for Linux
 
      Creates a Linux network-based discovery rule.
 
@@ -243,31 +255,35 @@ async def asyncio_detailed(
             [{'username': 'root', 'password': 'Password1', 'priority': 0, 'description': 'Network-
             based rule for Linux computers', 'sshPort': 22, 'elevateAccountPrivileges': True,
             'addAccountToSudoersFile': True, 'useSuIfsudoFails': True, 'rootPassword': 'Password1',
-            'sshPrivateKey': '-----BEGIN RSA PRIVATE KEY-----
-            \nMIIEogIBAAKCAQEArVMvwKOymfth5E0wq38d7svfmLVsVAHtIJYMlJBTx6Y+R2+3\nDcAqVLZG9neFJU2ivudafb
-            Znu1TykuM0sKRXRix+cpMUGevoY026m6lo0s7m3ft9\nF5oOrr1LefsSadI7MTRhCPrHBKt+G9taMhovnGHq/8JzUf
-            lX2k1v7Sjy+zhJzpGW\nmJckhHZ+Jyd28JCdAWNiSEZgoEKGdLBL8/nkEm8Su4SRRKiTxRSbHtof+tUjIdoL\ntmdT
-            9CiYM11eb46GMV8haaDEwpd0pL7iWZfXIo6ZZcKZ60JU70tYmz69JaYfVOLb\nasaI3ng22dzmt89Kk4C1i0ueVMH3
-            WE7MvndpzwIBJQKCAQAODantBlqW3Qfv6pU+\nVmo19NrHMU34+Ty9c/Muo+seBo9tk2+1Ab4+OErxY6MDBkt3QzDZ
-            wq52+Qy/zTuf\nnp9K4QNVZd8JBUoxkK5D+PqpTwvMzzOn08wAVImURMokQXprxfoHpaFvFNLfqgBk\n7V3OaM3dYs
-            sUfAA0S3fHHv7xxijIfW/F4EKGk7B1+WX1LIoka4OF3fRtktqlv0xV\nIDG1YqugiwEHL2cxVHmviqJOfP496JKzz9
-            TXS6TMWbRThykQjXf8irOfQsAbjmuO\nFFp+FCK8XITKuS9tBinpKpsUZoLiZ3r+uAO3gVWutdsdrJChYP87+Aaj82
-            PWr+tv\nfSNlAoGBAOynYVyFklx597Yg4jdVg6+TEMlQ8Ga4TK6Iba8NzGPt6qRq1UeRninF\ncw7jIVojtqdqzKnn
-            m+d5Ri4tS5rjLJjTwyePpR5HU3mwlDCpaJIS0XUptNOwwqso\n9Y/a92iwzAMA1Z4s3q+ye2tinP0WZb1B7RxMjrBN
-            Ouswnv3An7BFAoGBALt+eoI1\nNujkC/JXQVYgkkWtJJgu+d314qSate929cW8w37p/OevwcafOlocCvQPGOa7g6XP
-            \nyCtw6CQtv2jbiZ2RddyvTP8kYg71o4MtND5SGiJ+Q2B2PmDbCcPZ5IZ5PyNru6Wj\nClX/bFVh0lszbpWLPKKwdJ
-            whd+d6i3dJewUDAoGBALMW4eUmz5/tmNzanVpOjSrr\n1VoTvNgcxGhnPj9Itll1xlLpEBp8CP0EH7g9Lf8GRQkSjQ
-            r0dftHBK1StcFR+DxN\nOb0SwiTAWtihTYyb4G6KyAWjBWHtjGXZzpZgg+CFytHXHjKC0ghrZFFDtRKNfWyg\nl8Jj
-            cuZISENHY4+YsDJdAoGAfq9niGklGeYxleft4D+FbVlQE8y2qrrlPslmLC3I\nqDNvVcCxzPo20k/pKCDJIXH8EYWe
-            I+1CD4OjxWsEyk8lodD8nAe+ZzRCQXWKKDNM\n0Cmi9LYthl27ceAbWtF+u7m1ChhcMaWDhjb2K9pP3MHi72vqsx1H
-            3x2IXiJeO9ez\n/HcCgYEAvbcMG79y8Io4lm+c/emqnIPIL0fyrwo7SJ9qdojN63IV3YtQvct+V/Za\nOnLVizuPAy
-            e0Bk2qbc4nSt9Jj+E3PrOrZCyEtdQHwT90WM5fzb5OOk6sIwMJaajn\nY6mMXL0VW0XYI6PhfFPdwKhi2nPP07VzN3
-            02VWxTI3HeNT7Hg6A=\n-----END RSA PRIVATE KEY-----\n', 'passphrase': '', 'type':
-            'LinuxCertificate'}], 'filter': {'exclusionMask': [], 'ignoreInaccessibleMachine': True,
-            'osTypes': ['Debian', 'Ubuntu'], 'applications': [], 'customApplication': None,
-            'platforms': ['MicrosoftHyperVandVmWareVSphere', 'Physical']}, 'notificationSettings':
-            {'isEnabled': True, 'scheduleType': 'Weeks', 'scheduleTime': '05:00', 'weekSettings':
-            {'scheduleDay': 'Monday'}, 'to': 'admin@mycompany.com', 'subject': 'Linux Discovery',
+            'sshPrivateKey': '-----BEGIN RSA PRIVATE
+            KEY-----\\nMIIEogIBAAKCAQEArVMvwKOymfth5E0wq38d7svfmLVsVAHtIJYMlJBTx6Y+R2+3
+            \\nDcAqVLZG9neFJU2ivudafbZnu1TykuM0sKRXRix+cpMUGevoY026m6lo0s7m3ft9\\nF5oOrr
+            1LefsSadI7MTRhCPrHBKt+G9taMhovnGHq/8JzUflX2k1v7Sjy+zhJzpGW\\nmJckhHZ+Jyd28JC
+            dAWNiSEZgoEKGdLBL8/nkEm8Su4SRRKiTxRSbHtof+tUjIdoL\\ntmdT9CiYM11eb46GMV8haaDE
+            wpd0pL7iWZfXIo6ZZcKZ60JU70tYmz69JaYfVOLb\\nasaI3ng22dzmt89Kk4C1i0ueVMH3WE7Mv
+            ndpzwIBJQKCAQAODantBlqW3Qfv6pU+\\nVmo19NrHMU34+Ty9c/Muo+seBo9tk2+1Ab4+OErxY6
+            MDBkt3QzDZwq52+Qy/zTuf\\nnp9K4QNVZd8JBUoxkK5D+PqpTwvMzzOn08wAVImURMokQXprxfo
+            HpaFvFNLfqgBk\\n7V3OaM3dYssUfAA0S3fHHv7xxijIfW/F4EKGk7B1+WX1LIoka4OF3fRtktql
+            v0xV\\nIDG1YqugiwEHL2cxVHmviqJOfP496JKzz9TXS6TMWbRThykQjXf8irOfQsAbjmuO\\nFF
+            p+FCK8XITKuS9tBinpKpsUZoLiZ3r+uAO3gVWutdsdrJChYP87+Aaj82PWr+tv\\nfSNlAoGBAOy
+            nYVyFklx597Yg4jdVg6+TEMlQ8Ga4TK6Iba8NzGPt6qRq1UeRninF\\ncw7jIVojtqdqzKnnm+d5
+            Ri4tS5rjLJjTwyePpR5HU3mwlDCpaJIS0XUptNOwwqso\\n9Y/a92iwzAMA1Z4s3q+ye2tinP0WZ
+            b1B7RxMjrBNOuswnv3An7BFAoGBALt+eoI1\\nNujkC/JXQVYgkkWtJJgu+d314qSate929cW8w3
+            7p/OevwcafOlocCvQPGOa7g6XP\\nyCtw6CQtv2jbiZ2RddyvTP8kYg71o4MtND5SGiJ+Q2B2PmD
+            bCcPZ5IZ5PyNru6Wj\\nClX/bFVh0lszbpWLPKKwdJwhd+d6i3dJewUDAoGBALMW4eUmz5/tmNza
+            nVpOjSrr\\n1VoTvNgcxGhnPj9Itll1xlLpEBp8CP0EH7g9Lf8GRQkSjQr0dftHBK1StcFR+DxN
+            \\nOb0SwiTAWtihTYyb4G6KyAWjBWHtjGXZzpZgg+CFytHXHjKC0ghrZFFDtRKNfWyg\\nl8Jjcu
+            ZISENHY4+YsDJdAoGAfq9niGklGeYxleft4D+FbVlQE8y2qrrlPslmLC3I\\nqDNvVcCxzPo20k/
+            pKCDJIXH8EYWeI+1CD4OjxWsEyk8lodD8nAe+ZzRCQXWKKDNM\\n0Cmi9LYthl27ceAbWtF+u7m1
+            ChhcMaWDhjb2K9pP3MHi72vqsx1H3x2IXiJeO9ez\\n/HcCgYEAvbcMG79y8Io4lm+c/emqnIPIL
+            0fyrwo7SJ9qdojN63IV3YtQvct+V/Za\\nOnLVizuPAye0Bk2qbc4nSt9Jj+E3PrOrZCyEtdQHwT
+            90WM5fzb5OOk6sIwMJaajn\\nY6mMXL0VW0XYI6PhfFPdwKhi2nPP07VzN302VWxTI3HeNT7Hg6A
+            =\\n-----END RSA PRIVATE KEY-----\\n', 'passphrase': '', 'type': 'LinuxCertificate'}],
+            'filter': {'exclusionMask': [], 'ignoreInaccessibleMachine': True, 'osTypes': ['Debian',
+            'Ubuntu'], 'applications': [], 'customApplication': None, 'platforms':
+            ['MicrosoftHyperVandVmWareVSphere', 'Physical']}, 'notificationSettings': {'isEnabled':
+            True, 'scheduleType': 'Weeks', 'scheduleTime': '05:00', 'weekSettings': {'scheduleDay':
+            'Monday'}, 'to': 'admin@mycompany.com', 'subject': 'Linux Discovery',
             'notifyOnTheFirstRun': False}, 'deploymentSettings': {'isEnabled': False,
             'backupPolicyUid': None, 'setReadOnlyAccess': True}, 'scheduleSettings': {'scheduleType':
             'NotScheduled', 'timeZone': None, 'dailyScheduleSettings': None,
@@ -275,7 +291,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateLinuxNetworkBasedDiscoveryRuleResponse200 | ErrorResponse]
@@ -301,7 +317,7 @@ async def asyncio(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateLinuxNetworkBasedDiscoveryRuleResponse200 | ErrorResponse | None:
-    r"""Create Network-Based Discovery Rule for Linux
+    """Create Network-Based Discovery Rule for Linux
 
      Creates a Linux network-based discovery rule.
 
@@ -316,31 +332,35 @@ async def asyncio(
             [{'username': 'root', 'password': 'Password1', 'priority': 0, 'description': 'Network-
             based rule for Linux computers', 'sshPort': 22, 'elevateAccountPrivileges': True,
             'addAccountToSudoersFile': True, 'useSuIfsudoFails': True, 'rootPassword': 'Password1',
-            'sshPrivateKey': '-----BEGIN RSA PRIVATE KEY-----
-            \nMIIEogIBAAKCAQEArVMvwKOymfth5E0wq38d7svfmLVsVAHtIJYMlJBTx6Y+R2+3\nDcAqVLZG9neFJU2ivudafb
-            Znu1TykuM0sKRXRix+cpMUGevoY026m6lo0s7m3ft9\nF5oOrr1LefsSadI7MTRhCPrHBKt+G9taMhovnGHq/8JzUf
-            lX2k1v7Sjy+zhJzpGW\nmJckhHZ+Jyd28JCdAWNiSEZgoEKGdLBL8/nkEm8Su4SRRKiTxRSbHtof+tUjIdoL\ntmdT
-            9CiYM11eb46GMV8haaDEwpd0pL7iWZfXIo6ZZcKZ60JU70tYmz69JaYfVOLb\nasaI3ng22dzmt89Kk4C1i0ueVMH3
-            WE7MvndpzwIBJQKCAQAODantBlqW3Qfv6pU+\nVmo19NrHMU34+Ty9c/Muo+seBo9tk2+1Ab4+OErxY6MDBkt3QzDZ
-            wq52+Qy/zTuf\nnp9K4QNVZd8JBUoxkK5D+PqpTwvMzzOn08wAVImURMokQXprxfoHpaFvFNLfqgBk\n7V3OaM3dYs
-            sUfAA0S3fHHv7xxijIfW/F4EKGk7B1+WX1LIoka4OF3fRtktqlv0xV\nIDG1YqugiwEHL2cxVHmviqJOfP496JKzz9
-            TXS6TMWbRThykQjXf8irOfQsAbjmuO\nFFp+FCK8XITKuS9tBinpKpsUZoLiZ3r+uAO3gVWutdsdrJChYP87+Aaj82
-            PWr+tv\nfSNlAoGBAOynYVyFklx597Yg4jdVg6+TEMlQ8Ga4TK6Iba8NzGPt6qRq1UeRninF\ncw7jIVojtqdqzKnn
-            m+d5Ri4tS5rjLJjTwyePpR5HU3mwlDCpaJIS0XUptNOwwqso\n9Y/a92iwzAMA1Z4s3q+ye2tinP0WZb1B7RxMjrBN
-            Ouswnv3An7BFAoGBALt+eoI1\nNujkC/JXQVYgkkWtJJgu+d314qSate929cW8w37p/OevwcafOlocCvQPGOa7g6XP
-            \nyCtw6CQtv2jbiZ2RddyvTP8kYg71o4MtND5SGiJ+Q2B2PmDbCcPZ5IZ5PyNru6Wj\nClX/bFVh0lszbpWLPKKwdJ
-            whd+d6i3dJewUDAoGBALMW4eUmz5/tmNzanVpOjSrr\n1VoTvNgcxGhnPj9Itll1xlLpEBp8CP0EH7g9Lf8GRQkSjQ
-            r0dftHBK1StcFR+DxN\nOb0SwiTAWtihTYyb4G6KyAWjBWHtjGXZzpZgg+CFytHXHjKC0ghrZFFDtRKNfWyg\nl8Jj
-            cuZISENHY4+YsDJdAoGAfq9niGklGeYxleft4D+FbVlQE8y2qrrlPslmLC3I\nqDNvVcCxzPo20k/pKCDJIXH8EYWe
-            I+1CD4OjxWsEyk8lodD8nAe+ZzRCQXWKKDNM\n0Cmi9LYthl27ceAbWtF+u7m1ChhcMaWDhjb2K9pP3MHi72vqsx1H
-            3x2IXiJeO9ez\n/HcCgYEAvbcMG79y8Io4lm+c/emqnIPIL0fyrwo7SJ9qdojN63IV3YtQvct+V/Za\nOnLVizuPAy
-            e0Bk2qbc4nSt9Jj+E3PrOrZCyEtdQHwT90WM5fzb5OOk6sIwMJaajn\nY6mMXL0VW0XYI6PhfFPdwKhi2nPP07VzN3
-            02VWxTI3HeNT7Hg6A=\n-----END RSA PRIVATE KEY-----\n', 'passphrase': '', 'type':
-            'LinuxCertificate'}], 'filter': {'exclusionMask': [], 'ignoreInaccessibleMachine': True,
-            'osTypes': ['Debian', 'Ubuntu'], 'applications': [], 'customApplication': None,
-            'platforms': ['MicrosoftHyperVandVmWareVSphere', 'Physical']}, 'notificationSettings':
-            {'isEnabled': True, 'scheduleType': 'Weeks', 'scheduleTime': '05:00', 'weekSettings':
-            {'scheduleDay': 'Monday'}, 'to': 'admin@mycompany.com', 'subject': 'Linux Discovery',
+            'sshPrivateKey': '-----BEGIN RSA PRIVATE
+            KEY-----\\nMIIEogIBAAKCAQEArVMvwKOymfth5E0wq38d7svfmLVsVAHtIJYMlJBTx6Y+R2+3
+            \\nDcAqVLZG9neFJU2ivudafbZnu1TykuM0sKRXRix+cpMUGevoY026m6lo0s7m3ft9\\nF5oOrr
+            1LefsSadI7MTRhCPrHBKt+G9taMhovnGHq/8JzUflX2k1v7Sjy+zhJzpGW\\nmJckhHZ+Jyd28JC
+            dAWNiSEZgoEKGdLBL8/nkEm8Su4SRRKiTxRSbHtof+tUjIdoL\\ntmdT9CiYM11eb46GMV8haaDE
+            wpd0pL7iWZfXIo6ZZcKZ60JU70tYmz69JaYfVOLb\\nasaI3ng22dzmt89Kk4C1i0ueVMH3WE7Mv
+            ndpzwIBJQKCAQAODantBlqW3Qfv6pU+\\nVmo19NrHMU34+Ty9c/Muo+seBo9tk2+1Ab4+OErxY6
+            MDBkt3QzDZwq52+Qy/zTuf\\nnp9K4QNVZd8JBUoxkK5D+PqpTwvMzzOn08wAVImURMokQXprxfo
+            HpaFvFNLfqgBk\\n7V3OaM3dYssUfAA0S3fHHv7xxijIfW/F4EKGk7B1+WX1LIoka4OF3fRtktql
+            v0xV\\nIDG1YqugiwEHL2cxVHmviqJOfP496JKzz9TXS6TMWbRThykQjXf8irOfQsAbjmuO\\nFF
+            p+FCK8XITKuS9tBinpKpsUZoLiZ3r+uAO3gVWutdsdrJChYP87+Aaj82PWr+tv\\nfSNlAoGBAOy
+            nYVyFklx597Yg4jdVg6+TEMlQ8Ga4TK6Iba8NzGPt6qRq1UeRninF\\ncw7jIVojtqdqzKnnm+d5
+            Ri4tS5rjLJjTwyePpR5HU3mwlDCpaJIS0XUptNOwwqso\\n9Y/a92iwzAMA1Z4s3q+ye2tinP0WZ
+            b1B7RxMjrBNOuswnv3An7BFAoGBALt+eoI1\\nNujkC/JXQVYgkkWtJJgu+d314qSate929cW8w3
+            7p/OevwcafOlocCvQPGOa7g6XP\\nyCtw6CQtv2jbiZ2RddyvTP8kYg71o4MtND5SGiJ+Q2B2PmD
+            bCcPZ5IZ5PyNru6Wj\\nClX/bFVh0lszbpWLPKKwdJwhd+d6i3dJewUDAoGBALMW4eUmz5/tmNza
+            nVpOjSrr\\n1VoTvNgcxGhnPj9Itll1xlLpEBp8CP0EH7g9Lf8GRQkSjQr0dftHBK1StcFR+DxN
+            \\nOb0SwiTAWtihTYyb4G6KyAWjBWHtjGXZzpZgg+CFytHXHjKC0ghrZFFDtRKNfWyg\\nl8Jjcu
+            ZISENHY4+YsDJdAoGAfq9niGklGeYxleft4D+FbVlQE8y2qrrlPslmLC3I\\nqDNvVcCxzPo20k/
+            pKCDJIXH8EYWeI+1CD4OjxWsEyk8lodD8nAe+ZzRCQXWKKDNM\\n0Cmi9LYthl27ceAbWtF+u7m1
+            ChhcMaWDhjb2K9pP3MHi72vqsx1H3x2IXiJeO9ez\\n/HcCgYEAvbcMG79y8Io4lm+c/emqnIPIL
+            0fyrwo7SJ9qdojN63IV3YtQvct+V/Za\\nOnLVizuPAye0Bk2qbc4nSt9Jj+E3PrOrZCyEtdQHwT
+            90WM5fzb5OOk6sIwMJaajn\\nY6mMXL0VW0XYI6PhfFPdwKhi2nPP07VzN302VWxTI3HeNT7Hg6A
+            =\\n-----END RSA PRIVATE KEY-----\\n', 'passphrase': '', 'type': 'LinuxCertificate'}],
+            'filter': {'exclusionMask': [], 'ignoreInaccessibleMachine': True, 'osTypes': ['Debian',
+            'Ubuntu'], 'applications': [], 'customApplication': None, 'platforms':
+            ['MicrosoftHyperVandVmWareVSphere', 'Physical']}, 'notificationSettings': {'isEnabled':
+            True, 'scheduleType': 'Weeks', 'scheduleTime': '05:00', 'weekSettings': {'scheduleDay':
+            'Monday'}, 'to': 'admin@mycompany.com', 'subject': 'Linux Discovery',
             'notifyOnTheFirstRun': False}, 'deploymentSettings': {'isEnabled': False,
             'backupPolicyUid': None, 'setReadOnlyAccess': True}, 'scheduleSettings': {'scheduleType':
             'NotScheduled', 'timeZone': None, 'dailyScheduleSettings': None,
@@ -348,7 +368,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateLinuxNetworkBasedDiscoveryRuleResponse200 | ErrorResponse

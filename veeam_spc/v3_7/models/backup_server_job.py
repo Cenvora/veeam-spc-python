@@ -2,15 +2,16 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_server_job_bottleneck import BackupServerJobBottleneck
-from ..models.backup_server_job_retention_limit_type import BackupServerJobRetentionLimitType
+from ..models.backup_server_job_retention_limit_type import (
+    BackupServerJobRetentionLimitType,
+)
 from ..models.backup_server_job_schedule_type import BackupServerJobScheduleType
 from ..models.backup_server_job_status import BackupServerJobStatus
 from ..models.backup_server_job_target_type import BackupServerJobTargetType
@@ -27,7 +28,7 @@ T = TypeVar("T", bound="BackupServerJob")
 
 @_attrs_define
 class BackupServerJob:
-    r"""
+    """
     Example:
         {'instanceUid': 'EDEB5975-B409-49B5-8ECE-FFFECB13494F', 'name': 'Web server Backup to Cloud', 'backupServerUid':
             'DF997BD3-4AE9-4841-8152-8FF5CC703EAB', 'status': 'Success', 'type': 'BackupVm', 'lastRun':
@@ -68,9 +69,9 @@ class BackupServerJob:
         bottleneck (BackupServerJobBottleneck | Unset): Bottleneck in the process of transferring the data from source
             to target.
         schedule_type (BackupServerJobScheduleType | Unset): Type of a schedule configured for a job.
-        schedule (BackupServerJobSchedule | Unset):
+        schedule (BackupServerJobSchedule | None | Unset): Backup job schedule.
         failure_message (None | str | Unset): Message that is displayed in case a backup job fails.
-            > Every line break is represented by the `\r\n` control characters.
+            > Every line break is represented by the `\\r\\n` control characters.
         target_type (BackupServerJobTargetType | Unset): Type of a target backup location.
         destination (None | str | Unset): Name of a target backup location.
         retention_limit (int | None | Unset): Number of retention policy units.
@@ -103,7 +104,7 @@ class BackupServerJob:
     backup_chain_size: int | None | Unset = UNSET
     bottleneck: BackupServerJobBottleneck | Unset = UNSET
     schedule_type: BackupServerJobScheduleType | Unset = UNSET
-    schedule: BackupServerJobSchedule | Unset = UNSET
+    schedule: BackupServerJobSchedule | None | Unset = UNSET
     failure_message: None | str | Unset = UNSET
     target_type: BackupServerJobTargetType | Unset = UNSET
     destination: None | str | Unset = UNSET
@@ -114,6 +115,8 @@ class BackupServerJob:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.backup_server_job_schedule import BackupServerJobSchedule
+
         status = self.status.value
 
         is_enabled = self.is_enabled
@@ -226,9 +229,13 @@ class BackupServerJob:
         if not isinstance(self.schedule_type, Unset):
             schedule_type = self.schedule_type.value
 
-        schedule: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.schedule, Unset):
+        schedule: dict[str, Any] | None | Unset
+        if isinstance(self.schedule, Unset):
+            schedule = UNSET
+        elif isinstance(self.schedule, BackupServerJobSchedule):
             schedule = self.schedule.to_dict()
+        else:
+            schedule = self.schedule
 
         failure_message: None | str | Unset
         if isinstance(self.failure_message, Unset):
@@ -335,7 +342,7 @@ class BackupServerJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_job_schedule import BackupServerJobSchedule
         from ..models.backup_server_job_session_task import BackupServerJobSessionTask
 
@@ -372,7 +379,7 @@ class BackupServerJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                creation_time_type_0 = isoparse(data)
+                creation_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return creation_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -434,7 +441,9 @@ class BackupServerJob:
                 pass
             return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
         _type_ = d.pop("type", UNSET)
         type_: BackupServerJobType | Unset
@@ -451,7 +460,7 @@ class BackupServerJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_run_type_0 = isoparse(data)
+                last_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -468,7 +477,7 @@ class BackupServerJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_end_time_type_0 = isoparse(data)
+                last_end_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_end_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -536,12 +545,22 @@ class BackupServerJob:
         else:
             schedule_type = BackupServerJobScheduleType(_schedule_type)
 
-        _schedule = d.pop("schedule", UNSET)
-        schedule: BackupServerJobSchedule | Unset
-        if isinstance(_schedule, Unset):
-            schedule = UNSET
-        else:
-            schedule = BackupServerJobSchedule.from_dict(_schedule)
+        def _parse_schedule(data: object) -> BackupServerJobSchedule | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                schedule_type_0 = BackupServerJobSchedule.from_dict(data)
+
+                return schedule_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerJobSchedule | None | Unset, data)
+
+        schedule = _parse_schedule(d.pop("schedule", UNSET))
 
         def _parse_failure_message(data: object) -> None | str | Unset:
             if data is None:
@@ -582,7 +601,9 @@ class BackupServerJob:
         if isinstance(_retention_limit_type, Unset):
             retention_limit_type = UNSET
         else:
-            retention_limit_type = BackupServerJobRetentionLimitType(_retention_limit_type)
+            retention_limit_type = BackupServerJobRetentionLimitType(
+                _retention_limit_type
+            )
 
         is_gfs_option_enabled = d.pop("isGfsOptionEnabled", UNSET)
 
@@ -591,7 +612,9 @@ class BackupServerJob:
         if _last_session_tasks is not UNSET:
             last_session_tasks = []
             for last_session_tasks_item_data in _last_session_tasks:
-                last_session_tasks_item = BackupServerJobSessionTask.from_dict(last_session_tasks_item_data)
+                last_session_tasks_item = BackupServerJobSessionTask.from_dict(
+                    last_session_tasks_item_data
+                )
 
                 last_session_tasks.append(last_session_tasks_item)
 

@@ -1,17 +1,23 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_script_processing_mode import BackupServerBackupJobScriptProcessingMode
+from ..models.backup_server_backup_job_script_processing_mode import (
+    BackupServerBackupJobScriptProcessingMode,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_linux_script_type_0 import BackupServerBackupJobLinuxScriptType0
-    from ..models.backup_server_backup_job_windows_script_type_0 import BackupServerBackupJobWindowsScriptType0
+    from ..models.backup_server_backup_job_linux_script_type_0 import (
+        BackupServerBackupJobLinuxScriptType0,
+    )
+    from ..models.backup_server_backup_job_windows_script_type_0 import (
+        BackupServerBackupJobWindowsScriptType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobScriptSettingsType0")
@@ -35,8 +41,12 @@ class BackupServerBackupJobScriptSettingsType0:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.backup_server_backup_job_linux_script_type_0 import BackupServerBackupJobLinuxScriptType0
-        from ..models.backup_server_backup_job_windows_script_type_0 import BackupServerBackupJobWindowsScriptType0
+        from ..models.backup_server_backup_job_linux_script_type_0 import (
+            BackupServerBackupJobLinuxScriptType0,
+        )
+        from ..models.backup_server_backup_job_windows_script_type_0 import (
+            BackupServerBackupJobWindowsScriptType0,
+        )
 
         script_processing_mode = self.script_processing_mode.value
 
@@ -71,14 +81,22 @@ class BackupServerBackupJobScriptSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_linux_script_type_0 import BackupServerBackupJobLinuxScriptType0
-        from ..models.backup_server_backup_job_windows_script_type_0 import BackupServerBackupJobWindowsScriptType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_linux_script_type_0 import (
+            BackupServerBackupJobLinuxScriptType0,
+        )
+        from ..models.backup_server_backup_job_windows_script_type_0 import (
+            BackupServerBackupJobWindowsScriptType0,
+        )
 
         d = dict(src_dict)
-        script_processing_mode = BackupServerBackupJobScriptProcessingMode(d.pop("scriptProcessingMode"))
+        script_processing_mode = BackupServerBackupJobScriptProcessingMode(
+            d.pop("scriptProcessingMode")
+        )
 
-        def _parse_windows_scripts(data: object) -> BackupServerBackupJobWindowsScriptType0 | None | Unset:
+        def _parse_windows_scripts(
+            data: object,
+        ) -> BackupServerBackupJobWindowsScriptType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -97,7 +115,9 @@ class BackupServerBackupJobScriptSettingsType0:
 
         windows_scripts = _parse_windows_scripts(d.pop("windowsScripts", UNSET))
 
-        def _parse_linux_scripts(data: object) -> BackupServerBackupJobLinuxScriptType0 | None | Unset:
+        def _parse_linux_scripts(
+            data: object,
+        ) -> BackupServerBackupJobLinuxScriptType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

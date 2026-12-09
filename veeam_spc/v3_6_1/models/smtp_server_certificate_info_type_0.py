@@ -1,10 +1,11 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 T = TypeVar("T", bound="SmtpServerCertificateInfoType0")
 
@@ -74,7 +75,7 @@ class SmtpServerCertificateInfoType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         friendly_name = d.pop("friendlyName")
 
@@ -82,9 +83,9 @@ class SmtpServerCertificateInfoType0:
 
         issuer_name = d.pop("issuerName")
 
-        not_after = isoparse(d.pop("notAfter")).date()
+        not_after = datetime.date.fromisoformat(d.pop("notAfter"))
 
-        not_before = isoparse(d.pop("notBefore")).date()
+        not_before = datetime.date.fromisoformat(d.pop("notBefore"))
 
         serial_number = d.pop("serialNumber")
 

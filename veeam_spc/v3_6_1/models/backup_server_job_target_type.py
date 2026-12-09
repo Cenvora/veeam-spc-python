@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobTargetType(str, Enum):
+class BackupServerJobTargetType(StrEnum):
     CLOUD = "Cloud"
     LOCAL = "Local"
     NONE = "None"

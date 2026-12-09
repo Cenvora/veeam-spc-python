@@ -1,16 +1,26 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.discovery_rule_schedule_settings_schedule_type import DiscoveryRuleScheduleSettingsScheduleType
+from ..models.discovery_rule_schedule_settings_schedule_type import (
+    DiscoveryRuleScheduleSettingsScheduleType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.discovery_rule_daily_schedule_settings import DiscoveryRuleDailyScheduleSettings
-    from ..models.discovery_rule_monthly_schedule_settings import DiscoveryRuleMonthlyScheduleSettings
-    from ..models.discovery_rule_periodical_schedule_settings import DiscoveryRulePeriodicalScheduleSettings
+    from ..models.discovery_rule_daily_schedule_settings import (
+        DiscoveryRuleDailyScheduleSettings,
+    )
+    from ..models.discovery_rule_monthly_schedule_settings import (
+        DiscoveryRuleMonthlyScheduleSettings,
+    )
+    from ..models.discovery_rule_periodical_schedule_settings import (
+        DiscoveryRulePeriodicalScheduleSettings,
+    )
     from ..models.time_zone import TimeZone
 
 
@@ -23,37 +33,79 @@ class DiscoveryRuleScheduleSettings:
     Attributes:
         schedule_type (DiscoveryRuleScheduleSettingsScheduleType): Schedule type Default:
             DiscoveryRuleScheduleSettingsScheduleType.NOTSCHEDULED.
-        time_zone (Union[Unset, TimeZone]):
-        daily_schedule_settings (Union[Unset, DiscoveryRuleDailyScheduleSettings]):
-        monthly_schedule_settings (Union[Unset, DiscoveryRuleMonthlyScheduleSettings]):
-        periodical_schedule_settings (Union[Unset, DiscoveryRulePeriodicalScheduleSettings]):
+        time_zone (None | TimeZone | Unset): Time zone settings.
+        daily_schedule_settings (DiscoveryRuleDailyScheduleSettings | None | Unset): Scheduling settings required to run
+            discovery daily.
+        monthly_schedule_settings (DiscoveryRuleMonthlyScheduleSettings | None | Unset): Scheduling settings required to
+            run discovery monthly.
+        periodical_schedule_settings (DiscoveryRulePeriodicalScheduleSettings | None | Unset): Scheduling settings
+            required to run discovery repeatedly throughout a day.
     """
 
-    schedule_type: DiscoveryRuleScheduleSettingsScheduleType = DiscoveryRuleScheduleSettingsScheduleType.NOTSCHEDULED
-    time_zone: Union[Unset, "TimeZone"] = UNSET
-    daily_schedule_settings: Union[Unset, "DiscoveryRuleDailyScheduleSettings"] = UNSET
-    monthly_schedule_settings: Union[Unset, "DiscoveryRuleMonthlyScheduleSettings"] = UNSET
-    periodical_schedule_settings: Union[Unset, "DiscoveryRulePeriodicalScheduleSettings"] = UNSET
+    schedule_type: DiscoveryRuleScheduleSettingsScheduleType = (
+        DiscoveryRuleScheduleSettingsScheduleType.NOTSCHEDULED
+    )
+    time_zone: None | TimeZone | Unset = UNSET
+    daily_schedule_settings: DiscoveryRuleDailyScheduleSettings | None | Unset = UNSET
+    monthly_schedule_settings: DiscoveryRuleMonthlyScheduleSettings | None | Unset = (
+        UNSET
+    )
+    periodical_schedule_settings: (
+        DiscoveryRulePeriodicalScheduleSettings | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.discovery_rule_daily_schedule_settings import (
+            DiscoveryRuleDailyScheduleSettings,
+        )
+        from ..models.discovery_rule_monthly_schedule_settings import (
+            DiscoveryRuleMonthlyScheduleSettings,
+        )
+        from ..models.discovery_rule_periodical_schedule_settings import (
+            DiscoveryRulePeriodicalScheduleSettings,
+        )
+        from ..models.time_zone import TimeZone
+
         schedule_type = self.schedule_type.value
 
-        time_zone: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.time_zone, Unset):
+        time_zone: dict[str, Any] | None | Unset
+        if isinstance(self.time_zone, Unset):
+            time_zone = UNSET
+        elif isinstance(self.time_zone, TimeZone):
             time_zone = self.time_zone.to_dict()
+        else:
+            time_zone = self.time_zone
 
-        daily_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.daily_schedule_settings, Unset):
+        daily_schedule_settings: dict[str, Any] | None | Unset
+        if isinstance(self.daily_schedule_settings, Unset):
+            daily_schedule_settings = UNSET
+        elif isinstance(
+            self.daily_schedule_settings, DiscoveryRuleDailyScheduleSettings
+        ):
             daily_schedule_settings = self.daily_schedule_settings.to_dict()
+        else:
+            daily_schedule_settings = self.daily_schedule_settings
 
-        monthly_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.monthly_schedule_settings, Unset):
+        monthly_schedule_settings: dict[str, Any] | None | Unset
+        if isinstance(self.monthly_schedule_settings, Unset):
+            monthly_schedule_settings = UNSET
+        elif isinstance(
+            self.monthly_schedule_settings, DiscoveryRuleMonthlyScheduleSettings
+        ):
             monthly_schedule_settings = self.monthly_schedule_settings.to_dict()
+        else:
+            monthly_schedule_settings = self.monthly_schedule_settings
 
-        periodical_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.periodical_schedule_settings, Unset):
+        periodical_schedule_settings: dict[str, Any] | None | Unset
+        if isinstance(self.periodical_schedule_settings, Unset):
+            periodical_schedule_settings = UNSET
+        elif isinstance(
+            self.periodical_schedule_settings, DiscoveryRulePeriodicalScheduleSettings
+        ):
             periodical_schedule_settings = self.periodical_schedule_settings.to_dict()
+        else:
+            periodical_schedule_settings = self.periodical_schedule_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -74,44 +126,106 @@ class DiscoveryRuleScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.discovery_rule_daily_schedule_settings import DiscoveryRuleDailyScheduleSettings
-        from ..models.discovery_rule_monthly_schedule_settings import DiscoveryRuleMonthlyScheduleSettings
-        from ..models.discovery_rule_periodical_schedule_settings import DiscoveryRulePeriodicalScheduleSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.discovery_rule_daily_schedule_settings import (
+            DiscoveryRuleDailyScheduleSettings,
+        )
+        from ..models.discovery_rule_monthly_schedule_settings import (
+            DiscoveryRuleMonthlyScheduleSettings,
+        )
+        from ..models.discovery_rule_periodical_schedule_settings import (
+            DiscoveryRulePeriodicalScheduleSettings,
+        )
         from ..models.time_zone import TimeZone
 
         d = dict(src_dict)
         schedule_type = DiscoveryRuleScheduleSettingsScheduleType(d.pop("scheduleType"))
 
-        _time_zone = d.pop("timeZone", UNSET)
-        time_zone: Union[Unset, TimeZone]
-        if isinstance(_time_zone, Unset):
-            time_zone = UNSET
-        else:
-            time_zone = TimeZone.from_dict(_time_zone)
+        def _parse_time_zone(data: object) -> None | TimeZone | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                time_zone_type_0 = TimeZone.from_dict(data)
 
-        _daily_schedule_settings = d.pop("dailyScheduleSettings", UNSET)
-        daily_schedule_settings: Union[Unset, DiscoveryRuleDailyScheduleSettings]
-        if isinstance(_daily_schedule_settings, Unset):
-            daily_schedule_settings = UNSET
-        else:
-            daily_schedule_settings = DiscoveryRuleDailyScheduleSettings.from_dict(_daily_schedule_settings)
+                return time_zone_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TimeZone | Unset, data)
 
-        _monthly_schedule_settings = d.pop("monthlyScheduleSettings", UNSET)
-        monthly_schedule_settings: Union[Unset, DiscoveryRuleMonthlyScheduleSettings]
-        if isinstance(_monthly_schedule_settings, Unset):
-            monthly_schedule_settings = UNSET
-        else:
-            monthly_schedule_settings = DiscoveryRuleMonthlyScheduleSettings.from_dict(_monthly_schedule_settings)
+        time_zone = _parse_time_zone(d.pop("timeZone", UNSET))
 
-        _periodical_schedule_settings = d.pop("periodicalScheduleSettings", UNSET)
-        periodical_schedule_settings: Union[Unset, DiscoveryRulePeriodicalScheduleSettings]
-        if isinstance(_periodical_schedule_settings, Unset):
-            periodical_schedule_settings = UNSET
-        else:
-            periodical_schedule_settings = DiscoveryRulePeriodicalScheduleSettings.from_dict(
-                _periodical_schedule_settings
-            )
+        def _parse_daily_schedule_settings(
+            data: object,
+        ) -> DiscoveryRuleDailyScheduleSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                daily_schedule_settings_type_0 = (
+                    DiscoveryRuleDailyScheduleSettings.from_dict(data)
+                )
+
+                return daily_schedule_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DiscoveryRuleDailyScheduleSettings | None | Unset, data)
+
+        daily_schedule_settings = _parse_daily_schedule_settings(
+            d.pop("dailyScheduleSettings", UNSET)
+        )
+
+        def _parse_monthly_schedule_settings(
+            data: object,
+        ) -> DiscoveryRuleMonthlyScheduleSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                monthly_schedule_settings_type_0 = (
+                    DiscoveryRuleMonthlyScheduleSettings.from_dict(data)
+                )
+
+                return monthly_schedule_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DiscoveryRuleMonthlyScheduleSettings | None | Unset, data)
+
+        monthly_schedule_settings = _parse_monthly_schedule_settings(
+            d.pop("monthlyScheduleSettings", UNSET)
+        )
+
+        def _parse_periodical_schedule_settings(
+            data: object,
+        ) -> DiscoveryRulePeriodicalScheduleSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                periodical_schedule_settings_type_0 = (
+                    DiscoveryRulePeriodicalScheduleSettings.from_dict(data)
+                )
+
+                return periodical_schedule_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DiscoveryRulePeriodicalScheduleSettings | None | Unset, data)
+
+        periodical_schedule_settings = _parse_periodical_schedule_settings(
+            d.pop("periodicalScheduleSettings", UNSET)
+        )
 
         discovery_rule_schedule_settings = cls(
             schedule_type=schedule_type,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PulseLicenseAutomaticReportingStatus(str, Enum):
+class PulseLicenseAutomaticReportingStatus(StrEnum):
     ALWAYSOFF = "AlwaysOff"
     ALWAYSON = "AlwaysOn"
     OFF = "Off"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ComputerInfoGuestOsType(str, Enum):
+class ComputerInfoGuestOsType(StrEnum):
     DOMAINCONTROLLER = "DomainController"
     LINUX = "Linux"
     MAC = "Mac"

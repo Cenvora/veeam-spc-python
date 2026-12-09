@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -26,7 +26,9 @@ class PublicCloudGoogleNewApplianceInputIpAddressApplianceIp:
     """
 
     appliance_ip_address_id: None | str | Unset = UNSET
-    new_ip_address_type: PublicCloudGoogleNewApplianceInputIpAddressApplianceIpNewIpAddressType | Unset = UNSET
+    new_ip_address_type: (
+        PublicCloudGoogleNewApplianceInputIpAddressApplianceIpNewIpAddressType | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,7 +53,7 @@ class PublicCloudGoogleNewApplianceInputIpAddressApplianceIp:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_appliance_ip_address_id(data: object) -> None | str | Unset:
@@ -61,15 +63,22 @@ class PublicCloudGoogleNewApplianceInputIpAddressApplianceIp:
                 return data
             return cast(None | str | Unset, data)
 
-        appliance_ip_address_id = _parse_appliance_ip_address_id(d.pop("applianceIpAddressId", UNSET))
+        appliance_ip_address_id = _parse_appliance_ip_address_id(
+            d.pop("applianceIpAddressId", UNSET)
+        )
 
         _new_ip_address_type = d.pop("newIpAddressType", UNSET)
-        new_ip_address_type: PublicCloudGoogleNewApplianceInputIpAddressApplianceIpNewIpAddressType | Unset
+        new_ip_address_type: (
+            PublicCloudGoogleNewApplianceInputIpAddressApplianceIpNewIpAddressType
+            | Unset
+        )
         if isinstance(_new_ip_address_type, Unset):
             new_ip_address_type = UNSET
         else:
-            new_ip_address_type = PublicCloudGoogleNewApplianceInputIpAddressApplianceIpNewIpAddressType(
-                _new_ip_address_type
+            new_ip_address_type = (
+                PublicCloudGoogleNewApplianceInputIpAddressApplianceIpNewIpAddressType(
+                    _new_ip_address_type
+                )
             )
 
         public_cloud_google_new_appliance_input_ip_address_appliance_ip = cls(

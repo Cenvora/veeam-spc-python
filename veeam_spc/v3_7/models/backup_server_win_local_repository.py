@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,8 +10,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_mount_servers_settings import BackupServerMountServersSettings
-    from ..models.backup_server_windows_local_repository_settings import BackupServerWindowsLocalRepositorySettings
+    from ..models.backup_server_mount_servers_settings import (
+        BackupServerMountServersSettings,
+    )
+    from ..models.backup_server_windows_local_repository_settings import (
+        BackupServerWindowsLocalRepositorySettings,
+    )
     from ..models.embedded_for_backup_server_repository_children_type_0 import (
         EmbeddedForBackupServerRepositoryChildrenType0,
     )
@@ -22,18 +26,18 @@ T = TypeVar("T", bound="BackupServerWinLocalRepository")
 
 @_attrs_define
 class BackupServerWinLocalRepository:
-    r"""
+    """
     Example:
         {'description': 'Created by MyCompany admin', 'name': 'LocalRepo2', 'hostId':
             '6d18e5fe-20e5-4248-a87f-29a109a44b80', 'importBackup': False, 'importIndex': False, 'repository':
-            {'maxTaskCount': 10, 'path': '\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0,
+            {'maxTaskCount': 10, 'path': '\\\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0,
             'taskLimitEnabled': False, 'advancedSettings': {'alignDataBlocks': False, 'decompressBeforeStoring': False,
             'perVmBackup': False, 'rotatedDriveCleanupMode': 'Disabled', 'rotatedDrives': False}}, 'mountServer': {'type':
             'Windows', 'windows': {'mountServerId': 'b3f66f04-5524-4eaa-9219-d73e9427f30d', 'vPowerNFSEnabled': True,
-            'writeCacheFolder': 'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': {'mountPort': 443,
-            'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-be90-19642626ceb4', 'vPowerNFSEnabled':
-            True, 'writeCacheFolder': 'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': {'mountPort':
-            443, 'vPowerNFSPort': 443}}}}
+            'writeCacheFolder': 'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings':
+            {'mountPort': 443, 'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-be90-19642626ceb4',
+            'vPowerNFSEnabled': True, 'writeCacheFolder': 'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\',
+            'vPowerNFSPortSettings': {'mountPort': 443, 'vPowerNFSPort': 443}}}}
 
     Attributes:
         description (str): Description of a repository.
@@ -46,7 +50,8 @@ class BackupServerWinLocalRepository:
             existing backups and import them automatically.
         import_index (bool | None | Unset): Indicates whether Veeam Backup & Replication will import the guest OS file
             system index.
-        mount_server (BackupServerMountServersSettings | Unset):
+        mount_server (BackupServerMountServersSettings | None | Unset): Mount server settings. If the value is not
+            provided, the default Veeam Backup & Replication mount server will be used.
         field_embedded (EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset): Resource representation of the
             related backup repository.
     """
@@ -59,11 +64,16 @@ class BackupServerWinLocalRepository:
     unique_id: None | str | Unset = UNSET
     import_backup: bool | None | Unset = UNSET
     import_index: bool | None | Unset = UNSET
-    mount_server: BackupServerMountServersSettings | Unset = UNSET
-    field_embedded: EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset = UNSET
+    mount_server: BackupServerMountServersSettings | None | Unset = UNSET
+    field_embedded: EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.backup_server_mount_servers_settings import (
+            BackupServerMountServersSettings,
+        )
         from ..models.embedded_for_backup_server_repository_children_type_0 import (
             EmbeddedForBackupServerRepositoryChildrenType0,
         )
@@ -98,14 +108,20 @@ class BackupServerWinLocalRepository:
         else:
             import_index = self.import_index
 
-        mount_server: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.mount_server, Unset):
+        mount_server: dict[str, Any] | None | Unset
+        if isinstance(self.mount_server, Unset):
+            mount_server = UNSET
+        elif isinstance(self.mount_server, BackupServerMountServersSettings):
             mount_server = self.mount_server.to_dict()
+        else:
+            mount_server = self.mount_server
 
         field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
-        elif isinstance(self.field_embedded, EmbeddedForBackupServerRepositoryChildrenType0):
+        elif isinstance(
+            self.field_embedded, EmbeddedForBackupServerRepositoryChildrenType0
+        ):
             field_embedded = self.field_embedded.to_dict()
         else:
             field_embedded = self.field_embedded
@@ -136,9 +152,13 @@ class BackupServerWinLocalRepository:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_mount_servers_settings import BackupServerMountServersSettings
-        from ..models.backup_server_windows_local_repository_settings import BackupServerWindowsLocalRepositorySettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_mount_servers_settings import (
+            BackupServerMountServersSettings,
+        )
+        from ..models.backup_server_windows_local_repository_settings import (
+            BackupServerWindowsLocalRepositorySettings,
+        )
         from ..models.embedded_for_backup_server_repository_children_type_0 import (
             EmbeddedForBackupServerRepositoryChildrenType0,
         )
@@ -150,7 +170,9 @@ class BackupServerWinLocalRepository:
 
         host_id = UUID(d.pop("hostId"))
 
-        repository = BackupServerWindowsLocalRepositorySettings.from_dict(d.pop("repository"))
+        repository = BackupServerWindowsLocalRepositorySettings.from_dict(
+            d.pop("repository")
+        )
 
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -186,14 +208,9 @@ class BackupServerWinLocalRepository:
 
         import_index = _parse_import_index(d.pop("importIndex", UNSET))
 
-        _mount_server = d.pop("mountServer", UNSET)
-        mount_server: BackupServerMountServersSettings | Unset
-        if isinstance(_mount_server, Unset):
-            mount_server = UNSET
-        else:
-            mount_server = BackupServerMountServersSettings.from_dict(_mount_server)
-
-        def _parse_field_embedded(data: object) -> EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset:
+        def _parse_mount_server(
+            data: object,
+        ) -> BackupServerMountServersSettings | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -201,14 +218,35 @@ class BackupServerWinLocalRepository:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_embedded_for_backup_server_repository_children_type_0 = (
-                    EmbeddedForBackupServerRepositoryChildrenType0.from_dict(data)
+                mount_server_type_0 = BackupServerMountServersSettings.from_dict(data)
+
+                return mount_server_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerMountServersSettings | None | Unset, data)
+
+        mount_server = _parse_mount_server(d.pop("mountServer", UNSET))
+
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_embedded_for_backup_server_repository_children_type_0 = EmbeddedForBackupServerRepositoryChildrenType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_embedded_for_backup_server_repository_children_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset, data)
+            return cast(
+                EmbeddedForBackupServerRepositoryChildrenType0 | None | Unset, data
+            )
 
         field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 

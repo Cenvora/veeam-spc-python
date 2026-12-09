@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetActivityLogsActivityLogKind(str, Enum):
+class GetActivityLogsActivityLogKind(StrEnum):
     EXTERNAL = "External"
     INTERNAL = "Internal"
 

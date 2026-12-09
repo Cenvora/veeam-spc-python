@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.vbr_deployment_license_settings_license_source import VbrDeploymentLicenseSettingsLicenseSource
+from ..models.vbr_deployment_license_settings_license_source import (
+    VbrDeploymentLicenseSettingsLicenseSource,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="VbrDeploymentLicenseSettings")
@@ -16,13 +20,13 @@ class VbrDeploymentLicenseSettings:
     """
     Attributes:
         license_source (VbrDeploymentLicenseSettingsLicenseSource): Source of a license file.
-        license_file_content (Union[Unset, str]): License file content in the Base64 format.
-        license_uid (Union[Unset, UUID]): UID assigned to a license.
+        license_file_content (str | Unset): License file content in the Base64 format.
+        license_uid (UUID | Unset): UID assigned to a license.
     """
 
     license_source: VbrDeploymentLicenseSettingsLicenseSource
-    license_file_content: Union[Unset, str] = UNSET
-    license_uid: Union[Unset, UUID] = UNSET
+    license_file_content: str | Unset = UNSET
+    license_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,7 +34,7 @@ class VbrDeploymentLicenseSettings:
 
         license_file_content = self.license_file_content
 
-        license_uid: Union[Unset, str] = UNSET
+        license_uid: str | Unset = UNSET
         if not isinstance(self.license_uid, Unset):
             license_uid = str(self.license_uid)
 
@@ -49,14 +53,16 @@ class VbrDeploymentLicenseSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        license_source = VbrDeploymentLicenseSettingsLicenseSource(d.pop("licenseSource"))
+        license_source = VbrDeploymentLicenseSettingsLicenseSource(
+            d.pop("licenseSource")
+        )
 
         license_file_content = d.pop("licenseFileContent", UNSET)
 
         _license_uid = d.pop("licenseUid", UNSET)
-        license_uid: Union[Unset, UUID]
+        license_uid: UUID | Unset
         if isinstance(_license_uid, Unset):
             license_uid = UNSET
         else:

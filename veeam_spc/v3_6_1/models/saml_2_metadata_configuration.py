@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.saml_2_contact_person_configuration import Saml2ContactPersonConfiguration
-    from ..models.saml_2_organization_configuration import Saml2OrganizationConfiguration
+    from ..models.saml_2_contact_person_configuration import (
+        Saml2ContactPersonConfiguration,
+    )
+    from ..models.saml_2_organization_configuration import (
+        Saml2OrganizationConfiguration,
+    )
     from ..models.saml_2_requested_attribute import Saml2RequestedAttribute
 
 
@@ -22,22 +28,22 @@ class Saml2MetadataConfiguration:
     Attributes:
         organization (Saml2OrganizationConfiguration): Organization that supplies a SAML2 entity.
         contact_person (Saml2ContactPersonConfiguration): Contact person for a service provider.
-        cache_duration (Union[Unset, str]): Time period during which remote parties may cache metadata before
-            refetching. Default: 'PT1H'.
-        valid_duration (Union[Unset, str]): Maximum time period during which metadata remains valid in case a refresh
-            attempt fails. Default: '7.00:00:00'.
-        want_assertions_signed (Union[Unset, bool]): Indicates whether service provider requires signing Assertions in
+        cache_duration (str | Unset): Time period during which remote parties may cache metadata before refetching.
+            Default: 'PT1H'.
+        valid_duration (str | Unset): Maximum time period during which metadata remains valid in case a refresh attempt
+            fails. Default: '7.00:00:00'.
+        want_assertions_signed (bool | Unset): Indicates whether service provider requires signing Assertions in
             addition to signing the SAML response. Default: True.
-        requested_attributes (Union[None, Unset, list['Saml2RequestedAttribute']]): Array of attributes that a service
-            provider expects an identity provider to include in Assertions.
+        requested_attributes (list[Saml2RequestedAttribute] | None | Unset): Array of attributes that a service provider
+            expects an identity provider to include in Assertions.
     """
 
-    organization: "Saml2OrganizationConfiguration"
-    contact_person: "Saml2ContactPersonConfiguration"
-    cache_duration: Union[Unset, str] = "PT1H"
-    valid_duration: Union[Unset, str] = "7.00:00:00"
-    want_assertions_signed: Union[Unset, bool] = True
-    requested_attributes: Union[None, Unset, list["Saml2RequestedAttribute"]] = UNSET
+    organization: Saml2OrganizationConfiguration
+    contact_person: Saml2ContactPersonConfiguration
+    cache_duration: str | Unset = "PT1H"
+    valid_duration: str | Unset = "7.00:00:00"
+    want_assertions_signed: bool | Unset = True
+    requested_attributes: list[Saml2RequestedAttribute] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,13 +57,15 @@ class Saml2MetadataConfiguration:
 
         want_assertions_signed = self.want_assertions_signed
 
-        requested_attributes: Union[None, Unset, list[dict[str, Any]]]
+        requested_attributes: list[dict[str, Any]] | None | Unset
         if isinstance(self.requested_attributes, Unset):
             requested_attributes = UNSET
         elif isinstance(self.requested_attributes, list):
             requested_attributes = []
             for requested_attributes_type_0_item_data in self.requested_attributes:
-                requested_attributes_type_0_item = requested_attributes_type_0_item_data.to_dict()
+                requested_attributes_type_0_item = (
+                    requested_attributes_type_0_item_data.to_dict()
+                )
                 requested_attributes.append(requested_attributes_type_0_item)
 
         else:
@@ -83,15 +91,21 @@ class Saml2MetadataConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.saml_2_contact_person_configuration import Saml2ContactPersonConfiguration
-        from ..models.saml_2_organization_configuration import Saml2OrganizationConfiguration
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.saml_2_contact_person_configuration import (
+            Saml2ContactPersonConfiguration,
+        )
+        from ..models.saml_2_organization_configuration import (
+            Saml2OrganizationConfiguration,
+        )
         from ..models.saml_2_requested_attribute import Saml2RequestedAttribute
 
         d = dict(src_dict)
         organization = Saml2OrganizationConfiguration.from_dict(d.pop("organization"))
 
-        contact_person = Saml2ContactPersonConfiguration.from_dict(d.pop("contactPerson"))
+        contact_person = Saml2ContactPersonConfiguration.from_dict(
+            d.pop("contactPerson")
+        )
 
         cache_duration = d.pop("cacheDuration", UNSET)
 
@@ -99,7 +113,9 @@ class Saml2MetadataConfiguration:
 
         want_assertions_signed = d.pop("wantAssertionsSigned", UNSET)
 
-        def _parse_requested_attributes(data: object) -> Union[None, Unset, list["Saml2RequestedAttribute"]]:
+        def _parse_requested_attributes(
+            data: object,
+        ) -> list[Saml2RequestedAttribute] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -109,19 +125,25 @@ class Saml2MetadataConfiguration:
                     raise TypeError()
                 requested_attributes_type_0 = []
                 _requested_attributes_type_0 = data
-                for requested_attributes_type_0_item_data in _requested_attributes_type_0:
-                    requested_attributes_type_0_item = Saml2RequestedAttribute.from_dict(
-                        requested_attributes_type_0_item_data
+                for (
+                    requested_attributes_type_0_item_data
+                ) in _requested_attributes_type_0:
+                    requested_attributes_type_0_item = (
+                        Saml2RequestedAttribute.from_dict(
+                            requested_attributes_type_0_item_data
+                        )
                     )
 
                     requested_attributes_type_0.append(requested_attributes_type_0_item)
 
                 return requested_attributes_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list["Saml2RequestedAttribute"]], data)
+            return cast(list[Saml2RequestedAttribute] | None | Unset, data)
 
-        requested_attributes = _parse_requested_attributes(d.pop("requestedAttributes", UNSET))
+        requested_attributes = _parse_requested_attributes(
+            d.pop("requestedAttributes", UNSET)
+        )
 
         saml_2_metadata_configuration = cls(
             organization=organization,

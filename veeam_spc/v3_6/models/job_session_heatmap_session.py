@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.job_session_heatmap_job_result import JobSessionHeatmapJobResult
 from ..models.job_session_heatmap_job_type import JobSessionHeatmapJobType
@@ -20,42 +21,42 @@ T = TypeVar("T", bound="JobSessionHeatmapSession")
 class JobSessionHeatmapSession:
     """
     Attributes:
-        job_name (Union[Unset, str]): Name of a job.
-        server_name (Union[Unset, str]): Name of a server on which a job is configured.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent.
-        location_name (Union[Unset, str]): Name of a location to which a job belongs.
-        location_uid (Union[Unset, UUID]): UID assigned to a location to which a job belongs.
-        organization_name (Union[Unset, str]): Name of an organization to which a job belongs.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization to which a job belongs.
-        start_time (Union[Unset, datetime.datetime]): Date and time when a job session started.
-        end_time (Union[Unset, datetime.datetime]): Date and time when a job session ended.
-        duration (Union[Unset, int]): Time taken to complete a job session, in seconds.
-        session_uid (Union[Unset, UUID]): UID assigned to a job session.
-        failure_message (Union[Unset, str]): Information on job sessions that finished with errors and warnings.
-        time_shift_minutes (Union[Unset, int]): Offset from the local time of a job session, in minutes.
-        result (Union[Unset, JobSessionHeatmapJobResult]): Result of a job session.
-        job_type (Union[Unset, JobSessionHeatmapJobType]): Type of a job.
-        workload_type (Union[Unset, JobSessionHeatmapWorkloadType]): Type of workloads processed by a job session.
-        platform_type (Union[Unset, JobSessionHeatmapPlatformType]): Platform of processed workloads.
+        job_name (str | Unset): Name of a job.
+        server_name (str | Unset): Name of a server on which a job is configured.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent.
+        location_name (str | Unset): Name of a location to which a job belongs.
+        location_uid (UUID | Unset): UID assigned to a location to which a job belongs.
+        organization_name (str | Unset): Name of an organization to which a job belongs.
+        organization_uid (UUID | Unset): UID assigned to an organization to which a job belongs.
+        start_time (datetime.datetime | Unset): Date and time when a job session started.
+        end_time (datetime.datetime | Unset): Date and time when a job session ended.
+        duration (int | Unset): Time taken to complete a job session, in seconds.
+        session_uid (UUID | Unset): UID assigned to a job session.
+        failure_message (str | Unset): Information on job sessions that finished with errors and warnings.
+        time_shift_minutes (int | Unset): Offset from the local time of a job session, in minutes.
+        result (JobSessionHeatmapJobResult | Unset): Result of a job session.
+        job_type (JobSessionHeatmapJobType | Unset): Type of a job.
+        workload_type (JobSessionHeatmapWorkloadType | Unset): Type of workloads processed by a job session.
+        platform_type (JobSessionHeatmapPlatformType | Unset): Platform of processed workloads.
     """
 
-    job_name: Union[Unset, str] = UNSET
-    server_name: Union[Unset, str] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    location_name: Union[Unset, str] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    organization_name: Union[Unset, str] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    start_time: Union[Unset, datetime.datetime] = UNSET
-    end_time: Union[Unset, datetime.datetime] = UNSET
-    duration: Union[Unset, int] = UNSET
-    session_uid: Union[Unset, UUID] = UNSET
-    failure_message: Union[Unset, str] = UNSET
-    time_shift_minutes: Union[Unset, int] = UNSET
-    result: Union[Unset, JobSessionHeatmapJobResult] = UNSET
-    job_type: Union[Unset, JobSessionHeatmapJobType] = UNSET
-    workload_type: Union[Unset, JobSessionHeatmapWorkloadType] = UNSET
-    platform_type: Union[Unset, JobSessionHeatmapPlatformType] = UNSET
+    job_name: str | Unset = UNSET
+    server_name: str | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    location_name: str | Unset = UNSET
+    location_uid: UUID | Unset = UNSET
+    organization_name: str | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    start_time: datetime.datetime | Unset = UNSET
+    end_time: datetime.datetime | Unset = UNSET
+    duration: int | Unset = UNSET
+    session_uid: UUID | Unset = UNSET
+    failure_message: str | Unset = UNSET
+    time_shift_minutes: int | Unset = UNSET
+    result: JobSessionHeatmapJobResult | Unset = UNSET
+    job_type: JobSessionHeatmapJobType | Unset = UNSET
+    workload_type: JobSessionHeatmapWorkloadType | Unset = UNSET
+    platform_type: JobSessionHeatmapPlatformType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -63,33 +64,33 @@ class JobSessionHeatmapSession:
 
         server_name = self.server_name
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
         location_name = self.location_name
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
         organization_name = self.organization_name
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        start_time: Union[Unset, str] = UNSET
+        start_time: str | Unset = UNSET
         if not isinstance(self.start_time, Unset):
             start_time = self.start_time.isoformat()
 
-        end_time: Union[Unset, str] = UNSET
+        end_time: str | Unset = UNSET
         if not isinstance(self.end_time, Unset):
             end_time = self.end_time.isoformat()
 
         duration = self.duration
 
-        session_uid: Union[Unset, str] = UNSET
+        session_uid: str | Unset = UNSET
         if not isinstance(self.session_uid, Unset):
             session_uid = str(self.session_uid)
 
@@ -97,19 +98,19 @@ class JobSessionHeatmapSession:
 
         time_shift_minutes = self.time_shift_minutes
 
-        result: Union[Unset, str] = UNSET
+        result: str | Unset = UNSET
         if not isinstance(self.result, Unset):
             result = self.result.value
 
-        job_type: Union[Unset, str] = UNSET
+        job_type: str | Unset = UNSET
         if not isinstance(self.job_type, Unset):
             job_type = self.job_type.value
 
-        workload_type: Union[Unset, str] = UNSET
+        workload_type: str | Unset = UNSET
         if not isinstance(self.workload_type, Unset):
             workload_type = self.workload_type.value
 
-        platform_type: Union[Unset, str] = UNSET
+        platform_type: str | Unset = UNSET
         if not isinstance(self.platform_type, Unset):
             platform_type = self.platform_type.value
 
@@ -154,14 +155,14 @@ class JobSessionHeatmapSession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         job_name = d.pop("jobName", UNSET)
 
         server_name = d.pop("serverName", UNSET)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
@@ -170,7 +171,7 @@ class JobSessionHeatmapSession:
         location_name = d.pop("locationName", UNSET)
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:
@@ -179,30 +180,30 @@ class JobSessionHeatmapSession:
         organization_name = d.pop("organizationName", UNSET)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
         _start_time = d.pop("startTime", UNSET)
-        start_time: Union[Unset, datetime.datetime]
+        start_time: datetime.datetime | Unset
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         _end_time = d.pop("endTime", UNSET)
-        end_time: Union[Unset, datetime.datetime]
+        end_time: datetime.datetime | Unset
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         duration = d.pop("duration", UNSET)
 
         _session_uid = d.pop("sessionUid", UNSET)
-        session_uid: Union[Unset, UUID]
+        session_uid: UUID | Unset
         if isinstance(_session_uid, Unset):
             session_uid = UNSET
         else:
@@ -213,28 +214,28 @@ class JobSessionHeatmapSession:
         time_shift_minutes = d.pop("timeShiftMinutes", UNSET)
 
         _result = d.pop("result", UNSET)
-        result: Union[Unset, JobSessionHeatmapJobResult]
+        result: JobSessionHeatmapJobResult | Unset
         if isinstance(_result, Unset):
             result = UNSET
         else:
             result = JobSessionHeatmapJobResult(_result)
 
         _job_type = d.pop("jobType", UNSET)
-        job_type: Union[Unset, JobSessionHeatmapJobType]
+        job_type: JobSessionHeatmapJobType | Unset
         if isinstance(_job_type, Unset):
             job_type = UNSET
         else:
             job_type = JobSessionHeatmapJobType(_job_type)
 
         _workload_type = d.pop("workloadType", UNSET)
-        workload_type: Union[Unset, JobSessionHeatmapWorkloadType]
+        workload_type: JobSessionHeatmapWorkloadType | Unset
         if isinstance(_workload_type, Unset):
             workload_type = UNSET
         else:
             workload_type = JobSessionHeatmapWorkloadType(_workload_type)
 
         _platform_type = d.pop("platformType", UNSET)
-        platform_type: Union[Unset, JobSessionHeatmapPlatformType]
+        platform_type: JobSessionHeatmapPlatformType | Unset
         if isinstance(_platform_type, Unset):
             platform_type = UNSET
         else:

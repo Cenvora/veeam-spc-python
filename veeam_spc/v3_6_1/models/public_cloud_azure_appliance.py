@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,33 +19,33 @@ class PublicCloudAzureAppliance:
     Attributes:
         guest_os_credentials_uid (UUID): UID assigned to guest OS credentials record.
         account_uid (UUID): UID assigned to an account in Microsoft Azure.
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Public Clouds appliance.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to management agent installed on a server where Veeam
-            Backup for Public Clouds appliance is deployed.
-        environment (Union[Unset, EAzureEnvironmentIdReadonly]): Type of a Microsoft Azure cloud environment.
-        subscription_id (Union[Unset, str]): ID assigned to a Microsoft Azure subscription.
-        tenant_id (Union[Unset, str]): ID assigned to a tenant available to a Microsoft Azure account.
-        description (Union[None, Unset, str]): Description of a Veeam Backup for Public Clouds appliance.
-        public_address (Union[Unset, str]): URL of a Veeam Backup for Public Clouds appliance.
-        private_network_address (Union[None, Unset, str]): Private IP address or DNS name of a network.
-        virtual_machine_id (Union[Unset, str]): ID assigned to a VM.
-        certificate_thumbprint (Union[Unset, str]): Thumbprint of a security certificate.
-        data_center_id (Union[Unset, str]): ID assigned to a Microsoft Azure datacenter
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup for Public Clouds appliance.
+        management_agent_uid (UUID | Unset): UID assigned to management agent installed on a server where Veeam Backup
+            for Public Clouds appliance is deployed.
+        environment (EAzureEnvironmentIdReadonly | Unset): Type of a Microsoft Azure cloud environment.
+        subscription_id (str | Unset): ID assigned to a Microsoft Azure subscription.
+        tenant_id (str | Unset): ID assigned to a tenant available to a Microsoft Azure account.
+        description (None | str | Unset): Description of a Veeam Backup for Public Clouds appliance.
+        public_address (str | Unset): URL of a Veeam Backup for Public Clouds appliance.
+        private_network_address (None | str | Unset): Private IP address or DNS name of a network.
+        virtual_machine_id (str | Unset): ID assigned to a VM.
+        certificate_thumbprint (str | Unset): Thumbprint of a security certificate.
+        data_center_id (str | Unset): ID assigned to a Microsoft Azure datacenter
     """
 
     guest_os_credentials_uid: UUID
     account_uid: UUID
-    instance_uid: Union[Unset, UUID] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    environment: Union[Unset, EAzureEnvironmentIdReadonly] = UNSET
-    subscription_id: Union[Unset, str] = UNSET
-    tenant_id: Union[Unset, str] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    public_address: Union[Unset, str] = UNSET
-    private_network_address: Union[None, Unset, str] = UNSET
-    virtual_machine_id: Union[Unset, str] = UNSET
-    certificate_thumbprint: Union[Unset, str] = UNSET
-    data_center_id: Union[Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    environment: EAzureEnvironmentIdReadonly | Unset = UNSET
+    subscription_id: str | Unset = UNSET
+    tenant_id: str | Unset = UNSET
+    description: None | str | Unset = UNSET
+    public_address: str | Unset = UNSET
+    private_network_address: None | str | Unset = UNSET
+    virtual_machine_id: str | Unset = UNSET
+    certificate_thumbprint: str | Unset = UNSET
+    data_center_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,15 +53,15 @@ class PublicCloudAzureAppliance:
 
         account_uid = str(self.account_uid)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
-        environment: Union[Unset, str] = UNSET
+        environment: str | Unset = UNSET
         if not isinstance(self.environment, Unset):
             environment = self.environment.value
 
@@ -67,7 +69,7 @@ class PublicCloudAzureAppliance:
 
         tenant_id = self.tenant_id
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
@@ -75,7 +77,7 @@ class PublicCloudAzureAppliance:
 
         public_address = self.public_address
 
-        private_network_address: Union[None, Unset, str]
+        private_network_address: None | str | Unset
         if isinstance(self.private_network_address, Unset):
             private_network_address = UNSET
         else:
@@ -121,28 +123,28 @@ class PublicCloudAzureAppliance:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         guest_os_credentials_uid = UUID(d.pop("guestOsCredentialsUid"))
 
         account_uid = UUID(d.pop("accountUid"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
             management_agent_uid = UUID(_management_agent_uid)
 
         _environment = d.pop("environment", UNSET)
-        environment: Union[Unset, EAzureEnvironmentIdReadonly]
+        environment: EAzureEnvironmentIdReadonly | Unset
         if isinstance(_environment, Unset):
             environment = UNSET
         else:
@@ -152,25 +154,27 @@ class PublicCloudAzureAppliance:
 
         tenant_id = d.pop("tenantId", UNSET)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
         public_address = d.pop("publicAddress", UNSET)
 
-        def _parse_private_network_address(data: object) -> Union[None, Unset, str]:
+        def _parse_private_network_address(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        private_network_address = _parse_private_network_address(d.pop("privateNetworkAddress", UNSET))
+        private_network_address = _parse_private_network_address(
+            d.pop("privateNetworkAddress", UNSET)
+        )
 
         virtual_machine_id = d.pop("virtualMachineId", UNSET)
 

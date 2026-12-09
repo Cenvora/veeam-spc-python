@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365Microsoft365OrganizationExpand(str, Enum):
+class Vb365Microsoft365OrganizationExpand(StrEnum):
     ORGANIZATIONBASE = "OrganizationBase"
 
     def __str__(self) -> str:

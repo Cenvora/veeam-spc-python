@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,26 +20,25 @@ T = TypeVar("T", bound="LinuxDeploymentConfiguration")
 class LinuxDeploymentConfiguration:
     """
     Attributes:
-        backup_policy_uid (Union[Unset, UUID]): UID of a backup policy that is assigned to Veeam Agent for Linux.
-        set_read_only_access (Union[Unset, bool]): Indicates whether the read-only access mode is enabled for Veeam
-            Agent for Linux. Default: True.
-        credentials (Union[Unset, list['LinuxDiscoveryCredentials']]): Credentials required to access discovered
-            computers.
+        backup_policy_uid (UUID | Unset): UID of a backup policy that is assigned to Veeam Agent for Linux.
+        set_read_only_access (bool | Unset): Indicates whether the read-only access mode is enabled for Veeam Agent for
+            Linux. Default: True.
+        credentials (list[LinuxDiscoveryCredentials] | Unset): Credentials required to access discovered computers.
     """
 
-    backup_policy_uid: Union[Unset, UUID] = UNSET
-    set_read_only_access: Union[Unset, bool] = True
-    credentials: Union[Unset, list["LinuxDiscoveryCredentials"]] = UNSET
+    backup_policy_uid: UUID | Unset = UNSET
+    set_read_only_access: bool | Unset = True
+    credentials: list[LinuxDiscoveryCredentials] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_policy_uid: Union[Unset, str] = UNSET
+        backup_policy_uid: str | Unset = UNSET
         if not isinstance(self.backup_policy_uid, Unset):
             backup_policy_uid = str(self.backup_policy_uid)
 
         set_read_only_access = self.set_read_only_access
 
-        credentials: Union[Unset, list[dict[str, Any]]] = UNSET
+        credentials: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.credentials, Unset):
             credentials = []
             for credentials_item_data in self.credentials:
@@ -57,12 +58,12 @@ class LinuxDeploymentConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_discovery_credentials import LinuxDiscoveryCredentials
 
         d = dict(src_dict)
         _backup_policy_uid = d.pop("backupPolicyUid", UNSET)
-        backup_policy_uid: Union[Unset, UUID]
+        backup_policy_uid: UUID | Unset
         if isinstance(_backup_policy_uid, Unset):
             backup_policy_uid = UNSET
         else:
@@ -70,12 +71,16 @@ class LinuxDeploymentConfiguration:
 
         set_read_only_access = d.pop("setReadOnlyAccess", UNSET)
 
-        credentials = []
         _credentials = d.pop("credentials", UNSET)
-        for credentials_item_data in _credentials or []:
-            credentials_item = LinuxDiscoveryCredentials.from_dict(credentials_item_data)
+        credentials: list[LinuxDiscoveryCredentials] | Unset = UNSET
+        if _credentials is not UNSET:
+            credentials = []
+            for credentials_item_data in _credentials:
+                credentials_item = LinuxDiscoveryCredentials.from_dict(
+                    credentials_item_data
+                )
 
-            credentials.append(credentials_item)
+                credentials.append(credentials_item)
 
         linux_deployment_configuration = cls(
             backup_policy_uid=backup_policy_uid,

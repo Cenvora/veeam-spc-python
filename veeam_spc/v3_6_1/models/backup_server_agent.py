@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_agent_installation_status import BackupServerAgentInstallationStatus
+from ..models.backup_server_agent_installation_status import (
+    BackupServerAgentInstallationStatus,
+)
 from ..models.backup_server_agent_license import BackupServerAgentLicense
 from ..models.backup_server_agent_license_status import BackupServerAgentLicenseStatus
 from ..models.backup_server_agent_os_type import BackupServerAgentOsType
@@ -18,42 +22,41 @@ T = TypeVar("T", bound="BackupServerAgent")
 class BackupServerAgent:
     """
     Attributes:
-        instance_uid (Union[None, UUID, Unset]): UID assigned to a Veeam backup agent.
-        name (Union[None, Unset, str]): Name of a Veeam backup agent.
-        machine_name (Union[None, Unset, str]): DNS name of a machine on which a Veeam backup agent is installed.
-        guest_os (Union[None, Unset, str]): Operating system installed on a computer.
-        version (Union[None, Unset, str]): Version of a Veeam backup agent.
-        bios_uid (Union[None, UUID, Unset]): UUID in Win32_ComputerSystem WMI class.
-        ip_addresses (Union[None, Unset, list[str]]): Computer IP addresses.
-        protection_groups (Union[None, Unset, list[UUID]]): Protection group UIDs.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server that manages a Veeam
+        instance_uid (None | Unset | UUID): UID assigned to a Veeam backup agent.
+        name (None | str | Unset): Name of a Veeam backup agent.
+        machine_name (None | str | Unset): DNS name of a machine on which a Veeam backup agent is installed.
+        guest_os (None | str | Unset): Operating system installed on a computer.
+        version (None | str | Unset): Version of a Veeam backup agent.
+        bios_uid (None | Unset | UUID): UUID in Win32_ComputerSystem WMI class.
+        ip_addresses (list[str] | None | Unset): Computer IP addresses.
+        protection_groups (list[UUID] | None | Unset): Protection group UIDs.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server that manages a Veeam
             backup agent.
-        is_unmanaged (Union[None, Unset, bool]): Indicates whether a Veeam backup agent is unmanaged.
-        installation_status (Union[Unset, BackupServerAgentInstallationStatus]): Status of Veeam backup agent
-            installation.
-        license_ (Union[Unset, BackupServerAgentLicense]): Type of a Veeam backup agent license.
-        license_status (Union[Unset, BackupServerAgentLicenseStatus]): Status of a Veeam backup agent license.
-        os_type (Union[Unset, BackupServerAgentOsType]): Type of a Veeam backup agent operating system.
+        is_unmanaged (bool | None | Unset): Indicates whether a Veeam backup agent is unmanaged.
+        installation_status (BackupServerAgentInstallationStatus | Unset): Status of Veeam backup agent installation.
+        license_ (BackupServerAgentLicense | Unset): Type of a Veeam backup agent license.
+        license_status (BackupServerAgentLicenseStatus | Unset): Status of a Veeam backup agent license.
+        os_type (BackupServerAgentOsType | Unset): Type of a Veeam backup agent operating system.
     """
 
-    instance_uid: Union[None, UUID, Unset] = UNSET
-    name: Union[None, Unset, str] = UNSET
-    machine_name: Union[None, Unset, str] = UNSET
-    guest_os: Union[None, Unset, str] = UNSET
-    version: Union[None, Unset, str] = UNSET
-    bios_uid: Union[None, UUID, Unset] = UNSET
-    ip_addresses: Union[None, Unset, list[str]] = UNSET
-    protection_groups: Union[None, Unset, list[UUID]] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    is_unmanaged: Union[None, Unset, bool] = UNSET
-    installation_status: Union[Unset, BackupServerAgentInstallationStatus] = UNSET
-    license_: Union[Unset, BackupServerAgentLicense] = UNSET
-    license_status: Union[Unset, BackupServerAgentLicenseStatus] = UNSET
-    os_type: Union[Unset, BackupServerAgentOsType] = UNSET
+    instance_uid: None | Unset | UUID = UNSET
+    name: None | str | Unset = UNSET
+    machine_name: None | str | Unset = UNSET
+    guest_os: None | str | Unset = UNSET
+    version: None | str | Unset = UNSET
+    bios_uid: None | Unset | UUID = UNSET
+    ip_addresses: list[str] | None | Unset = UNSET
+    protection_groups: list[UUID] | None | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    is_unmanaged: bool | None | Unset = UNSET
+    installation_status: BackupServerAgentInstallationStatus | Unset = UNSET
+    license_: BackupServerAgentLicense | Unset = UNSET
+    license_status: BackupServerAgentLicenseStatus | Unset = UNSET
+    os_type: BackupServerAgentOsType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[None, Unset, str]
+        instance_uid: None | str | Unset
         if isinstance(self.instance_uid, Unset):
             instance_uid = UNSET
         elif isinstance(self.instance_uid, UUID):
@@ -61,31 +64,31 @@ class BackupServerAgent:
         else:
             instance_uid = self.instance_uid
 
-        name: Union[None, Unset, str]
+        name: None | str | Unset
         if isinstance(self.name, Unset):
             name = UNSET
         else:
             name = self.name
 
-        machine_name: Union[None, Unset, str]
+        machine_name: None | str | Unset
         if isinstance(self.machine_name, Unset):
             machine_name = UNSET
         else:
             machine_name = self.machine_name
 
-        guest_os: Union[None, Unset, str]
+        guest_os: None | str | Unset
         if isinstance(self.guest_os, Unset):
             guest_os = UNSET
         else:
             guest_os = self.guest_os
 
-        version: Union[None, Unset, str]
+        version: None | str | Unset
         if isinstance(self.version, Unset):
             version = UNSET
         else:
             version = self.version
 
-        bios_uid: Union[None, Unset, str]
+        bios_uid: None | str | Unset
         if isinstance(self.bios_uid, Unset):
             bios_uid = UNSET
         elif isinstance(self.bios_uid, UUID):
@@ -93,7 +96,7 @@ class BackupServerAgent:
         else:
             bios_uid = self.bios_uid
 
-        ip_addresses: Union[None, Unset, list[str]]
+        ip_addresses: list[str] | None | Unset
         if isinstance(self.ip_addresses, Unset):
             ip_addresses = UNSET
         elif isinstance(self.ip_addresses, list):
@@ -102,7 +105,7 @@ class BackupServerAgent:
         else:
             ip_addresses = self.ip_addresses
 
-        protection_groups: Union[None, Unset, list[str]]
+        protection_groups: list[str] | None | Unset
         if isinstance(self.protection_groups, Unset):
             protection_groups = UNSET
         elif isinstance(self.protection_groups, list):
@@ -114,29 +117,29 @@ class BackupServerAgent:
         else:
             protection_groups = self.protection_groups
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        is_unmanaged: Union[None, Unset, bool]
+        is_unmanaged: bool | None | Unset
         if isinstance(self.is_unmanaged, Unset):
             is_unmanaged = UNSET
         else:
             is_unmanaged = self.is_unmanaged
 
-        installation_status: Union[Unset, str] = UNSET
+        installation_status: str | Unset = UNSET
         if not isinstance(self.installation_status, Unset):
             installation_status = self.installation_status.value
 
-        license_: Union[Unset, str] = UNSET
+        license_: str | Unset = UNSET
         if not isinstance(self.license_, Unset):
             license_ = self.license_.value
 
-        license_status: Union[Unset, str] = UNSET
+        license_status: str | Unset = UNSET
         if not isinstance(self.license_status, Unset):
             license_status = self.license_status.value
 
-        os_type: Union[Unset, str] = UNSET
+        os_type: str | Unset = UNSET
         if not isinstance(self.os_type, Unset):
             os_type = self.os_type.value
 
@@ -175,10 +178,10 @@ class BackupServerAgent:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_instance_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_instance_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -189,49 +192,49 @@ class BackupServerAgent:
                 instance_uid_type_0 = UUID(data)
 
                 return instance_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         instance_uid = _parse_instance_uid(d.pop("instanceUid", UNSET))
 
-        def _parse_name(data: object) -> Union[None, Unset, str]:
+        def _parse_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         name = _parse_name(d.pop("name", UNSET))
 
-        def _parse_machine_name(data: object) -> Union[None, Unset, str]:
+        def _parse_machine_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         machine_name = _parse_machine_name(d.pop("machineName", UNSET))
 
-        def _parse_guest_os(data: object) -> Union[None, Unset, str]:
+        def _parse_guest_os(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         guest_os = _parse_guest_os(d.pop("guestOs", UNSET))
 
-        def _parse_version(data: object) -> Union[None, Unset, str]:
+        def _parse_version(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         version = _parse_version(d.pop("version", UNSET))
 
-        def _parse_bios_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_bios_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -242,13 +245,13 @@ class BackupServerAgent:
                 bios_uid_type_0 = UUID(data)
 
                 return bios_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         bios_uid = _parse_bios_uid(d.pop("biosUid", UNSET))
 
-        def _parse_ip_addresses(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_ip_addresses(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -259,13 +262,13 @@ class BackupServerAgent:
                 ip_addresses_type_0 = cast(list[str], data)
 
                 return ip_addresses_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
         ip_addresses = _parse_ip_addresses(d.pop("ipAddresses", UNSET))
 
-        def _parse_protection_groups(data: object) -> Union[None, Unset, list[UUID]]:
+        def _parse_protection_groups(data: object) -> list[UUID] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -276,56 +279,60 @@ class BackupServerAgent:
                 protection_groups_type_0 = []
                 _protection_groups_type_0 = data
                 for protection_groups_type_0_item_data in _protection_groups_type_0:
-                    protection_groups_type_0_item = UUID(protection_groups_type_0_item_data)
+                    protection_groups_type_0_item = UUID(
+                        protection_groups_type_0_item_data
+                    )
 
                     protection_groups_type_0.append(protection_groups_type_0_item)
 
                 return protection_groups_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[UUID]], data)
+            return cast(list[UUID] | None | Unset, data)
 
         protection_groups = _parse_protection_groups(d.pop("protectionGroups", UNSET))
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
-        def _parse_is_unmanaged(data: object) -> Union[None, Unset, bool]:
+        def _parse_is_unmanaged(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         is_unmanaged = _parse_is_unmanaged(d.pop("isUnmanaged", UNSET))
 
         _installation_status = d.pop("installationStatus", UNSET)
-        installation_status: Union[Unset, BackupServerAgentInstallationStatus]
+        installation_status: BackupServerAgentInstallationStatus | Unset
         if isinstance(_installation_status, Unset):
             installation_status = UNSET
         else:
-            installation_status = BackupServerAgentInstallationStatus(_installation_status)
+            installation_status = BackupServerAgentInstallationStatus(
+                _installation_status
+            )
 
         _license_ = d.pop("license", UNSET)
-        license_: Union[Unset, BackupServerAgentLicense]
+        license_: BackupServerAgentLicense | Unset
         if isinstance(_license_, Unset):
             license_ = UNSET
         else:
             license_ = BackupServerAgentLicense(_license_)
 
         _license_status = d.pop("licenseStatus", UNSET)
-        license_status: Union[Unset, BackupServerAgentLicenseStatus]
+        license_status: BackupServerAgentLicenseStatus | Unset
         if isinstance(_license_status, Unset):
             license_status = UNSET
         else:
             license_status = BackupServerAgentLicenseStatus(_license_status)
 
         _os_type = d.pop("osType", UNSET)
-        os_type: Union[Unset, BackupServerAgentOsType]
+        os_type: BackupServerAgentOsType | Unset
         if isinstance(_os_type, Unset):
             os_type = UNSET
         else:

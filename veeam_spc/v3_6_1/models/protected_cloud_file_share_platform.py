@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedCloudFileSharePlatform(str, Enum):
+class ProtectedCloudFileSharePlatform(StrEnum):
     AMAZON = "Amazon"
     AZURE = "Azure"
     UNKNOWN = "Unknown"

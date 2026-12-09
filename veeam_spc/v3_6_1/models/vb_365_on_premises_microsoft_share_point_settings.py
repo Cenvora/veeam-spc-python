@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,37 +15,37 @@ T = TypeVar("T", bound="Vb365OnPremisesMicrosoftSharePointSettings")
 class Vb365OnPremisesMicrosoftSharePointSettings:
     """
     Attributes:
-        server_name (Union[Unset, str]): Microsoft SharePoint Online server EWS endpoint URL.
-        server_port (Union[None, Unset, int]): Port that is used to access a Microsoft SharePoint Online server. Default
-            port is 5985.
-        grant_impersonation (Union[Unset, bool]): Indicates whether backup jobs can process all items within a Microsoft
+        server_name (str | Unset): Microsoft SharePoint Online server EWS endpoint URL.
+        server_port (int | None | Unset): Port that is used to access a Microsoft SharePoint Online server. Default port
+            is 5985.
+        grant_impersonation (bool | Unset): Indicates whether backup jobs can process all items within a Microsoft
             SharePoint Online organization.
-        user_name (Union[Unset, str]): User name of an account that is used to access an on-premises Microsoft
-            SharePoint Online organization.
-        use_ssl (Union[Unset, bool]): Indicates whether Veeam Backup for Microsoft Office 365 uses a secure connection
-            with Microsoft SharePoint organization server.
-        skip_c_averification (Union[Unset, bool]): Indicates whether Certificate Authority verification check must not
-            be performed.
-        skip_common_name_verification (Union[Unset, bool]): Indicates whether Common Name verification check must not be
+        user_name (str | Unset): User name of an account that is used to access an on-premises Microsoft SharePoint
+            Online organization.
+        use_ssl (bool | Unset): Indicates whether Veeam Backup for Microsoft Office 365 uses a secure connection with
+            Microsoft SharePoint organization server.
+        skip_c_averification (bool | Unset): Indicates whether Certificate Authority verification check must not be
             performed.
-        skip_revocation_check (Union[Unset, bool]): Indicates whether the check of certificate expiration against the
+        skip_common_name_verification (bool | Unset): Indicates whether Common Name verification check must not be
+            performed.
+        skip_revocation_check (bool | Unset): Indicates whether the check of certificate expiration against the
             certificate revocation list must not be performed.
     """
 
-    server_name: Union[Unset, str] = UNSET
-    server_port: Union[None, Unset, int] = UNSET
-    grant_impersonation: Union[Unset, bool] = UNSET
-    user_name: Union[Unset, str] = UNSET
-    use_ssl: Union[Unset, bool] = UNSET
-    skip_c_averification: Union[Unset, bool] = UNSET
-    skip_common_name_verification: Union[Unset, bool] = UNSET
-    skip_revocation_check: Union[Unset, bool] = UNSET
+    server_name: str | Unset = UNSET
+    server_port: int | None | Unset = UNSET
+    grant_impersonation: bool | Unset = UNSET
+    user_name: str | Unset = UNSET
+    use_ssl: bool | Unset = UNSET
+    skip_c_averification: bool | Unset = UNSET
+    skip_common_name_verification: bool | Unset = UNSET
+    skip_revocation_check: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         server_name = self.server_name
 
-        server_port: Union[None, Unset, int]
+        server_port: int | None | Unset
         if isinstance(self.server_port, Unset):
             server_port = UNSET
         else:
@@ -84,16 +86,16 @@ class Vb365OnPremisesMicrosoftSharePointSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         server_name = d.pop("serverName", UNSET)
 
-        def _parse_server_port(data: object) -> Union[None, Unset, int]:
+        def _parse_server_port(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         server_port = _parse_server_port(d.pop("serverPort", UNSET))
 

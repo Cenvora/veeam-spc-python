@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_failover_plan_restore_session import BackupFailoverPlanRestoreSession
+    from ..models.backup_failover_plan_restore_session import (
+        BackupFailoverPlanRestoreSession,
+    )
 
 
 T = TypeVar("T", bound="BackupFailoverPlanObject")
@@ -27,7 +29,8 @@ class BackupFailoverPlanObject:
         folder_name (str | Unset): Name of a folder that contains replicas.
         path (str | Unset): Path to a folder that contains replicas.
         backup_server_uid (UUID | Unset): Veeam Backup & Replication server on which a failover plan is configured.
-        restore_session (BackupFailoverPlanRestoreSession | Unset):
+        restore_session (BackupFailoverPlanRestoreSession | None | Unset): Information about a failover session. Can be
+            obtained only from a server with Veeam Backup & Replication version 11 or later.
     """
 
     instance_uid: UUID | Unset = UNSET
@@ -37,10 +40,14 @@ class BackupFailoverPlanObject:
     folder_name: str | Unset = UNSET
     path: str | Unset = UNSET
     backup_server_uid: UUID | Unset = UNSET
-    restore_session: BackupFailoverPlanRestoreSession | Unset = UNSET
+    restore_session: BackupFailoverPlanRestoreSession | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.backup_failover_plan_restore_session import (
+            BackupFailoverPlanRestoreSession,
+        )
+
         instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
@@ -61,9 +68,13 @@ class BackupFailoverPlanObject:
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        restore_session: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.restore_session, Unset):
+        restore_session: dict[str, Any] | None | Unset
+        if isinstance(self.restore_session, Unset):
+            restore_session = UNSET
+        elif isinstance(self.restore_session, BackupFailoverPlanRestoreSession):
             restore_session = self.restore_session.to_dict()
+        else:
+            restore_session = self.restore_session
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -88,8 +99,10 @@ class BackupFailoverPlanObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_failover_plan_restore_session import BackupFailoverPlanRestoreSession
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_failover_plan_restore_session import (
+            BackupFailoverPlanRestoreSession,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
@@ -121,12 +134,26 @@ class BackupFailoverPlanObject:
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
-        _restore_session = d.pop("restoreSession", UNSET)
-        restore_session: BackupFailoverPlanRestoreSession | Unset
-        if isinstance(_restore_session, Unset):
-            restore_session = UNSET
-        else:
-            restore_session = BackupFailoverPlanRestoreSession.from_dict(_restore_session)
+        def _parse_restore_session(
+            data: object,
+        ) -> BackupFailoverPlanRestoreSession | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                restore_session_type_0 = BackupFailoverPlanRestoreSession.from_dict(
+                    data
+                )
+
+                return restore_session_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupFailoverPlanRestoreSession | None | Unset, data)
+
+        restore_session = _parse_restore_session(d.pop("restoreSession", UNSET))
 
         backup_failover_plan_object = cls(
             instance_uid=instance_uid,

@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.linux_monthly_schedule_settings_monthly_mode import LinuxMonthlyScheduleSettingsMonthlyMode
-from ..models.linux_monthly_schedule_settings_with_time_day_of_week import LinuxMonthlyScheduleSettingsWithTimeDayOfWeek
+from ..models.linux_monthly_schedule_settings_monthly_mode import (
+    LinuxMonthlyScheduleSettingsMonthlyMode,
+)
+from ..models.linux_monthly_schedule_settings_with_time_day_of_week import (
+    LinuxMonthlyScheduleSettingsWithTimeDayOfWeek,
+)
 from ..models.linux_monthly_schedule_settings_with_time_week_day_number import (
     LinuxMonthlyScheduleSettingsWithTimeWeekDayNumber,
 )
@@ -94,7 +98,7 @@ class LinuxMonthlyScheduleSettingsWithTime:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         monthly_mode = LinuxMonthlyScheduleSettingsMonthlyMode(d.pop("monthlyMode"))
 
@@ -105,7 +109,9 @@ class LinuxMonthlyScheduleSettingsWithTime:
         if isinstance(_week_day_number, Unset):
             week_day_number = UNSET
         else:
-            week_day_number = LinuxMonthlyScheduleSettingsWithTimeWeekDayNumber(_week_day_number)
+            week_day_number = LinuxMonthlyScheduleSettingsWithTimeWeekDayNumber(
+                _week_day_number
+            )
 
         def _parse_day_of_month(data: object) -> int | None | Unset:
             if data is None:

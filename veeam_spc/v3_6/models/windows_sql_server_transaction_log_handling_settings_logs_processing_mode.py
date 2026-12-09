@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode(str, Enum):
+class WindowsSqlServerTransactionLogHandlingSettingsLogsProcessingMode(StrEnum):
     BACKUPLOGSPERIODICALLY = "BackupLogsPeriodically"
     DONOTTRUNCATELOGS = "DoNotTruncateLogs"
     TRUNCATELOGS = "TruncateLogs"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,25 +13,26 @@ T = TypeVar("T", bound="NotificationDiscoverySettings")
 
 @_attrs_define
 class NotificationDiscoverySettings:
-    r"""
+    """
     Attributes:
-        sender_name (Union[Unset, str]): Name of a sender.
-        from_ (Union[Unset, str]): Email address from which notifications are sent.
-        to (Union[Unset, str]): Email address at which notifications are sent.
-        subject (Union[Unset, str]): Text that is displayed as a subject of notification. Default: 'Company:
-            \\"%company%\\", Location: \\"%location%\\", Rule: \\"%ruleName%\\", Status: \\"%ruleStatus%\\" '.
-        is_daily_notification_enabled (Union[Unset, bool]): Indicates whether daily notifications are enabled.
-        daily_time (Union[Unset, str]): Time at which daily notifications are sent.
+        sender_name (str | Unset): Name of a sender.
+        from_ (str | Unset): Email address from which notifications are sent.
+        to (str | Unset): Email address at which notifications are sent.
+        subject (str | Unset): Text that is displayed as a subject of notification. Default: 'Company:
+            \\\\"%company%\\\\", Location: \\\\"%location%\\\\", Rule: \\\\"%ruleName%\\\\", Status: \\\\"%ruleStatus%\\\\"
+            '.
+        is_daily_notification_enabled (bool | Unset): Indicates whether daily notifications are enabled.
+        daily_time (str | Unset): Time at which daily notifications are sent.
     """
 
-    sender_name: Union[Unset, str] = UNSET
-    from_: Union[Unset, str] = UNSET
-    to: Union[Unset, str] = UNSET
-    subject: Union[Unset, str] = (
+    sender_name: str | Unset = UNSET
+    from_: str | Unset = UNSET
+    to: str | Unset = UNSET
+    subject: str | Unset = (
         'Company: \\"%company%\\", Location: \\"%location%\\", Rule: \\"%ruleName%\\", Status: \\"%ruleStatus%\\" '
     )
-    is_daily_notification_enabled: Union[Unset, bool] = UNSET
-    daily_time: Union[Unset, str] = UNSET
+    is_daily_notification_enabled: bool | Unset = UNSET
+    daily_time: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -64,7 +67,7 @@ class NotificationDiscoverySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         sender_name = d.pop("senderName", UNSET)
 

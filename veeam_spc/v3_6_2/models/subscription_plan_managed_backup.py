@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -144,13 +144,13 @@ class SubscriptionPlanManagedBackup:
     remote_linux_os_price: float | Unset = 0.0
     remote_mac_os_price: float | Unset = 0.0
     remote_backup_used_space_price: float | Unset = 0.0
-    remote_backup_used_space_units: SubscriptionPlanManagedBackupRemoteBackupUsedSpaceUnits | Unset = (
-        SubscriptionPlanManagedBackupRemoteBackupUsedSpaceUnits.GB
-    )
+    remote_backup_used_space_units: (
+        SubscriptionPlanManagedBackupRemoteBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanManagedBackupRemoteBackupUsedSpaceUnits.GB
     remote_free_backup_used_space: int | None | Unset = UNSET
-    remote_free_backup_used_space_units: SubscriptionPlanManagedBackupRemoteFreeBackupUsedSpaceUnits | Unset = (
-        SubscriptionPlanManagedBackupRemoteFreeBackupUsedSpaceUnits.GB
-    )
+    remote_free_backup_used_space_units: (
+        SubscriptionPlanManagedBackupRemoteFreeBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanManagedBackupRemoteFreeBackupUsedSpaceUnits.GB
     remote_repository_space_usage_algorithm: (
         SubscriptionPlanManagedBackupRemoteRepositorySpaceUsageAlgorithm | Unset
     ) = SubscriptionPlanManagedBackupRemoteRepositorySpaceUsageAlgorithm.CONSUMED
@@ -173,13 +173,13 @@ class SubscriptionPlanManagedBackup:
     hosted_linux_os_price: float | Unset = 0.0
     hosted_mac_os_price: float | Unset = 0.0
     hosted_backup_used_space_price: float | Unset = 0.0
-    hosted_backup_used_space_units: SubscriptionPlanManagedBackupHostedBackupUsedSpaceUnits | Unset = (
-        SubscriptionPlanManagedBackupHostedBackupUsedSpaceUnits.GB
-    )
+    hosted_backup_used_space_units: (
+        SubscriptionPlanManagedBackupHostedBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanManagedBackupHostedBackupUsedSpaceUnits.GB
     hosted_free_backup_used_space: int | None | Unset = UNSET
-    hosted_free_backup_used_space_units: SubscriptionPlanManagedBackupHostedFreeBackupUsedSpaceUnits | Unset = (
-        SubscriptionPlanManagedBackupHostedFreeBackupUsedSpaceUnits.GB
-    )
+    hosted_free_backup_used_space_units: (
+        SubscriptionPlanManagedBackupHostedFreeBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanManagedBackupHostedFreeBackupUsedSpaceUnits.GB
     hosted_repository_space_usage_algorithm: (
         SubscriptionPlanManagedBackupHostedRepositorySpaceUsageAlgorithm | Unset
     ) = SubscriptionPlanManagedBackupHostedRepositorySpaceUsageAlgorithm.CONSUMED
@@ -234,17 +234,25 @@ class SubscriptionPlanManagedBackup:
 
         remote_free_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.remote_free_backup_used_space_units, Unset):
-            remote_free_backup_used_space_units = self.remote_free_backup_used_space_units.value
+            remote_free_backup_used_space_units = (
+                self.remote_free_backup_used_space_units.value
+            )
 
         remote_repository_space_usage_algorithm: str | Unset = UNSET
         if not isinstance(self.remote_repository_space_usage_algorithm, Unset):
-            remote_repository_space_usage_algorithm = self.remote_repository_space_usage_algorithm.value
+            remote_repository_space_usage_algorithm = (
+                self.remote_repository_space_usage_algorithm.value
+            )
 
-        remote_repository_allocated_space_price = self.remote_repository_allocated_space_price
+        remote_repository_allocated_space_price = (
+            self.remote_repository_allocated_space_price
+        )
 
         remote_repository_allocated_space_units: str | Unset = UNSET
         if not isinstance(self.remote_repository_allocated_space_units, Unset):
-            remote_repository_allocated_space_units = self.remote_repository_allocated_space_units.value
+            remote_repository_allocated_space_units = (
+                self.remote_repository_allocated_space_units.value
+            )
 
         remote_round_up_backup_used_space = self.remote_round_up_backup_used_space
 
@@ -288,17 +296,25 @@ class SubscriptionPlanManagedBackup:
 
         hosted_free_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.hosted_free_backup_used_space_units, Unset):
-            hosted_free_backup_used_space_units = self.hosted_free_backup_used_space_units.value
+            hosted_free_backup_used_space_units = (
+                self.hosted_free_backup_used_space_units.value
+            )
 
         hosted_repository_space_usage_algorithm: str | Unset = UNSET
         if not isinstance(self.hosted_repository_space_usage_algorithm, Unset):
-            hosted_repository_space_usage_algorithm = self.hosted_repository_space_usage_algorithm.value
+            hosted_repository_space_usage_algorithm = (
+                self.hosted_repository_space_usage_algorithm.value
+            )
 
-        hosted_repository_allocated_space_price = self.hosted_repository_allocated_space_price
+        hosted_repository_allocated_space_price = (
+            self.hosted_repository_allocated_space_price
+        )
 
         hosted_repository_allocated_space_units: str | Unset = UNSET
         if not isinstance(self.hosted_repository_allocated_space_units, Unset):
-            hosted_repository_allocated_space_units = self.hosted_repository_allocated_space_units.value
+            hosted_repository_allocated_space_units = (
+                self.hosted_repository_allocated_space_units.value
+            )
 
         hosted_round_up_backup_used_space = self.hosted_round_up_backup_used_space
 
@@ -316,17 +332,25 @@ class SubscriptionPlanManagedBackup:
         if remote_managed_cdp_vm_price is not UNSET:
             field_dict["remoteManagedCdpVmPrice"] = remote_managed_cdp_vm_price
         if remote_managed_workstation_price is not UNSET:
-            field_dict["remoteManagedWorkstationPrice"] = remote_managed_workstation_price
+            field_dict["remoteManagedWorkstationPrice"] = (
+                remote_managed_workstation_price
+            )
         if remote_managed_server_agent_price is not UNSET:
-            field_dict["remoteManagedServerAgentPrice"] = remote_managed_server_agent_price
+            field_dict["remoteManagedServerAgentPrice"] = (
+                remote_managed_server_agent_price
+            )
         if remote_free_managed_vms is not UNSET:
             field_dict["remoteFreeManagedVms"] = remote_free_managed_vms
         if remote_free_managed_cdp_vms is not UNSET:
             field_dict["remoteFreeManagedCdpVms"] = remote_free_managed_cdp_vms
         if remote_free_managed_workstations is not UNSET:
-            field_dict["remoteFreeManagedWorkstations"] = remote_free_managed_workstations
+            field_dict["remoteFreeManagedWorkstations"] = (
+                remote_free_managed_workstations
+            )
         if remote_free_managed_server_agents is not UNSET:
-            field_dict["remoteFreeManagedServerAgents"] = remote_free_managed_server_agents
+            field_dict["remoteFreeManagedServerAgents"] = (
+                remote_free_managed_server_agents
+            )
         if remote_windows_server_os_price is not UNSET:
             field_dict["remoteWindowsServerOsPrice"] = remote_windows_server_os_price
         if remote_windows_client_os_price is not UNSET:
@@ -342,33 +366,53 @@ class SubscriptionPlanManagedBackup:
         if remote_free_backup_used_space is not UNSET:
             field_dict["remoteFreeBackupUsedSpace"] = remote_free_backup_used_space
         if remote_free_backup_used_space_units is not UNSET:
-            field_dict["remoteFreeBackupUsedSpaceUnits"] = remote_free_backup_used_space_units
+            field_dict["remoteFreeBackupUsedSpaceUnits"] = (
+                remote_free_backup_used_space_units
+            )
         if remote_repository_space_usage_algorithm is not UNSET:
-            field_dict["remoteRepositorySpaceUsageAlgorithm"] = remote_repository_space_usage_algorithm
+            field_dict["remoteRepositorySpaceUsageAlgorithm"] = (
+                remote_repository_space_usage_algorithm
+            )
         if remote_repository_allocated_space_price is not UNSET:
-            field_dict["remoteRepositoryAllocatedSpacePrice"] = remote_repository_allocated_space_price
+            field_dict["remoteRepositoryAllocatedSpacePrice"] = (
+                remote_repository_allocated_space_price
+            )
         if remote_repository_allocated_space_units is not UNSET:
-            field_dict["remoteRepositoryAllocatedSpaceUnits"] = remote_repository_allocated_space_units
+            field_dict["remoteRepositoryAllocatedSpaceUnits"] = (
+                remote_repository_allocated_space_units
+            )
         if remote_round_up_backup_used_space is not UNSET:
-            field_dict["remoteRoundUpBackupUsedSpace"] = remote_round_up_backup_used_space
+            field_dict["remoteRoundUpBackupUsedSpace"] = (
+                remote_round_up_backup_used_space
+            )
         if remote_backup_used_space_chunk_size is not UNSET:
-            field_dict["remoteBackupUsedSpaceChunkSize"] = remote_backup_used_space_chunk_size
+            field_dict["remoteBackupUsedSpaceChunkSize"] = (
+                remote_backup_used_space_chunk_size
+            )
         if hosted_managed_vm_price is not UNSET:
             field_dict["hostedManagedVmPrice"] = hosted_managed_vm_price
         if hosted_managed_cdp_vm_price is not UNSET:
             field_dict["hostedManagedCdpVmPrice"] = hosted_managed_cdp_vm_price
         if hosted_managed_workstation_price is not UNSET:
-            field_dict["hostedManagedWorkstationPrice"] = hosted_managed_workstation_price
+            field_dict["hostedManagedWorkstationPrice"] = (
+                hosted_managed_workstation_price
+            )
         if hosted_managed_server_agent_price is not UNSET:
-            field_dict["hostedManagedServerAgentPrice"] = hosted_managed_server_agent_price
+            field_dict["hostedManagedServerAgentPrice"] = (
+                hosted_managed_server_agent_price
+            )
         if hosted_free_managed_vms is not UNSET:
             field_dict["hostedFreeManagedVms"] = hosted_free_managed_vms
         if hosted_free_managed_cdp_vms is not UNSET:
             field_dict["hostedFreeManagedCdpVms"] = hosted_free_managed_cdp_vms
         if hosted_free_managed_workstations is not UNSET:
-            field_dict["hostedFreeManagedWorkstations"] = hosted_free_managed_workstations
+            field_dict["hostedFreeManagedWorkstations"] = (
+                hosted_free_managed_workstations
+            )
         if hosted_free_managed_server_agents is not UNSET:
-            field_dict["hostedFreeManagedServerAgents"] = hosted_free_managed_server_agents
+            field_dict["hostedFreeManagedServerAgents"] = (
+                hosted_free_managed_server_agents
+            )
         if hosted_windows_server_os_price is not UNSET:
             field_dict["hostedWindowsServerOsPrice"] = hosted_windows_server_os_price
         if hosted_windows_client_os_price is not UNSET:
@@ -384,22 +428,34 @@ class SubscriptionPlanManagedBackup:
         if hosted_free_backup_used_space is not UNSET:
             field_dict["hostedFreeBackupUsedSpace"] = hosted_free_backup_used_space
         if hosted_free_backup_used_space_units is not UNSET:
-            field_dict["hostedFreeBackupUsedSpaceUnits"] = hosted_free_backup_used_space_units
+            field_dict["hostedFreeBackupUsedSpaceUnits"] = (
+                hosted_free_backup_used_space_units
+            )
         if hosted_repository_space_usage_algorithm is not UNSET:
-            field_dict["hostedRepositorySpaceUsageAlgorithm"] = hosted_repository_space_usage_algorithm
+            field_dict["hostedRepositorySpaceUsageAlgorithm"] = (
+                hosted_repository_space_usage_algorithm
+            )
         if hosted_repository_allocated_space_price is not UNSET:
-            field_dict["hostedRepositoryAllocatedSpacePrice"] = hosted_repository_allocated_space_price
+            field_dict["hostedRepositoryAllocatedSpacePrice"] = (
+                hosted_repository_allocated_space_price
+            )
         if hosted_repository_allocated_space_units is not UNSET:
-            field_dict["hostedRepositoryAllocatedSpaceUnits"] = hosted_repository_allocated_space_units
+            field_dict["hostedRepositoryAllocatedSpaceUnits"] = (
+                hosted_repository_allocated_space_units
+            )
         if hosted_round_up_backup_used_space is not UNSET:
-            field_dict["hostedRoundUpBackupUsedSpace"] = hosted_round_up_backup_used_space
+            field_dict["hostedRoundUpBackupUsedSpace"] = (
+                hosted_round_up_backup_used_space
+            )
         if hosted_backup_used_space_chunk_size is not UNSET:
-            field_dict["hostedBackupUsedSpaceChunkSize"] = hosted_backup_used_space_chunk_size
+            field_dict["hostedBackupUsedSpaceChunkSize"] = (
+                hosted_backup_used_space_chunk_size
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         managed_service_price = d.pop("managedServicePrice", UNSET)
 
@@ -411,7 +467,9 @@ class SubscriptionPlanManagedBackup:
 
         remote_managed_workstation_price = d.pop("remoteManagedWorkstationPrice", UNSET)
 
-        remote_managed_server_agent_price = d.pop("remoteManagedServerAgentPrice", UNSET)
+        remote_managed_server_agent_price = d.pop(
+            "remoteManagedServerAgentPrice", UNSET
+        )
 
         remote_free_managed_vms = d.pop("remoteFreeManagedVms", UNSET)
 
@@ -419,7 +477,9 @@ class SubscriptionPlanManagedBackup:
 
         remote_free_managed_workstations = d.pop("remoteFreeManagedWorkstations", UNSET)
 
-        remote_free_managed_server_agents = d.pop("remoteFreeManagedServerAgents", UNSET)
+        remote_free_managed_server_agents = d.pop(
+            "remoteFreeManagedServerAgents", UNSET
+        )
 
         remote_windows_server_os_price = d.pop("remoteWindowsServerOsPrice", UNSET)
 
@@ -432,12 +492,16 @@ class SubscriptionPlanManagedBackup:
         remote_backup_used_space_price = d.pop("remoteBackupUsedSpacePrice", UNSET)
 
         _remote_backup_used_space_units = d.pop("remoteBackupUsedSpaceUnits", UNSET)
-        remote_backup_used_space_units: SubscriptionPlanManagedBackupRemoteBackupUsedSpaceUnits | Unset
+        remote_backup_used_space_units: (
+            SubscriptionPlanManagedBackupRemoteBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_remote_backup_used_space_units, Unset):
             remote_backup_used_space_units = UNSET
         else:
-            remote_backup_used_space_units = SubscriptionPlanManagedBackupRemoteBackupUsedSpaceUnits(
-                _remote_backup_used_space_units
+            remote_backup_used_space_units = (
+                SubscriptionPlanManagedBackupRemoteBackupUsedSpaceUnits(
+                    _remote_backup_used_space_units
+                )
             )
 
         def _parse_remote_free_backup_used_space(data: object) -> int | None | Unset:
@@ -447,44 +511,64 @@ class SubscriptionPlanManagedBackup:
                 return data
             return cast(int | None | Unset, data)
 
-        remote_free_backup_used_space = _parse_remote_free_backup_used_space(d.pop("remoteFreeBackupUsedSpace", UNSET))
+        remote_free_backup_used_space = _parse_remote_free_backup_used_space(
+            d.pop("remoteFreeBackupUsedSpace", UNSET)
+        )
 
-        _remote_free_backup_used_space_units = d.pop("remoteFreeBackupUsedSpaceUnits", UNSET)
-        remote_free_backup_used_space_units: SubscriptionPlanManagedBackupRemoteFreeBackupUsedSpaceUnits | Unset
+        _remote_free_backup_used_space_units = d.pop(
+            "remoteFreeBackupUsedSpaceUnits", UNSET
+        )
+        remote_free_backup_used_space_units: (
+            SubscriptionPlanManagedBackupRemoteFreeBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_remote_free_backup_used_space_units, Unset):
             remote_free_backup_used_space_units = UNSET
         else:
-            remote_free_backup_used_space_units = SubscriptionPlanManagedBackupRemoteFreeBackupUsedSpaceUnits(
-                _remote_free_backup_used_space_units
+            remote_free_backup_used_space_units = (
+                SubscriptionPlanManagedBackupRemoteFreeBackupUsedSpaceUnits(
+                    _remote_free_backup_used_space_units
+                )
             )
 
-        _remote_repository_space_usage_algorithm = d.pop("remoteRepositorySpaceUsageAlgorithm", UNSET)
+        _remote_repository_space_usage_algorithm = d.pop(
+            "remoteRepositorySpaceUsageAlgorithm", UNSET
+        )
         remote_repository_space_usage_algorithm: (
             SubscriptionPlanManagedBackupRemoteRepositorySpaceUsageAlgorithm | Unset
         )
         if isinstance(_remote_repository_space_usage_algorithm, Unset):
             remote_repository_space_usage_algorithm = UNSET
         else:
-            remote_repository_space_usage_algorithm = SubscriptionPlanManagedBackupRemoteRepositorySpaceUsageAlgorithm(
-                _remote_repository_space_usage_algorithm
+            remote_repository_space_usage_algorithm = (
+                SubscriptionPlanManagedBackupRemoteRepositorySpaceUsageAlgorithm(
+                    _remote_repository_space_usage_algorithm
+                )
             )
 
-        remote_repository_allocated_space_price = d.pop("remoteRepositoryAllocatedSpacePrice", UNSET)
+        remote_repository_allocated_space_price = d.pop(
+            "remoteRepositoryAllocatedSpacePrice", UNSET
+        )
 
-        _remote_repository_allocated_space_units = d.pop("remoteRepositoryAllocatedSpaceUnits", UNSET)
+        _remote_repository_allocated_space_units = d.pop(
+            "remoteRepositoryAllocatedSpaceUnits", UNSET
+        )
         remote_repository_allocated_space_units: (
             SubscriptionPlanManagedBackupRemoteRepositoryAllocatedSpaceUnits | Unset
         )
         if isinstance(_remote_repository_allocated_space_units, Unset):
             remote_repository_allocated_space_units = UNSET
         else:
-            remote_repository_allocated_space_units = SubscriptionPlanManagedBackupRemoteRepositoryAllocatedSpaceUnits(
-                _remote_repository_allocated_space_units
+            remote_repository_allocated_space_units = (
+                SubscriptionPlanManagedBackupRemoteRepositoryAllocatedSpaceUnits(
+                    _remote_repository_allocated_space_units
+                )
             )
 
         remote_round_up_backup_used_space = d.pop("remoteRoundUpBackupUsedSpace", UNSET)
 
-        remote_backup_used_space_chunk_size = d.pop("remoteBackupUsedSpaceChunkSize", UNSET)
+        remote_backup_used_space_chunk_size = d.pop(
+            "remoteBackupUsedSpaceChunkSize", UNSET
+        )
 
         hosted_managed_vm_price = d.pop("hostedManagedVmPrice", UNSET)
 
@@ -492,7 +576,9 @@ class SubscriptionPlanManagedBackup:
 
         hosted_managed_workstation_price = d.pop("hostedManagedWorkstationPrice", UNSET)
 
-        hosted_managed_server_agent_price = d.pop("hostedManagedServerAgentPrice", UNSET)
+        hosted_managed_server_agent_price = d.pop(
+            "hostedManagedServerAgentPrice", UNSET
+        )
 
         hosted_free_managed_vms = d.pop("hostedFreeManagedVms", UNSET)
 
@@ -500,7 +586,9 @@ class SubscriptionPlanManagedBackup:
 
         hosted_free_managed_workstations = d.pop("hostedFreeManagedWorkstations", UNSET)
 
-        hosted_free_managed_server_agents = d.pop("hostedFreeManagedServerAgents", UNSET)
+        hosted_free_managed_server_agents = d.pop(
+            "hostedFreeManagedServerAgents", UNSET
+        )
 
         hosted_windows_server_os_price = d.pop("hostedWindowsServerOsPrice", UNSET)
 
@@ -513,12 +601,16 @@ class SubscriptionPlanManagedBackup:
         hosted_backup_used_space_price = d.pop("hostedBackupUsedSpacePrice", UNSET)
 
         _hosted_backup_used_space_units = d.pop("hostedBackupUsedSpaceUnits", UNSET)
-        hosted_backup_used_space_units: SubscriptionPlanManagedBackupHostedBackupUsedSpaceUnits | Unset
+        hosted_backup_used_space_units: (
+            SubscriptionPlanManagedBackupHostedBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_hosted_backup_used_space_units, Unset):
             hosted_backup_used_space_units = UNSET
         else:
-            hosted_backup_used_space_units = SubscriptionPlanManagedBackupHostedBackupUsedSpaceUnits(
-                _hosted_backup_used_space_units
+            hosted_backup_used_space_units = (
+                SubscriptionPlanManagedBackupHostedBackupUsedSpaceUnits(
+                    _hosted_backup_used_space_units
+                )
             )
 
         def _parse_hosted_free_backup_used_space(data: object) -> int | None | Unset:
@@ -528,44 +620,64 @@ class SubscriptionPlanManagedBackup:
                 return data
             return cast(int | None | Unset, data)
 
-        hosted_free_backup_used_space = _parse_hosted_free_backup_used_space(d.pop("hostedFreeBackupUsedSpace", UNSET))
+        hosted_free_backup_used_space = _parse_hosted_free_backup_used_space(
+            d.pop("hostedFreeBackupUsedSpace", UNSET)
+        )
 
-        _hosted_free_backup_used_space_units = d.pop("hostedFreeBackupUsedSpaceUnits", UNSET)
-        hosted_free_backup_used_space_units: SubscriptionPlanManagedBackupHostedFreeBackupUsedSpaceUnits | Unset
+        _hosted_free_backup_used_space_units = d.pop(
+            "hostedFreeBackupUsedSpaceUnits", UNSET
+        )
+        hosted_free_backup_used_space_units: (
+            SubscriptionPlanManagedBackupHostedFreeBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_hosted_free_backup_used_space_units, Unset):
             hosted_free_backup_used_space_units = UNSET
         else:
-            hosted_free_backup_used_space_units = SubscriptionPlanManagedBackupHostedFreeBackupUsedSpaceUnits(
-                _hosted_free_backup_used_space_units
+            hosted_free_backup_used_space_units = (
+                SubscriptionPlanManagedBackupHostedFreeBackupUsedSpaceUnits(
+                    _hosted_free_backup_used_space_units
+                )
             )
 
-        _hosted_repository_space_usage_algorithm = d.pop("hostedRepositorySpaceUsageAlgorithm", UNSET)
+        _hosted_repository_space_usage_algorithm = d.pop(
+            "hostedRepositorySpaceUsageAlgorithm", UNSET
+        )
         hosted_repository_space_usage_algorithm: (
             SubscriptionPlanManagedBackupHostedRepositorySpaceUsageAlgorithm | Unset
         )
         if isinstance(_hosted_repository_space_usage_algorithm, Unset):
             hosted_repository_space_usage_algorithm = UNSET
         else:
-            hosted_repository_space_usage_algorithm = SubscriptionPlanManagedBackupHostedRepositorySpaceUsageAlgorithm(
-                _hosted_repository_space_usage_algorithm
+            hosted_repository_space_usage_algorithm = (
+                SubscriptionPlanManagedBackupHostedRepositorySpaceUsageAlgorithm(
+                    _hosted_repository_space_usage_algorithm
+                )
             )
 
-        hosted_repository_allocated_space_price = d.pop("hostedRepositoryAllocatedSpacePrice", UNSET)
+        hosted_repository_allocated_space_price = d.pop(
+            "hostedRepositoryAllocatedSpacePrice", UNSET
+        )
 
-        _hosted_repository_allocated_space_units = d.pop("hostedRepositoryAllocatedSpaceUnits", UNSET)
+        _hosted_repository_allocated_space_units = d.pop(
+            "hostedRepositoryAllocatedSpaceUnits", UNSET
+        )
         hosted_repository_allocated_space_units: (
             SubscriptionPlanManagedBackupHostedRepositoryAllocatedSpaceUnits | Unset
         )
         if isinstance(_hosted_repository_allocated_space_units, Unset):
             hosted_repository_allocated_space_units = UNSET
         else:
-            hosted_repository_allocated_space_units = SubscriptionPlanManagedBackupHostedRepositoryAllocatedSpaceUnits(
-                _hosted_repository_allocated_space_units
+            hosted_repository_allocated_space_units = (
+                SubscriptionPlanManagedBackupHostedRepositoryAllocatedSpaceUnits(
+                    _hosted_repository_allocated_space_units
+                )
             )
 
         hosted_round_up_backup_used_space = d.pop("hostedRoundUpBackupUsedSpace", UNSET)
 
-        hosted_backup_used_space_chunk_size = d.pop("hostedBackupUsedSpaceChunkSize", UNSET)
+        hosted_backup_used_space_chunk_size = d.pop(
+            "hostedBackupUsedSpaceChunkSize", UNSET
+        )
 
         subscription_plan_managed_backup = cls(
             managed_service_price=managed_service_price,

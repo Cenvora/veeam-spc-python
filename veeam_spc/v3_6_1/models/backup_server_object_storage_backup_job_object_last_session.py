@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,76 +18,78 @@ T = TypeVar("T", bound="BackupServerObjectStorageBackupJobObjectLastSession")
 class BackupServerObjectStorageBackupJobObjectLastSession:
     """
     Attributes:
-        backup_status (Union[Unset, BackupServerObjectStorageBackupJobObjectLastSessionBackupStatus]): Status of a job.
-        source_files_count (Union[None, Unset, int]): Number of source files.
-        changed_files_count (Union[None, Unset, int]): Number of changed files.
-        skipped_files_count (Union[None, Unset, int]): Number of skipped files.
-        backed_up_files_count (Union[None, Unset, int]): Number of backed up files.
-        transferred_size (Union[None, Unset, int]): Total size of processed object storage backup data, in bytes.
-        source_size (Union[None, Unset, int]): Total size of all source files, in bytes.
-        duration (Union[None, Unset, int]): Duration of the latest job session, in seconds.
-        messages (Union[Unset, list[str]]): Message that is displayed after a job session finishes.
+        backup_status (BackupServerObjectStorageBackupJobObjectLastSessionBackupStatus | Unset): Status of a job.
+        source_files_count (int | None | Unset): Number of source files.
+        changed_files_count (int | None | Unset): Number of changed files.
+        skipped_files_count (int | None | Unset): Number of skipped files.
+        backed_up_files_count (int | None | Unset): Number of backed up files.
+        transferred_size (int | None | Unset): Total size of processed object storage backup data, in bytes.
+        source_size (int | None | Unset): Total size of all source files, in bytes.
+        duration (int | None | Unset): Duration of the latest job session, in seconds.
+        messages (list[str] | Unset): Message that is displayed after a job session finishes.
     """
 
-    backup_status: Union[Unset, BackupServerObjectStorageBackupJobObjectLastSessionBackupStatus] = UNSET
-    source_files_count: Union[None, Unset, int] = UNSET
-    changed_files_count: Union[None, Unset, int] = UNSET
-    skipped_files_count: Union[None, Unset, int] = UNSET
-    backed_up_files_count: Union[None, Unset, int] = UNSET
-    transferred_size: Union[None, Unset, int] = UNSET
-    source_size: Union[None, Unset, int] = UNSET
-    duration: Union[None, Unset, int] = UNSET
-    messages: Union[Unset, list[str]] = UNSET
+    backup_status: (
+        BackupServerObjectStorageBackupJobObjectLastSessionBackupStatus | Unset
+    ) = UNSET
+    source_files_count: int | None | Unset = UNSET
+    changed_files_count: int | None | Unset = UNSET
+    skipped_files_count: int | None | Unset = UNSET
+    backed_up_files_count: int | None | Unset = UNSET
+    transferred_size: int | None | Unset = UNSET
+    source_size: int | None | Unset = UNSET
+    duration: int | None | Unset = UNSET
+    messages: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_status: Union[Unset, str] = UNSET
+        backup_status: str | Unset = UNSET
         if not isinstance(self.backup_status, Unset):
             backup_status = self.backup_status.value
 
-        source_files_count: Union[None, Unset, int]
+        source_files_count: int | None | Unset
         if isinstance(self.source_files_count, Unset):
             source_files_count = UNSET
         else:
             source_files_count = self.source_files_count
 
-        changed_files_count: Union[None, Unset, int]
+        changed_files_count: int | None | Unset
         if isinstance(self.changed_files_count, Unset):
             changed_files_count = UNSET
         else:
             changed_files_count = self.changed_files_count
 
-        skipped_files_count: Union[None, Unset, int]
+        skipped_files_count: int | None | Unset
         if isinstance(self.skipped_files_count, Unset):
             skipped_files_count = UNSET
         else:
             skipped_files_count = self.skipped_files_count
 
-        backed_up_files_count: Union[None, Unset, int]
+        backed_up_files_count: int | None | Unset
         if isinstance(self.backed_up_files_count, Unset):
             backed_up_files_count = UNSET
         else:
             backed_up_files_count = self.backed_up_files_count
 
-        transferred_size: Union[None, Unset, int]
+        transferred_size: int | None | Unset
         if isinstance(self.transferred_size, Unset):
             transferred_size = UNSET
         else:
             transferred_size = self.transferred_size
 
-        source_size: Union[None, Unset, int]
+        source_size: int | None | Unset
         if isinstance(self.source_size, Unset):
             source_size = UNSET
         else:
             source_size = self.source_size
 
-        duration: Union[None, Unset, int]
+        duration: int | None | Unset
         if isinstance(self.duration, Unset):
             duration = UNSET
         else:
             duration = self.duration
 
-        messages: Union[Unset, list[str]] = UNSET
+        messages: list[str] | Unset = UNSET
         if not isinstance(self.messages, Unset):
             messages = self.messages
 
@@ -114,75 +118,87 @@ class BackupServerObjectStorageBackupJobObjectLastSession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _backup_status = d.pop("backupStatus", UNSET)
-        backup_status: Union[Unset, BackupServerObjectStorageBackupJobObjectLastSessionBackupStatus]
+        backup_status: (
+            BackupServerObjectStorageBackupJobObjectLastSessionBackupStatus | Unset
+        )
         if isinstance(_backup_status, Unset):
             backup_status = UNSET
         else:
-            backup_status = BackupServerObjectStorageBackupJobObjectLastSessionBackupStatus(_backup_status)
+            backup_status = (
+                BackupServerObjectStorageBackupJobObjectLastSessionBackupStatus(
+                    _backup_status
+                )
+            )
 
-        def _parse_source_files_count(data: object) -> Union[None, Unset, int]:
+        def _parse_source_files_count(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         source_files_count = _parse_source_files_count(d.pop("sourceFilesCount", UNSET))
 
-        def _parse_changed_files_count(data: object) -> Union[None, Unset, int]:
+        def _parse_changed_files_count(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        changed_files_count = _parse_changed_files_count(d.pop("changedFilesCount", UNSET))
+        changed_files_count = _parse_changed_files_count(
+            d.pop("changedFilesCount", UNSET)
+        )
 
-        def _parse_skipped_files_count(data: object) -> Union[None, Unset, int]:
+        def _parse_skipped_files_count(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        skipped_files_count = _parse_skipped_files_count(d.pop("skippedFilesCount", UNSET))
+        skipped_files_count = _parse_skipped_files_count(
+            d.pop("skippedFilesCount", UNSET)
+        )
 
-        def _parse_backed_up_files_count(data: object) -> Union[None, Unset, int]:
+        def _parse_backed_up_files_count(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        backed_up_files_count = _parse_backed_up_files_count(d.pop("backedUpFilesCount", UNSET))
+        backed_up_files_count = _parse_backed_up_files_count(
+            d.pop("backedUpFilesCount", UNSET)
+        )
 
-        def _parse_transferred_size(data: object) -> Union[None, Unset, int]:
+        def _parse_transferred_size(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         transferred_size = _parse_transferred_size(d.pop("transferredSize", UNSET))
 
-        def _parse_source_size(data: object) -> Union[None, Unset, int]:
+        def _parse_source_size(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         source_size = _parse_source_size(d.pop("sourceSize", UNSET))
 
-        def _parse_duration(data: object) -> Union[None, Unset, int]:
+        def _parse_duration(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         duration = _parse_duration(d.pop("duration", UNSET))
 

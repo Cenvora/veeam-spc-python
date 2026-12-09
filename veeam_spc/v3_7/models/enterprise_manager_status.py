@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EnterpriseManagerStatus(str, Enum):
+class EnterpriseManagerStatus(StrEnum):
     HEALTHY = "Healthy"
     INACCESSIBLE = "Inaccessible"
     OUTOFDATE = "OutofDate"

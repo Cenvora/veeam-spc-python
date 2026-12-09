@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,12 +15,12 @@ T = TypeVar("T", bound="PublicCloudAwsVirtualMachine")
 class PublicCloudAwsVirtualMachine:
     """
     Attributes:
-        virtual_machine_id (Union[Unset, str]): ID assigned to an EC2 instance.
-        virtual_machine_name (Union[Unset, str]): Name of an EC2 instance.
+        virtual_machine_id (str | Unset): ID assigned to an EC2 instance.
+        virtual_machine_name (str | Unset): Name of an EC2 instance.
     """
 
-    virtual_machine_id: Union[Unset, str] = UNSET
-    virtual_machine_name: Union[Unset, str] = UNSET
+    virtual_machine_id: str | Unset = UNSET
+    virtual_machine_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,7 +39,7 @@ class PublicCloudAwsVirtualMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         virtual_machine_id = d.pop("virtualMachineId", UNSET)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CompanySiteResourceThrottlingUnit(str, Enum):
+class CompanySiteResourceThrottlingUnit(StrEnum):
     KBYTEPERSEC = "KbytePerSec"
     MBITPERSEC = "MbitPerSec"
     MBYTEPERSEC = "MbytePerSec"

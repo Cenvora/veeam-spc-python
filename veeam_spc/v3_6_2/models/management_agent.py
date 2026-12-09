@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.management_agent_connection_status import ManagementAgentConnectionStatus
 from ..models.management_agent_role import ManagementAgentRole
@@ -39,7 +38,8 @@ class ManagementAgent:
         tag (None | str | Unset): Additional information.
         status (ManagementAgentStatus | Unset): Status of a management agent.
         type_ (ManagementAgentType | Unset): Role of a management agent.
-        computer_info (ComputerInfo | Unset): Information about a computer on which a management agent is deployed.
+        computer_info (ComputerInfo | None | Unset): Information about a computer on which a management agent is
+            deployed.
         connection_status (ManagementAgentConnectionStatus | Unset): Connection status of a management agent.
         is_reboot_required (bool | Unset): Indicates whether computer reboot is required.
         connection_account (None | Unset | UUID): Company owner user name that is used to connect a management agent to
@@ -59,7 +59,7 @@ class ManagementAgent:
     tag: None | str | Unset = UNSET
     status: ManagementAgentStatus | Unset = UNSET
     type_: ManagementAgentType | Unset = UNSET
-    computer_info: ComputerInfo | Unset = UNSET
+    computer_info: ComputerInfo | None | Unset = UNSET
     connection_status: ManagementAgentConnectionStatus | Unset = UNSET
     is_reboot_required: bool | Unset = UNSET
     connection_account: None | Unset | UUID = UNSET
@@ -68,6 +68,8 @@ class ManagementAgent:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.computer_info import ComputerInfo
+
         location_uid = str(self.location_uid)
 
         instance_uid: str | Unset = UNSET
@@ -114,9 +116,13 @@ class ManagementAgent:
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        computer_info: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.computer_info, Unset):
+        computer_info: dict[str, Any] | None | Unset
+        if isinstance(self.computer_info, Unset):
+            computer_info = UNSET
+        elif isinstance(self.computer_info, ComputerInfo):
             computer_info = self.computer_info.to_dict()
+        else:
+            computer_info = self.computer_info
 
         connection_status: str | Unset = UNSET
         if not isinstance(self.connection_status, Unset):
@@ -183,7 +189,7 @@ class ManagementAgent:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.computer_info import ComputerInfo
 
         d = dict(src_dict)
@@ -226,7 +232,7 @@ class ManagementAgent:
         if isinstance(_last_heartbeat_time, Unset):
             last_heartbeat_time = UNSET
         else:
-            last_heartbeat_time = isoparse(_last_heartbeat_time)
+            last_heartbeat_time = datetime.datetime.fromisoformat(_last_heartbeat_time)
 
         version = d.pop("version", UNSET)
 
@@ -235,7 +241,7 @@ class ManagementAgent:
         if isinstance(_discovery_time, Unset):
             discovery_time = UNSET
         else:
-            discovery_time = isoparse(_discovery_time)
+            discovery_time = datetime.datetime.fromisoformat(_discovery_time)
 
         def _parse_tag(data: object) -> None | str | Unset:
             if data is None:
@@ -260,12 +266,22 @@ class ManagementAgent:
         else:
             type_ = ManagementAgentType(_type_)
 
-        _computer_info = d.pop("computerInfo", UNSET)
-        computer_info: ComputerInfo | Unset
-        if isinstance(_computer_info, Unset):
-            computer_info = UNSET
-        else:
-            computer_info = ComputerInfo.from_dict(_computer_info)
+        def _parse_computer_info(data: object) -> ComputerInfo | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                computer_info_type_0 = ComputerInfo.from_dict(data)
+
+                return computer_info_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ComputerInfo | None | Unset, data)
+
+        computer_info = _parse_computer_info(d.pop("computerInfo", UNSET))
 
         _connection_status = d.pop("connectionStatus", UNSET)
         connection_status: ManagementAgentConnectionStatus | Unset
@@ -291,7 +307,9 @@ class ManagementAgent:
                 pass
             return cast(None | Unset | UUID, data)
 
-        connection_account = _parse_connection_account(d.pop("connectionAccount", UNSET))
+        connection_account = _parse_connection_account(
+            d.pop("connectionAccount", UNSET)
+        )
 
         _version_status = d.pop("versionStatus", UNSET)
         version_status: ManagementAgentVersionStatus | Unset

@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.management_agent_status import ManagementAgentStatus
-from ..models.v_one_server_alarms_synchronization_status import VOneServerAlarmsSynchronizationStatus
+from ..models.v_one_server_alarms_synchronization_status import (
+    VOneServerAlarmsSynchronizationStatus,
+)
 from ..models.v_one_server_status import VOneServerStatus
 from ..types import UNSET, Unset
 
@@ -108,7 +110,7 @@ class VOneServer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -168,7 +170,9 @@ class VOneServer:
         if isinstance(_alarms_synchronization_status, Unset):
             alarms_synchronization_status = UNSET
         else:
-            alarms_synchronization_status = VOneServerAlarmsSynchronizationStatus(_alarms_synchronization_status)
+            alarms_synchronization_status = VOneServerAlarmsSynchronizationStatus(
+                _alarms_synchronization_status
+            )
 
         v_one_server = cls(
             instance_uid=instance_uid,

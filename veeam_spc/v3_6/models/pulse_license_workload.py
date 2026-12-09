@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,14 +17,14 @@ class PulseLicenseWorkload:
     Attributes:
         workload_id (str): ID assigned to a workload type.
         count (int): Number of objects.
-        name (Union[Unset, str]): Name of a workload.
-        multiplier (Union[Unset, float]): License unit multiplier for the workload type.
+        name (str | Unset): Name of a workload.
+        multiplier (float | Unset): License unit multiplier for the workload type.
     """
 
     workload_id: str
     count: int
-    name: Union[Unset, str] = UNSET
-    multiplier: Union[Unset, float] = UNSET
+    name: str | Unset = UNSET
+    multiplier: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,7 +52,7 @@ class PulseLicenseWorkload:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         workload_id = d.pop("workloadId")
 

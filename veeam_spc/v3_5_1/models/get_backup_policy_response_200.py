@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,29 +21,29 @@ T = TypeVar("T", bound="GetBackupPolicyResponse200")
 class GetBackupPolicyResponse200:
     """
     Attributes:
-        meta (Union[Unset, ResponseMetadata]):
-        data (Union[Unset, BackupPolicy]):  Example: {'instanceUid': 'D80427DD-3F62-4AF3-A206-98ABC24C87E5',
+        meta (ResponseMetadata | Unset):
+        data (BackupPolicy | Unset):  Example: {'instanceUid': 'D80427DD-3F62-4AF3-A206-98ABC24C87E5',
             'organizationUid': 'A41427DD-3F62-4AF3-A206-98ABC24C87E5', 'name': 'Backup Policy X', 'configId':
             'CC221975-B409-49B5-8ECE-FFFECB13494F', 'description': 'Backup Policy X', 'mode': 'Server', 'operationMode':
             'Server', 'type': 'Provider', 'accessMode': 'Public'}.
-        errors (Union[Unset, list['ResponseError']]):
+        errors (list[ResponseError] | Unset):
     """
 
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    data: Union[Unset, "BackupPolicy"] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    meta: ResponseMetadata | Unset = UNSET
+    data: BackupPolicy | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        data: Union[Unset, dict[str, Any]] = UNSET
+        data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -61,32 +63,34 @@ class GetBackupPolicyResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_policy import BackupPolicy
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
 
         d = dict(src_dict)
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
         _data = d.pop("data", UNSET)
-        data: Union[Unset, BackupPolicy]
+        data: BackupPolicy | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
             data = BackupPolicy.from_dict(_data)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         get_backup_policy_response_200 = cls(
             meta=meta,

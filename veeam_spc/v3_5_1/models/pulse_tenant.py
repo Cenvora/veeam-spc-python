@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,28 +17,28 @@ T = TypeVar("T", bound="PulseTenant")
 class PulseTenant:
     """
     Attributes:
-        instance_uid (Union[Unset, str]): UID assigned to a VCSP Pulse tenant.
-        mapping_status (Union[Unset, PulseTenantMappingStatus]): Mapping status of a VCSP Pulse tenant.
-        mapping_status_message (Union[Unset, str]): Message for mapping status of a VCSP Pulse tenant.
-        name (Union[Unset, str]): Name of a VCSP Pulse tenant.
-        mapped_master_organization_uid (Union[Unset, UUID]): UID assigned to a master organization mapped to a VCSP
-            Pulse tenant.
-        merged_organization_uids (Union[Unset, list[UUID]]): Array of UIDs assigned to organizations merged with a
-            master organization.
+        instance_uid (str | Unset): UID assigned to a VCSP Pulse tenant.
+        mapping_status (PulseTenantMappingStatus | Unset): Mapping status of a VCSP Pulse tenant.
+        mapping_status_message (str | Unset): Message for mapping status of a VCSP Pulse tenant.
+        name (str | Unset): Name of a VCSP Pulse tenant.
+        mapped_master_organization_uid (UUID | Unset): UID assigned to a master organization mapped to a VCSP Pulse
+            tenant.
+        merged_organization_uids (list[UUID] | Unset): Array of UIDs assigned to organizations merged with a master
+            organization.
     """
 
-    instance_uid: Union[Unset, str] = UNSET
-    mapping_status: Union[Unset, PulseTenantMappingStatus] = UNSET
-    mapping_status_message: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    mapped_master_organization_uid: Union[Unset, UUID] = UNSET
-    merged_organization_uids: Union[Unset, list[UUID]] = UNSET
+    instance_uid: str | Unset = UNSET
+    mapping_status: PulseTenantMappingStatus | Unset = UNSET
+    mapping_status_message: str | Unset = UNSET
+    name: str | Unset = UNSET
+    mapped_master_organization_uid: UUID | Unset = UNSET
+    merged_organization_uids: list[UUID] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         instance_uid = self.instance_uid
 
-        mapping_status: Union[Unset, str] = UNSET
+        mapping_status: str | Unset = UNSET
         if not isinstance(self.mapping_status, Unset):
             mapping_status = self.mapping_status.value
 
@@ -44,11 +46,11 @@ class PulseTenant:
 
         name = self.name
 
-        mapped_master_organization_uid: Union[Unset, str] = UNSET
+        mapped_master_organization_uid: str | Unset = UNSET
         if not isinstance(self.mapped_master_organization_uid, Unset):
             mapped_master_organization_uid = str(self.mapped_master_organization_uid)
 
-        merged_organization_uids: Union[Unset, list[str]] = UNSET
+        merged_organization_uids: list[str] | Unset = UNSET
         if not isinstance(self.merged_organization_uids, Unset):
             merged_organization_uids = []
             for merged_organization_uids_item_data in self.merged_organization_uids:
@@ -74,12 +76,12 @@ class PulseTenant:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         instance_uid = d.pop("instanceUid", UNSET)
 
         _mapping_status = d.pop("mappingStatus", UNSET)
-        mapping_status: Union[Unset, PulseTenantMappingStatus]
+        mapping_status: PulseTenantMappingStatus | Unset
         if isinstance(_mapping_status, Unset):
             mapping_status = UNSET
         else:
@@ -90,18 +92,20 @@ class PulseTenant:
         name = d.pop("name", UNSET)
 
         _mapped_master_organization_uid = d.pop("mappedMasterOrganizationUid", UNSET)
-        mapped_master_organization_uid: Union[Unset, UUID]
+        mapped_master_organization_uid: UUID | Unset
         if isinstance(_mapped_master_organization_uid, Unset):
             mapped_master_organization_uid = UNSET
         else:
             mapped_master_organization_uid = UUID(_mapped_master_organization_uid)
 
-        merged_organization_uids = []
         _merged_organization_uids = d.pop("mergedOrganizationUids", UNSET)
-        for merged_organization_uids_item_data in _merged_organization_uids or []:
-            merged_organization_uids_item = UUID(merged_organization_uids_item_data)
+        merged_organization_uids: list[UUID] | Unset = UNSET
+        if _merged_organization_uids is not UNSET:
+            merged_organization_uids = []
+            for merged_organization_uids_item_data in _merged_organization_uids:
+                merged_organization_uids_item = UUID(merged_organization_uids_item_data)
 
-            merged_organization_uids.append(merged_organization_uids_item)
+                merged_organization_uids.append(merged_organization_uids_item)
 
         pulse_tenant = cls(
             instance_uid=instance_uid,

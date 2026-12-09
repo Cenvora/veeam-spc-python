@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -39,10 +39,8 @@ class Alarm:
             database.
         knowledge (AlarmKnowledge | Unset): Knowledge base for an alarm template.
         is_predifined (bool | Unset): Indicates whether an alarm template is predefined.
-        schedule (AlarmSchedule | Unset): Defines when an alarm is active. The alarm is suppressed (its detection
-            skipped)
-            at any moment that falls outside the configured days/time window. An empty schedule
-            (the resource itself is null) means "always active".
+        schedule (AlarmSchedule | None | Unset): Schedule defining when the alarm detection is active. Set to null to
+            remove the schedule (the alarm will always be active).
     """
 
     name: str
@@ -53,10 +51,12 @@ class Alarm:
     internal_id: int | Unset = UNSET
     knowledge: AlarmKnowledge | Unset = UNSET
     is_predifined: bool | Unset = UNSET
-    schedule: AlarmSchedule | Unset = UNSET
+    schedule: AlarmSchedule | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.alarm_schedule import AlarmSchedule
+
         name = self.name
 
         is_enabled = self.is_enabled
@@ -81,9 +81,13 @@ class Alarm:
 
         is_predifined = self.is_predifined
 
-        schedule: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.schedule, Unset):
+        schedule: dict[str, Any] | None | Unset
+        if isinstance(self.schedule, Unset):
+            schedule = UNSET
+        elif isinstance(self.schedule, AlarmSchedule):
             schedule = self.schedule.to_dict()
+        else:
+            schedule = self.schedule
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -111,7 +115,7 @@ class Alarm:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.alarm_knowledge import AlarmKnowledge
         from ..models.alarm_schedule import AlarmSchedule
 
@@ -152,12 +156,22 @@ class Alarm:
 
         is_predifined = d.pop("isPredifined", UNSET)
 
-        _schedule = d.pop("schedule", UNSET)
-        schedule: AlarmSchedule | Unset
-        if isinstance(_schedule, Unset):
-            schedule = UNSET
-        else:
-            schedule = AlarmSchedule.from_dict(_schedule)
+        def _parse_schedule(data: object) -> AlarmSchedule | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                schedule_type_0 = AlarmSchedule.from_dict(data)
+
+                return schedule_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(AlarmSchedule | None | Unset, data)
+
+        schedule = _parse_schedule(d.pop("schedule", UNSET))
 
         alarm = cls(
             name=name,

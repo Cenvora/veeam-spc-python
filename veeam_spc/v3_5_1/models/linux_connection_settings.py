@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,12 +16,12 @@ class LinuxConnectionSettings:
     """
     Attributes:
         server_name (str): DNS name or IP address of a Veeam Backup & Replication server.
-        server_port (Union[Unset, int]): Number of a port over which Veeam Agent for Linux must communicate with a Veeam
+        server_port (int | Unset): Number of a port over which Veeam Agent for Linux must communicate with a Veeam
             Backup & Replication server. Default: 10006.
     """
 
     server_name: str
-    server_port: Union[Unset, int] = 10006
+    server_port: int | Unset = 10006
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,7 +42,7 @@ class LinuxConnectionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         server_name = d.pop("serverName")
 

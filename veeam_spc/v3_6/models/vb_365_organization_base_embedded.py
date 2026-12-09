@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,20 +20,20 @@ T = TypeVar("T", bound="Vb365OrganizationBaseEmbedded")
 class Vb365OrganizationBaseEmbedded:
     """
     Attributes:
-        organization_details (Union[Unset, Vb365OrganizationDetails]):
-        vb_365_server (Union[Unset, Vb365Server]):
+        organization_details (Vb365OrganizationDetails | Unset):
+        vb_365_server (Vb365Server | Unset):
     """
 
-    organization_details: Union[Unset, "Vb365OrganizationDetails"] = UNSET
-    vb_365_server: Union[Unset, "Vb365Server"] = UNSET
+    organization_details: Vb365OrganizationDetails | Unset = UNSET
+    vb_365_server: Vb365Server | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        organization_details: Union[Unset, dict[str, Any]] = UNSET
+        organization_details: dict[str, Any] | Unset = UNSET
         if not isinstance(self.organization_details, Unset):
             organization_details = self.organization_details.to_dict()
 
-        vb_365_server: Union[Unset, dict[str, Any]] = UNSET
+        vb_365_server: dict[str, Any] | Unset = UNSET
         if not isinstance(self.vb_365_server, Unset):
             vb_365_server = self.vb_365_server.to_dict()
 
@@ -46,20 +48,22 @@ class Vb365OrganizationBaseEmbedded:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_organization_details import Vb365OrganizationDetails
         from ..models.vb_365_server import Vb365Server
 
         d = dict(src_dict)
         _organization_details = d.pop("organizationDetails", UNSET)
-        organization_details: Union[Unset, Vb365OrganizationDetails]
+        organization_details: Vb365OrganizationDetails | Unset
         if isinstance(_organization_details, Unset):
             organization_details = UNSET
         else:
-            organization_details = Vb365OrganizationDetails.from_dict(_organization_details)
+            organization_details = Vb365OrganizationDetails.from_dict(
+                _organization_details
+            )
 
         _vb_365_server = d.pop("vb365Server", UNSET)
-        vb_365_server: Union[Unset, Vb365Server]
+        vb_365_server: Vb365Server | Unset
         if isinstance(_vb_365_server, Unset):
             vb_365_server = UNSET
         else:

@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -91,7 +90,9 @@ class About:
         if server_version is not UNSET:
             field_dict["serverVersion"] = server_version
         if windows_management_agent_version is not UNSET:
-            field_dict["windowsManagementAgentVersion"] = windows_management_agent_version
+            field_dict["windowsManagementAgentVersion"] = (
+                windows_management_agent_version
+            )
         if linux_management_agent_version is not UNSET:
             field_dict["linuxManagementAgentVersion"] = linux_management_agent_version
         if mac_management_agent_version is not UNSET:
@@ -100,7 +101,7 @@ class About:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _installation_id = d.pop("installationId", UNSET)
         installation_id: UUID | Unset
@@ -114,7 +115,7 @@ class About:
         if isinstance(_installation_date, Unset):
             installation_date = UNSET
         else:
-            installation_date = isoparse(_installation_date)
+            installation_date = datetime.datetime.fromisoformat(_installation_date)
 
         def _parse_actual_vaw_version(data: object) -> None | str | Unset:
             if data is None:

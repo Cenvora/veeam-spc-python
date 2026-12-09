@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -52,7 +51,7 @@ class LabelAssignmentTarget:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         target_type = d.pop("targetType", UNSET)
 
@@ -68,7 +67,7 @@ class LabelAssignmentTarget:
         if isinstance(_assigned_at, Unset):
             assigned_at = UNSET
         else:
-            assigned_at = isoparse(_assigned_at)
+            assigned_at = datetime.datetime.fromisoformat(_assigned_at)
 
         label_assignment_target = cls(
             target_type=target_type,

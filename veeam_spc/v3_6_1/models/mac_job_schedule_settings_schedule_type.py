@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MacJobScheduleSettingsScheduleType(str, Enum):
+class MacJobScheduleSettingsScheduleType(StrEnum):
     DAILY = "Daily"
     MONTHLY = "Monthly"
     NOTSCHEDULED = "NotScheduled"

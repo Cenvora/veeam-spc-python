@@ -1,12 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.company_vb_365_backup_resource_input import CompanyVb365BackupResourceInput
-from ...models.create_company_vb_365_backup_resource_response_200 import CreateCompanyVb365BackupResourceResponse200
+from ...models.company_vb_365_backup_resource_input import (
+    CompanyVb365BackupResourceInput,
+)
+from ...models.create_company_vb_365_backup_resource_response_200 import (
+    CreateCompanyVb365BackupResourceResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...types import UNSET, Response, Unset
 
@@ -16,8 +21,8 @@ def _get_kwargs(
     vb_365_resource_uid: UUID,
     *,
     body: CompanyVb365BackupResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -28,7 +33,10 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/organizations/companies/{company_uid}/hostedResources/vb365/{vb_365_resource_uid}/backupResources",
+        "url": "/organizations/companies/{company_uid}/hostedResources/vb365/{vb_365_resource_uid}/backupResources".format(
+            company_uid=quote(str(company_uid), safe=""),
+            vb_365_resource_uid=quote(str(vb_365_resource_uid), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -40,10 +48,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CreateCompanyVb365BackupResourceResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CreateCompanyVb365BackupResourceResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateCompanyVb365BackupResourceResponse200.from_dict(response.json())
+        response_200 = CreateCompanyVb365BackupResourceResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -57,8 +67,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CreateCompanyVb365BackupResourceResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CreateCompanyVb365BackupResourceResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -71,11 +81,11 @@ def sync_detailed(
     company_uid: UUID,
     vb_365_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyVb365BackupResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateCompanyVb365BackupResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateCompanyVb365BackupResourceResponse200 | ErrorResponse]:
     """Create Company Veeam Backup for Microsoft 365 Backup Resource
 
      Allocates a new backup resource to a company on a Veeam Backup for Microsoft 365 resource with the
@@ -84,16 +94,16 @@ def sync_detailed(
     Args:
         company_uid (UUID):
         vb_365_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyVb365BackupResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateCompanyVb365BackupResourceResponse200, ErrorResponse]]
+        Response[Any | CreateCompanyVb365BackupResourceResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -115,11 +125,11 @@ def sync(
     company_uid: UUID,
     vb_365_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyVb365BackupResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateCompanyVb365BackupResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateCompanyVb365BackupResourceResponse200 | ErrorResponse | None:
     """Create Company Veeam Backup for Microsoft 365 Backup Resource
 
      Allocates a new backup resource to a company on a Veeam Backup for Microsoft 365 resource with the
@@ -128,16 +138,16 @@ def sync(
     Args:
         company_uid (UUID):
         vb_365_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyVb365BackupResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateCompanyVb365BackupResourceResponse200, ErrorResponse]
+        Any | CreateCompanyVb365BackupResourceResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -154,11 +164,11 @@ async def asyncio_detailed(
     company_uid: UUID,
     vb_365_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyVb365BackupResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateCompanyVb365BackupResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateCompanyVb365BackupResourceResponse200 | ErrorResponse]:
     """Create Company Veeam Backup for Microsoft 365 Backup Resource
 
      Allocates a new backup resource to a company on a Veeam Backup for Microsoft 365 resource with the
@@ -167,16 +177,16 @@ async def asyncio_detailed(
     Args:
         company_uid (UUID):
         vb_365_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyVb365BackupResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateCompanyVb365BackupResourceResponse200, ErrorResponse]]
+        Response[Any | CreateCompanyVb365BackupResourceResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -196,11 +206,11 @@ async def asyncio(
     company_uid: UUID,
     vb_365_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyVb365BackupResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateCompanyVb365BackupResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateCompanyVb365BackupResourceResponse200 | ErrorResponse | None:
     """Create Company Veeam Backup for Microsoft 365 Backup Resource
 
      Allocates a new backup resource to a company on a Veeam Backup for Microsoft 365 resource with the
@@ -209,16 +219,16 @@ async def asyncio(
     Args:
         company_uid (UUID):
         vb_365_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyVb365BackupResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateCompanyVb365BackupResourceResponse200, ErrorResponse]
+        Any | CreateCompanyVb365BackupResourceResponse200 | ErrorResponse
     """
 
     return (

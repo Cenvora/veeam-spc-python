@@ -1,15 +1,19 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_multipart_patch_action import BackupServerMultipartPatchAction
+from ..models.backup_server_multipart_patch_action import (
+    BackupServerMultipartPatchAction,
+)
 
 if TYPE_CHECKING:
-    from ..models.backup_server_multipart_patch_file_input import BackupServerMultipartPatchFileInput
+    from ..models.backup_server_multipart_patch_file_input import (
+        BackupServerMultipartPatchFileInput,
+    )
 
 
 T = TypeVar("T", bound="CreateBackupServerMultipartPatchInput")
@@ -61,8 +65,10 @@ class CreateBackupServerMultipartPatchInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_multipart_patch_file_input import BackupServerMultipartPatchFileInput
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_multipart_patch_file_input import (
+            BackupServerMultipartPatchFileInput,
+        )
 
         d = dict(src_dict)
         files = []

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BrandingSettingsManagedOrganizationsBrandingPolicy(str, Enum):
+class BrandingSettingsManagedOrganizationsBrandingPolicy(StrEnum):
     ALLOWCUSTOMIZATION = "AllowCustomization"
     FORCEINHERITANCE = "ForceInheritance"
     UNKNOWN = "Unknown"

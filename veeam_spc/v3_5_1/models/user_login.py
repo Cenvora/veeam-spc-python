@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.user_login_scopes_item import UserLoginScopesItem
 from ..models.user_login_status import UserLoginStatus
@@ -26,12 +27,12 @@ class UserLogin:
         status (UserLoginStatus): User identity status.
             > You can change status to `enabled` or `disabled` using the PATCH method.
         identifier_in_provider (str): Provided identity.
-        user_name (Union[Unset, str]): User name.
-        company_id (Union[Unset, UUID]): UID assigned to a user company.
-        company_name (Union[Unset, str]): Name of a user company.
-        scopes (Union[Unset, list[UserLoginScopesItem]]): Services that are available to the user identity.
-        parameters (Union[Unset, str]): Parameters of a user identity.
-        creation_date (Union[Unset, datetime.datetime]): Date and time of identity creation.
+        user_name (str | Unset): User name.
+        company_id (UUID | Unset): UID assigned to a user company.
+        company_name (str | Unset): Name of a user company.
+        scopes (list[UserLoginScopesItem] | Unset): Services that are available to the user identity.
+        parameters (str | Unset): Parameters of a user identity.
+        creation_date (datetime.datetime | Unset): Date and time of identity creation.
     """
 
     id: int
@@ -41,12 +42,12 @@ class UserLogin:
     is_read_access_only: bool
     status: UserLoginStatus
     identifier_in_provider: str
-    user_name: Union[Unset, str] = UNSET
-    company_id: Union[Unset, UUID] = UNSET
-    company_name: Union[Unset, str] = UNSET
-    scopes: Union[Unset, list[UserLoginScopesItem]] = UNSET
-    parameters: Union[Unset, str] = UNSET
-    creation_date: Union[Unset, datetime.datetime] = UNSET
+    user_name: str | Unset = UNSET
+    company_id: UUID | Unset = UNSET
+    company_name: str | Unset = UNSET
+    scopes: list[UserLoginScopesItem] | Unset = UNSET
+    parameters: str | Unset = UNSET
+    creation_date: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -66,13 +67,13 @@ class UserLogin:
 
         user_name = self.user_name
 
-        company_id: Union[Unset, str] = UNSET
+        company_id: str | Unset = UNSET
         if not isinstance(self.company_id, Unset):
             company_id = str(self.company_id)
 
         company_name = self.company_name
 
-        scopes: Union[Unset, list[str]] = UNSET
+        scopes: list[str] | Unset = UNSET
         if not isinstance(self.scopes, Unset):
             scopes = []
             for scopes_item_data in self.scopes:
@@ -81,7 +82,7 @@ class UserLogin:
 
         parameters = self.parameters
 
-        creation_date: Union[Unset, str] = UNSET
+        creation_date: str | Unset = UNSET
         if not isinstance(self.creation_date, Unset):
             creation_date = self.creation_date.isoformat()
 
@@ -114,7 +115,7 @@ class UserLogin:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -133,7 +134,7 @@ class UserLogin:
         user_name = d.pop("userName", UNSET)
 
         _company_id = d.pop("companyId", UNSET)
-        company_id: Union[Unset, UUID]
+        company_id: UUID | Unset
         if isinstance(_company_id, Unset):
             company_id = UNSET
         else:
@@ -141,21 +142,23 @@ class UserLogin:
 
         company_name = d.pop("companyName", UNSET)
 
-        scopes = []
         _scopes = d.pop("scopes", UNSET)
-        for scopes_item_data in _scopes or []:
-            scopes_item = UserLoginScopesItem(scopes_item_data)
+        scopes: list[UserLoginScopesItem] | Unset = UNSET
+        if _scopes is not UNSET:
+            scopes = []
+            for scopes_item_data in _scopes:
+                scopes_item = UserLoginScopesItem(scopes_item_data)
 
-            scopes.append(scopes_item)
+                scopes.append(scopes_item)
 
         parameters = d.pop("parameters", UNSET)
 
         _creation_date = d.pop("creationDate", UNSET)
-        creation_date: Union[Unset, datetime.datetime]
+        creation_date: datetime.datetime | Unset
         if isinstance(_creation_date, Unset):
             creation_date = UNSET
         else:
-            creation_date = isoparse(_creation_date)
+            creation_date = datetime.datetime.fromisoformat(_creation_date)
 
         user_login = cls(
             id=id,

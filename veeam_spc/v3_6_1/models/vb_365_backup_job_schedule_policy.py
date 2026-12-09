@@ -1,11 +1,17 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.vb_365_backup_job_schedule_policy_daily_type import Vb365BackupJobSchedulePolicyDailyType
-from ..models.vb_365_backup_job_schedule_policy_periodically_every import Vb365BackupJobSchedulePolicyPeriodicallyEvery
+from ..models.vb_365_backup_job_schedule_policy_daily_type import (
+    Vb365BackupJobSchedulePolicyDailyType,
+)
+from ..models.vb_365_backup_job_schedule_policy_periodically_every import (
+    Vb365BackupJobSchedulePolicyPeriodicallyEvery,
+)
 from ..models.vb_365_backup_job_schedule_policy_schedule_policy_type import (
     Vb365BackupJobSchedulePolicySchedulePolicyType,
 )
@@ -23,46 +29,49 @@ class Vb365BackupJobSchedulePolicy:
     """
     Attributes:
         schedule_policy_type (Vb365BackupJobSchedulePolicySchedulePolicyType): Type of a job schedule policy.
-        periodically_every (Union[Unset, Vb365BackupJobSchedulePolicyPeriodicallyEvery]): Type of a time interval for a
+        periodically_every (Vb365BackupJobSchedulePolicyPeriodicallyEvery | Unset): Type of a time interval for a
             periodically running job.
-        daily_type (Union[Unset, Vb365BackupJobSchedulePolicyDailyType]): Days when the daily job runs.
-        schedule_enabled (Union[Unset, bool]): Indicates whether a job schedule is enabled. Default: False.
-        backup_window_enabled (Union[Unset, bool]): Indicates whether backup window is enabled. Default: False.
-        backup_window_settings (Union[Unset, Vb365BackupWindowSettings]):
-        periodically_window_settings (Union[Unset, Vb365BackupWindowSettings]):
-        periodically_window_enabled (Union[None, Unset, bool]): Indicates whether backup window is enabled for
-            periodically running jobs.
-        periodically_offset_minutes (Union[None, Unset, int]): Number of minutes that must be skipped after specified
-            job starting time. Default: 0.
-        daily_time (Union[None, Unset, str]): Time of day when job must start in the `hh:mm` format.
-        retry_enabled (Union[Unset, bool]): Indicates whether job retry is enabled. Default: False.
-        retry_number (Union[None, Unset, int]): Number of allowed retries.
-        retry_wait_interval (Union[None, Unset, int]): Time interval between job retries.
+        daily_type (Vb365BackupJobSchedulePolicyDailyType | Unset): Days when the daily job runs.
+        schedule_enabled (bool | Unset): Indicates whether a job schedule is enabled. Default: False.
+        backup_window_enabled (bool | Unset): Indicates whether backup window is enabled. Default: False.
+        backup_window_settings (None | Unset | Vb365BackupWindowSettings): Backup window settings.
+        periodically_window_settings (None | Unset | Vb365BackupWindowSettings): Backup window settings for periodically
+            running jobs.
+        periodically_window_enabled (bool | None | Unset): Indicates whether backup window is enabled for periodically
+            running jobs.
+        periodically_offset_minutes (int | None | Unset): Number of minutes that must be skipped after specified job
+            starting time. Default: 0.
+        daily_time (None | str | Unset): Time of day when job must start in the `hh:mm` format.
+        retry_enabled (bool | Unset): Indicates whether job retry is enabled. Default: False.
+        retry_number (int | None | Unset): Number of allowed retries.
+        retry_wait_interval (int | None | Unset): Time interval between job retries.
     """
 
     schedule_policy_type: Vb365BackupJobSchedulePolicySchedulePolicyType
-    periodically_every: Union[Unset, Vb365BackupJobSchedulePolicyPeriodicallyEvery] = UNSET
-    daily_type: Union[Unset, Vb365BackupJobSchedulePolicyDailyType] = UNSET
-    schedule_enabled: Union[Unset, bool] = False
-    backup_window_enabled: Union[Unset, bool] = False
-    backup_window_settings: Union[Unset, "Vb365BackupWindowSettings"] = UNSET
-    periodically_window_settings: Union[Unset, "Vb365BackupWindowSettings"] = UNSET
-    periodically_window_enabled: Union[None, Unset, bool] = UNSET
-    periodically_offset_minutes: Union[None, Unset, int] = 0
-    daily_time: Union[None, Unset, str] = UNSET
-    retry_enabled: Union[Unset, bool] = False
-    retry_number: Union[None, Unset, int] = UNSET
-    retry_wait_interval: Union[None, Unset, int] = UNSET
+    periodically_every: Vb365BackupJobSchedulePolicyPeriodicallyEvery | Unset = UNSET
+    daily_type: Vb365BackupJobSchedulePolicyDailyType | Unset = UNSET
+    schedule_enabled: bool | Unset = False
+    backup_window_enabled: bool | Unset = False
+    backup_window_settings: None | Unset | Vb365BackupWindowSettings = UNSET
+    periodically_window_settings: None | Unset | Vb365BackupWindowSettings = UNSET
+    periodically_window_enabled: bool | None | Unset = UNSET
+    periodically_offset_minutes: int | None | Unset = 0
+    daily_time: None | str | Unset = UNSET
+    retry_enabled: bool | Unset = False
+    retry_number: int | None | Unset = UNSET
+    retry_wait_interval: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.vb_365_backup_window_settings import Vb365BackupWindowSettings
+
         schedule_policy_type = self.schedule_policy_type.value
 
-        periodically_every: Union[Unset, str] = UNSET
+        periodically_every: str | Unset = UNSET
         if not isinstance(self.periodically_every, Unset):
             periodically_every = self.periodically_every.value
 
-        daily_type: Union[Unset, str] = UNSET
+        daily_type: str | Unset = UNSET
         if not isinstance(self.daily_type, Unset):
             daily_type = self.daily_type.value
 
@@ -70,27 +79,35 @@ class Vb365BackupJobSchedulePolicy:
 
         backup_window_enabled = self.backup_window_enabled
 
-        backup_window_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.backup_window_settings, Unset):
+        backup_window_settings: dict[str, Any] | None | Unset
+        if isinstance(self.backup_window_settings, Unset):
+            backup_window_settings = UNSET
+        elif isinstance(self.backup_window_settings, Vb365BackupWindowSettings):
             backup_window_settings = self.backup_window_settings.to_dict()
+        else:
+            backup_window_settings = self.backup_window_settings
 
-        periodically_window_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.periodically_window_settings, Unset):
+        periodically_window_settings: dict[str, Any] | None | Unset
+        if isinstance(self.periodically_window_settings, Unset):
+            periodically_window_settings = UNSET
+        elif isinstance(self.periodically_window_settings, Vb365BackupWindowSettings):
             periodically_window_settings = self.periodically_window_settings.to_dict()
+        else:
+            periodically_window_settings = self.periodically_window_settings
 
-        periodically_window_enabled: Union[None, Unset, bool]
+        periodically_window_enabled: bool | None | Unset
         if isinstance(self.periodically_window_enabled, Unset):
             periodically_window_enabled = UNSET
         else:
             periodically_window_enabled = self.periodically_window_enabled
 
-        periodically_offset_minutes: Union[None, Unset, int]
+        periodically_offset_minutes: int | None | Unset
         if isinstance(self.periodically_offset_minutes, Unset):
             periodically_offset_minutes = UNSET
         else:
             periodically_offset_minutes = self.periodically_offset_minutes
 
-        daily_time: Union[None, Unset, str]
+        daily_time: None | str | Unset
         if isinstance(self.daily_time, Unset):
             daily_time = UNSET
         else:
@@ -98,13 +115,13 @@ class Vb365BackupJobSchedulePolicy:
 
         retry_enabled = self.retry_enabled
 
-        retry_number: Union[None, Unset, int]
+        retry_number: int | None | Unset
         if isinstance(self.retry_number, Unset):
             retry_number = UNSET
         else:
             retry_number = self.retry_number
 
-        retry_wait_interval: Union[None, Unset, int]
+        retry_wait_interval: int | None | Unset
         if isinstance(self.retry_wait_interval, Unset):
             retry_wait_interval = UNSET
         else:
@@ -145,21 +162,25 @@ class Vb365BackupJobSchedulePolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_backup_window_settings import Vb365BackupWindowSettings
 
         d = dict(src_dict)
-        schedule_policy_type = Vb365BackupJobSchedulePolicySchedulePolicyType(d.pop("schedulePolicyType"))
+        schedule_policy_type = Vb365BackupJobSchedulePolicySchedulePolicyType(
+            d.pop("schedulePolicyType")
+        )
 
         _periodically_every = d.pop("periodicallyEvery", UNSET)
-        periodically_every: Union[Unset, Vb365BackupJobSchedulePolicyPeriodicallyEvery]
+        periodically_every: Vb365BackupJobSchedulePolicyPeriodicallyEvery | Unset
         if isinstance(_periodically_every, Unset):
             periodically_every = UNSET
         else:
-            periodically_every = Vb365BackupJobSchedulePolicyPeriodicallyEvery(_periodically_every)
+            periodically_every = Vb365BackupJobSchedulePolicyPeriodicallyEvery(
+                _periodically_every
+            )
 
         _daily_type = d.pop("dailyType", UNSET)
-        daily_type: Union[Unset, Vb365BackupJobSchedulePolicyDailyType]
+        daily_type: Vb365BackupJobSchedulePolicyDailyType | Unset
         if isinstance(_daily_type, Unset):
             daily_type = UNSET
         else:
@@ -169,66 +190,104 @@ class Vb365BackupJobSchedulePolicy:
 
         backup_window_enabled = d.pop("backupWindowEnabled", UNSET)
 
-        _backup_window_settings = d.pop("backupWindowSettings", UNSET)
-        backup_window_settings: Union[Unset, Vb365BackupWindowSettings]
-        if isinstance(_backup_window_settings, Unset):
-            backup_window_settings = UNSET
-        else:
-            backup_window_settings = Vb365BackupWindowSettings.from_dict(_backup_window_settings)
-
-        _periodically_window_settings = d.pop("periodicallyWindowSettings", UNSET)
-        periodically_window_settings: Union[Unset, Vb365BackupWindowSettings]
-        if isinstance(_periodically_window_settings, Unset):
-            periodically_window_settings = UNSET
-        else:
-            periodically_window_settings = Vb365BackupWindowSettings.from_dict(_periodically_window_settings)
-
-        def _parse_periodically_window_enabled(data: object) -> Union[None, Unset, bool]:
+        def _parse_backup_window_settings(
+            data: object,
+        ) -> None | Unset | Vb365BackupWindowSettings:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                backup_window_settings_type_0 = Vb365BackupWindowSettings.from_dict(
+                    data
+                )
 
-        periodically_window_enabled = _parse_periodically_window_enabled(d.pop("periodicallyWindowEnabled", UNSET))
+                return backup_window_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Vb365BackupWindowSettings, data)
 
-        def _parse_periodically_offset_minutes(data: object) -> Union[None, Unset, int]:
+        backup_window_settings = _parse_backup_window_settings(
+            d.pop("backupWindowSettings", UNSET)
+        )
+
+        def _parse_periodically_window_settings(
+            data: object,
+        ) -> None | Unset | Vb365BackupWindowSettings:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                periodically_window_settings_type_0 = (
+                    Vb365BackupWindowSettings.from_dict(data)
+                )
 
-        periodically_offset_minutes = _parse_periodically_offset_minutes(d.pop("periodicallyOffsetMinutes", UNSET))
+                return periodically_window_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Vb365BackupWindowSettings, data)
 
-        def _parse_daily_time(data: object) -> Union[None, Unset, str]:
+        periodically_window_settings = _parse_periodically_window_settings(
+            d.pop("periodicallyWindowSettings", UNSET)
+        )
+
+        def _parse_periodically_window_enabled(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(bool | None | Unset, data)
+
+        periodically_window_enabled = _parse_periodically_window_enabled(
+            d.pop("periodicallyWindowEnabled", UNSET)
+        )
+
+        def _parse_periodically_offset_minutes(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        periodically_offset_minutes = _parse_periodically_offset_minutes(
+            d.pop("periodicallyOffsetMinutes", UNSET)
+        )
+
+        def _parse_daily_time(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
         daily_time = _parse_daily_time(d.pop("dailyTime", UNSET))
 
         retry_enabled = d.pop("retryEnabled", UNSET)
 
-        def _parse_retry_number(data: object) -> Union[None, Unset, int]:
+        def _parse_retry_number(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         retry_number = _parse_retry_number(d.pop("retryNumber", UNSET))
 
-        def _parse_retry_wait_interval(data: object) -> Union[None, Unset, int]:
+        def _parse_retry_wait_interval(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        retry_wait_interval = _parse_retry_wait_interval(d.pop("retryWaitInterval", UNSET))
+        retry_wait_interval = _parse_retry_wait_interval(
+            d.pop("retryWaitInterval", UNSET)
+        )
 
         vb_365_backup_job_schedule_policy = cls(
             schedule_policy_type=schedule_policy_type,

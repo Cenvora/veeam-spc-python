@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsServerJobRetentionSettingsRetentionMode(str, Enum):
+class WindowsServerJobRetentionSettingsRetentionMode(StrEnum):
     DAYS = "Days"
     RESTOREPOINTS = "RestorePoints"
     UNKNOWN = "Unknown"

@@ -3,7 +3,7 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.create_vdc_vault_backup_server_assigned_vault_folder_response_200 import (
@@ -46,10 +46,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateVdcVaultBackupServerAssignedVaultFolderResponse200.from_dict(response.json())
+        response_200 = (
+            CreateVdcVaultBackupServerAssignedVaultFolderResponse200.from_dict(
+                response.json()
+            )
+        )
 
         return response_200
 
@@ -63,8 +67,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -81,7 +87,9 @@ def sync_detailed(
     body: VdcStorageVaultFolderInput,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse]:
+) -> Response[
+    Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse
+]:
     """Create Storage Vault Folder
 
      Creates a folder to store data on a storage vault with the specified UID.
@@ -95,7 +103,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse]
@@ -124,7 +132,12 @@ def sync(
     body: VdcStorageVaultFolderInput,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse | None:
+) -> (
+    Any
+    | CreateVdcVaultBackupServerAssignedVaultFolderResponse200
+    | ErrorResponse
+    | None
+):
     """Create Storage Vault Folder
 
      Creates a folder to store data on a storage vault with the specified UID.
@@ -138,7 +151,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse
@@ -162,7 +175,9 @@ async def asyncio_detailed(
     body: VdcStorageVaultFolderInput,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse]:
+) -> Response[
+    Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse
+]:
     """Create Storage Vault Folder
 
      Creates a folder to store data on a storage vault with the specified UID.
@@ -176,7 +191,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse]
@@ -203,7 +218,12 @@ async def asyncio(
     body: VdcStorageVaultFolderInput,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse | None:
+) -> (
+    Any
+    | CreateVdcVaultBackupServerAssignedVaultFolderResponse200
+    | ErrorResponse
+    | None
+):
     """Create Storage Vault Folder
 
      Creates a folder to store data on a storage vault with the specified UID.
@@ -217,7 +237,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateVdcVaultBackupServerAssignedVaultFolderResponse200 | ErrorResponse

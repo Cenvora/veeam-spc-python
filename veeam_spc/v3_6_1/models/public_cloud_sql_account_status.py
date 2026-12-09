@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudSqlAccountStatus(str, Enum):
+class PublicCloudSqlAccountStatus(StrEnum):
     AVAILABLE = "Available"
     REMOVING = "Removing"
     UNKNOWN = "Unknown"

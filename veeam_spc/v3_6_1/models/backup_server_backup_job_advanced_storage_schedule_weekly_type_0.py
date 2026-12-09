@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,17 +18,17 @@ class BackupServerBackupJobAdvancedStorageScheduleWeeklyType0:
 
     Attributes:
         is_enabled (bool): Indicates whether the weekly schedule is enabled. Default: False.
-        days (Union[None, Unset, list[DaysOfWeek]]): Array of week days when the operation is performed.
+        days (list[DaysOfWeek] | None | Unset): Array of week days when the operation is performed.
     """
 
     is_enabled: bool = False
-    days: Union[None, Unset, list[DaysOfWeek]] = UNSET
+    days: list[DaysOfWeek] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        days: Union[None, Unset, list[str]]
+        days: list[str] | None | Unset
         if isinstance(self.days, Unset):
             days = UNSET
         elif isinstance(self.days, list):
@@ -51,11 +53,11 @@ class BackupServerBackupJobAdvancedStorageScheduleWeeklyType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
-        def _parse_days(data: object) -> Union[None, Unset, list[DaysOfWeek]]:
+        def _parse_days(data: object) -> list[DaysOfWeek] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -71,9 +73,9 @@ class BackupServerBackupJobAdvancedStorageScheduleWeeklyType0:
                     days_type_0.append(days_type_0_item)
 
                 return days_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[DaysOfWeek]], data)
+            return cast(list[DaysOfWeek] | None | Unset, data)
 
         days = _parse_days(d.pop("days", UNSET))
 

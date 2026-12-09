@@ -3,7 +3,7 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
@@ -38,10 +38,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200:
     if response.status_code == 200:
-        response_200 = GetPublicCloudGoogleBackupServerIpAddressesResponse200.from_dict(response.json())
+        response_200 = GetPublicCloudGoogleBackupServerIpAddressesResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -55,8 +57,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -71,7 +75,9 @@ def sync_detailed(
     client: AuthenticatedClient,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200]:
+) -> Response[
+    Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200
+]:
     """Get Veeam Cloud Connect Site IP Adresses in Google Cloud
 
      Returns a collection resource representation of IP addresses specified in Google Cloud for a Veeam
@@ -84,7 +90,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200]
@@ -109,7 +115,9 @@ def sync(
     client: AuthenticatedClient,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200 | None:
+) -> (
+    Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200 | None
+):
     """Get Veeam Cloud Connect Site IP Adresses in Google Cloud
 
      Returns a collection resource representation of IP addresses specified in Google Cloud for a Veeam
@@ -122,7 +130,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200
@@ -142,7 +150,9 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200]:
+) -> Response[
+    Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200
+]:
     """Get Veeam Cloud Connect Site IP Adresses in Google Cloud
 
      Returns a collection resource representation of IP addresses specified in Google Cloud for a Veeam
@@ -155,7 +165,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200]
@@ -178,7 +188,9 @@ async def asyncio(
     client: AuthenticatedClient,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200 | None:
+) -> (
+    Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200 | None
+):
     """Get Veeam Cloud Connect Site IP Adresses in Google Cloud
 
      Returns a collection resource representation of IP addresses specified in Google Cloud for a Veeam
@@ -191,7 +203,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | GetPublicCloudGoogleBackupServerIpAddressesResponse200

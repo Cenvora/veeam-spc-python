@@ -1,14 +1,19 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_server_cdp_replication_job_object_bottleneck import BackupServerCdpReplicationJobObjectBottleneck
-from ..models.backup_server_cdp_replication_job_object_status import BackupServerCdpReplicationJobObjectStatus
+from ..models.backup_server_cdp_replication_job_object_bottleneck import (
+    BackupServerCdpReplicationJobObjectBottleneck,
+)
+from ..models.backup_server_cdp_replication_job_object_status import (
+    BackupServerCdpReplicationJobObjectStatus,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerCdpReplicationJobObject")
@@ -18,75 +23,74 @@ T = TypeVar("T", bound="BackupServerCdpReplicationJobObject")
 class BackupServerCdpReplicationJobObject:
     """
     Attributes:
-        job_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Backup & Replication.
-        unique_job_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Service Provider Console.
-        instance_uid (Union[Unset, UUID]): UID assigned to a VM.
-        name (Union[Unset, str]): Name of a VM.
-        status (Union[Unset, BackupServerCdpReplicationJobObjectStatus]): Task session status.
-        failure_message (Union[Unset, str]): Message that is displayed in case a task session fails.
-        last_session_end_time (Union[None, Unset, datetime.date]): Date and time when the latest session finished.
-        sla (Union[Unset, int]): Percentage of sessions completed within the configured RPO.
-        bottleneck (Union[Unset, BackupServerCdpReplicationJobObjectBottleneck]): Bottleneck in the data transmission
-            process.
-        max_delay_sec (Union[Unset, int]): Difference between the configured RPO and time required to transfer and save
-            data, in seconds.
-        avg_duration_sec (Union[None, Unset, int]): Average duration of a syncronization session, in seconds.
-        max_duration_sec (Union[None, Unset, int]): Maximum duration of a syncronization session, in seconds.
-        interval_sec (Union[Unset, int]): Duration of a synchronization session configured in the policy, in seconds.
-        successful_sessions_count (Union[Unset, int]): Number of task sessions completed with the `Success` status.
-        failed_sessions_count (Union[Unset, int]): Number of task sessions completed with the `Failed` status.
-        warnings_count (Union[Unset, int]): Number of task sessions completed with the `Warning` status.
-        avg_transferred_data_kb (Union[None, Unset, int]): Avarage amount of data processed during the synchronization
+        job_uid (UUID | Unset): UID assigned to a job in Veeam Backup & Replication.
+        unique_job_uid (UUID | Unset): UID assigned to a job in Veeam Service Provider Console.
+        instance_uid (UUID | Unset): UID assigned to a VM.
+        name (str | Unset): Name of a VM.
+        status (BackupServerCdpReplicationJobObjectStatus | Unset): Task session status.
+        failure_message (str | Unset): Message that is displayed in case a task session fails.
+        last_session_end_time (datetime.date | None | Unset): Date and time when the latest session finished.
+        sla (int | Unset): Percentage of sessions completed within the configured RPO.
+        bottleneck (BackupServerCdpReplicationJobObjectBottleneck | Unset): Bottleneck in the data transmission process.
+        max_delay_sec (int | Unset): Difference between the configured RPO and time required to transfer and save data,
+            in seconds.
+        avg_duration_sec (int | None | Unset): Average duration of a syncronization session, in seconds.
+        max_duration_sec (int | None | Unset): Maximum duration of a syncronization session, in seconds.
+        interval_sec (int | Unset): Duration of a synchronization session configured in the policy, in seconds.
+        successful_sessions_count (int | Unset): Number of task sessions completed with the `Success` status.
+        failed_sessions_count (int | Unset): Number of task sessions completed with the `Failed` status.
+        warnings_count (int | Unset): Number of task sessions completed with the `Warning` status.
+        avg_transferred_data_kb (int | None | Unset): Avarage amount of data processed during the synchronization
             session, in kilobytes.
-        max_transferred_data_kb (Union[None, Unset, int]): Maximum amount of data processed during the synchronization
+        max_transferred_data_kb (int | None | Unset): Maximum amount of data processed during the synchronization
             session, in kilobytes.
-        total_transferred_data_kb (Union[None, Unset, int]): Total size of data processed during the synchronization
-            session, in kilobytes.
+        total_transferred_data_kb (int | None | Unset): Total size of data processed during the synchronization session,
+            in kilobytes.
     """
 
-    job_uid: Union[Unset, UUID] = UNSET
-    unique_job_uid: Union[Unset, UUID] = UNSET
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    status: Union[Unset, BackupServerCdpReplicationJobObjectStatus] = UNSET
-    failure_message: Union[Unset, str] = UNSET
-    last_session_end_time: Union[None, Unset, datetime.date] = UNSET
-    sla: Union[Unset, int] = UNSET
-    bottleneck: Union[Unset, BackupServerCdpReplicationJobObjectBottleneck] = UNSET
-    max_delay_sec: Union[Unset, int] = UNSET
-    avg_duration_sec: Union[None, Unset, int] = UNSET
-    max_duration_sec: Union[None, Unset, int] = UNSET
-    interval_sec: Union[Unset, int] = UNSET
-    successful_sessions_count: Union[Unset, int] = UNSET
-    failed_sessions_count: Union[Unset, int] = UNSET
-    warnings_count: Union[Unset, int] = UNSET
-    avg_transferred_data_kb: Union[None, Unset, int] = UNSET
-    max_transferred_data_kb: Union[None, Unset, int] = UNSET
-    total_transferred_data_kb: Union[None, Unset, int] = UNSET
+    job_uid: UUID | Unset = UNSET
+    unique_job_uid: UUID | Unset = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    status: BackupServerCdpReplicationJobObjectStatus | Unset = UNSET
+    failure_message: str | Unset = UNSET
+    last_session_end_time: datetime.date | None | Unset = UNSET
+    sla: int | Unset = UNSET
+    bottleneck: BackupServerCdpReplicationJobObjectBottleneck | Unset = UNSET
+    max_delay_sec: int | Unset = UNSET
+    avg_duration_sec: int | None | Unset = UNSET
+    max_duration_sec: int | None | Unset = UNSET
+    interval_sec: int | Unset = UNSET
+    successful_sessions_count: int | Unset = UNSET
+    failed_sessions_count: int | Unset = UNSET
+    warnings_count: int | Unset = UNSET
+    avg_transferred_data_kb: int | None | Unset = UNSET
+    max_transferred_data_kb: int | None | Unset = UNSET
+    total_transferred_data_kb: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
-        unique_job_uid: Union[Unset, str] = UNSET
+        unique_job_uid: str | Unset = UNSET
         if not isinstance(self.unique_job_uid, Unset):
             unique_job_uid = str(self.unique_job_uid)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
         failure_message = self.failure_message
 
-        last_session_end_time: Union[None, Unset, str]
+        last_session_end_time: None | str | Unset
         if isinstance(self.last_session_end_time, Unset):
             last_session_end_time = UNSET
         elif isinstance(self.last_session_end_time, datetime.date):
@@ -96,19 +100,19 @@ class BackupServerCdpReplicationJobObject:
 
         sla = self.sla
 
-        bottleneck: Union[Unset, str] = UNSET
+        bottleneck: str | Unset = UNSET
         if not isinstance(self.bottleneck, Unset):
             bottleneck = self.bottleneck.value
 
         max_delay_sec = self.max_delay_sec
 
-        avg_duration_sec: Union[None, Unset, int]
+        avg_duration_sec: int | None | Unset
         if isinstance(self.avg_duration_sec, Unset):
             avg_duration_sec = UNSET
         else:
             avg_duration_sec = self.avg_duration_sec
 
-        max_duration_sec: Union[None, Unset, int]
+        max_duration_sec: int | None | Unset
         if isinstance(self.max_duration_sec, Unset):
             max_duration_sec = UNSET
         else:
@@ -122,19 +126,19 @@ class BackupServerCdpReplicationJobObject:
 
         warnings_count = self.warnings_count
 
-        avg_transferred_data_kb: Union[None, Unset, int]
+        avg_transferred_data_kb: int | None | Unset
         if isinstance(self.avg_transferred_data_kb, Unset):
             avg_transferred_data_kb = UNSET
         else:
             avg_transferred_data_kb = self.avg_transferred_data_kb
 
-        max_transferred_data_kb: Union[None, Unset, int]
+        max_transferred_data_kb: int | None | Unset
         if isinstance(self.max_transferred_data_kb, Unset):
             max_transferred_data_kb = UNSET
         else:
             max_transferred_data_kb = self.max_transferred_data_kb
 
-        total_transferred_data_kb: Union[None, Unset, int]
+        total_transferred_data_kb: int | None | Unset
         if isinstance(self.total_transferred_data_kb, Unset):
             total_transferred_data_kb = UNSET
         else:
@@ -185,24 +189,24 @@ class BackupServerCdpReplicationJobObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
             job_uid = UUID(_job_uid)
 
         _unique_job_uid = d.pop("uniqueJobUid", UNSET)
-        unique_job_uid: Union[Unset, UUID]
+        unique_job_uid: UUID | Unset
         if isinstance(_unique_job_uid, Unset):
             unique_job_uid = UNSET
         else:
             unique_job_uid = UUID(_unique_job_uid)
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -211,7 +215,7 @@ class BackupServerCdpReplicationJobObject:
         name = d.pop("name", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BackupServerCdpReplicationJobObjectStatus]
+        status: BackupServerCdpReplicationJobObjectStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -219,7 +223,7 @@ class BackupServerCdpReplicationJobObject:
 
         failure_message = d.pop("failureMessage", UNSET)
 
-        def _parse_last_session_end_time(data: object) -> Union[None, Unset, datetime.date]:
+        def _parse_last_session_end_time(data: object) -> datetime.date | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -227,19 +231,21 @@ class BackupServerCdpReplicationJobObject:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_session_end_time_type_0 = isoparse(data).date()
+                last_session_end_time_type_0 = datetime.date.fromisoformat(data)
 
                 return last_session_end_time_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.date], data)
+            return cast(datetime.date | None | Unset, data)
 
-        last_session_end_time = _parse_last_session_end_time(d.pop("lastSessionEndTime", UNSET))
+        last_session_end_time = _parse_last_session_end_time(
+            d.pop("lastSessionEndTime", UNSET)
+        )
 
         sla = d.pop("sla", UNSET)
 
         _bottleneck = d.pop("bottleneck", UNSET)
-        bottleneck: Union[Unset, BackupServerCdpReplicationJobObjectBottleneck]
+        bottleneck: BackupServerCdpReplicationJobObjectBottleneck | Unset
         if isinstance(_bottleneck, Unset):
             bottleneck = UNSET
         else:
@@ -247,21 +253,21 @@ class BackupServerCdpReplicationJobObject:
 
         max_delay_sec = d.pop("maxDelaySec", UNSET)
 
-        def _parse_avg_duration_sec(data: object) -> Union[None, Unset, int]:
+        def _parse_avg_duration_sec(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         avg_duration_sec = _parse_avg_duration_sec(d.pop("avgDurationSec", UNSET))
 
-        def _parse_max_duration_sec(data: object) -> Union[None, Unset, int]:
+        def _parse_max_duration_sec(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         max_duration_sec = _parse_max_duration_sec(d.pop("maxDurationSec", UNSET))
 
@@ -273,32 +279,38 @@ class BackupServerCdpReplicationJobObject:
 
         warnings_count = d.pop("warningsCount", UNSET)
 
-        def _parse_avg_transferred_data_kb(data: object) -> Union[None, Unset, int]:
+        def _parse_avg_transferred_data_kb(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        avg_transferred_data_kb = _parse_avg_transferred_data_kb(d.pop("avgTransferredDataKb", UNSET))
+        avg_transferred_data_kb = _parse_avg_transferred_data_kb(
+            d.pop("avgTransferredDataKb", UNSET)
+        )
 
-        def _parse_max_transferred_data_kb(data: object) -> Union[None, Unset, int]:
+        def _parse_max_transferred_data_kb(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        max_transferred_data_kb = _parse_max_transferred_data_kb(d.pop("maxTransferredDataKb", UNSET))
+        max_transferred_data_kb = _parse_max_transferred_data_kb(
+            d.pop("maxTransferredDataKb", UNSET)
+        )
 
-        def _parse_total_transferred_data_kb(data: object) -> Union[None, Unset, int]:
+        def _parse_total_transferred_data_kb(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        total_transferred_data_kb = _parse_total_transferred_data_kb(d.pop("totalTransferredDataKb", UNSET))
+        total_transferred_data_kb = _parse_total_transferred_data_kb(
+            d.pop("totalTransferredDataKb", UNSET)
+        )
 
         backup_server_cdp_replication_job_object = cls(
             job_uid=job_uid,

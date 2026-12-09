@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class JobSessionHeatmapJobType(str, Enum):
+class JobSessionHeatmapJobType(StrEnum):
     ARCHIVE = "Archive"
     BACKUP = "Backup"
     BACKUPCOPY = "BackupCopy"

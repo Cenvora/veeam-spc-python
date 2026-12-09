@@ -1,8 +1,9 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
@@ -19,16 +20,15 @@ def _get_kwargs(
     backup_server_uid: UUID,
     vcd_server_uid: UUID,
     *,
-    company_uid: Union[Unset, UUID] = UNSET,
-    name_filter: Union[Unset, str] = UNSET,
-    vcd_organization_uid_filter: Union[Unset, UUID] = UNSET,
-    name_sorting_direction: Union[
-        Unset, GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection
-    ] = GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    company_uid: UUID | Unset = UNSET,
+    name_filter: str | Unset = UNSET,
+    vcd_organization_uid_filter: UUID | Unset = UNSET,
+    name_sorting_direction: GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection
+    | Unset = GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -39,19 +39,19 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_company_uid: Union[Unset, str] = UNSET
+    json_company_uid: str | Unset = UNSET
     if not isinstance(company_uid, Unset):
         json_company_uid = str(company_uid)
     params["companyUid"] = json_company_uid
 
     params["nameFilter"] = name_filter
 
-    json_vcd_organization_uid_filter: Union[Unset, str] = UNSET
+    json_vcd_organization_uid_filter: str | Unset = UNSET
     if not isinstance(vcd_organization_uid_filter, Unset):
         json_vcd_organization_uid_filter = str(vcd_organization_uid_filter)
     params["vcdOrganizationUidFilter"] = json_vcd_organization_uid_filter
 
-    json_name_sorting_direction: Union[Unset, str] = UNSET
+    json_name_sorting_direction: str | Unset = UNSET
     if not isinstance(name_sorting_direction, Unset):
         json_name_sorting_direction = name_sorting_direction.value
 
@@ -65,7 +65,10 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/infrastructure/backupServers/{backup_server_uid}/vcdServers/{vcd_server_uid}/vcdOrganizations/vDCs/virtualMachines",
+        "url": "/infrastructure/backupServers/{backup_server_uid}/vcdServers/{vcd_server_uid}/vcdOrganizations/vDCs/virtualMachines".format(
+            backup_server_uid=quote(str(backup_server_uid), safe=""),
+            vcd_server_uid=quote(str(vcd_server_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -74,10 +77,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetVcdOrganizationVirtualMachinesByVcdResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetVcdOrganizationVirtualMachinesByVcdResponse200:
     if response.status_code == 200:
-        response_200 = GetVcdOrganizationVirtualMachinesByVcdResponse200.from_dict(response.json())
+        response_200 = GetVcdOrganizationVirtualMachinesByVcdResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -91,8 +96,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetVcdOrganizationVirtualMachinesByVcdResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetVcdOrganizationVirtualMachinesByVcdResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -105,18 +110,17 @@ def sync_detailed(
     backup_server_uid: UUID,
     vcd_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    company_uid: Union[Unset, UUID] = UNSET,
-    name_filter: Union[Unset, str] = UNSET,
-    vcd_organization_uid_filter: Union[Unset, UUID] = UNSET,
-    name_sorting_direction: Union[
-        Unset, GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection
-    ] = GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetVcdOrganizationVirtualMachinesByVcdResponse200]]:
+    client: AuthenticatedClient | Client,
+    company_uid: UUID | Unset = UNSET,
+    name_filter: str | Unset = UNSET,
+    vcd_organization_uid_filter: UUID | Unset = UNSET,
+    name_sorting_direction: GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection
+    | Unset = GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetVcdOrganizationVirtualMachinesByVcdResponse200]:
     """Get VMs Configured on VMware Cloud Director Server
 
      Returns a collection resource representation of all VMs configured on a VMware Cloud Director server
@@ -125,23 +129,22 @@ def sync_detailed(
     Args:
         backup_server_uid (UUID):
         vcd_server_uid (UUID):
-        company_uid (Union[Unset, UUID]):
-        name_filter (Union[Unset, str]):
-        vcd_organization_uid_filter (Union[Unset, UUID]):
-        name_sorting_direction (Union[Unset,
-            GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection]):  Default:
-            GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING.
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        company_uid (UUID | Unset):
+        name_filter (str | Unset):
+        vcd_organization_uid_filter (UUID | Unset):
+        name_sorting_direction (GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection |
+            Unset):  Default: GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING.
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetVcdOrganizationVirtualMachinesByVcdResponse200]]
+        Response[Any | ErrorResponse | GetVcdOrganizationVirtualMachinesByVcdResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -168,18 +171,17 @@ def sync(
     backup_server_uid: UUID,
     vcd_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    company_uid: Union[Unset, UUID] = UNSET,
-    name_filter: Union[Unset, str] = UNSET,
-    vcd_organization_uid_filter: Union[Unset, UUID] = UNSET,
-    name_sorting_direction: Union[
-        Unset, GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection
-    ] = GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetVcdOrganizationVirtualMachinesByVcdResponse200]]:
+    client: AuthenticatedClient | Client,
+    company_uid: UUID | Unset = UNSET,
+    name_filter: str | Unset = UNSET,
+    vcd_organization_uid_filter: UUID | Unset = UNSET,
+    name_sorting_direction: GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection
+    | Unset = GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetVcdOrganizationVirtualMachinesByVcdResponse200 | None:
     """Get VMs Configured on VMware Cloud Director Server
 
      Returns a collection resource representation of all VMs configured on a VMware Cloud Director server
@@ -188,23 +190,22 @@ def sync(
     Args:
         backup_server_uid (UUID):
         vcd_server_uid (UUID):
-        company_uid (Union[Unset, UUID]):
-        name_filter (Union[Unset, str]):
-        vcd_organization_uid_filter (Union[Unset, UUID]):
-        name_sorting_direction (Union[Unset,
-            GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection]):  Default:
-            GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING.
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        company_uid (UUID | Unset):
+        name_filter (str | Unset):
+        vcd_organization_uid_filter (UUID | Unset):
+        name_sorting_direction (GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection |
+            Unset):  Default: GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING.
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetVcdOrganizationVirtualMachinesByVcdResponse200]
+        Any | ErrorResponse | GetVcdOrganizationVirtualMachinesByVcdResponse200
     """
 
     return sync_detailed(
@@ -226,18 +227,17 @@ async def asyncio_detailed(
     backup_server_uid: UUID,
     vcd_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    company_uid: Union[Unset, UUID] = UNSET,
-    name_filter: Union[Unset, str] = UNSET,
-    vcd_organization_uid_filter: Union[Unset, UUID] = UNSET,
-    name_sorting_direction: Union[
-        Unset, GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection
-    ] = GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetVcdOrganizationVirtualMachinesByVcdResponse200]]:
+    client: AuthenticatedClient | Client,
+    company_uid: UUID | Unset = UNSET,
+    name_filter: str | Unset = UNSET,
+    vcd_organization_uid_filter: UUID | Unset = UNSET,
+    name_sorting_direction: GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection
+    | Unset = GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetVcdOrganizationVirtualMachinesByVcdResponse200]:
     """Get VMs Configured on VMware Cloud Director Server
 
      Returns a collection resource representation of all VMs configured on a VMware Cloud Director server
@@ -246,23 +246,22 @@ async def asyncio_detailed(
     Args:
         backup_server_uid (UUID):
         vcd_server_uid (UUID):
-        company_uid (Union[Unset, UUID]):
-        name_filter (Union[Unset, str]):
-        vcd_organization_uid_filter (Union[Unset, UUID]):
-        name_sorting_direction (Union[Unset,
-            GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection]):  Default:
-            GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING.
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        company_uid (UUID | Unset):
+        name_filter (str | Unset):
+        vcd_organization_uid_filter (UUID | Unset):
+        name_sorting_direction (GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection |
+            Unset):  Default: GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING.
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetVcdOrganizationVirtualMachinesByVcdResponse200]]
+        Response[Any | ErrorResponse | GetVcdOrganizationVirtualMachinesByVcdResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -287,18 +286,17 @@ async def asyncio(
     backup_server_uid: UUID,
     vcd_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    company_uid: Union[Unset, UUID] = UNSET,
-    name_filter: Union[Unset, str] = UNSET,
-    vcd_organization_uid_filter: Union[Unset, UUID] = UNSET,
-    name_sorting_direction: Union[
-        Unset, GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection
-    ] = GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetVcdOrganizationVirtualMachinesByVcdResponse200]]:
+    client: AuthenticatedClient | Client,
+    company_uid: UUID | Unset = UNSET,
+    name_filter: str | Unset = UNSET,
+    vcd_organization_uid_filter: UUID | Unset = UNSET,
+    name_sorting_direction: GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection
+    | Unset = GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetVcdOrganizationVirtualMachinesByVcdResponse200 | None:
     """Get VMs Configured on VMware Cloud Director Server
 
      Returns a collection resource representation of all VMs configured on a VMware Cloud Director server
@@ -307,23 +305,22 @@ async def asyncio(
     Args:
         backup_server_uid (UUID):
         vcd_server_uid (UUID):
-        company_uid (Union[Unset, UUID]):
-        name_filter (Union[Unset, str]):
-        vcd_organization_uid_filter (Union[Unset, UUID]):
-        name_sorting_direction (Union[Unset,
-            GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection]):  Default:
-            GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING.
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        company_uid (UUID | Unset):
+        name_filter (str | Unset):
+        vcd_organization_uid_filter (UUID | Unset):
+        name_sorting_direction (GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection |
+            Unset):  Default: GetVcdOrganizationVirtualMachinesByVcdNameSortingDirection.ASCENDING.
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetVcdOrganizationVirtualMachinesByVcdResponse200]
+        Any | ErrorResponse | GetVcdOrganizationVirtualMachinesByVcdResponse200
     """
 
     return (

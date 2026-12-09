@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VOneServerAlarmsSynchronizationStatus(str, Enum):
+class VOneServerAlarmsSynchronizationStatus(StrEnum):
     ACTIVE = "Active"
     DISABLED = "Disabled"
     ERROR = "Error"

@@ -1,12 +1,16 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
     from ..models.deploy_schedule import DeploySchedule
-    from ..models.vbr_deployment_configuration_with_credentials import VbrDeploymentConfigurationWithCredentials
+    from ..models.vbr_deployment_configuration_with_credentials import (
+        VbrDeploymentConfigurationWithCredentials,
+    )
 
 
 T = TypeVar("T", bound="VbrScheduledDeploymentConfigurationWithCredentials")
@@ -20,8 +24,8 @@ class VbrScheduledDeploymentConfigurationWithCredentials:
         schedule (DeploySchedule):
     """
 
-    configuration: "VbrDeploymentConfigurationWithCredentials"
-    schedule: "DeploySchedule"
+    configuration: VbrDeploymentConfigurationWithCredentials
+    schedule: DeploySchedule
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,12 +45,16 @@ class VbrScheduledDeploymentConfigurationWithCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.deploy_schedule import DeploySchedule
-        from ..models.vbr_deployment_configuration_with_credentials import VbrDeploymentConfigurationWithCredentials
+        from ..models.vbr_deployment_configuration_with_credentials import (
+            VbrDeploymentConfigurationWithCredentials,
+        )
 
         d = dict(src_dict)
-        configuration = VbrDeploymentConfigurationWithCredentials.from_dict(d.pop("configuration"))
+        configuration = VbrDeploymentConfigurationWithCredentials.from_dict(
+            d.pop("configuration")
+        )
 
         schedule = DeploySchedule.from_dict(d.pop("schedule"))
 

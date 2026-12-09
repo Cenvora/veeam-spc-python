@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TestSmtpSettingsResponseResult(str, Enum):
+class TestSmtpSettingsResponseResult(StrEnum):
     AUTHENTICATIONERROR = "AuthenticationError"
     CONNECTIONERROR = "ConnectionError"
     OK = "Ok"

@@ -1,20 +1,30 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.identity_provider_role_mapping_rule_role import IdentityProviderRoleMappingRuleRole
+from ..models.identity_provider_role_mapping_rule_role import (
+    IdentityProviderRoleMappingRuleRole,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.identity_provider_attribute_mapping import IdentityProviderAttributeMapping
-    from ..models.identity_provider_claim_match_rule import IdentityProviderClaimMatchRule
+    from ..models.identity_provider_attribute_mapping import (
+        IdentityProviderAttributeMapping,
+    )
+    from ..models.identity_provider_claim_match_rule import (
+        IdentityProviderClaimMatchRule,
+    )
     from ..models.identity_provider_company_tenant_mapping_parameters_type_0 import (
         IdentityProviderCompanyTenantMappingParametersType0,
     )
-    from ..models.identity_provider_role_mapping_rule_embedded import IdentityProviderRoleMappingRuleEmbedded
+    from ..models.identity_provider_role_mapping_rule_embedded import (
+        IdentityProviderRoleMappingRuleEmbedded,
+    )
 
 
 T = TypeVar("T", bound="IdentityProviderRoleMappingRule")
@@ -44,47 +54,49 @@ class IdentityProviderRoleMappingRule:
             unique name.
         role (IdentityProviderRoleMappingRuleRole): User role.
         organization_mapping_source_claim_type (str): Organization mapping claim type containing organization alias.
-        instance_uid (Union[Unset, UUID]): UID assigned to a mapping rule.
-        provider_name (Union[Unset, str]): Name of an identity provider.
-        description (Union[None, Unset, str]): Mapping rule description.
-        enabled (Union[Unset, bool]): Indicates whether a mapping rule is enabled. Default: True.
-        managed_companies_uids (Union[None, Unset, list[UUID]]): Array of UIDs assigned to companies managed by a user.
+        instance_uid (UUID | Unset): UID assigned to a mapping rule.
+        provider_name (str | Unset): Name of an identity provider.
+        description (None | str | Unset): Mapping rule description.
+        enabled (bool | Unset): Indicates whether a mapping rule is enabled. Default: True.
+        managed_companies_uids (list[UUID] | None | Unset): Array of UIDs assigned to companies managed by a user.
             >Required for the `PortalOperator`, `PortalReadonlyOperator`, `ResellerOperator`, `ResellerUser`
             and `ResellerAdministrator` user roles.
-        manage_all_companies (Union[Unset, bool]): Indicates whether a user must manage all available companies.
-            Overrides values of the `managedCompaniesUids` property. Default: True.
-        has_access_to_provider (Union[None, Unset, bool]): Indicates whether a user is permitted to view service
-            provider organization resources.
+        manage_all_companies (bool | Unset): Indicates whether a user must manage all available companies. Overrides
+            values of the `managedCompaniesUids` property. Default: True.
+        has_access_to_provider (bool | None | Unset): Indicates whether a user is permitted to view service provider
+            organization resources.
             >Required for the `PortalOperator` and `PortalReadonlyOperator` user roles.
-        locations_mapping_source_claim_type (Union[None, Unset, str]): Location mapping claim containing user locations
-            in the following format: `Location1;Location2`.
+        locations_mapping_source_claim_type (None | str | Unset): Location mapping claim containing user locations in
+            the following format: `Location1;Location2`.
             >This property can be specified for the `CompanyLocationUser`, `CompanyLocationAdministrator` and
             `CompanySubtenant` user roles. Otherwise a user is assigned to the first available company location.
-        company_tenant_mapping_claims (Union['IdentityProviderCompanyTenantMappingParametersType0', None, Unset]):
-            Parameters required to create a mapping rule for users with `CompanyTenant` role.
-        additional_mappings (Union[None, Unset, list['IdentityProviderClaimMatchRule']]): Array of additional mappings
-            required for rule selection.
-        attribute_mappings (Union[None, Unset, list['IdentityProviderAttributeMapping']]): Array of mapping claims
-            attributed to user parameters.
-        field_embedded (Union[Unset, IdentityProviderRoleMappingRuleEmbedded]): Resource representation of the related
+        company_tenant_mapping_claims (IdentityProviderCompanyTenantMappingParametersType0 | None | Unset): Parameters
+            required to create a mapping rule for users with `CompanyTenant` role.
+        additional_mappings (list[IdentityProviderClaimMatchRule] | None | Unset): Array of additional mappings required
+            for rule selection.
+        attribute_mappings (list[IdentityProviderAttributeMapping] | None | Unset): Array of mapping claims attributed
+            to user parameters.
+        field_embedded (IdentityProviderRoleMappingRuleEmbedded | Unset): Resource representation of the related
             identity provider entity.
     """
 
     name: str
     role: IdentityProviderRoleMappingRuleRole
     organization_mapping_source_claim_type: str
-    instance_uid: Union[Unset, UUID] = UNSET
-    provider_name: Union[Unset, str] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    enabled: Union[Unset, bool] = True
-    managed_companies_uids: Union[None, Unset, list[UUID]] = UNSET
-    manage_all_companies: Union[Unset, bool] = True
-    has_access_to_provider: Union[None, Unset, bool] = UNSET
-    locations_mapping_source_claim_type: Union[None, Unset, str] = UNSET
-    company_tenant_mapping_claims: Union["IdentityProviderCompanyTenantMappingParametersType0", None, Unset] = UNSET
-    additional_mappings: Union[None, Unset, list["IdentityProviderClaimMatchRule"]] = UNSET
-    attribute_mappings: Union[None, Unset, list["IdentityProviderAttributeMapping"]] = UNSET
-    field_embedded: Union[Unset, "IdentityProviderRoleMappingRuleEmbedded"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    provider_name: str | Unset = UNSET
+    description: None | str | Unset = UNSET
+    enabled: bool | Unset = True
+    managed_companies_uids: list[UUID] | None | Unset = UNSET
+    manage_all_companies: bool | Unset = True
+    has_access_to_provider: bool | None | Unset = UNSET
+    locations_mapping_source_claim_type: None | str | Unset = UNSET
+    company_tenant_mapping_claims: (
+        IdentityProviderCompanyTenantMappingParametersType0 | None | Unset
+    ) = UNSET
+    additional_mappings: list[IdentityProviderClaimMatchRule] | None | Unset = UNSET
+    attribute_mappings: list[IdentityProviderAttributeMapping] | None | Unset = UNSET
+    field_embedded: IdentityProviderRoleMappingRuleEmbedded | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -96,15 +108,17 @@ class IdentityProviderRoleMappingRule:
 
         role = self.role.value
 
-        organization_mapping_source_claim_type = self.organization_mapping_source_claim_type
+        organization_mapping_source_claim_type = (
+            self.organization_mapping_source_claim_type
+        )
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         provider_name = self.provider_name
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
@@ -112,13 +126,15 @@ class IdentityProviderRoleMappingRule:
 
         enabled = self.enabled
 
-        managed_companies_uids: Union[None, Unset, list[str]]
+        managed_companies_uids: list[str] | None | Unset
         if isinstance(self.managed_companies_uids, Unset):
             managed_companies_uids = UNSET
         elif isinstance(self.managed_companies_uids, list):
             managed_companies_uids = []
             for managed_companies_uids_type_0_item_data in self.managed_companies_uids:
-                managed_companies_uids_type_0_item = str(managed_companies_uids_type_0_item_data)
+                managed_companies_uids_type_0_item = str(
+                    managed_companies_uids_type_0_item_data
+                )
                 managed_companies_uids.append(managed_companies_uids_type_0_item)
 
         else:
@@ -126,51 +142,60 @@ class IdentityProviderRoleMappingRule:
 
         manage_all_companies = self.manage_all_companies
 
-        has_access_to_provider: Union[None, Unset, bool]
+        has_access_to_provider: bool | None | Unset
         if isinstance(self.has_access_to_provider, Unset):
             has_access_to_provider = UNSET
         else:
             has_access_to_provider = self.has_access_to_provider
 
-        locations_mapping_source_claim_type: Union[None, Unset, str]
+        locations_mapping_source_claim_type: None | str | Unset
         if isinstance(self.locations_mapping_source_claim_type, Unset):
             locations_mapping_source_claim_type = UNSET
         else:
-            locations_mapping_source_claim_type = self.locations_mapping_source_claim_type
+            locations_mapping_source_claim_type = (
+                self.locations_mapping_source_claim_type
+            )
 
-        company_tenant_mapping_claims: Union[None, Unset, dict[str, Any]]
+        company_tenant_mapping_claims: dict[str, Any] | None | Unset
         if isinstance(self.company_tenant_mapping_claims, Unset):
             company_tenant_mapping_claims = UNSET
-        elif isinstance(self.company_tenant_mapping_claims, IdentityProviderCompanyTenantMappingParametersType0):
+        elif isinstance(
+            self.company_tenant_mapping_claims,
+            IdentityProviderCompanyTenantMappingParametersType0,
+        ):
             company_tenant_mapping_claims = self.company_tenant_mapping_claims.to_dict()
         else:
             company_tenant_mapping_claims = self.company_tenant_mapping_claims
 
-        additional_mappings: Union[None, Unset, list[dict[str, Any]]]
+        additional_mappings: list[dict[str, Any]] | None | Unset
         if isinstance(self.additional_mappings, Unset):
             additional_mappings = UNSET
         elif isinstance(self.additional_mappings, list):
             additional_mappings = []
             for additional_mappings_type_0_item_data in self.additional_mappings:
-                additional_mappings_type_0_item = additional_mappings_type_0_item_data.to_dict()
+                additional_mappings_type_0_item = (
+                    additional_mappings_type_0_item_data.to_dict()
+                )
                 additional_mappings.append(additional_mappings_type_0_item)
 
         else:
             additional_mappings = self.additional_mappings
 
-        attribute_mappings: Union[None, Unset, list[dict[str, Any]]]
+        attribute_mappings: list[dict[str, Any]] | None | Unset
         if isinstance(self.attribute_mappings, Unset):
             attribute_mappings = UNSET
         elif isinstance(self.attribute_mappings, list):
             attribute_mappings = []
             for attribute_mappings_type_0_item_data in self.attribute_mappings:
-                attribute_mappings_type_0_item = attribute_mappings_type_0_item_data.to_dict()
+                attribute_mappings_type_0_item = (
+                    attribute_mappings_type_0_item_data.to_dict()
+                )
                 attribute_mappings.append(attribute_mappings_type_0_item)
 
         else:
             attribute_mappings = self.attribute_mappings
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -198,7 +223,9 @@ class IdentityProviderRoleMappingRule:
         if has_access_to_provider is not UNSET:
             field_dict["hasAccessToProvider"] = has_access_to_provider
         if locations_mapping_source_claim_type is not UNSET:
-            field_dict["locationsMappingSourceClaimType"] = locations_mapping_source_claim_type
+            field_dict["locationsMappingSourceClaimType"] = (
+                locations_mapping_source_claim_type
+            )
         if company_tenant_mapping_claims is not UNSET:
             field_dict["companyTenantMappingClaims"] = company_tenant_mapping_claims
         if additional_mappings is not UNSET:
@@ -211,23 +238,31 @@ class IdentityProviderRoleMappingRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.identity_provider_attribute_mapping import IdentityProviderAttributeMapping
-        from ..models.identity_provider_claim_match_rule import IdentityProviderClaimMatchRule
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.identity_provider_attribute_mapping import (
+            IdentityProviderAttributeMapping,
+        )
+        from ..models.identity_provider_claim_match_rule import (
+            IdentityProviderClaimMatchRule,
+        )
         from ..models.identity_provider_company_tenant_mapping_parameters_type_0 import (
             IdentityProviderCompanyTenantMappingParametersType0,
         )
-        from ..models.identity_provider_role_mapping_rule_embedded import IdentityProviderRoleMappingRuleEmbedded
+        from ..models.identity_provider_role_mapping_rule_embedded import (
+            IdentityProviderRoleMappingRuleEmbedded,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
 
         role = IdentityProviderRoleMappingRuleRole(d.pop("role"))
 
-        organization_mapping_source_claim_type = d.pop("organizationMappingSourceClaimType")
+        organization_mapping_source_claim_type = d.pop(
+            "organizationMappingSourceClaimType"
+        )
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -235,18 +270,18 @@ class IdentityProviderRoleMappingRule:
 
         provider_name = d.pop("providerName", UNSET)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
         enabled = d.pop("enabled", UNSET)
 
-        def _parse_managed_companies_uids(data: object) -> Union[None, Unset, list[UUID]]:
+        def _parse_managed_companies_uids(data: object) -> list[UUID] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -256,43 +291,57 @@ class IdentityProviderRoleMappingRule:
                     raise TypeError()
                 managed_companies_uids_type_0 = []
                 _managed_companies_uids_type_0 = data
-                for managed_companies_uids_type_0_item_data in _managed_companies_uids_type_0:
-                    managed_companies_uids_type_0_item = UUID(managed_companies_uids_type_0_item_data)
+                for (
+                    managed_companies_uids_type_0_item_data
+                ) in _managed_companies_uids_type_0:
+                    managed_companies_uids_type_0_item = UUID(
+                        managed_companies_uids_type_0_item_data
+                    )
 
-                    managed_companies_uids_type_0.append(managed_companies_uids_type_0_item)
+                    managed_companies_uids_type_0.append(
+                        managed_companies_uids_type_0_item
+                    )
 
                 return managed_companies_uids_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[UUID]], data)
+            return cast(list[UUID] | None | Unset, data)
 
-        managed_companies_uids = _parse_managed_companies_uids(d.pop("managedCompaniesUids", UNSET))
+        managed_companies_uids = _parse_managed_companies_uids(
+            d.pop("managedCompaniesUids", UNSET)
+        )
 
         manage_all_companies = d.pop("manageAllCompanies", UNSET)
 
-        def _parse_has_access_to_provider(data: object) -> Union[None, Unset, bool]:
+        def _parse_has_access_to_provider(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
-        has_access_to_provider = _parse_has_access_to_provider(d.pop("hasAccessToProvider", UNSET))
+        has_access_to_provider = _parse_has_access_to_provider(
+            d.pop("hasAccessToProvider", UNSET)
+        )
 
-        def _parse_locations_mapping_source_claim_type(data: object) -> Union[None, Unset, str]:
+        def _parse_locations_mapping_source_claim_type(
+            data: object,
+        ) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        locations_mapping_source_claim_type = _parse_locations_mapping_source_claim_type(
-            d.pop("locationsMappingSourceClaimType", UNSET)
+        locations_mapping_source_claim_type = (
+            _parse_locations_mapping_source_claim_type(
+                d.pop("locationsMappingSourceClaimType", UNSET)
+            )
         )
 
         def _parse_company_tenant_mapping_claims(
             data: object,
-        ) -> Union["IdentityProviderCompanyTenantMappingParametersType0", None, Unset]:
+        ) -> IdentityProviderCompanyTenantMappingParametersType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -300,18 +349,24 @@ class IdentityProviderRoleMappingRule:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_identity_provider_company_tenant_mapping_parameters_type_0 = (
-                    IdentityProviderCompanyTenantMappingParametersType0.from_dict(data)
+                componentsschemas_identity_provider_company_tenant_mapping_parameters_type_0 = IdentityProviderCompanyTenantMappingParametersType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_identity_provider_company_tenant_mapping_parameters_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["IdentityProviderCompanyTenantMappingParametersType0", None, Unset], data)
+            return cast(
+                IdentityProviderCompanyTenantMappingParametersType0 | None | Unset, data
+            )
 
-        company_tenant_mapping_claims = _parse_company_tenant_mapping_claims(d.pop("companyTenantMappingClaims", UNSET))
+        company_tenant_mapping_claims = _parse_company_tenant_mapping_claims(
+            d.pop("companyTenantMappingClaims", UNSET)
+        )
 
-        def _parse_additional_mappings(data: object) -> Union[None, Unset, list["IdentityProviderClaimMatchRule"]]:
+        def _parse_additional_mappings(
+            data: object,
+        ) -> list[IdentityProviderClaimMatchRule] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -322,20 +377,26 @@ class IdentityProviderRoleMappingRule:
                 additional_mappings_type_0 = []
                 _additional_mappings_type_0 = data
                 for additional_mappings_type_0_item_data in _additional_mappings_type_0:
-                    additional_mappings_type_0_item = IdentityProviderClaimMatchRule.from_dict(
-                        additional_mappings_type_0_item_data
+                    additional_mappings_type_0_item = (
+                        IdentityProviderClaimMatchRule.from_dict(
+                            additional_mappings_type_0_item_data
+                        )
                     )
 
                     additional_mappings_type_0.append(additional_mappings_type_0_item)
 
                 return additional_mappings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list["IdentityProviderClaimMatchRule"]], data)
+            return cast(list[IdentityProviderClaimMatchRule] | None | Unset, data)
 
-        additional_mappings = _parse_additional_mappings(d.pop("additionalMappings", UNSET))
+        additional_mappings = _parse_additional_mappings(
+            d.pop("additionalMappings", UNSET)
+        )
 
-        def _parse_attribute_mappings(data: object) -> Union[None, Unset, list["IdentityProviderAttributeMapping"]]:
+        def _parse_attribute_mappings(
+            data: object,
+        ) -> list[IdentityProviderAttributeMapping] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -346,25 +407,31 @@ class IdentityProviderRoleMappingRule:
                 attribute_mappings_type_0 = []
                 _attribute_mappings_type_0 = data
                 for attribute_mappings_type_0_item_data in _attribute_mappings_type_0:
-                    attribute_mappings_type_0_item = IdentityProviderAttributeMapping.from_dict(
-                        attribute_mappings_type_0_item_data
+                    attribute_mappings_type_0_item = (
+                        IdentityProviderAttributeMapping.from_dict(
+                            attribute_mappings_type_0_item_data
+                        )
                     )
 
                     attribute_mappings_type_0.append(attribute_mappings_type_0_item)
 
                 return attribute_mappings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list["IdentityProviderAttributeMapping"]], data)
+            return cast(list[IdentityProviderAttributeMapping] | None | Unset, data)
 
-        attribute_mappings = _parse_attribute_mappings(d.pop("attributeMappings", UNSET))
+        attribute_mappings = _parse_attribute_mappings(
+            d.pop("attributeMappings", UNSET)
+        )
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, IdentityProviderRoleMappingRuleEmbedded]
+        field_embedded: IdentityProviderRoleMappingRuleEmbedded | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:
-            field_embedded = IdentityProviderRoleMappingRuleEmbedded.from_dict(_field_embedded)
+            field_embedded = IdentityProviderRoleMappingRuleEmbedded.from_dict(
+                _field_embedded
+            )
 
         identity_provider_role_mapping_rule = cls(
             name=name,

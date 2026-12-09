@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobSessionTaskStatus(str, Enum):
+class BackupServerJobSessionTaskStatus(StrEnum):
     FAILED = "Failed"
     PENDING = "Pending"
     RUNNING = "Running"

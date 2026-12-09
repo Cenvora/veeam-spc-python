@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,12 +17,12 @@ class VirtualServerTag:
     Attributes:
         urn (str): Tag URN.
         name (str): Name of a tag.
-        size (Union[Unset, str]): Size used by a tag.
+        size (str | Unset): Size used by a tag.
     """
 
     urn: str
     name: str
-    size: Union[Unset, str] = UNSET
+    size: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,7 +46,7 @@ class VirtualServerTag:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         urn = d.pop("urn")
 

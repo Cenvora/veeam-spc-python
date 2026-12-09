@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,19 +22,19 @@ class FilterExpression:
     """
     Attributes:
         operation (FilterExpressionOperation): Filter operation.
-        property_ (Union[Unset, str]): Path to the required resource property.
-        items (Union[Unset, list['FilterExpression']]): Inner expressions. Can be used only with `and`, `or` and `not`
+        property_ (str | Unset): Path to the required resource property.
+        items (list[FilterExpression] | Unset): Inner expressions. Can be used only with `and`, `or` and `not`
             operation.
-        collation (Union[Unset, Collation]): Type of rules that determine how specified values are compared with
-            resource property values.
-        value (Union[Unset, FilterExpressionValue]): Resource property value.
+        collation (Collation | Unset): Type of rules that determine how specified values are compared with resource
+            property values.
+        value (FilterExpressionValue | Unset): Resource property value.
     """
 
     operation: FilterExpressionOperation
-    property_: Union[Unset, str] = UNSET
-    items: Union[Unset, list["FilterExpression"]] = UNSET
-    collation: Union[Unset, Collation] = UNSET
-    value: Union[Unset, "FilterExpressionValue"] = UNSET
+    property_: str | Unset = UNSET
+    items: list[FilterExpression] | Unset = UNSET
+    collation: Collation | Unset = UNSET
+    value: FilterExpressionValue | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,18 +42,18 @@ class FilterExpression:
 
         property_ = self.property_
 
-        items: Union[Unset, list[dict[str, Any]]] = UNSET
+        items: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.items, Unset):
             items = []
             for items_item_data in self.items:
                 items_item = items_item_data.to_dict()
                 items.append(items_item)
 
-        collation: Union[Unset, str] = UNSET
+        collation: str | Unset = UNSET
         if not isinstance(self.collation, Unset):
             collation = self.collation.value
 
-        value: Union[Unset, dict[str, Any]] = UNSET
+        value: dict[str, Any] | Unset = UNSET
         if not isinstance(self.value, Unset):
             value = self.value.to_dict()
 
@@ -74,7 +76,7 @@ class FilterExpression:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.filter_expression_value import FilterExpressionValue
 
         d = dict(src_dict)
@@ -82,22 +84,24 @@ class FilterExpression:
 
         property_ = d.pop("property", UNSET)
 
-        items = []
         _items = d.pop("items", UNSET)
-        for items_item_data in _items or []:
-            items_item = FilterExpression.from_dict(items_item_data)
+        items: list[FilterExpression] | Unset = UNSET
+        if _items is not UNSET:
+            items = []
+            for items_item_data in _items:
+                items_item = FilterExpression.from_dict(items_item_data)
 
-            items.append(items_item)
+                items.append(items_item)
 
         _collation = d.pop("collation", UNSET)
-        collation: Union[Unset, Collation]
+        collation: Collation | Unset
         if isinstance(_collation, Unset):
             collation = UNSET
         else:
             collation = Collation(_collation)
 
         _value = d.pop("value", UNSET)
-        value: Union[Unset, FilterExpressionValue]
+        value: FilterExpressionValue | Unset
         if isinstance(_value, Unset):
             value = UNSET
         else:

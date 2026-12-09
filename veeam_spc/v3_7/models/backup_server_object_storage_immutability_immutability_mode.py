@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerObjectStorageImmutabilityImmutabilityMode(str, Enum):
+class BackupServerObjectStorageImmutabilityImmutabilityMode(StrEnum):
     REPOSITORYSETTINGS = "RepositorySettings"
     RETENTIONSETTINGS = "RetentionSettings"
     UNKNOWN = "Unknown"

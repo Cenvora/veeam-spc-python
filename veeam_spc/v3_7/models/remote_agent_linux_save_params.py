@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -58,7 +58,7 @@ class RemoteAgentLinuxSaveParams:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         management_agent_uid = UUID(d.pop("managementAgentUid"))
 
@@ -84,7 +84,9 @@ class RemoteAgentLinuxSaveParams:
                 pass
             return cast(None | Unset | UUID, data)
 
-        clustered_agent_uid = _parse_clustered_agent_uid(d.pop("clusteredAgentUid", UNSET))
+        clustered_agent_uid = _parse_clustered_agent_uid(
+            d.pop("clusteredAgentUid", UNSET)
+        )
 
         remote_agent_linux_save_params = cls(
             management_agent_uid=management_agent_uid,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DeploymentLogStatus(str, Enum):
+class DeploymentLogStatus(StrEnum):
     FAILED = "failed"
     SUCCESS = "success"
     WARNING = "warning"

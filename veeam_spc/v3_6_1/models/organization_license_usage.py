@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.organization_license_usage_organization_type import OrganizationLicenseUsageOrganizationType
+from ..models.organization_license_usage_organization_type import (
+    OrganizationLicenseUsageOrganizationType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="OrganizationLicenseUsage")
@@ -15,26 +19,26 @@ T = TypeVar("T", bound="OrganizationLicenseUsage")
 class OrganizationLicenseUsage:
     """
     Attributes:
-        organization_type (Union[Unset, OrganizationLicenseUsageOrganizationType]): Organization type.
-        organization_name (Union[Unset, str]): Organization name.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        used_points (Union[Unset, float]): Number of license points used by an organization.
+        organization_type (OrganizationLicenseUsageOrganizationType | Unset): Organization type.
+        organization_name (str | Unset): Organization name.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        used_points (float | Unset): Number of license points used by an organization.
     """
 
-    organization_type: Union[Unset, OrganizationLicenseUsageOrganizationType] = UNSET
-    organization_name: Union[Unset, str] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    used_points: Union[Unset, float] = UNSET
+    organization_type: OrganizationLicenseUsageOrganizationType | Unset = UNSET
+    organization_name: str | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    used_points: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        organization_type: Union[Unset, str] = UNSET
+        organization_type: str | Unset = UNSET
         if not isinstance(self.organization_type, Unset):
             organization_type = self.organization_type.value
 
         organization_name = self.organization_name
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
@@ -55,19 +59,21 @@ class OrganizationLicenseUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _organization_type = d.pop("organizationType", UNSET)
-        organization_type: Union[Unset, OrganizationLicenseUsageOrganizationType]
+        organization_type: OrganizationLicenseUsageOrganizationType | Unset
         if isinstance(_organization_type, Unset):
             organization_type = UNSET
         else:
-            organization_type = OrganizationLicenseUsageOrganizationType(_organization_type)
+            organization_type = OrganizationLicenseUsageOrganizationType(
+                _organization_type
+            )
 
         organization_name = d.pop("organizationName", UNSET)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:

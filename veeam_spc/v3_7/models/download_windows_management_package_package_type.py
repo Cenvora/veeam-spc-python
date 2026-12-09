@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DownloadWindowsManagementPackagePackageType(str, Enum):
+class DownloadWindowsManagementPackagePackageType(StrEnum):
     EXE = "exe"
     MSI = "msi"
 

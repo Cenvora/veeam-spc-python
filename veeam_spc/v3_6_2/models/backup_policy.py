@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_job_operation_mode_readonly import BackupJobOperationModeReadonly
 from ..models.backup_policy_access_mode import BackupPolicyAccessMode
@@ -20,7 +19,7 @@ T = TypeVar("T", bound="BackupPolicy")
 
 @_attrs_define
 class BackupPolicy:
-    r"""
+    """
     Example:
         {'instanceUid': 'D80427DD-3F62-4AF3-A206-98ABC24C87E5', 'organizationUid':
             'A41427DD-3F62-4AF3-A206-98ABC24C87E5', 'name': 'Backup Policy X', 'configId': 'CC221975-B409-49B5-8ECE-
@@ -28,8 +27,8 @@ class BackupPolicy:
             'Provider', 'accessMode': 'Public'}
 
     Attributes:
-        name (str): Backup policy name. Pattern is '^[^$()%]+$' for Windows policy and '^[^~"#%&*:<>?!/\\{|}'`$]+$' for
-            Linux and Mac policies.
+        name (str): Backup policy name. Pattern is '^[^$()%]+$' for Windows policy and '^[^~"#%&*:<>?!/\\\\{|}'`$]+$'
+            for Linux and Mac policies.
         operation_mode (BackupJobOperationModeReadonly): Backup job operation mode.
         access_mode (BackupPolicyAccessMode): Backup policy access mode.
         instance_uid (UUID | Unset): UID assigned to a backup policy.
@@ -165,7 +164,7 @@ class BackupPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
@@ -226,7 +225,7 @@ class BackupPolicy:
         if isinstance(_modified_date, Unset):
             modified_date = UNSET
         else:
-            modified_date = isoparse(_modified_date)
+            modified_date = datetime.datetime.fromisoformat(_modified_date)
 
         _companies = d.pop("companies", UNSET)
         companies: list[UUID] | Unset = UNSET

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -8,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.plugin_user_login_data_formats import PluginUserLoginDataFormats
-    from ..models.plugin_user_login_data_service_time_zone import PluginUserLoginDataServiceTimeZone
+    from ..models.plugin_user_login_data_service_time_zone import (
+        PluginUserLoginDataServiceTimeZone,
+    )
     from ..models.user import User
 
 
@@ -19,36 +23,36 @@ T = TypeVar("T", bound="PluginUserLoginData")
 class PluginUserLoginData:
     """
     Attributes:
-        logged (Union[Unset, bool]): Indicates whether user account is logged in.
-        user (Union[Unset, User]):
-        service_time_zone (Union[Unset, PluginUserLoginDataServiceTimeZone]):
-        version (Union[Unset, str]): Plugin version.
-        session_expiration_time (Union[Unset, int]): Session expiration time, in seconds.
-        token_prolongation_period (Union[Unset, int]): Token prolongation period, in seconds.
-        formats (Union[Unset, PluginUserLoginDataFormats]):
-        color_scheme (Union[Unset, str]): Color scheme of Veeam Service Provider Console Administrator Portal.
-        portal_name (Union[Unset, str]): Name of Veeam Service Provider Console Administrator Portal.
+        logged (bool | Unset): Indicates whether user account is logged in.
+        user (User | Unset):
+        service_time_zone (PluginUserLoginDataServiceTimeZone | Unset):
+        version (str | Unset): Plugin version.
+        session_expiration_time (int | Unset): Session expiration time, in seconds.
+        token_prolongation_period (int | Unset): Token prolongation period, in seconds.
+        formats (PluginUserLoginDataFormats | Unset):
+        color_scheme (str | Unset): Color scheme of Veeam Service Provider Console Administrator Portal.
+        portal_name (str | Unset): Name of Veeam Service Provider Console Administrator Portal.
     """
 
-    logged: Union[Unset, bool] = UNSET
-    user: Union[Unset, "User"] = UNSET
-    service_time_zone: Union[Unset, "PluginUserLoginDataServiceTimeZone"] = UNSET
-    version: Union[Unset, str] = UNSET
-    session_expiration_time: Union[Unset, int] = UNSET
-    token_prolongation_period: Union[Unset, int] = UNSET
-    formats: Union[Unset, "PluginUserLoginDataFormats"] = UNSET
-    color_scheme: Union[Unset, str] = UNSET
-    portal_name: Union[Unset, str] = UNSET
+    logged: bool | Unset = UNSET
+    user: User | Unset = UNSET
+    service_time_zone: PluginUserLoginDataServiceTimeZone | Unset = UNSET
+    version: str | Unset = UNSET
+    session_expiration_time: int | Unset = UNSET
+    token_prolongation_period: int | Unset = UNSET
+    formats: PluginUserLoginDataFormats | Unset = UNSET
+    color_scheme: str | Unset = UNSET
+    portal_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         logged = self.logged
 
-        user: Union[Unset, dict[str, Any]] = UNSET
+        user: dict[str, Any] | Unset = UNSET
         if not isinstance(self.user, Unset):
             user = self.user.to_dict()
 
-        service_time_zone: Union[Unset, dict[str, Any]] = UNSET
+        service_time_zone: dict[str, Any] | Unset = UNSET
         if not isinstance(self.service_time_zone, Unset):
             service_time_zone = self.service_time_zone.to_dict()
 
@@ -58,7 +62,7 @@ class PluginUserLoginData:
 
         token_prolongation_period = self.token_prolongation_period
 
-        formats: Union[Unset, dict[str, Any]] = UNSET
+        formats: dict[str, Any] | Unset = UNSET
         if not isinstance(self.formats, Unset):
             formats = self.formats.to_dict()
 
@@ -91,27 +95,31 @@ class PluginUserLoginData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.plugin_user_login_data_formats import PluginUserLoginDataFormats
-        from ..models.plugin_user_login_data_service_time_zone import PluginUserLoginDataServiceTimeZone
+        from ..models.plugin_user_login_data_service_time_zone import (
+            PluginUserLoginDataServiceTimeZone,
+        )
         from ..models.user import User
 
         d = dict(src_dict)
         logged = d.pop("logged", UNSET)
 
         _user = d.pop("user", UNSET)
-        user: Union[Unset, User]
+        user: User | Unset
         if isinstance(_user, Unset):
             user = UNSET
         else:
             user = User.from_dict(_user)
 
         _service_time_zone = d.pop("serviceTimeZone", UNSET)
-        service_time_zone: Union[Unset, PluginUserLoginDataServiceTimeZone]
+        service_time_zone: PluginUserLoginDataServiceTimeZone | Unset
         if isinstance(_service_time_zone, Unset):
             service_time_zone = UNSET
         else:
-            service_time_zone = PluginUserLoginDataServiceTimeZone.from_dict(_service_time_zone)
+            service_time_zone = PluginUserLoginDataServiceTimeZone.from_dict(
+                _service_time_zone
+            )
 
         version = d.pop("version", UNSET)
 
@@ -120,7 +128,7 @@ class PluginUserLoginData:
         token_prolongation_period = d.pop("tokenProlongationPeriod", UNSET)
 
         _formats = d.pop("formats", UNSET)
-        formats: Union[Unset, PluginUserLoginDataFormats]
+        formats: PluginUserLoginDataFormats | Unset
         if isinstance(_formats, Unset):
             formats = UNSET
         else:

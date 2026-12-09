@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentManagementMode(str, Enum):
+class BackupAgentManagementMode(StrEnum):
     MANAGEDBYCONSOLE = "ManagedByConsole"
     MANAGEDBYVBR = "ManagedByVBR"
     UNKNOWN = "Unknown"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,13 +18,13 @@ class ResellerVb365ResourceInput:
     Attributes:
         vb_365_server_uid (UUID): UID assigned to a Veeam Backup for Microsoft 365 resource.
         friendly_name (str): Friendly name of a Veeam Backup for Microsoft 365 resource.
-        vb_365_repositories_uids (Union[Unset, list[UUID]]): Array of UIDs assigned to Veeam Backup for Microsoft 365
-            backup repositories.
+        vb_365_repositories_uids (list[UUID] | Unset): Array of UIDs assigned to Veeam Backup for Microsoft 365 backup
+            repositories.
     """
 
     vb_365_server_uid: UUID
     friendly_name: str
-    vb_365_repositories_uids: Union[Unset, list[UUID]] = UNSET
+    vb_365_repositories_uids: list[UUID] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,7 +32,7 @@ class ResellerVb365ResourceInput:
 
         friendly_name = self.friendly_name
 
-        vb_365_repositories_uids: Union[Unset, list[str]] = UNSET
+        vb_365_repositories_uids: list[str] | Unset = UNSET
         if not isinstance(self.vb_365_repositories_uids, Unset):
             vb_365_repositories_uids = []
             for vb_365_repositories_uids_item_data in self.vb_365_repositories_uids:
@@ -51,18 +53,20 @@ class ResellerVb365ResourceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         vb_365_server_uid = UUID(d.pop("vb365ServerUid"))
 
         friendly_name = d.pop("friendlyName")
 
-        vb_365_repositories_uids = []
         _vb_365_repositories_uids = d.pop("vb365RepositoriesUids", UNSET)
-        for vb_365_repositories_uids_item_data in _vb_365_repositories_uids or []:
-            vb_365_repositories_uids_item = UUID(vb_365_repositories_uids_item_data)
+        vb_365_repositories_uids: list[UUID] | Unset = UNSET
+        if _vb_365_repositories_uids is not UNSET:
+            vb_365_repositories_uids = []
+            for vb_365_repositories_uids_item_data in _vb_365_repositories_uids:
+                vb_365_repositories_uids_item = UUID(vb_365_repositories_uids_item_data)
 
-            vb_365_repositories_uids.append(vb_365_repositories_uids_item)
+                vb_365_repositories_uids.append(vb_365_repositories_uids_item)
 
         reseller_vb_365_resource_input = cls(
             vb_365_server_uid=vb_365_server_uid,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ActivityLogType(str, Enum):
+class ActivityLogType(StrEnum):
     AGENTPACKAGESDOWNLOADED = "AgentPackagesDownloaded"
     AGENTSTOREDCREDENTIALSCHANGED = "AgentStoredCredentialsChanged"
     BACKUPJOBASSIGNED = "BackupJobAssigned"

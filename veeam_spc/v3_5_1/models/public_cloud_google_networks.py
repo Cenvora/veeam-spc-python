@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,16 +16,16 @@ T = TypeVar("T", bound="PublicCloudGoogleNetworks")
 class PublicCloudGoogleNetworks:
     """
     Attributes:
-        network_id (Union[Unset, str]): ID assigned to a network.
-        network_name (Union[Unset, str]): Name of a network.
-        project_id (Union[Unset, str]): ID assigned to a project to which a network is added.
-        network_type (Union[Unset, PublicCloudGoogleNetworkType]): Type of a network.
+        network_id (str | Unset): ID assigned to a network.
+        network_name (str | Unset): Name of a network.
+        project_id (str | Unset): ID assigned to a project to which a network is added.
+        network_type (PublicCloudGoogleNetworkType | Unset): Type of a network.
     """
 
-    network_id: Union[Unset, str] = UNSET
-    network_name: Union[Unset, str] = UNSET
-    project_id: Union[Unset, str] = UNSET
-    network_type: Union[Unset, PublicCloudGoogleNetworkType] = UNSET
+    network_id: str | Unset = UNSET
+    network_name: str | Unset = UNSET
+    project_id: str | Unset = UNSET
+    network_type: PublicCloudGoogleNetworkType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,7 +35,7 @@ class PublicCloudGoogleNetworks:
 
         project_id = self.project_id
 
-        network_type: Union[Unset, str] = UNSET
+        network_type: str | Unset = UNSET
         if not isinstance(self.network_type, Unset):
             network_type = self.network_type.value
 
@@ -52,7 +54,7 @@ class PublicCloudGoogleNetworks:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         network_id = d.pop("networkId", UNSET)
 
@@ -61,7 +63,7 @@ class PublicCloudGoogleNetworks:
         project_id = d.pop("projectId", UNSET)
 
         _network_type = d.pop("networkType", UNSET)
-        network_type: Union[Unset, PublicCloudGoogleNetworkType]
+        network_type: PublicCloudGoogleNetworkType | Unset
         if isinstance(_network_type, Unset):
             network_type = UNSET
         else:

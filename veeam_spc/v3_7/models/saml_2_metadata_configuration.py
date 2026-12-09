@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,8 +9,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.saml_2_contact_person_configuration import Saml2ContactPersonConfiguration
-    from ..models.saml_2_organization_configuration import Saml2OrganizationConfiguration
+    from ..models.saml_2_contact_person_configuration import (
+        Saml2ContactPersonConfiguration,
+    )
+    from ..models.saml_2_organization_configuration import (
+        Saml2OrganizationConfiguration,
+    )
     from ..models.saml_2_requested_attribute import Saml2RequestedAttribute
 
 
@@ -59,7 +63,9 @@ class Saml2MetadataConfiguration:
         elif isinstance(self.requested_attributes, list):
             requested_attributes = []
             for requested_attributes_type_0_item_data in self.requested_attributes:
-                requested_attributes_type_0_item = requested_attributes_type_0_item_data.to_dict()
+                requested_attributes_type_0_item = (
+                    requested_attributes_type_0_item_data.to_dict()
+                )
                 requested_attributes.append(requested_attributes_type_0_item)
 
         else:
@@ -85,15 +91,21 @@ class Saml2MetadataConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.saml_2_contact_person_configuration import Saml2ContactPersonConfiguration
-        from ..models.saml_2_organization_configuration import Saml2OrganizationConfiguration
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.saml_2_contact_person_configuration import (
+            Saml2ContactPersonConfiguration,
+        )
+        from ..models.saml_2_organization_configuration import (
+            Saml2OrganizationConfiguration,
+        )
         from ..models.saml_2_requested_attribute import Saml2RequestedAttribute
 
         d = dict(src_dict)
         organization = Saml2OrganizationConfiguration.from_dict(d.pop("organization"))
 
-        contact_person = Saml2ContactPersonConfiguration.from_dict(d.pop("contactPerson"))
+        contact_person = Saml2ContactPersonConfiguration.from_dict(
+            d.pop("contactPerson")
+        )
 
         cache_duration = d.pop("cacheDuration", UNSET)
 
@@ -101,7 +113,9 @@ class Saml2MetadataConfiguration:
 
         want_assertions_signed = d.pop("wantAssertionsSigned", UNSET)
 
-        def _parse_requested_attributes(data: object) -> list[Saml2RequestedAttribute] | None | Unset:
+        def _parse_requested_attributes(
+            data: object,
+        ) -> list[Saml2RequestedAttribute] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -111,9 +125,13 @@ class Saml2MetadataConfiguration:
                     raise TypeError()
                 requested_attributes_type_0 = []
                 _requested_attributes_type_0 = data
-                for requested_attributes_type_0_item_data in _requested_attributes_type_0:
-                    requested_attributes_type_0_item = Saml2RequestedAttribute.from_dict(
-                        requested_attributes_type_0_item_data
+                for (
+                    requested_attributes_type_0_item_data
+                ) in _requested_attributes_type_0:
+                    requested_attributes_type_0_item = (
+                        Saml2RequestedAttribute.from_dict(
+                            requested_attributes_type_0_item_data
+                        )
                     )
 
                     requested_attributes_type_0.append(requested_attributes_type_0_item)
@@ -123,7 +141,9 @@ class Saml2MetadataConfiguration:
                 pass
             return cast(list[Saml2RequestedAttribute] | None | Unset, data)
 
-        requested_attributes = _parse_requested_attributes(d.pop("requestedAttributes", UNSET))
+        requested_attributes = _parse_requested_attributes(
+            d.pop("requestedAttributes", UNSET)
+        )
 
         saml_2_metadata_configuration = cls(
             organization=organization,

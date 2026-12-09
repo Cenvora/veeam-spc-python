@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxBackupHealthCheckMonthlyScheduleWeekDayNumber(str, Enum):
+class LinuxBackupHealthCheckMonthlyScheduleWeekDayNumber(StrEnum):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

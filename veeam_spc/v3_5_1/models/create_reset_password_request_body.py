@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,13 +17,13 @@ class CreateResetPasswordRequestBody:
     Attributes:
         email (str): User email address.
         user_name (str): User name.
-        return_url (Union[Unset, str]): Relative URL that contains the password reset code in query parameters. The URL
-            is send to the user email address provided in the `email` property.
+        return_url (str | Unset): Relative URL that contains the password reset code in query parameters. The URL is
+            send to the user email address provided in the `email` property.
     """
 
     email: str
     user_name: str
-    return_url: Union[Unset, str] = UNSET
+    return_url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,7 +47,7 @@ class CreateResetPasswordRequestBody:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         email = d.pop("email")
 

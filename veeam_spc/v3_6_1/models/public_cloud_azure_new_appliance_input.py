@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,11 +9,15 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.public_cloud_azure_new_appliance_input_account import PublicCloudAzureNewApplianceInputAccount
+    from ..models.public_cloud_azure_new_appliance_input_account import (
+        PublicCloudAzureNewApplianceInputAccount,
+    )
     from ..models.public_cloud_azure_new_appliance_input_guest_os_credentials import (
         PublicCloudAzureNewApplianceInputGuestOsCredentials,
     )
-    from ..models.public_cloud_azure_new_appliance_input_ip_address import PublicCloudAzureNewApplianceInputIpAddress
+    from ..models.public_cloud_azure_new_appliance_input_ip_address import (
+        PublicCloudAzureNewApplianceInputIpAddress,
+    )
     from ..models.public_cloud_azure_new_appliance_input_network_type_0 import (
         PublicCloudAzureNewApplianceInputNetworkType0,
     )
@@ -31,16 +37,16 @@ class PublicCloudAzureNewApplianceInput:
         virtual_machine (PublicCloudAzureNewApplianceInputVirtualMachine):
         ip_address (PublicCloudAzureNewApplianceInputIpAddress):
         guest_os_credentials (PublicCloudAzureNewApplianceInputGuestOsCredentials):
-        network (Union['PublicCloudAzureNewApplianceInputNetworkType0', None, Unset]): Veeam Backup for Public Clouds
-            appliance network resources.
+        network (None | PublicCloudAzureNewApplianceInputNetworkType0 | Unset): Veeam Backup for Public Clouds appliance
+            network resources.
             >If you send the `null` value, all required resources will be created automatically.
     """
 
-    account: "PublicCloudAzureNewApplianceInputAccount"
-    virtual_machine: "PublicCloudAzureNewApplianceInputVirtualMachine"
-    ip_address: "PublicCloudAzureNewApplianceInputIpAddress"
-    guest_os_credentials: "PublicCloudAzureNewApplianceInputGuestOsCredentials"
-    network: Union["PublicCloudAzureNewApplianceInputNetworkType0", None, Unset] = UNSET
+    account: PublicCloudAzureNewApplianceInputAccount
+    virtual_machine: PublicCloudAzureNewApplianceInputVirtualMachine
+    ip_address: PublicCloudAzureNewApplianceInputIpAddress
+    guest_os_credentials: PublicCloudAzureNewApplianceInputGuestOsCredentials
+    network: None | PublicCloudAzureNewApplianceInputNetworkType0 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -56,7 +62,7 @@ class PublicCloudAzureNewApplianceInput:
 
         guest_os_credentials = self.guest_os_credentials.to_dict()
 
-        network: Union[None, Unset, dict[str, Any]]
+        network: dict[str, Any] | None | Unset
         if isinstance(self.network, Unset):
             network = UNSET
         elif isinstance(self.network, PublicCloudAzureNewApplianceInputNetworkType0):
@@ -80,8 +86,10 @@ class PublicCloudAzureNewApplianceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.public_cloud_azure_new_appliance_input_account import PublicCloudAzureNewApplianceInputAccount
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.public_cloud_azure_new_appliance_input_account import (
+            PublicCloudAzureNewApplianceInputAccount,
+        )
         from ..models.public_cloud_azure_new_appliance_input_guest_os_credentials import (
             PublicCloudAzureNewApplianceInputGuestOsCredentials,
         )
@@ -98,15 +106,23 @@ class PublicCloudAzureNewApplianceInput:
         d = dict(src_dict)
         account = PublicCloudAzureNewApplianceInputAccount.from_dict(d.pop("account"))
 
-        virtual_machine = PublicCloudAzureNewApplianceInputVirtualMachine.from_dict(d.pop("virtualMachine"))
-
-        ip_address = PublicCloudAzureNewApplianceInputIpAddress.from_dict(d.pop("ipAddress"))
-
-        guest_os_credentials = PublicCloudAzureNewApplianceInputGuestOsCredentials.from_dict(
-            d.pop("guestOsCredentials")
+        virtual_machine = PublicCloudAzureNewApplianceInputVirtualMachine.from_dict(
+            d.pop("virtualMachine")
         )
 
-        def _parse_network(data: object) -> Union["PublicCloudAzureNewApplianceInputNetworkType0", None, Unset]:
+        ip_address = PublicCloudAzureNewApplianceInputIpAddress.from_dict(
+            d.pop("ipAddress")
+        )
+
+        guest_os_credentials = (
+            PublicCloudAzureNewApplianceInputGuestOsCredentials.from_dict(
+                d.pop("guestOsCredentials")
+            )
+        )
+
+        def _parse_network(
+            data: object,
+        ) -> None | PublicCloudAzureNewApplianceInputNetworkType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -114,12 +130,16 @@ class PublicCloudAzureNewApplianceInput:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                network_type_0 = PublicCloudAzureNewApplianceInputNetworkType0.from_dict(data)
+                network_type_0 = (
+                    PublicCloudAzureNewApplianceInputNetworkType0.from_dict(data)
+                )
 
                 return network_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["PublicCloudAzureNewApplianceInputNetworkType0", None, Unset], data)
+            return cast(
+                None | PublicCloudAzureNewApplianceInputNetworkType0 | Unset, data
+            )
 
         network = _parse_network(d.pop("network", UNSET))
 

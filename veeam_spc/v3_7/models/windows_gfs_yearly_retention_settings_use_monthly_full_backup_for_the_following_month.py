@@ -1,7 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth(str, Enum):
+class WindowsGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth(
+    StrEnum
+):
     APR = "Apr"
     AUG = "Aug"
     DEC = "Dec"

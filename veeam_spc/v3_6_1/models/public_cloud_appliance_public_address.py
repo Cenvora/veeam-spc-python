@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +15,14 @@ T = TypeVar("T", bound="PublicCloudAppliancePublicAddress")
 class PublicCloudAppliancePublicAddress:
     """
     Attributes:
-        appliance_ip_address_id (Union[Unset, str]): Elastic IP address.
-        ip_address (Union[Unset, str]): Public address of a Veeam Backup for Public Clouds appliance.
-        name (Union[None, Unset, str]): Name of a Veeam Backup for Public Clouds appliance.
+        appliance_ip_address_id (str | Unset): Elastic IP address.
+        ip_address (str | Unset): Public address of a Veeam Backup for Public Clouds appliance.
+        name (None | str | Unset): Name of a Veeam Backup for Public Clouds appliance.
     """
 
-    appliance_ip_address_id: Union[Unset, str] = UNSET
-    ip_address: Union[Unset, str] = UNSET
-    name: Union[None, Unset, str] = UNSET
+    appliance_ip_address_id: str | Unset = UNSET
+    ip_address: str | Unset = UNSET
+    name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -28,7 +30,7 @@ class PublicCloudAppliancePublicAddress:
 
         ip_address = self.ip_address
 
-        name: Union[None, Unset, str]
+        name: None | str | Unset
         if isinstance(self.name, Unset):
             name = UNSET
         else:
@@ -47,18 +49,18 @@ class PublicCloudAppliancePublicAddress:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         appliance_ip_address_id = d.pop("applianceIpAddressId", UNSET)
 
         ip_address = d.pop("ipAddress", UNSET)
 
-        def _parse_name(data: object) -> Union[None, Unset, str]:
+        def _parse_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         name = _parse_name(d.pop("name", UNSET))
 

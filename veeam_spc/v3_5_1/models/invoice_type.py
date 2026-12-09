@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class InvoiceType(str, Enum):
+class InvoiceType(StrEnum):
     INVOICE = "Invoice"
     QUOTAUSAGE = "QuotaUsage"
     UNKNOWN = "Unknown"

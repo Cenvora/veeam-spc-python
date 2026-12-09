@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerLicenseType(str, Enum):
+class BackupServerLicenseType(StrEnum):
     COMMUNITY = "Community"
     EVALUATION = "Evaluation"
     NFR = "NFR"

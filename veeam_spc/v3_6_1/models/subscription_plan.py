@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,9 +13,15 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.subscription_plan_cloud_backup import SubscriptionPlanCloudBackup
-    from ..models.subscription_plan_cloud_replication import SubscriptionPlanCloudReplication
-    from ..models.subscription_plan_external_plugin import SubscriptionPlanExternalPlugin
-    from ..models.subscription_plan_file_share_backup import SubscriptionPlanFileShareBackup
+    from ..models.subscription_plan_cloud_replication import (
+        SubscriptionPlanCloudReplication,
+    )
+    from ..models.subscription_plan_external_plugin import (
+        SubscriptionPlanExternalPlugin,
+    )
+    from ..models.subscription_plan_file_share_backup import (
+        SubscriptionPlanFileShareBackup,
+    )
     from ..models.subscription_plan_licenses import SubscriptionPlanLicenses
     from ..models.subscription_plan_managed_backup import SubscriptionPlanManagedBackup
     from ..models.subscription_plan_public_cloud import SubscriptionPlanPublicCloud
@@ -32,19 +40,19 @@ class SubscriptionPlan:
         tax_type (SubscriptionPlanTaxType): Tax type specified for a subscription plan.
         tax_percent (float): Tax amount, in percent.
         discount_percent (float): Discount amount, in percent.
-        instance_uid (Union[Unset, UUID]): UID assigned to a subscription plan.
-        organization_uid (Union[None, UUID, Unset]): Name of an organization whose user created a subscription plan.
-        type_ (Union[Unset, SubscriptionPlanType]): Type of subscription plan.
-        description (Union[None, Unset, str]): Description of a subscription plan.
-        managed_backup (Union[Unset, SubscriptionPlanManagedBackup]):
-        public_cloud (Union[Unset, SubscriptionPlanPublicCloud]):
-        vb365 (Union[Unset, SubscriptionPlanVb365]):
-        cloud_replication (Union[Unset, SubscriptionPlanCloudReplication]):
-        file_share_backup (Union[Unset, SubscriptionPlanFileShareBackup]):
-        cloud_backup (Union[Unset, SubscriptionPlanCloudBackup]):
-        licenses (Union[Unset, SubscriptionPlanLicenses]):
-        external_plugins (Union[Unset, list['SubscriptionPlanExternalPlugin']]): Array of charges for usage of services
-            provided with external plugin functionality.
+        instance_uid (UUID | Unset): UID assigned to a subscription plan.
+        organization_uid (None | Unset | UUID): Name of an organization whose user created a subscription plan.
+        type_ (SubscriptionPlanType | Unset): Type of subscription plan.
+        description (None | str | Unset): Description of a subscription plan.
+        managed_backup (SubscriptionPlanManagedBackup | Unset):
+        public_cloud (SubscriptionPlanPublicCloud | Unset):
+        vb365 (SubscriptionPlanVb365 | Unset):
+        cloud_replication (SubscriptionPlanCloudReplication | Unset):
+        file_share_backup (SubscriptionPlanFileShareBackup | Unset):
+        cloud_backup (SubscriptionPlanCloudBackup | Unset):
+        licenses (SubscriptionPlanLicenses | Unset):
+        external_plugins (list[SubscriptionPlanExternalPlugin] | Unset): Array of charges for usage of services provided
+            with external plugin functionality.
     """
 
     name: str
@@ -52,18 +60,18 @@ class SubscriptionPlan:
     tax_type: SubscriptionPlanTaxType
     tax_percent: float
     discount_percent: float
-    instance_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[None, UUID, Unset] = UNSET
-    type_: Union[Unset, SubscriptionPlanType] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    managed_backup: Union[Unset, "SubscriptionPlanManagedBackup"] = UNSET
-    public_cloud: Union[Unset, "SubscriptionPlanPublicCloud"] = UNSET
-    vb365: Union[Unset, "SubscriptionPlanVb365"] = UNSET
-    cloud_replication: Union[Unset, "SubscriptionPlanCloudReplication"] = UNSET
-    file_share_backup: Union[Unset, "SubscriptionPlanFileShareBackup"] = UNSET
-    cloud_backup: Union[Unset, "SubscriptionPlanCloudBackup"] = UNSET
-    licenses: Union[Unset, "SubscriptionPlanLicenses"] = UNSET
-    external_plugins: Union[Unset, list["SubscriptionPlanExternalPlugin"]] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    organization_uid: None | Unset | UUID = UNSET
+    type_: SubscriptionPlanType | Unset = UNSET
+    description: None | str | Unset = UNSET
+    managed_backup: SubscriptionPlanManagedBackup | Unset = UNSET
+    public_cloud: SubscriptionPlanPublicCloud | Unset = UNSET
+    vb365: SubscriptionPlanVb365 | Unset = UNSET
+    cloud_replication: SubscriptionPlanCloudReplication | Unset = UNSET
+    file_share_backup: SubscriptionPlanFileShareBackup | Unset = UNSET
+    cloud_backup: SubscriptionPlanCloudBackup | Unset = UNSET
+    licenses: SubscriptionPlanLicenses | Unset = UNSET
+    external_plugins: list[SubscriptionPlanExternalPlugin] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -77,11 +85,11 @@ class SubscriptionPlan:
 
         discount_percent = self.discount_percent
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        organization_uid: Union[None, Unset, str]
+        organization_uid: None | str | Unset
         if isinstance(self.organization_uid, Unset):
             organization_uid = UNSET
         elif isinstance(self.organization_uid, UUID):
@@ -89,45 +97,45 @@ class SubscriptionPlan:
         else:
             organization_uid = self.organization_uid
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        managed_backup: Union[Unset, dict[str, Any]] = UNSET
+        managed_backup: dict[str, Any] | Unset = UNSET
         if not isinstance(self.managed_backup, Unset):
             managed_backup = self.managed_backup.to_dict()
 
-        public_cloud: Union[Unset, dict[str, Any]] = UNSET
+        public_cloud: dict[str, Any] | Unset = UNSET
         if not isinstance(self.public_cloud, Unset):
             public_cloud = self.public_cloud.to_dict()
 
-        vb365: Union[Unset, dict[str, Any]] = UNSET
+        vb365: dict[str, Any] | Unset = UNSET
         if not isinstance(self.vb365, Unset):
             vb365 = self.vb365.to_dict()
 
-        cloud_replication: Union[Unset, dict[str, Any]] = UNSET
+        cloud_replication: dict[str, Any] | Unset = UNSET
         if not isinstance(self.cloud_replication, Unset):
             cloud_replication = self.cloud_replication.to_dict()
 
-        file_share_backup: Union[Unset, dict[str, Any]] = UNSET
+        file_share_backup: dict[str, Any] | Unset = UNSET
         if not isinstance(self.file_share_backup, Unset):
             file_share_backup = self.file_share_backup.to_dict()
 
-        cloud_backup: Union[Unset, dict[str, Any]] = UNSET
+        cloud_backup: dict[str, Any] | Unset = UNSET
         if not isinstance(self.cloud_backup, Unset):
             cloud_backup = self.cloud_backup.to_dict()
 
-        licenses: Union[Unset, dict[str, Any]] = UNSET
+        licenses: dict[str, Any] | Unset = UNSET
         if not isinstance(self.licenses, Unset):
             licenses = self.licenses.to_dict()
 
-        external_plugins: Union[Unset, list[dict[str, Any]]] = UNSET
+        external_plugins: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.external_plugins, Unset):
             external_plugins = []
             for external_plugins_item_data in self.external_plugins:
@@ -173,13 +181,21 @@ class SubscriptionPlan:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.subscription_plan_cloud_backup import SubscriptionPlanCloudBackup
-        from ..models.subscription_plan_cloud_replication import SubscriptionPlanCloudReplication
-        from ..models.subscription_plan_external_plugin import SubscriptionPlanExternalPlugin
-        from ..models.subscription_plan_file_share_backup import SubscriptionPlanFileShareBackup
+        from ..models.subscription_plan_cloud_replication import (
+            SubscriptionPlanCloudReplication,
+        )
+        from ..models.subscription_plan_external_plugin import (
+            SubscriptionPlanExternalPlugin,
+        )
+        from ..models.subscription_plan_file_share_backup import (
+            SubscriptionPlanFileShareBackup,
+        )
         from ..models.subscription_plan_licenses import SubscriptionPlanLicenses
-        from ..models.subscription_plan_managed_backup import SubscriptionPlanManagedBackup
+        from ..models.subscription_plan_managed_backup import (
+            SubscriptionPlanManagedBackup,
+        )
         from ..models.subscription_plan_public_cloud import SubscriptionPlanPublicCloud
         from ..models.subscription_plan_vb_365 import SubscriptionPlanVb365
 
@@ -195,13 +211,13 @@ class SubscriptionPlan:
         discount_percent = d.pop("discountPercent")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
-        def _parse_organization_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_organization_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -212,83 +228,91 @@ class SubscriptionPlan:
                 organization_uid_type_0 = UUID(data)
 
                 return organization_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         organization_uid = _parse_organization_uid(d.pop("organizationUid", UNSET))
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, SubscriptionPlanType]
+        type_: SubscriptionPlanType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = SubscriptionPlanType(_type_)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
         _managed_backup = d.pop("managedBackup", UNSET)
-        managed_backup: Union[Unset, SubscriptionPlanManagedBackup]
+        managed_backup: SubscriptionPlanManagedBackup | Unset
         if isinstance(_managed_backup, Unset):
             managed_backup = UNSET
         else:
             managed_backup = SubscriptionPlanManagedBackup.from_dict(_managed_backup)
 
         _public_cloud = d.pop("publicCloud", UNSET)
-        public_cloud: Union[Unset, SubscriptionPlanPublicCloud]
+        public_cloud: SubscriptionPlanPublicCloud | Unset
         if isinstance(_public_cloud, Unset):
             public_cloud = UNSET
         else:
             public_cloud = SubscriptionPlanPublicCloud.from_dict(_public_cloud)
 
         _vb365 = d.pop("vb365", UNSET)
-        vb365: Union[Unset, SubscriptionPlanVb365]
+        vb365: SubscriptionPlanVb365 | Unset
         if isinstance(_vb365, Unset):
             vb365 = UNSET
         else:
             vb365 = SubscriptionPlanVb365.from_dict(_vb365)
 
         _cloud_replication = d.pop("cloudReplication", UNSET)
-        cloud_replication: Union[Unset, SubscriptionPlanCloudReplication]
+        cloud_replication: SubscriptionPlanCloudReplication | Unset
         if isinstance(_cloud_replication, Unset):
             cloud_replication = UNSET
         else:
-            cloud_replication = SubscriptionPlanCloudReplication.from_dict(_cloud_replication)
+            cloud_replication = SubscriptionPlanCloudReplication.from_dict(
+                _cloud_replication
+            )
 
         _file_share_backup = d.pop("fileShareBackup", UNSET)
-        file_share_backup: Union[Unset, SubscriptionPlanFileShareBackup]
+        file_share_backup: SubscriptionPlanFileShareBackup | Unset
         if isinstance(_file_share_backup, Unset):
             file_share_backup = UNSET
         else:
-            file_share_backup = SubscriptionPlanFileShareBackup.from_dict(_file_share_backup)
+            file_share_backup = SubscriptionPlanFileShareBackup.from_dict(
+                _file_share_backup
+            )
 
         _cloud_backup = d.pop("cloudBackup", UNSET)
-        cloud_backup: Union[Unset, SubscriptionPlanCloudBackup]
+        cloud_backup: SubscriptionPlanCloudBackup | Unset
         if isinstance(_cloud_backup, Unset):
             cloud_backup = UNSET
         else:
             cloud_backup = SubscriptionPlanCloudBackup.from_dict(_cloud_backup)
 
         _licenses = d.pop("licenses", UNSET)
-        licenses: Union[Unset, SubscriptionPlanLicenses]
+        licenses: SubscriptionPlanLicenses | Unset
         if isinstance(_licenses, Unset):
             licenses = UNSET
         else:
             licenses = SubscriptionPlanLicenses.from_dict(_licenses)
 
-        external_plugins = []
         _external_plugins = d.pop("externalPlugins", UNSET)
-        for external_plugins_item_data in _external_plugins or []:
-            external_plugins_item = SubscriptionPlanExternalPlugin.from_dict(external_plugins_item_data)
+        external_plugins: list[SubscriptionPlanExternalPlugin] | Unset = UNSET
+        if _external_plugins is not UNSET:
+            external_plugins = []
+            for external_plugins_item_data in _external_plugins:
+                external_plugins_item = SubscriptionPlanExternalPlugin.from_dict(
+                    external_plugins_item_data
+                )
 
-            external_plugins.append(external_plugins_item)
+                external_plugins.append(external_plugins_item)
 
         subscription_plan = cls(
             name=name,

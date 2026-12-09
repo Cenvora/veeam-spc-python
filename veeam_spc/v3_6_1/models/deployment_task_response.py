@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,14 +16,14 @@ T = TypeVar("T", bound="DeploymentTaskResponse")
 class DeploymentTaskResponse:
     """
     Attributes:
-        deployment_task_uid (Union[None, UUID, Unset]): UID assigned to a deployment task.
+        deployment_task_uid (None | Unset | UUID): UID assigned to a deployment task.
     """
 
-    deployment_task_uid: Union[None, UUID, Unset] = UNSET
+    deployment_task_uid: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        deployment_task_uid: Union[None, Unset, str]
+        deployment_task_uid: None | str | Unset
         if isinstance(self.deployment_task_uid, Unset):
             deployment_task_uid = UNSET
         elif isinstance(self.deployment_task_uid, UUID):
@@ -38,10 +40,10 @@ class DeploymentTaskResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_deployment_task_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_deployment_task_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -52,11 +54,13 @@ class DeploymentTaskResponse:
                 deployment_task_uid_type_0 = UUID(data)
 
                 return deployment_task_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        deployment_task_uid = _parse_deployment_task_uid(d.pop("deploymentTaskUid", UNSET))
+        deployment_task_uid = _parse_deployment_task_uid(
+            d.pop("deploymentTaskUid", UNSET)
+        )
 
         deployment_task_response = cls(
             deployment_task_uid=deployment_task_uid,

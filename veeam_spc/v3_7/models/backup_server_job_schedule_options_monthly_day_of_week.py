@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobScheduleOptionsMonthlyDayOfWeek(str, Enum):
+class BackupServerJobScheduleOptionsMonthlyDayOfWeek(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

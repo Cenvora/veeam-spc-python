@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_consumption_limit_kind_nullable import BackupServerConsumptionLimitKindNullable
+from ..models.backup_server_consumption_limit_kind_nullable import (
+    BackupServerConsumptionLimitKindNullable,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerObjectStorageConsumptionLimit")
@@ -57,7 +59,7 @@ class BackupServerObjectStorageConsumptionLimit:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_consumption_limit_count(data: object) -> int | None | Unset:
@@ -67,7 +69,9 @@ class BackupServerObjectStorageConsumptionLimit:
                 return data
             return cast(int | None | Unset, data)
 
-        consumption_limit_count = _parse_consumption_limit_count(d.pop("consumptionLimitCount", UNSET))
+        consumption_limit_count = _parse_consumption_limit_count(
+            d.pop("consumptionLimitCount", UNSET)
+        )
 
         def _parse_is_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -83,7 +87,9 @@ class BackupServerObjectStorageConsumptionLimit:
         if isinstance(_consumption_limit_kind, Unset):
             consumption_limit_kind = UNSET
         else:
-            consumption_limit_kind = BackupServerConsumptionLimitKindNullable(_consumption_limit_kind)
+            consumption_limit_kind = BackupServerConsumptionLimitKindNullable(
+                _consumption_limit_kind
+            )
 
         backup_server_object_storage_consumption_limit = cls(
             consumption_limit_count=consumption_limit_count,

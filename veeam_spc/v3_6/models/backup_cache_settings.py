@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,11 +16,11 @@ class BackupCacheSettings:
     """
     Attributes:
         location (str): Path to the folder in which backup cache files must be stored.
-        maximum_size_gb (Union[Unset, int]): Maximum size of the backup cache, in GB. Default: 10.
+        maximum_size_gb (int | Unset): Maximum size of the backup cache, in GB. Default: 10.
     """
 
     location: str
-    maximum_size_gb: Union[Unset, int] = 10
+    maximum_size_gb: int | Unset = 10
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,7 +41,7 @@ class BackupCacheSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         location = d.pop("location")
 

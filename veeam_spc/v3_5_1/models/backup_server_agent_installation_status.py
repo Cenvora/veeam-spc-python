@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerAgentInstallationStatus(str, Enum):
+class BackupServerAgentInstallationStatus(StrEnum):
     FAILED = "Failed"
     INSTALLED = "Installed"
     NOTINITIALIZED = "NotInitialized"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SmtpSettingsType0TlsMode(str, Enum):
+class SmtpSettingsTlsMode(StrEnum):
     AUTO = "auto"
     NONE = "none"
     SSLONCONNECT = "sslOnConnect"

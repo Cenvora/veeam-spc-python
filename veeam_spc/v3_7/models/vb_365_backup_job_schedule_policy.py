@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.vb_365_backup_job_schedule_policy_daily_type import Vb365BackupJobSchedulePolicyDailyType
-from ..models.vb_365_backup_job_schedule_policy_periodically_every import Vb365BackupJobSchedulePolicyPeriodicallyEvery
+from ..models.vb_365_backup_job_schedule_policy_daily_type import (
+    Vb365BackupJobSchedulePolicyDailyType,
+)
+from ..models.vb_365_backup_job_schedule_policy_periodically_every import (
+    Vb365BackupJobSchedulePolicyPeriodicallyEvery,
+)
 from ..models.vb_365_backup_job_schedule_policy_schedule_policy_type import (
     Vb365BackupJobSchedulePolicySchedulePolicyType,
 )
@@ -30,8 +34,9 @@ class Vb365BackupJobSchedulePolicy:
         daily_type (Vb365BackupJobSchedulePolicyDailyType | Unset): Days when the daily job runs.
         schedule_enabled (bool | Unset): Indicates whether a job schedule is enabled. Default: False.
         backup_window_enabled (bool | Unset): Indicates whether backup window is enabled. Default: False.
-        backup_window_settings (Vb365BackupWindowSettings | Unset):
-        periodically_window_settings (Vb365BackupWindowSettings | Unset):
+        backup_window_settings (None | Unset | Vb365BackupWindowSettings): Backup window settings.
+        periodically_window_settings (None | Unset | Vb365BackupWindowSettings): Backup window settings for periodically
+            running jobs.
         periodically_window_enabled (bool | None | Unset): Indicates whether backup window is enabled for periodically
             running jobs.
         periodically_offset_minutes (int | None | Unset): Number of minutes that must be skipped after specified job
@@ -47,8 +52,8 @@ class Vb365BackupJobSchedulePolicy:
     daily_type: Vb365BackupJobSchedulePolicyDailyType | Unset = UNSET
     schedule_enabled: bool | Unset = False
     backup_window_enabled: bool | Unset = False
-    backup_window_settings: Vb365BackupWindowSettings | Unset = UNSET
-    periodically_window_settings: Vb365BackupWindowSettings | Unset = UNSET
+    backup_window_settings: None | Unset | Vb365BackupWindowSettings = UNSET
+    periodically_window_settings: None | Unset | Vb365BackupWindowSettings = UNSET
     periodically_window_enabled: bool | None | Unset = UNSET
     periodically_offset_minutes: int | None | Unset = 0
     daily_time: None | str | Unset = UNSET
@@ -58,6 +63,8 @@ class Vb365BackupJobSchedulePolicy:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.vb_365_backup_window_settings import Vb365BackupWindowSettings
+
         schedule_policy_type = self.schedule_policy_type.value
 
         periodically_every: str | Unset = UNSET
@@ -72,13 +79,21 @@ class Vb365BackupJobSchedulePolicy:
 
         backup_window_enabled = self.backup_window_enabled
 
-        backup_window_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.backup_window_settings, Unset):
+        backup_window_settings: dict[str, Any] | None | Unset
+        if isinstance(self.backup_window_settings, Unset):
+            backup_window_settings = UNSET
+        elif isinstance(self.backup_window_settings, Vb365BackupWindowSettings):
             backup_window_settings = self.backup_window_settings.to_dict()
+        else:
+            backup_window_settings = self.backup_window_settings
 
-        periodically_window_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.periodically_window_settings, Unset):
+        periodically_window_settings: dict[str, Any] | None | Unset
+        if isinstance(self.periodically_window_settings, Unset):
+            periodically_window_settings = UNSET
+        elif isinstance(self.periodically_window_settings, Vb365BackupWindowSettings):
             periodically_window_settings = self.periodically_window_settings.to_dict()
+        else:
+            periodically_window_settings = self.periodically_window_settings
 
         periodically_window_enabled: bool | None | Unset
         if isinstance(self.periodically_window_enabled, Unset):
@@ -147,18 +162,22 @@ class Vb365BackupJobSchedulePolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_backup_window_settings import Vb365BackupWindowSettings
 
         d = dict(src_dict)
-        schedule_policy_type = Vb365BackupJobSchedulePolicySchedulePolicyType(d.pop("schedulePolicyType"))
+        schedule_policy_type = Vb365BackupJobSchedulePolicySchedulePolicyType(
+            d.pop("schedulePolicyType")
+        )
 
         _periodically_every = d.pop("periodicallyEvery", UNSET)
         periodically_every: Vb365BackupJobSchedulePolicyPeriodicallyEvery | Unset
         if isinstance(_periodically_every, Unset):
             periodically_every = UNSET
         else:
-            periodically_every = Vb365BackupJobSchedulePolicyPeriodicallyEvery(_periodically_every)
+            periodically_every = Vb365BackupJobSchedulePolicyPeriodicallyEvery(
+                _periodically_every
+            )
 
         _daily_type = d.pop("dailyType", UNSET)
         daily_type: Vb365BackupJobSchedulePolicyDailyType | Unset
@@ -171,19 +190,51 @@ class Vb365BackupJobSchedulePolicy:
 
         backup_window_enabled = d.pop("backupWindowEnabled", UNSET)
 
-        _backup_window_settings = d.pop("backupWindowSettings", UNSET)
-        backup_window_settings: Vb365BackupWindowSettings | Unset
-        if isinstance(_backup_window_settings, Unset):
-            backup_window_settings = UNSET
-        else:
-            backup_window_settings = Vb365BackupWindowSettings.from_dict(_backup_window_settings)
+        def _parse_backup_window_settings(
+            data: object,
+        ) -> None | Unset | Vb365BackupWindowSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                backup_window_settings_type_0 = Vb365BackupWindowSettings.from_dict(
+                    data
+                )
 
-        _periodically_window_settings = d.pop("periodicallyWindowSettings", UNSET)
-        periodically_window_settings: Vb365BackupWindowSettings | Unset
-        if isinstance(_periodically_window_settings, Unset):
-            periodically_window_settings = UNSET
-        else:
-            periodically_window_settings = Vb365BackupWindowSettings.from_dict(_periodically_window_settings)
+                return backup_window_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Vb365BackupWindowSettings, data)
+
+        backup_window_settings = _parse_backup_window_settings(
+            d.pop("backupWindowSettings", UNSET)
+        )
+
+        def _parse_periodically_window_settings(
+            data: object,
+        ) -> None | Unset | Vb365BackupWindowSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                periodically_window_settings_type_0 = (
+                    Vb365BackupWindowSettings.from_dict(data)
+                )
+
+                return periodically_window_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Vb365BackupWindowSettings, data)
+
+        periodically_window_settings = _parse_periodically_window_settings(
+            d.pop("periodicallyWindowSettings", UNSET)
+        )
 
         def _parse_periodically_window_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -192,7 +243,9 @@ class Vb365BackupJobSchedulePolicy:
                 return data
             return cast(bool | None | Unset, data)
 
-        periodically_window_enabled = _parse_periodically_window_enabled(d.pop("periodicallyWindowEnabled", UNSET))
+        periodically_window_enabled = _parse_periodically_window_enabled(
+            d.pop("periodicallyWindowEnabled", UNSET)
+        )
 
         def _parse_periodically_offset_minutes(data: object) -> int | None | Unset:
             if data is None:
@@ -201,7 +254,9 @@ class Vb365BackupJobSchedulePolicy:
                 return data
             return cast(int | None | Unset, data)
 
-        periodically_offset_minutes = _parse_periodically_offset_minutes(d.pop("periodicallyOffsetMinutes", UNSET))
+        periodically_offset_minutes = _parse_periodically_offset_minutes(
+            d.pop("periodicallyOffsetMinutes", UNSET)
+        )
 
         def _parse_daily_time(data: object) -> None | str | Unset:
             if data is None:
@@ -230,7 +285,9 @@ class Vb365BackupJobSchedulePolicy:
                 return data
             return cast(int | None | Unset, data)
 
-        retry_wait_interval = _parse_retry_wait_interval(d.pop("retryWaitInterval", UNSET))
+        retry_wait_interval = _parse_retry_wait_interval(
+            d.pop("retryWaitInterval", UNSET)
+        )
 
         vb_365_backup_job_schedule_policy = cls(
             schedule_policy_type=schedule_policy_type,

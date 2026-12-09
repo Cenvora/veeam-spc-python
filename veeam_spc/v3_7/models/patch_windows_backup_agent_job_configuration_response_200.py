@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,12 +19,12 @@ T = TypeVar("T", bound="PatchWindowsBackupAgentJobConfigurationResponse200")
 
 @_attrs_define
 class PatchWindowsBackupAgentJobConfigurationResponse200:
-    r"""
+    """
     Attributes:
         data (WindowsCustomJobConfiguration):  Example: {'name': 'Windows workstation - Personal files - winsrv2',
             'description': 'This policy processes user profile folder including all user settings and data.',
             'operationMode': 'Workstation', 'cloudRepositoryConnectionSettings': {'backupResourceUid':
-            'ae61e533-82c7-4cb6-a030-78ae589cf49d', 'username': 'vspc\\admin', 'password': None}, 'jobConfiguration':
+            'ae61e533-82c7-4cb6-a030-78ae589cf49d', 'username': 'vspc\\\\admin', 'password': None}, 'jobConfiguration':
             {'backupSource': {'backupMode': 'FilesFolders', 'computerLevelOptions': None, 'volumeLevelOptions': None,
             'fileLevelOptions': {'includeDirectories': None, 'excludeDirectories': None, 'inclusionMasks': None,
             'exclusionMasks': None, 'osfilesIncluded': False, 'excludeOneDriveFolders': False, 'personalFilesIncluded':
@@ -91,10 +91,12 @@ class PatchWindowsBackupAgentJobConfigurationResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
         from ..models.response_metadata_type_0 import ResponseMetadataType0
-        from ..models.windows_custom_job_configuration import WindowsCustomJobConfiguration
+        from ..models.windows_custom_job_configuration import (
+            WindowsCustomJobConfiguration,
+        )
 
         d = dict(src_dict)
         data = WindowsCustomJobConfiguration.from_dict(d.pop("data"))
@@ -107,7 +109,9 @@ class PatchWindowsBackupAgentJobConfigurationResponse200:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_response_metadata_type_0 = ResponseMetadataType0.from_dict(data)
+                componentsschemas_response_metadata_type_0 = (
+                    ResponseMetadataType0.from_dict(data)
+                )
 
                 return componentsschemas_response_metadata_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -127,7 +131,9 @@ class PatchWindowsBackupAgentJobConfigurationResponse200:
                 errors_type_0 = []
                 _errors_type_0 = data
                 for errors_type_0_item_data in _errors_type_0:
-                    errors_type_0_item = ResponseError.from_dict(errors_type_0_item_data)
+                    errors_type_0_item = ResponseError.from_dict(
+                        errors_type_0_item_data
+                    )
 
                     errors_type_0.append(errors_type_0_item)
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,20 +15,20 @@ T = TypeVar("T", bound="SubscriptionPlanCloudConnectLicenses")
 class SubscriptionPlanCloudConnectLicenses:
     """
     Attributes:
-        vm_backup_price (Union[Unset, float]): Monthly charge rate for a licensed VM backup managed in Veeam Cloud
-            Connect. Default: 0.0.
-        vm_replica_price (Union[Unset, float]): Monthly charge rate for a licensed VM replica managed in Veeam Cloud
-            Connect. Default: 0.0.
-        workstation_backup_price (Union[Unset, float]): Monthly charge rate for a licensed workstation backup managed in
-            Veeam Cloud Connect. Default: 0.0.
-        server_backup_price (Union[Unset, float]): Monthly charge rate for a licensed server backup managed in Veeam
+        vm_backup_price (float | Unset): Monthly charge rate for a licensed VM backup managed in Veeam Cloud Connect.
+            Default: 0.0.
+        vm_replica_price (float | Unset): Monthly charge rate for a licensed VM replica managed in Veeam Cloud Connect.
+            Default: 0.0.
+        workstation_backup_price (float | Unset): Monthly charge rate for a licensed workstation backup managed in Veeam
             Cloud Connect. Default: 0.0.
+        server_backup_price (float | Unset): Monthly charge rate for a licensed server backup managed in Veeam Cloud
+            Connect. Default: 0.0.
     """
 
-    vm_backup_price: Union[Unset, float] = 0.0
-    vm_replica_price: Union[Unset, float] = 0.0
-    workstation_backup_price: Union[Unset, float] = 0.0
-    server_backup_price: Union[Unset, float] = 0.0
+    vm_backup_price: float | Unset = 0.0
+    vm_replica_price: float | Unset = 0.0
+    workstation_backup_price: float | Unset = 0.0
+    server_backup_price: float | Unset = 0.0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,7 +55,7 @@ class SubscriptionPlanCloudConnectLicenses:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         vm_backup_price = d.pop("vmBackupPrice", UNSET)
 

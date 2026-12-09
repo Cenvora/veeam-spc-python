@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_cloud_director_inventory_type import BackupServerCloudDirectorInventoryType
+from ..models.backup_server_cloud_director_inventory_type import (
+    BackupServerCloudDirectorInventoryType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerCloudDirectorObject")
@@ -19,19 +23,19 @@ class BackupServerCloudDirectorObject:
         host_name (str): Name of a VMware Cloud Director server that manages an object.
         name (str): Name of an object.
         type_ (BackupServerCloudDirectorInventoryType): Type of a VMware Cloud Director object.
-        object_id (Union[Unset, str]): URN of an object.
-        size (Union[Unset, str]): Size of an object.
-        vcd_organization_name (Union[Unset, str]): Name of a VMware Cloud Director organization.
-        vcd_organization_uid (Union[Unset, UUID]): UID assigned to a VMware Cloud Director server.
+        object_id (str | Unset): URN of an object.
+        size (str | Unset): Size of an object.
+        vcd_organization_name (str | Unset): Name of a VMware Cloud Director organization.
+        vcd_organization_uid (UUID | Unset): UID assigned to a VMware Cloud Director server.
     """
 
     host_name: str
     name: str
     type_: BackupServerCloudDirectorInventoryType
-    object_id: Union[Unset, str] = UNSET
-    size: Union[Unset, str] = UNSET
-    vcd_organization_name: Union[Unset, str] = UNSET
-    vcd_organization_uid: Union[Unset, UUID] = UNSET
+    object_id: str | Unset = UNSET
+    size: str | Unset = UNSET
+    vcd_organization_name: str | Unset = UNSET
+    vcd_organization_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -47,7 +51,7 @@ class BackupServerCloudDirectorObject:
 
         vcd_organization_name = self.vcd_organization_name
 
-        vcd_organization_uid: Union[Unset, str] = UNSET
+        vcd_organization_uid: str | Unset = UNSET
         if not isinstance(self.vcd_organization_uid, Unset):
             vcd_organization_uid = str(self.vcd_organization_uid)
 
@@ -72,7 +76,7 @@ class BackupServerCloudDirectorObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         host_name = d.pop("hostName")
 
@@ -87,7 +91,7 @@ class BackupServerCloudDirectorObject:
         vcd_organization_name = d.pop("vcdOrganizationName", UNSET)
 
         _vcd_organization_uid = d.pop("vcdOrganizationUid", UNSET)
-        vcd_organization_uid: Union[Unset, UUID]
+        vcd_organization_uid: UUID | Unset
         if isinstance(_vcd_organization_uid, Unset):
             vcd_organization_uid = UNSET
         else:

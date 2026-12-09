@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,20 +18,20 @@ class Vb365OrganizationToCompanyMapping:
     Attributes:
         vb_365_organization_uid (UUID): UID assigned to a Microsoft organization.
         company_uid (UUID): UID assigned to a company.
-        instance_uid (Union[Unset, UUID]): UID assigned to a mapping.
-        vb_365_organization_name (Union[Unset, str]): Name of a Microsoft organization.
-        vb_365_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 server.
-        vb_365_server_name (Union[Unset, str]): Name of a Veeam Backup for Microsoft 365 server.
-        company_name (Union[Unset, str]): Name of a company.
+        instance_uid (UUID | Unset): UID assigned to a mapping.
+        vb_365_organization_name (str | Unset): Name of a Microsoft organization.
+        vb_365_server_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 server.
+        vb_365_server_name (str | Unset): Name of a Veeam Backup for Microsoft 365 server.
+        company_name (str | Unset): Name of a company.
     """
 
     vb_365_organization_uid: UUID
     company_uid: UUID
-    instance_uid: Union[Unset, UUID] = UNSET
-    vb_365_organization_name: Union[Unset, str] = UNSET
-    vb_365_server_uid: Union[Unset, UUID] = UNSET
-    vb_365_server_name: Union[Unset, str] = UNSET
-    company_name: Union[Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    vb_365_organization_name: str | Unset = UNSET
+    vb_365_server_uid: UUID | Unset = UNSET
+    vb_365_server_name: str | Unset = UNSET
+    company_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,13 +39,13 @@ class Vb365OrganizationToCompanyMapping:
 
         company_uid = str(self.company_uid)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         vb_365_organization_name = self.vb_365_organization_name
 
-        vb_365_server_uid: Union[Unset, str] = UNSET
+        vb_365_server_uid: str | Unset = UNSET
         if not isinstance(self.vb_365_server_uid, Unset):
             vb_365_server_uid = str(self.vb_365_server_uid)
 
@@ -73,14 +75,14 @@ class Vb365OrganizationToCompanyMapping:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         vb_365_organization_uid = UUID(d.pop("vb365OrganizationUid"))
 
         company_uid = UUID(d.pop("companyUid"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -89,7 +91,7 @@ class Vb365OrganizationToCompanyMapping:
         vb_365_organization_name = d.pop("vb365OrganizationName", UNSET)
 
         _vb_365_server_uid = d.pop("vb365ServerUid", UNSET)
-        vb_365_server_uid: Union[Unset, UUID]
+        vb_365_server_uid: UUID | Unset
         if isinstance(_vb_365_server_uid, Unset):
             vb_365_server_uid = UNSET
         else:

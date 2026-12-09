@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,23 +20,26 @@ class WindowsGfsMonthlyRetentionSettings:
     Attributes:
         keep_monthly_backups_for_months (int): Number of months during which restore points must not be modified or
             deleted. Default: 1.
-        use_weekly_full_backup_for_the_following_week_of_month (Union[Unset,
-            WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth]): Week when Veeam Backup &
-            Replication must assign the monthly GFS flag to a full restore point. Default:
+        use_weekly_full_backup_for_the_following_week_of_month
+            (WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth | Unset): Week when Veeam
+            Backup & Replication must assign the monthly GFS flag to a full restore point. Default:
             WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth.FIRST.
     """
 
     keep_monthly_backups_for_months: int = 1
-    use_weekly_full_backup_for_the_following_week_of_month: Union[
-        Unset, WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth
-    ] = WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth.FIRST
+    use_weekly_full_backup_for_the_following_week_of_month: (
+        WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth
+        | Unset
+    ) = WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth.FIRST
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         keep_monthly_backups_for_months = self.keep_monthly_backups_for_months
 
-        use_weekly_full_backup_for_the_following_week_of_month: Union[Unset, str] = UNSET
-        if not isinstance(self.use_weekly_full_backup_for_the_following_week_of_month, Unset):
+        use_weekly_full_backup_for_the_following_week_of_month: str | Unset = UNSET
+        if not isinstance(
+            self.use_weekly_full_backup_for_the_following_week_of_month, Unset
+        ):
             use_weekly_full_backup_for_the_following_week_of_month = (
                 self.use_weekly_full_backup_for_the_following_week_of_month.value
             )
@@ -54,23 +59,22 @@ class WindowsGfsMonthlyRetentionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         keep_monthly_backups_for_months = d.pop("keepMonthlyBackupsForMonths")
 
         _use_weekly_full_backup_for_the_following_week_of_month = d.pop(
             "useWeeklyFullBackupForTheFollowingWeekOfMonth", UNSET
         )
-        use_weekly_full_backup_for_the_following_week_of_month: Union[
-            Unset, WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth
-        ]
+        use_weekly_full_backup_for_the_following_week_of_month: (
+            WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth
+            | Unset
+        )
         if isinstance(_use_weekly_full_backup_for_the_following_week_of_month, Unset):
             use_weekly_full_backup_for_the_following_week_of_month = UNSET
         else:
-            use_weekly_full_backup_for_the_following_week_of_month = (
-                WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth(
-                    _use_weekly_full_backup_for_the_following_week_of_month
-                )
+            use_weekly_full_backup_for_the_following_week_of_month = WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth(
+                _use_weekly_full_backup_for_the_following_week_of_month
             )
 
         windows_gfs_monthly_retention_settings = cls(

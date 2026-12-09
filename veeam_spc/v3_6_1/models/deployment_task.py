@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.deployment_task_status import DeploymentTaskStatus
 from ..models.deployment_task_type import DeploymentTaskType
@@ -18,43 +19,43 @@ T = TypeVar("T", bound="DeploymentTask")
 class DeploymentTask:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a deployment task.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a master agent or a management agent installed on a
-            target server.
-        type_ (Union[Unset, DeploymentTaskType]): Type of a deployment task.
-        status (Union[Unset, DeploymentTaskStatus]): Status of a deployment task.
-        start_date (Union[None, Unset, datetime.datetime]): Date and time when a task started.
-        end_date (Union[None, Unset, datetime.datetime]): Date and time when a task ended.
-        error_message (Union[None, Unset, str]): Error message for failed deployment task.
+        instance_uid (UUID | Unset): UID assigned to a deployment task.
+        management_agent_uid (UUID | Unset): UID assigned to a master agent or a management agent installed on a target
+            server.
+        type_ (DeploymentTaskType | Unset): Type of a deployment task.
+        status (DeploymentTaskStatus | Unset): Status of a deployment task.
+        start_date (datetime.datetime | None | Unset): Date and time when a task started.
+        end_date (datetime.datetime | None | Unset): Date and time when a task ended.
+        error_message (None | str | Unset): Error message for failed deployment task.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    type_: Union[Unset, DeploymentTaskType] = UNSET
-    status: Union[Unset, DeploymentTaskStatus] = UNSET
-    start_date: Union[None, Unset, datetime.datetime] = UNSET
-    end_date: Union[None, Unset, datetime.datetime] = UNSET
-    error_message: Union[None, Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    type_: DeploymentTaskType | Unset = UNSET
+    status: DeploymentTaskStatus | Unset = UNSET
+    start_date: datetime.datetime | None | Unset = UNSET
+    end_date: datetime.datetime | None | Unset = UNSET
+    error_message: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        start_date: Union[None, Unset, str]
+        start_date: None | str | Unset
         if isinstance(self.start_date, Unset):
             start_date = UNSET
         elif isinstance(self.start_date, datetime.datetime):
@@ -62,7 +63,7 @@ class DeploymentTask:
         else:
             start_date = self.start_date
 
-        end_date: Union[None, Unset, str]
+        end_date: None | str | Unset
         if isinstance(self.end_date, Unset):
             end_date = UNSET
         elif isinstance(self.end_date, datetime.datetime):
@@ -70,7 +71,7 @@ class DeploymentTask:
         else:
             end_date = self.end_date
 
-        error_message: Union[None, Unset, str]
+        error_message: None | str | Unset
         if isinstance(self.error_message, Unset):
             error_message = UNSET
         else:
@@ -97,37 +98,37 @@ class DeploymentTask:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
             management_agent_uid = UUID(_management_agent_uid)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, DeploymentTaskType]
+        type_: DeploymentTaskType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = DeploymentTaskType(_type_)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, DeploymentTaskStatus]
+        status: DeploymentTaskStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = DeploymentTaskStatus(_status)
 
-        def _parse_start_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_start_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -135,16 +136,16 @@ class DeploymentTask:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                start_date_type_0 = isoparse(data)
+                start_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return start_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         start_date = _parse_start_date(d.pop("startDate", UNSET))
 
-        def _parse_end_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_end_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -152,21 +153,21 @@ class DeploymentTask:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                end_date_type_0 = isoparse(data)
+                end_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return end_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         end_date = _parse_end_date(d.pop("endDate", UNSET))
 
-        def _parse_error_message(data: object) -> Union[None, Unset, str]:
+        def _parse_error_message(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         error_message = _parse_error_message(d.pop("errorMessage", UNSET))
 

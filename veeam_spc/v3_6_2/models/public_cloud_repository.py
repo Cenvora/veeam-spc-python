@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -137,7 +137,7 @@ class PublicCloudRepository:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.creating_object_info_type_0 import CreatingObjectInfoType0
 
         d = dict(src_dict)
@@ -175,7 +175,9 @@ class PublicCloudRepository:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_creating_object_info_type_0 = CreatingObjectInfoType0.from_dict(data)
+                componentsschemas_creating_object_info_type_0 = (
+                    CreatingObjectInfoType0.from_dict(data)
+                )
 
                 return componentsschemas_creating_object_info_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -200,7 +202,9 @@ class PublicCloudRepository:
                 return data
             return cast(bool | None | Unset, data)
 
-        immutability_enabled = _parse_immutability_enabled(d.pop("immutabilityEnabled", UNSET))
+        immutability_enabled = _parse_immutability_enabled(
+            d.pop("immutabilityEnabled", UNSET)
+        )
 
         public_cloud_repository = cls(
             instance_uid=instance_uid,

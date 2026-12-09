@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,18 +20,18 @@ class OAuth2Error:
             or no sufficient rights.', 'error_uri': None}
 
     Attributes:
-        error (Union[Unset, OAuth2ErrorError]): Error type.
-        error_description (Union[Unset, str]): Error description.
-        error_uri (Union[Unset, str]): Error URI.
+        error (OAuth2ErrorError | Unset): Error type.
+        error_description (str | Unset): Error description.
+        error_uri (str | Unset): Error URI.
     """
 
-    error: Union[Unset, OAuth2ErrorError] = UNSET
-    error_description: Union[Unset, str] = UNSET
-    error_uri: Union[Unset, str] = UNSET
+    error: OAuth2ErrorError | Unset = UNSET
+    error_description: str | Unset = UNSET
+    error_uri: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        error: Union[Unset, str] = UNSET
+        error: str | Unset = UNSET
         if not isinstance(self.error, Unset):
             error = self.error.value
 
@@ -50,10 +52,10 @@ class OAuth2Error:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _error = d.pop("error", UNSET)
-        error: Union[Unset, OAuth2ErrorError]
+        error: OAuth2ErrorError | Unset
         if isinstance(_error, Unset):
             error = UNSET
         else:

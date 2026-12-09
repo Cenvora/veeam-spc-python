@@ -2,15 +2,18 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_server_cdp_replication_job_object_bottleneck import BackupServerCdpReplicationJobObjectBottleneck
-from ..models.backup_server_cdp_replication_job_object_status import BackupServerCdpReplicationJobObjectStatus
+from ..models.backup_server_cdp_replication_job_object_bottleneck import (
+    BackupServerCdpReplicationJobObjectBottleneck,
+)
+from ..models.backup_server_cdp_replication_job_object_status import (
+    BackupServerCdpReplicationJobObjectStatus,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerCdpReplicationJobObject")
@@ -186,7 +189,7 @@ class BackupServerCdpReplicationJobObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _job_uid = d.pop("jobUid", UNSET)
         job_uid: UUID | Unset
@@ -228,14 +231,16 @@ class BackupServerCdpReplicationJobObject:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_session_end_time_type_0 = isoparse(data).date()
+                last_session_end_time_type_0 = datetime.date.fromisoformat(data)
 
                 return last_session_end_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.date | None | Unset, data)
 
-        last_session_end_time = _parse_last_session_end_time(d.pop("lastSessionEndTime", UNSET))
+        last_session_end_time = _parse_last_session_end_time(
+            d.pop("lastSessionEndTime", UNSET)
+        )
 
         sla = d.pop("sla", UNSET)
 
@@ -281,7 +286,9 @@ class BackupServerCdpReplicationJobObject:
                 return data
             return cast(int | None | Unset, data)
 
-        avg_transferred_data_kb = _parse_avg_transferred_data_kb(d.pop("avgTransferredDataKb", UNSET))
+        avg_transferred_data_kb = _parse_avg_transferred_data_kb(
+            d.pop("avgTransferredDataKb", UNSET)
+        )
 
         def _parse_max_transferred_data_kb(data: object) -> int | None | Unset:
             if data is None:
@@ -290,7 +297,9 @@ class BackupServerCdpReplicationJobObject:
                 return data
             return cast(int | None | Unset, data)
 
-        max_transferred_data_kb = _parse_max_transferred_data_kb(d.pop("maxTransferredDataKb", UNSET))
+        max_transferred_data_kb = _parse_max_transferred_data_kb(
+            d.pop("maxTransferredDataKb", UNSET)
+        )
 
         def _parse_total_transferred_data_kb(data: object) -> int | None | Unset:
             if data is None:
@@ -299,7 +308,9 @@ class BackupServerCdpReplicationJobObject:
                 return data
             return cast(int | None | Unset, data)
 
-        total_transferred_data_kb = _parse_total_transferred_data_kb(d.pop("totalTransferredDataKb", UNSET))
+        total_transferred_data_kb = _parse_total_transferred_data_kb(
+            d.pop("totalTransferredDataKb", UNSET)
+        )
 
         backup_server_cdp_replication_job_object = cls(
             job_uid=job_uid,

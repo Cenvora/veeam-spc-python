@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.linux_backup_storage_block_size import LinuxBackupStorageBlockSize
-from ..models.linux_backup_storage_compression_level import LinuxBackupStorageCompressionLevel
+from ..models.linux_backup_storage_compression_level import (
+    LinuxBackupStorageCompressionLevel,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="LinuxBackupStorage")
@@ -15,47 +19,51 @@ T = TypeVar("T", bound="LinuxBackupStorage")
 class LinuxBackupStorage:
     """
     Attributes:
-        compression_level (Union[Unset, LinuxBackupStorageCompressionLevel]): Compression level for the backup. Default:
+        compression_level (LinuxBackupStorageCompressionLevel | Unset): Compression level for the backup. Default:
             LinuxBackupStorageCompressionLevel.OPTIMAL.
-        block_size (Union[Unset, LinuxBackupStorageBlockSize]): Type of data block size. Default:
+        block_size (LinuxBackupStorageBlockSize | Unset): Type of data block size. Default:
             LinuxBackupStorageBlockSize.LOCAL1MB.
-        encryption_enabled (Union[Unset, bool]): Indicates whether encryption is enabled.
+        encryption_enabled (bool | Unset): Indicates whether encryption is enabled.
             > Encryption cannot be enabled for backup files stored on the Veeam backup repository.
              Default: False.
-        password (Union[None, Unset, str]): Password used for encryption.
+        password (None | str | Unset): Password used for encryption.
             > Required if encryption is enabled.
-        password_hint (Union[None, Unset, str]): Hint for the password.
+        password_hint (None | str | Unset): Hint for the password.
             > The hint must not consist of the password.
-        is_snapshot_required (Union[Unset, bool]): Indicates whether Veeam Agent for Linux must create a snapshot of a
-            backed-up volume during backup. Default: True.
+        is_snapshot_required (bool | Unset): Indicates whether Veeam Agent for Linux must create a snapshot of a backed-
+            up volume during backup. Default: True.
     """
 
-    compression_level: Union[Unset, LinuxBackupStorageCompressionLevel] = LinuxBackupStorageCompressionLevel.OPTIMAL
-    block_size: Union[Unset, LinuxBackupStorageBlockSize] = LinuxBackupStorageBlockSize.LOCAL1MB
-    encryption_enabled: Union[Unset, bool] = False
-    password: Union[None, Unset, str] = UNSET
-    password_hint: Union[None, Unset, str] = UNSET
-    is_snapshot_required: Union[Unset, bool] = True
+    compression_level: LinuxBackupStorageCompressionLevel | Unset = (
+        LinuxBackupStorageCompressionLevel.OPTIMAL
+    )
+    block_size: LinuxBackupStorageBlockSize | Unset = (
+        LinuxBackupStorageBlockSize.LOCAL1MB
+    )
+    encryption_enabled: bool | Unset = False
+    password: None | str | Unset = UNSET
+    password_hint: None | str | Unset = UNSET
+    is_snapshot_required: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        compression_level: Union[Unset, str] = UNSET
+        compression_level: str | Unset = UNSET
         if not isinstance(self.compression_level, Unset):
             compression_level = self.compression_level.value
 
-        block_size: Union[Unset, str] = UNSET
+        block_size: str | Unset = UNSET
         if not isinstance(self.block_size, Unset):
             block_size = self.block_size.value
 
         encryption_enabled = self.encryption_enabled
 
-        password: Union[None, Unset, str]
+        password: None | str | Unset
         if isinstance(self.password, Unset):
             password = UNSET
         else:
             password = self.password
 
-        password_hint: Union[None, Unset, str]
+        password_hint: None | str | Unset
         if isinstance(self.password_hint, Unset):
             password_hint = UNSET
         else:
@@ -82,17 +90,17 @@ class LinuxBackupStorage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _compression_level = d.pop("compressionLevel", UNSET)
-        compression_level: Union[Unset, LinuxBackupStorageCompressionLevel]
+        compression_level: LinuxBackupStorageCompressionLevel | Unset
         if isinstance(_compression_level, Unset):
             compression_level = UNSET
         else:
             compression_level = LinuxBackupStorageCompressionLevel(_compression_level)
 
         _block_size = d.pop("blockSize", UNSET)
-        block_size: Union[Unset, LinuxBackupStorageBlockSize]
+        block_size: LinuxBackupStorageBlockSize | Unset
         if isinstance(_block_size, Unset):
             block_size = UNSET
         else:
@@ -100,21 +108,21 @@ class LinuxBackupStorage:
 
         encryption_enabled = d.pop("encryptionEnabled", UNSET)
 
-        def _parse_password(data: object) -> Union[None, Unset, str]:
+        def _parse_password(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         password = _parse_password(d.pop("password", UNSET))
 
-        def _parse_password_hint(data: object) -> Union[None, Unset, str]:
+        def _parse_password_hint(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         password_hint = _parse_password_hint(d.pop("passwordHint", UNSET))
 

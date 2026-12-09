@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365CopyJobSchedulePolicyPeriodicallyEvery(str, Enum):
+class Vb365CopyJobSchedulePolicyPeriodicallyEvery(StrEnum):
     HOURS1 = "Hours1"
     HOURS12 = "Hours12"
     HOURS2 = "Hours2"

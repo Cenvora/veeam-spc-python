@@ -1,13 +1,16 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_agent_assigned_backup_policy_status import BackupAgentAssignedBackupPolicyStatus
+from ..models.backup_agent_assigned_backup_policy_status import (
+    BackupAgentAssignedBackupPolicyStatus,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupAgentAssignedBackupPolicy")
@@ -17,52 +20,51 @@ T = TypeVar("T", bound="BackupAgentAssignedBackupPolicy")
 class BackupAgentAssignedBackupPolicy:
     """
     Attributes:
-        config_uid (Union[Unset, UUID]): UID assigned to a backup policy configuration.
-        backup_agent_uid (Union[Unset, UUID]): UID assigned to a Veeam backup agent.
-        backup_policy_uid (Union[Unset, UUID]): UID assigned to a backup policy.
-        backup_policy_id (Union[Unset, int]): System ID assigned to a backup policy.
-        status (Union[Unset, BackupAgentAssignedBackupPolicyStatus]): Status of the policy assignment.
-        is_custom (Union[Unset, bool]): Indicates whether a backup policy is custom.
-        is_out_of_date (Union[Unset, bool]): Indicates whether a newer revision of a backup policy exists that has not
-            been assigned to an agent.
-        backup_policy_failure_message (Union[Unset, str]): Message that is displayed in case backup policy assignment
-            fails.
-        backup_policy_revision (Union[None, Unset, int]): Revision of a backup policy.
-        assigned_date (Union[None, Unset, datetime.datetime]): Date of the policy assignment.
+        config_uid (UUID | Unset): UID assigned to a backup policy configuration.
+        backup_agent_uid (UUID | Unset): UID assigned to a Veeam backup agent.
+        backup_policy_uid (UUID | Unset): UID assigned to a backup policy.
+        backup_policy_id (int | Unset): System ID assigned to a backup policy.
+        status (BackupAgentAssignedBackupPolicyStatus | Unset): Status of the policy assignment.
+        is_custom (bool | Unset): Indicates whether a backup policy is custom.
+        is_out_of_date (bool | Unset): Indicates whether a newer revision of a backup policy exists that has not been
+            assigned to an agent.
+        backup_policy_failure_message (str | Unset): Message that is displayed in case backup policy assignment fails.
+        backup_policy_revision (int | None | Unset): Revision of a backup policy.
+        assigned_date (datetime.datetime | None | Unset): Date of the policy assignment.
             > If the backup policy is assigned to a Linux or Mac computer, the value of this property is `null`.
-        assigned_by (Union[None, Unset, str]): Organization or user who assigned a backup policy.
+        assigned_by (None | str | Unset): Organization or user who assigned a backup policy.
             > If the backup policy is assigned to a Linux or Mac computer, the value of this property is `null`.
     """
 
-    config_uid: Union[Unset, UUID] = UNSET
-    backup_agent_uid: Union[Unset, UUID] = UNSET
-    backup_policy_uid: Union[Unset, UUID] = UNSET
-    backup_policy_id: Union[Unset, int] = UNSET
-    status: Union[Unset, BackupAgentAssignedBackupPolicyStatus] = UNSET
-    is_custom: Union[Unset, bool] = UNSET
-    is_out_of_date: Union[Unset, bool] = UNSET
-    backup_policy_failure_message: Union[Unset, str] = UNSET
-    backup_policy_revision: Union[None, Unset, int] = UNSET
-    assigned_date: Union[None, Unset, datetime.datetime] = UNSET
-    assigned_by: Union[None, Unset, str] = UNSET
+    config_uid: UUID | Unset = UNSET
+    backup_agent_uid: UUID | Unset = UNSET
+    backup_policy_uid: UUID | Unset = UNSET
+    backup_policy_id: int | Unset = UNSET
+    status: BackupAgentAssignedBackupPolicyStatus | Unset = UNSET
+    is_custom: bool | Unset = UNSET
+    is_out_of_date: bool | Unset = UNSET
+    backup_policy_failure_message: str | Unset = UNSET
+    backup_policy_revision: int | None | Unset = UNSET
+    assigned_date: datetime.datetime | None | Unset = UNSET
+    assigned_by: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        config_uid: Union[Unset, str] = UNSET
+        config_uid: str | Unset = UNSET
         if not isinstance(self.config_uid, Unset):
             config_uid = str(self.config_uid)
 
-        backup_agent_uid: Union[Unset, str] = UNSET
+        backup_agent_uid: str | Unset = UNSET
         if not isinstance(self.backup_agent_uid, Unset):
             backup_agent_uid = str(self.backup_agent_uid)
 
-        backup_policy_uid: Union[Unset, str] = UNSET
+        backup_policy_uid: str | Unset = UNSET
         if not isinstance(self.backup_policy_uid, Unset):
             backup_policy_uid = str(self.backup_policy_uid)
 
         backup_policy_id = self.backup_policy_id
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -72,13 +74,13 @@ class BackupAgentAssignedBackupPolicy:
 
         backup_policy_failure_message = self.backup_policy_failure_message
 
-        backup_policy_revision: Union[None, Unset, int]
+        backup_policy_revision: int | None | Unset
         if isinstance(self.backup_policy_revision, Unset):
             backup_policy_revision = UNSET
         else:
             backup_policy_revision = self.backup_policy_revision
 
-        assigned_date: Union[None, Unset, str]
+        assigned_date: None | str | Unset
         if isinstance(self.assigned_date, Unset):
             assigned_date = UNSET
         elif isinstance(self.assigned_date, datetime.datetime):
@@ -86,7 +88,7 @@ class BackupAgentAssignedBackupPolicy:
         else:
             assigned_date = self.assigned_date
 
-        assigned_by: Union[None, Unset, str]
+        assigned_by: None | str | Unset
         if isinstance(self.assigned_by, Unset):
             assigned_by = UNSET
         else:
@@ -121,24 +123,24 @@ class BackupAgentAssignedBackupPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _config_uid = d.pop("configUid", UNSET)
-        config_uid: Union[Unset, UUID]
+        config_uid: UUID | Unset
         if isinstance(_config_uid, Unset):
             config_uid = UNSET
         else:
             config_uid = UUID(_config_uid)
 
         _backup_agent_uid = d.pop("backupAgentUid", UNSET)
-        backup_agent_uid: Union[Unset, UUID]
+        backup_agent_uid: UUID | Unset
         if isinstance(_backup_agent_uid, Unset):
             backup_agent_uid = UNSET
         else:
             backup_agent_uid = UUID(_backup_agent_uid)
 
         _backup_policy_uid = d.pop("backupPolicyUid", UNSET)
-        backup_policy_uid: Union[Unset, UUID]
+        backup_policy_uid: UUID | Unset
         if isinstance(_backup_policy_uid, Unset):
             backup_policy_uid = UNSET
         else:
@@ -147,7 +149,7 @@ class BackupAgentAssignedBackupPolicy:
         backup_policy_id = d.pop("backupPolicyId", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BackupAgentAssignedBackupPolicyStatus]
+        status: BackupAgentAssignedBackupPolicyStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -159,16 +161,18 @@ class BackupAgentAssignedBackupPolicy:
 
         backup_policy_failure_message = d.pop("backupPolicyFailureMessage", UNSET)
 
-        def _parse_backup_policy_revision(data: object) -> Union[None, Unset, int]:
+        def _parse_backup_policy_revision(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        backup_policy_revision = _parse_backup_policy_revision(d.pop("backupPolicyRevision", UNSET))
+        backup_policy_revision = _parse_backup_policy_revision(
+            d.pop("backupPolicyRevision", UNSET)
+        )
 
-        def _parse_assigned_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_assigned_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -176,21 +180,21 @@ class BackupAgentAssignedBackupPolicy:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                assigned_date_type_0 = isoparse(data)
+                assigned_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return assigned_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         assigned_date = _parse_assigned_date(d.pop("assignedDate", UNSET))
 
-        def _parse_assigned_by(data: object) -> Union[None, Unset, str]:
+        def _parse_assigned_by(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         assigned_by = _parse_assigned_by(d.pop("assignedBy", UNSET))
 

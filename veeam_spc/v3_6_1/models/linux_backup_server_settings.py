@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,12 +22,12 @@ class LinuxBackupServerSettings:
     Attributes:
         connection (LinuxConnectionSettings):
         credentials (LinuxCommonCredentials):
-        remote_repository_name (Union[None, Unset, str]): Name of a backup repository.
+        remote_repository_name (None | str | Unset): Name of a backup repository.
     """
 
-    connection: "LinuxConnectionSettings"
-    credentials: "LinuxCommonCredentials"
-    remote_repository_name: Union[None, Unset, str] = UNSET
+    connection: LinuxConnectionSettings
+    credentials: LinuxCommonCredentials
+    remote_repository_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,7 +35,7 @@ class LinuxBackupServerSettings:
 
         credentials = self.credentials.to_dict()
 
-        remote_repository_name: Union[None, Unset, str]
+        remote_repository_name: None | str | Unset
         if isinstance(self.remote_repository_name, Unset):
             remote_repository_name = UNSET
         else:
@@ -53,7 +55,7 @@ class LinuxBackupServerSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_common_credentials import LinuxCommonCredentials
         from ..models.linux_connection_settings import LinuxConnectionSettings
 
@@ -62,14 +64,16 @@ class LinuxBackupServerSettings:
 
         credentials = LinuxCommonCredentials.from_dict(d.pop("credentials"))
 
-        def _parse_remote_repository_name(data: object) -> Union[None, Unset, str]:
+        def _parse_remote_repository_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        remote_repository_name = _parse_remote_repository_name(d.pop("remoteRepositoryName", UNSET))
+        remote_repository_name = _parse_remote_repository_name(
+            d.pop("remoteRepositoryName", UNSET)
+        )
 
         linux_backup_server_settings = cls(
             connection=connection,

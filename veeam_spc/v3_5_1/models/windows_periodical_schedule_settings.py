@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.windows_periodically_schedule_window_settings import WindowsPeriodicallyScheduleWindowSettings
+    from ..models.windows_periodically_schedule_window_settings import (
+        WindowsPeriodicallyScheduleWindowSettings,
+    )
 
 
 T = TypeVar("T", bound="WindowsPeriodicalScheduleSettings")
@@ -18,17 +22,17 @@ class WindowsPeriodicalScheduleSettings:
     """
     Attributes:
         interval_in_minutes (int): Time interval for a periodically running job, in minutes.
-        backup_window_settings (Union[Unset, WindowsPeriodicallyScheduleWindowSettings]):
+        backup_window_settings (WindowsPeriodicallyScheduleWindowSettings | Unset):
     """
 
     interval_in_minutes: int
-    backup_window_settings: Union[Unset, "WindowsPeriodicallyScheduleWindowSettings"] = UNSET
+    backup_window_settings: WindowsPeriodicallyScheduleWindowSettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         interval_in_minutes = self.interval_in_minutes
 
-        backup_window_settings: Union[Unset, dict[str, Any]] = UNSET
+        backup_window_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_window_settings, Unset):
             backup_window_settings = self.backup_window_settings.to_dict()
 
@@ -45,18 +49,24 @@ class WindowsPeriodicalScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_periodically_schedule_window_settings import WindowsPeriodicallyScheduleWindowSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_periodically_schedule_window_settings import (
+            WindowsPeriodicallyScheduleWindowSettings,
+        )
 
         d = dict(src_dict)
         interval_in_minutes = d.pop("intervalInMinutes")
 
         _backup_window_settings = d.pop("backupWindowSettings", UNSET)
-        backup_window_settings: Union[Unset, WindowsPeriodicallyScheduleWindowSettings]
+        backup_window_settings: WindowsPeriodicallyScheduleWindowSettings | Unset
         if isinstance(_backup_window_settings, Unset):
             backup_window_settings = UNSET
         else:
-            backup_window_settings = WindowsPeriodicallyScheduleWindowSettings.from_dict(_backup_window_settings)
+            backup_window_settings = (
+                WindowsPeriodicallyScheduleWindowSettings.from_dict(
+                    _backup_window_settings
+                )
+            )
 
         windows_periodical_schedule_settings = cls(
             interval_in_minutes=interval_in_minutes,

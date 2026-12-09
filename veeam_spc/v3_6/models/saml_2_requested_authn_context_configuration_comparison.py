@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Saml2RequestedAuthnContextConfigurationComparison(str, Enum):
+class Saml2RequestedAuthnContextConfigurationComparison(StrEnum):
     BETTER = "Better"
     EXACT = "Exact"
     MAXIMUM = "Maximum"

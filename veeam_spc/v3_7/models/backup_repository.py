@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -90,7 +90,7 @@ class BackupRepository:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_repository_info_type_0 import BackupRepositoryInfoType0
 
         d = dict(src_dict)
@@ -119,7 +119,9 @@ class BackupRepository:
         else:
             label_target_uid = UUID(_label_target_uid)
 
-        def _parse_field_embedded(data: object) -> BackupRepositoryInfoType0 | None | Unset:
+        def _parse_field_embedded(
+            data: object,
+        ) -> BackupRepositoryInfoType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -127,7 +129,9 @@ class BackupRepository:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_repository_info_type_0 = BackupRepositoryInfoType0.from_dict(data)
+                componentsschemas_backup_repository_info_type_0 = (
+                    BackupRepositoryInfoType0.from_dict(data)
+                )
 
                 return componentsschemas_backup_repository_info_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.vb_365_copy_job_last_status import Vb365CopyJobLastStatus
 from ..types import UNSET, Unset
@@ -24,49 +25,52 @@ class Vb365CopyJob:
     Attributes:
         source_backup_job_uid (UUID): UID assigned to a source Veeam Backup for Microsoft 365 job.
         repository_uid (UUID): UID assigned to a backup repository.
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 backup copy job.
-        name (Union[Unset, str]): Name of a Veeam Backup for Microsoft 365 backup copy job.
-        repository_name (Union[Unset, str]): Name of a backup repository.
-        vb_365_organization_uid (Union[Unset, UUID]): UID assigned to a Microsoft organization.
-        vspc_organization_uid (Union[None, UUID, Unset]): UID assigned to a Veeam Service Provider Console organization.
-        vspc_organization_name (Union[None, Unset, str]): Name of a Veeam Service Provider Console organization.
-        vb_365_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 server.
-        vb_365_server_name (Union[Unset, str]): Name of a Veeam Backup for Microsoft 365 server.
-        last_run (Union[None, Unset, datetime.datetime]): Date and time of the latest job run.
-        next_run (Union[None, Unset, datetime.datetime]): Date and time of the next scheduled job run.
-        is_enabled (Union[Unset, bool]): Indicates whether a Veeam Backup for Microsoft 365 backup copy job is enabled.
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 backup copy job.
+        name (str | Unset): Name of a Veeam Backup for Microsoft 365 backup copy job.
+        repository_name (str | Unset): Name of a backup repository.
+        vb_365_organization_uid (UUID | Unset): UID assigned to a Microsoft organization.
+        vspc_organization_uid (None | Unset | UUID): UID assigned to a Veeam Service Provider Console organization.
+        vspc_organization_name (None | str | Unset): Name of a Veeam Service Provider Console organization.
+        vb_365_server_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 server.
+        vb_365_server_name (str | Unset): Name of a Veeam Backup for Microsoft 365 server.
+        last_run (datetime.datetime | None | Unset): Date and time of the latest job run.
+        next_run (datetime.datetime | None | Unset): Date and time of the next scheduled job run.
+        is_enabled (bool | Unset): Indicates whether a Veeam Backup for Microsoft 365 backup copy job is enabled.
             Default: True.
-        last_status (Union[Unset, Vb365CopyJobLastStatus]): Status of the latest job run.
-        last_status_details (Union[Unset, str]): Details on the latest job run.
-        last_error_log_records (Union[Unset, list['Vb365JobSessionLog']]): The list of last job session logs.
-        schedule_policy (Union[Unset, Vb365CopyJobSchedulePolicy]):
+        last_status (Vb365CopyJobLastStatus | Unset): Status of the latest job run.
+        last_status_details (str | Unset): Details on the latest job run.
+        last_error_log_records (list[Vb365JobSessionLog] | Unset): The list of last job session logs.
+        schedule_policy (None | Unset | Vb365CopyJobSchedulePolicy): Schedule settings of a Veeam Backup for Microsoft
+            365 backup copy job.
     """
 
     source_backup_job_uid: UUID
     repository_uid: UUID
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    repository_name: Union[Unset, str] = UNSET
-    vb_365_organization_uid: Union[Unset, UUID] = UNSET
-    vspc_organization_uid: Union[None, UUID, Unset] = UNSET
-    vspc_organization_name: Union[None, Unset, str] = UNSET
-    vb_365_server_uid: Union[Unset, UUID] = UNSET
-    vb_365_server_name: Union[Unset, str] = UNSET
-    last_run: Union[None, Unset, datetime.datetime] = UNSET
-    next_run: Union[None, Unset, datetime.datetime] = UNSET
-    is_enabled: Union[Unset, bool] = True
-    last_status: Union[Unset, Vb365CopyJobLastStatus] = UNSET
-    last_status_details: Union[Unset, str] = UNSET
-    last_error_log_records: Union[Unset, list["Vb365JobSessionLog"]] = UNSET
-    schedule_policy: Union[Unset, "Vb365CopyJobSchedulePolicy"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    repository_name: str | Unset = UNSET
+    vb_365_organization_uid: UUID | Unset = UNSET
+    vspc_organization_uid: None | Unset | UUID = UNSET
+    vspc_organization_name: None | str | Unset = UNSET
+    vb_365_server_uid: UUID | Unset = UNSET
+    vb_365_server_name: str | Unset = UNSET
+    last_run: datetime.datetime | None | Unset = UNSET
+    next_run: datetime.datetime | None | Unset = UNSET
+    is_enabled: bool | Unset = True
+    last_status: Vb365CopyJobLastStatus | Unset = UNSET
+    last_status_details: str | Unset = UNSET
+    last_error_log_records: list[Vb365JobSessionLog] | Unset = UNSET
+    schedule_policy: None | Unset | Vb365CopyJobSchedulePolicy = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.vb_365_copy_job_schedule_policy import Vb365CopyJobSchedulePolicy
+
         source_backup_job_uid = str(self.source_backup_job_uid)
 
         repository_uid = str(self.repository_uid)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -74,11 +78,11 @@ class Vb365CopyJob:
 
         repository_name = self.repository_name
 
-        vb_365_organization_uid: Union[Unset, str] = UNSET
+        vb_365_organization_uid: str | Unset = UNSET
         if not isinstance(self.vb_365_organization_uid, Unset):
             vb_365_organization_uid = str(self.vb_365_organization_uid)
 
-        vspc_organization_uid: Union[None, Unset, str]
+        vspc_organization_uid: None | str | Unset
         if isinstance(self.vspc_organization_uid, Unset):
             vspc_organization_uid = UNSET
         elif isinstance(self.vspc_organization_uid, UUID):
@@ -86,19 +90,19 @@ class Vb365CopyJob:
         else:
             vspc_organization_uid = self.vspc_organization_uid
 
-        vspc_organization_name: Union[None, Unset, str]
+        vspc_organization_name: None | str | Unset
         if isinstance(self.vspc_organization_name, Unset):
             vspc_organization_name = UNSET
         else:
             vspc_organization_name = self.vspc_organization_name
 
-        vb_365_server_uid: Union[Unset, str] = UNSET
+        vb_365_server_uid: str | Unset = UNSET
         if not isinstance(self.vb_365_server_uid, Unset):
             vb_365_server_uid = str(self.vb_365_server_uid)
 
         vb_365_server_name = self.vb_365_server_name
 
-        last_run: Union[None, Unset, str]
+        last_run: None | str | Unset
         if isinstance(self.last_run, Unset):
             last_run = UNSET
         elif isinstance(self.last_run, datetime.datetime):
@@ -106,7 +110,7 @@ class Vb365CopyJob:
         else:
             last_run = self.last_run
 
-        next_run: Union[None, Unset, str]
+        next_run: None | str | Unset
         if isinstance(self.next_run, Unset):
             next_run = UNSET
         elif isinstance(self.next_run, datetime.datetime):
@@ -116,22 +120,26 @@ class Vb365CopyJob:
 
         is_enabled = self.is_enabled
 
-        last_status: Union[Unset, str] = UNSET
+        last_status: str | Unset = UNSET
         if not isinstance(self.last_status, Unset):
             last_status = self.last_status.value
 
         last_status_details = self.last_status_details
 
-        last_error_log_records: Union[Unset, list[dict[str, Any]]] = UNSET
+        last_error_log_records: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.last_error_log_records, Unset):
             last_error_log_records = []
             for last_error_log_records_item_data in self.last_error_log_records:
                 last_error_log_records_item = last_error_log_records_item_data.to_dict()
                 last_error_log_records.append(last_error_log_records_item)
 
-        schedule_policy: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.schedule_policy, Unset):
+        schedule_policy: dict[str, Any] | None | Unset
+        if isinstance(self.schedule_policy, Unset):
+            schedule_policy = UNSET
+        elif isinstance(self.schedule_policy, Vb365CopyJobSchedulePolicy):
             schedule_policy = self.schedule_policy.to_dict()
+        else:
+            schedule_policy = self.schedule_policy
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -175,7 +183,7 @@ class Vb365CopyJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_copy_job_schedule_policy import Vb365CopyJobSchedulePolicy
         from ..models.vb_365_job_session_log import Vb365JobSessionLog
 
@@ -185,7 +193,7 @@ class Vb365CopyJob:
         repository_uid = UUID(d.pop("repositoryUid"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -196,13 +204,13 @@ class Vb365CopyJob:
         repository_name = d.pop("repositoryName", UNSET)
 
         _vb_365_organization_uid = d.pop("vb365OrganizationUid", UNSET)
-        vb_365_organization_uid: Union[Unset, UUID]
+        vb_365_organization_uid: UUID | Unset
         if isinstance(_vb_365_organization_uid, Unset):
             vb_365_organization_uid = UNSET
         else:
             vb_365_organization_uid = UUID(_vb_365_organization_uid)
 
-        def _parse_vspc_organization_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_vspc_organization_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -213,23 +221,27 @@ class Vb365CopyJob:
                 vspc_organization_uid_type_0 = UUID(data)
 
                 return vspc_organization_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        vspc_organization_uid = _parse_vspc_organization_uid(d.pop("vspcOrganizationUid", UNSET))
+        vspc_organization_uid = _parse_vspc_organization_uid(
+            d.pop("vspcOrganizationUid", UNSET)
+        )
 
-        def _parse_vspc_organization_name(data: object) -> Union[None, Unset, str]:
+        def _parse_vspc_organization_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        vspc_organization_name = _parse_vspc_organization_name(d.pop("vspcOrganizationName", UNSET))
+        vspc_organization_name = _parse_vspc_organization_name(
+            d.pop("vspcOrganizationName", UNSET)
+        )
 
         _vb_365_server_uid = d.pop("vb365ServerUid", UNSET)
-        vb_365_server_uid: Union[Unset, UUID]
+        vb_365_server_uid: UUID | Unset
         if isinstance(_vb_365_server_uid, Unset):
             vb_365_server_uid = UNSET
         else:
@@ -237,7 +249,7 @@ class Vb365CopyJob:
 
         vb_365_server_name = d.pop("vb365ServerName", UNSET)
 
-        def _parse_last_run(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_run(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -245,16 +257,16 @@ class Vb365CopyJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_run_type_0 = isoparse(data)
+                last_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_run_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         last_run = _parse_last_run(d.pop("lastRun", UNSET))
 
-        def _parse_next_run(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_next_run(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -262,19 +274,19 @@ class Vb365CopyJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_run_type_0 = isoparse(data)
+                next_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_run_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         next_run = _parse_next_run(d.pop("nextRun", UNSET))
 
         is_enabled = d.pop("isEnabled", UNSET)
 
         _last_status = d.pop("lastStatus", UNSET)
-        last_status: Union[Unset, Vb365CopyJobLastStatus]
+        last_status: Vb365CopyJobLastStatus | Unset
         if isinstance(_last_status, Unset):
             last_status = UNSET
         else:
@@ -282,19 +294,35 @@ class Vb365CopyJob:
 
         last_status_details = d.pop("lastStatusDetails", UNSET)
 
-        last_error_log_records = []
         _last_error_log_records = d.pop("lastErrorLogRecords", UNSET)
-        for last_error_log_records_item_data in _last_error_log_records or []:
-            last_error_log_records_item = Vb365JobSessionLog.from_dict(last_error_log_records_item_data)
+        last_error_log_records: list[Vb365JobSessionLog] | Unset = UNSET
+        if _last_error_log_records is not UNSET:
+            last_error_log_records = []
+            for last_error_log_records_item_data in _last_error_log_records:
+                last_error_log_records_item = Vb365JobSessionLog.from_dict(
+                    last_error_log_records_item_data
+                )
 
-            last_error_log_records.append(last_error_log_records_item)
+                last_error_log_records.append(last_error_log_records_item)
 
-        _schedule_policy = d.pop("schedulePolicy", UNSET)
-        schedule_policy: Union[Unset, Vb365CopyJobSchedulePolicy]
-        if isinstance(_schedule_policy, Unset):
-            schedule_policy = UNSET
-        else:
-            schedule_policy = Vb365CopyJobSchedulePolicy.from_dict(_schedule_policy)
+        def _parse_schedule_policy(
+            data: object,
+        ) -> None | Unset | Vb365CopyJobSchedulePolicy:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                schedule_policy_type_0 = Vb365CopyJobSchedulePolicy.from_dict(data)
+
+                return schedule_policy_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Vb365CopyJobSchedulePolicy, data)
+
+        schedule_policy = _parse_schedule_policy(d.pop("schedulePolicy", UNSET))
 
         vb_365_copy_job = cls(
             source_backup_job_uid=source_backup_job_uid,

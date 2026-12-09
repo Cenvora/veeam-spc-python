@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -19,43 +21,42 @@ class BackupWanAccelerator:
             'DF997BD3-4AE9-4841-8152-8FF5CC703EAB'}
 
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a WAN accelerator.
-        name (Union[Unset, str]): Name of a WAN accelerator.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        version (Union[Unset, str]): Version of a WAN accelerator service.
-        host_uid (Union[Unset, UUID]): UID assigned to a computer that performs a role of a WAN accelerator.
-        host_name (Union[Unset, str]): Name of a computer that performs a role of a WAN accelerator.
-        is_out_of_date (Union[Unset, bool]): Indicates whether a WAN accelerator service is outdated.
-        status (Union[Unset, BackupWanAcceleratorStatus]): WAN accelerator status.
-        is_cloud (Union[Unset, bool]): Indicates whether a WAN accelerator is used in the Veeam Cloud Connect
-            infrastructure.
+        instance_uid (UUID | Unset): UID assigned to a WAN accelerator.
+        name (str | Unset): Name of a WAN accelerator.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        version (str | Unset): Version of a WAN accelerator service.
+        host_uid (UUID | Unset): UID assigned to a computer that performs a role of a WAN accelerator.
+        host_name (str | Unset): Name of a computer that performs a role of a WAN accelerator.
+        is_out_of_date (bool | Unset): Indicates whether a WAN accelerator service is outdated.
+        status (BackupWanAcceleratorStatus | Unset): WAN accelerator status.
+        is_cloud (bool | Unset): Indicates whether a WAN accelerator is used in the Veeam Cloud Connect infrastructure.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    version: Union[Unset, str] = UNSET
-    host_uid: Union[Unset, UUID] = UNSET
-    host_name: Union[Unset, str] = UNSET
-    is_out_of_date: Union[Unset, bool] = UNSET
-    status: Union[Unset, BackupWanAcceleratorStatus] = UNSET
-    is_cloud: Union[Unset, bool] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    version: str | Unset = UNSET
+    host_uid: UUID | Unset = UNSET
+    host_name: str | Unset = UNSET
+    is_out_of_date: bool | Unset = UNSET
+    status: BackupWanAcceleratorStatus | Unset = UNSET
+    is_cloud: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
         version = self.version
 
-        host_uid: Union[Unset, str] = UNSET
+        host_uid: str | Unset = UNSET
         if not isinstance(self.host_uid, Unset):
             host_uid = str(self.host_uid)
 
@@ -63,7 +64,7 @@ class BackupWanAccelerator:
 
         is_out_of_date = self.is_out_of_date
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -94,10 +95,10 @@ class BackupWanAccelerator:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -106,7 +107,7 @@ class BackupWanAccelerator:
         name = d.pop("name", UNSET)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
@@ -115,7 +116,7 @@ class BackupWanAccelerator:
         version = d.pop("version", UNSET)
 
         _host_uid = d.pop("hostUid", UNSET)
-        host_uid: Union[Unset, UUID]
+        host_uid: UUID | Unset
         if isinstance(_host_uid, Unset):
             host_uid = UNSET
         else:
@@ -126,7 +127,7 @@ class BackupWanAccelerator:
         is_out_of_date = d.pop("isOutOfDate", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BackupWanAcceleratorStatus]
+        status: BackupWanAcceleratorStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:

@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -16,44 +17,44 @@ T = TypeVar("T", bound="ProtectedVirtualMachineReplicaRestorePoint")
 class ProtectedVirtualMachineReplicaRestorePoint:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a restore point.
-        virtual_machine_uid (Union[Unset, UUID]): UID assigned to a virtual machine.
-        backup_uid (Union[Unset, UUID]): UID assigned to a replication chain.
-        job_uid (Union[Unset, UUID]): UID assigned to a replication job.
-        hardware_plan_uid (Union[Unset, UUID]): UID assigned to a hardware plan.
-        creation_date (Union[Unset, datetime.datetime]): Date and time when a restore point was created.
+        instance_uid (UUID | Unset): UID assigned to a restore point.
+        virtual_machine_uid (UUID | Unset): UID assigned to a virtual machine.
+        backup_uid (UUID | Unset): UID assigned to a replication chain.
+        job_uid (UUID | Unset): UID assigned to a replication job.
+        hardware_plan_uid (UUID | Unset): UID assigned to a hardware plan.
+        creation_date (datetime.datetime | Unset): Date and time when a restore point was created.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    virtual_machine_uid: Union[Unset, UUID] = UNSET
-    backup_uid: Union[Unset, UUID] = UNSET
-    job_uid: Union[Unset, UUID] = UNSET
-    hardware_plan_uid: Union[Unset, UUID] = UNSET
-    creation_date: Union[Unset, datetime.datetime] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    virtual_machine_uid: UUID | Unset = UNSET
+    backup_uid: UUID | Unset = UNSET
+    job_uid: UUID | Unset = UNSET
+    hardware_plan_uid: UUID | Unset = UNSET
+    creation_date: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        virtual_machine_uid: Union[Unset, str] = UNSET
+        virtual_machine_uid: str | Unset = UNSET
         if not isinstance(self.virtual_machine_uid, Unset):
             virtual_machine_uid = str(self.virtual_machine_uid)
 
-        backup_uid: Union[Unset, str] = UNSET
+        backup_uid: str | Unset = UNSET
         if not isinstance(self.backup_uid, Unset):
             backup_uid = str(self.backup_uid)
 
-        job_uid: Union[Unset, str] = UNSET
+        job_uid: str | Unset = UNSET
         if not isinstance(self.job_uid, Unset):
             job_uid = str(self.job_uid)
 
-        hardware_plan_uid: Union[Unset, str] = UNSET
+        hardware_plan_uid: str | Unset = UNSET
         if not isinstance(self.hardware_plan_uid, Unset):
             hardware_plan_uid = str(self.hardware_plan_uid)
 
-        creation_date: Union[Unset, str] = UNSET
+        creation_date: str | Unset = UNSET
         if not isinstance(self.creation_date, Unset):
             creation_date = self.creation_date.isoformat()
 
@@ -76,49 +77,49 @@ class ProtectedVirtualMachineReplicaRestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _virtual_machine_uid = d.pop("virtualMachineUid", UNSET)
-        virtual_machine_uid: Union[Unset, UUID]
+        virtual_machine_uid: UUID | Unset
         if isinstance(_virtual_machine_uid, Unset):
             virtual_machine_uid = UNSET
         else:
             virtual_machine_uid = UUID(_virtual_machine_uid)
 
         _backup_uid = d.pop("backupUid", UNSET)
-        backup_uid: Union[Unset, UUID]
+        backup_uid: UUID | Unset
         if isinstance(_backup_uid, Unset):
             backup_uid = UNSET
         else:
             backup_uid = UUID(_backup_uid)
 
         _job_uid = d.pop("jobUid", UNSET)
-        job_uid: Union[Unset, UUID]
+        job_uid: UUID | Unset
         if isinstance(_job_uid, Unset):
             job_uid = UNSET
         else:
             job_uid = UUID(_job_uid)
 
         _hardware_plan_uid = d.pop("hardwarePlanUid", UNSET)
-        hardware_plan_uid: Union[Unset, UUID]
+        hardware_plan_uid: UUID | Unset
         if isinstance(_hardware_plan_uid, Unset):
             hardware_plan_uid = UNSET
         else:
             hardware_plan_uid = UUID(_hardware_plan_uid)
 
         _creation_date = d.pop("creationDate", UNSET)
-        creation_date: Union[Unset, datetime.datetime]
+        creation_date: datetime.datetime | Unset
         if isinstance(_creation_date, Unset):
             creation_date = UNSET
         else:
-            creation_date = isoparse(_creation_date)
+            creation_date = datetime.datetime.fromisoformat(_creation_date)
 
         protected_virtual_machine_replica_restore_point = cls(
             instance_uid=instance_uid,

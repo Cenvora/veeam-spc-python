@@ -1,10 +1,11 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 if TYPE_CHECKING:
     from ..models.o_auth_2_client_settings import OAuth2ClientSettings
@@ -24,7 +25,7 @@ class OAuth2Credential:
         refresh_token (str): Resfresh token.
     """
 
-    client_settings: "OAuth2ClientSettings"
+    client_settings: OAuth2ClientSettings
     user_id: str
     access_token: str
     access_token_expiration: datetime.datetime
@@ -57,7 +58,7 @@ class OAuth2Credential:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.o_auth_2_client_settings import OAuth2ClientSettings
 
         d = dict(src_dict)
@@ -67,7 +68,9 @@ class OAuth2Credential:
 
         access_token = d.pop("accessToken")
 
-        access_token_expiration = isoparse(d.pop("accessTokenExpiration"))
+        access_token_expiration = datetime.datetime.fromisoformat(
+            d.pop("accessTokenExpiration")
+        )
 
         refresh_token = d.pop("refreshToken")
 

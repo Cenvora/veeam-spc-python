@@ -1,7 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth(str, Enum):
+class LinuxGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth(
+    StrEnum
+):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

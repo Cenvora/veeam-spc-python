@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -8,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_organization_children import EmbeddedForOrganizationChildren
+    from ..models.embedded_for_organization_children import (
+        EmbeddedForOrganizationChildren,
+    )
 
 
 T = TypeVar("T", bound="Provider")
@@ -19,18 +23,18 @@ class Provider:
     """
     Attributes:
         instance_uid (UUID): UID assigned to a service provider.
-        field_embedded (Union[Unset, EmbeddedForOrganizationChildren]): Resource representation of the related
-            organization entity.
+        field_embedded (EmbeddedForOrganizationChildren | Unset): Resource representation of the related organization
+            entity.
     """
 
     instance_uid: UUID
-    field_embedded: Union[Unset, "EmbeddedForOrganizationChildren"] = UNSET
+    field_embedded: EmbeddedForOrganizationChildren | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         instance_uid = str(self.instance_uid)
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -47,14 +51,16 @@ class Provider:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_organization_children import EmbeddedForOrganizationChildren
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_organization_children import (
+            EmbeddedForOrganizationChildren,
+        )
 
         d = dict(src_dict)
         instance_uid = UUID(d.pop("instanceUid"))
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, EmbeddedForOrganizationChildren]
+        field_embedded: EmbeddedForOrganizationChildren | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:

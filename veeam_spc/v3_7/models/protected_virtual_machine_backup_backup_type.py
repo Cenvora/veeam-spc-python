@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedVirtualMachineBackupBackupType(str, Enum):
+class ProtectedVirtualMachineBackupBackupType(StrEnum):
     BACKUP = "Backup"
     BACKUPCOPY = "BackupCopy"
     BACKUPTOTAPE = "BackupToTape"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,10 +19,10 @@ T = TypeVar("T", bound="GetActiveAlarmResponse200")
 
 @_attrs_define
 class GetActiveAlarmResponse200:
-    r"""
+    """
     Attributes:
-        meta (Union[Unset, ResponseMetadata]):
-        data (Union[Unset, ActiveAlarm]):  Example: {'instanceUid': '08b46982-1160-4804-bb12-6227b521972e',
+        meta (ResponseMetadata | Unset):
+        data (ActiveAlarm | Unset):  Example: {'instanceUid': '08b46982-1160-4804-bb12-6227b521972e',
             'alarmTemplateUid': '5cf175f4-d596-4636-bf8e-f166516418df', 'repeatCount': 3, 'object': {'instanceUid':
             'baf8d020-fb95-41ba-be4f-89b44dca4fcd', 'type': 'ObjectEntity', 'companyUid':
             '39f65b4c-a7d2-451e-936d-aeae418b53e1', 'locationUid': '5523b04d-077b-4526-a219-4533d6f23987',
@@ -28,25 +30,25 @@ class GetActiveAlarmResponse200:
             'Premium repository'}, 'lastActivation': {'instanceUid': '86477f51-389e-49bb-9480-25dc9abc71d2', 'time':
             datetime.datetime(2020, 1, 13, 0, 20, 50, 520000, tzinfo=datetime.timezone(datetime.timedelta(seconds=3600),
             '+01:00')), 'status': 'Error', 'message': 'Free space (2.55%, 1.01 GB) is below the defined threshold
-            (5%).\n\n', 'remark': '\n\n'}}.
-        errors (Union[Unset, list['ResponseError']]):
+            (5%).\\n\\n', 'remark': '\\n\\n'}}.
+        errors (list[ResponseError] | Unset):
     """
 
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    data: Union[Unset, "ActiveAlarm"] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    meta: ResponseMetadata | Unset = UNSET
+    data: ActiveAlarm | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        data: Union[Unset, dict[str, Any]] = UNSET
+        data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -66,32 +68,34 @@ class GetActiveAlarmResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.active_alarm import ActiveAlarm
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
 
         d = dict(src_dict)
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
         _data = d.pop("data", UNSET)
-        data: Union[Unset, ActiveAlarm]
+        data: ActiveAlarm | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
             data = ActiveAlarm.from_dict(_data)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         get_active_alarm_response_200 = cls(
             meta=meta,

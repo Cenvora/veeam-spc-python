@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,26 +17,26 @@ T = TypeVar("T", bound="PublicCloudAzureResourceGroup")
 class PublicCloudAzureResourceGroup:
     """
     Attributes:
-        resource_group_name (Union[Unset, str]): Name of a resource group.
-        environment (Union[Unset, EAzureEnvironmentIdReadonly]): Type of a Microsoft Azure cloud environment.
-        subscription_id (Union[Unset, UUID]): UID assigned to a Microsoft Azure subscription.
-        data_center_id (Union[Unset, str]): ID assigned to a Microsoft Azure datacenter.
+        resource_group_name (str | Unset): Name of a resource group.
+        environment (EAzureEnvironmentIdReadonly | Unset): Type of a Microsoft Azure cloud environment.
+        subscription_id (UUID | Unset): UID assigned to a Microsoft Azure subscription.
+        data_center_id (str | Unset): ID assigned to a Microsoft Azure datacenter.
     """
 
-    resource_group_name: Union[Unset, str] = UNSET
-    environment: Union[Unset, EAzureEnvironmentIdReadonly] = UNSET
-    subscription_id: Union[Unset, UUID] = UNSET
-    data_center_id: Union[Unset, str] = UNSET
+    resource_group_name: str | Unset = UNSET
+    environment: EAzureEnvironmentIdReadonly | Unset = UNSET
+    subscription_id: UUID | Unset = UNSET
+    data_center_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         resource_group_name = self.resource_group_name
 
-        environment: Union[Unset, str] = UNSET
+        environment: str | Unset = UNSET
         if not isinstance(self.environment, Unset):
             environment = self.environment.value
 
-        subscription_id: Union[Unset, str] = UNSET
+        subscription_id: str | Unset = UNSET
         if not isinstance(self.subscription_id, Unset):
             subscription_id = str(self.subscription_id)
 
@@ -55,19 +57,19 @@ class PublicCloudAzureResourceGroup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         resource_group_name = d.pop("resourceGroupName", UNSET)
 
         _environment = d.pop("environment", UNSET)
-        environment: Union[Unset, EAzureEnvironmentIdReadonly]
+        environment: EAzureEnvironmentIdReadonly | Unset
         if isinstance(_environment, Unset):
             environment = UNSET
         else:
             environment = EAzureEnvironmentIdReadonly(_environment)
 
         _subscription_id = d.pop("subscriptionId", UNSET)
-        subscription_id: Union[Unset, UUID]
+        subscription_id: UUID | Unset
         if isinstance(_subscription_id, Unset):
             subscription_id = UNSET
         else:

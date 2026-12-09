@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.branding_settings_portal_color_theme import BrandingSettingsPortalColorTheme
+from ..models.branding_settings_portal_color_theme import (
+    BrandingSettingsPortalColorTheme,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BrandingSettings")
@@ -14,15 +18,17 @@ T = TypeVar("T", bound="BrandingSettings")
 class BrandingSettings:
     """
     Attributes:
-        portal_color_theme (Union[Unset, BrandingSettingsPortalColorTheme]): Interface color scheme. Default:
+        portal_color_theme (BrandingSettingsPortalColorTheme | Unset): Interface color scheme. Default:
             BrandingSettingsPortalColorTheme.BLUE.
     """
 
-    portal_color_theme: Union[Unset, BrandingSettingsPortalColorTheme] = BrandingSettingsPortalColorTheme.BLUE
+    portal_color_theme: BrandingSettingsPortalColorTheme | Unset = (
+        BrandingSettingsPortalColorTheme.BLUE
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        portal_color_theme: Union[Unset, str] = UNSET
+        portal_color_theme: str | Unset = UNSET
         if not isinstance(self.portal_color_theme, Unset):
             portal_color_theme = self.portal_color_theme.value
 
@@ -35,10 +41,10 @@ class BrandingSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _portal_color_theme = d.pop("portalColorTheme", UNSET)
-        portal_color_theme: Union[Unset, BrandingSettingsPortalColorTheme]
+        portal_color_theme: BrandingSettingsPortalColorTheme | Unset
         if isinstance(_portal_color_theme, Unset):
             portal_color_theme = UNSET
         else:

@@ -1,12 +1,17 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.company_hosted_vbr_tag_resource_input import CompanyHostedVbrTagResourceInput
-from ...models.create_company_hosted_vbr_tag_resource_response_200 import CreateCompanyHostedVbrTagResourceResponse200
+from ...models.company_hosted_vbr_tag_resource_input import (
+    CompanyHostedVbrTagResourceInput,
+)
+from ...models.create_company_hosted_vbr_tag_resource_response_200 import (
+    CreateCompanyHostedVbrTagResourceResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...types import UNSET, Response, Unset
 
@@ -16,8 +21,8 @@ def _get_kwargs(
     vbr_hosted_resource_uid: UUID,
     *,
     body: CompanyHostedVbrTagResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -28,7 +33,10 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/organizations/companies/{company_uid}/hostedResources/vbr/{vbr_hosted_resource_uid}/tagResources",
+        "url": "/organizations/companies/{company_uid}/hostedResources/vbr/{vbr_hosted_resource_uid}/tagResources".format(
+            company_uid=quote(str(company_uid), safe=""),
+            vbr_hosted_resource_uid=quote(str(vbr_hosted_resource_uid), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -40,10 +48,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CreateCompanyHostedVbrTagResourceResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CreateCompanyHostedVbrTagResourceResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateCompanyHostedVbrTagResourceResponse200.from_dict(response.json())
+        response_200 = CreateCompanyHostedVbrTagResourceResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -57,8 +67,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CreateCompanyHostedVbrTagResourceResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CreateCompanyHostedVbrTagResourceResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -71,11 +81,11 @@ def sync_detailed(
     company_uid: UUID,
     vbr_hosted_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyHostedVbrTagResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateCompanyHostedVbrTagResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateCompanyHostedVbrTagResourceResponse200 | ErrorResponse]:
     """Create Tag Resource on Company Hosted Server Resource
 
      Allocates a new tag resource to a company on a hosted Veeam Backup & Replication server resource
@@ -84,16 +94,16 @@ def sync_detailed(
     Args:
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyHostedVbrTagResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateCompanyHostedVbrTagResourceResponse200, ErrorResponse]]
+        Response[Any | CreateCompanyHostedVbrTagResourceResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -115,11 +125,11 @@ def sync(
     company_uid: UUID,
     vbr_hosted_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyHostedVbrTagResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateCompanyHostedVbrTagResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateCompanyHostedVbrTagResourceResponse200 | ErrorResponse | None:
     """Create Tag Resource on Company Hosted Server Resource
 
      Allocates a new tag resource to a company on a hosted Veeam Backup & Replication server resource
@@ -128,16 +138,16 @@ def sync(
     Args:
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyHostedVbrTagResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateCompanyHostedVbrTagResourceResponse200, ErrorResponse]
+        Any | CreateCompanyHostedVbrTagResourceResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -154,11 +164,11 @@ async def asyncio_detailed(
     company_uid: UUID,
     vbr_hosted_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyHostedVbrTagResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateCompanyHostedVbrTagResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateCompanyHostedVbrTagResourceResponse200 | ErrorResponse]:
     """Create Tag Resource on Company Hosted Server Resource
 
      Allocates a new tag resource to a company on a hosted Veeam Backup & Replication server resource
@@ -167,16 +177,16 @@ async def asyncio_detailed(
     Args:
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyHostedVbrTagResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateCompanyHostedVbrTagResourceResponse200, ErrorResponse]]
+        Response[Any | CreateCompanyHostedVbrTagResourceResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -196,11 +206,11 @@ async def asyncio(
     company_uid: UUID,
     vbr_hosted_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyHostedVbrTagResourceInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateCompanyHostedVbrTagResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateCompanyHostedVbrTagResourceResponse200 | ErrorResponse | None:
     """Create Tag Resource on Company Hosted Server Resource
 
      Allocates a new tag resource to a company on a hosted Veeam Backup & Replication server resource
@@ -209,16 +219,16 @@ async def asyncio(
     Args:
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyHostedVbrTagResourceInput):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateCompanyHostedVbrTagResourceResponse200, ErrorResponse]
+        Any | CreateCompanyHostedVbrTagResourceResponse200 | ErrorResponse
     """
 
     return (

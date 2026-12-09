@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -123,7 +123,7 @@ class SingleLicenseReport:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.license_report_appendix import LicenseReportAppendix
         from ..models.license_report_parameters import LicenseReportParameters
         from ..models.license_report_summary import LicenseReportSummary
@@ -159,22 +159,34 @@ class SingleLicenseReport:
         if _organizations_usage is not UNSET:
             organizations_usage = []
             for organizations_usage_item_data in _organizations_usage:
-                organizations_usage_item = OrganizationLicenseUsage.from_dict(organizations_usage_item_data)
+                organizations_usage_item = OrganizationLicenseUsage.from_dict(
+                    organizations_usage_item_data
+                )
 
                 organizations_usage.append(organizations_usage_item)
 
-        not_collected_cloud_servers = cast(list[str], d.pop("notCollectedCloudServers", UNSET))
+        not_collected_cloud_servers = cast(
+            list[str], d.pop("notCollectedCloudServers", UNSET)
+        )
 
         cloned_cloud_servers = cast(list[str], d.pop("clonedCloudServers", UNSET))
 
-        unsupported_cloud_servers = cast(list[str], d.pop("unsupportedCloudServers", UNSET))
+        unsupported_cloud_servers = cast(
+            list[str], d.pop("unsupportedCloudServers", UNSET)
+        )
 
         _usage_details = d.pop("usageDetails", UNSET)
-        usage_details: list[OrganizationUsageOfLicensesWithSameSupportId] | Unset = UNSET
+        usage_details: list[OrganizationUsageOfLicensesWithSameSupportId] | Unset = (
+            UNSET
+        )
         if _usage_details is not UNSET:
             usage_details = []
             for usage_details_item_data in _usage_details:
-                usage_details_item = OrganizationUsageOfLicensesWithSameSupportId.from_dict(usage_details_item_data)
+                usage_details_item = (
+                    OrganizationUsageOfLicensesWithSameSupportId.from_dict(
+                        usage_details_item_data
+                    )
+                )
 
                 usage_details.append(usage_details_item)
 

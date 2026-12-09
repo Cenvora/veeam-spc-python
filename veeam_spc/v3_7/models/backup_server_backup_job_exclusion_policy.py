@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupJobExclusionPolicy(str, Enum):
+class BackupServerBackupJobExclusionPolicy(StrEnum):
     DISABLED = "disabled"
     EXCLUDEONLY = "excludeOnly"
     INCLUDEONLY = "includeOnly"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveryRuleNotificationSettingsScheduleType(str, Enum):
+class DiscoveryRuleNotificationSettingsScheduleType(StrEnum):
     DAYS = "Days"
     WEEKS = "Weeks"
 

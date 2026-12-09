@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsDailyScheduleSettingsDailyMode(str, Enum):
+class WindowsDailyScheduleSettingsDailyMode(StrEnum):
     EVERYDAY = "Everyday"
     SPECIFICDAYS = "SpecificDays"
     WEEKDAYS = "WeekDays"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LocalUserRuleObjectType(str, Enum):
+class LocalUserRuleObjectType(StrEnum):
     ALL = "all"
     CLOUDCONNECT = "cloudConnect"
     COMPANY = "company"

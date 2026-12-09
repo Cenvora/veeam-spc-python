@@ -1,15 +1,18 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_server_license_cloud_connect import BackupServerLicenseCloudConnect
 from ..models.backup_server_license_packages_item import BackupServerLicensePackagesItem
-from ..models.backup_server_license_section_types_item import BackupServerLicenseSectionTypesItem
+from ..models.backup_server_license_section_types_item import (
+    BackupServerLicenseSectionTypesItem,
+)
 from ..models.backup_server_license_status import BackupServerLicenseStatus
 from ..models.backup_server_license_type import BackupServerLicenseType
 from ..models.backup_server_license_unit_type import BackupServerLicenseUnitType
@@ -31,77 +34,77 @@ class BackupServerLicense:
 
     Attributes:
         auto_update_enabled (bool): Indicates whether license updates automatically.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a backup server.
-        edition (Union[None, Unset, str]): License edition.
-        monitoring (Union[None, Unset, bool]): Monitoring status.
-        packages (Union[Unset, list[BackupServerLicensePackagesItem]]): Product packages.
-        company (Union[Unset, str]): Name of an organization to which a license is issued.
-        email (Union[Unset, str]): Email address of an organization to which a license is issued.
-        contact_person (Union[Unset, str]): [Legacy] Name of a contact person in an organization to which the license is
+        backup_server_uid (UUID | Unset): UID assigned to a backup server.
+        edition (None | str | Unset): License edition.
+        monitoring (bool | None | Unset): Monitoring status.
+        packages (list[BackupServerLicensePackagesItem] | Unset): Product packages.
+        company (str | Unset): Name of an organization to which a license is issued.
+        email (str | Unset): Email address of an organization to which a license is issued.
+        contact_person (str | Unset): [Legacy] Name of a contact person in an organization to which the license is
             issued.
-        expiration_date (Union[None, Unset, datetime.datetime]): License expiration date and time.
-        support_expiration_date (Union[None, Unset, datetime.datetime]): Support expiration date and time.
-        license_ids (Union[Unset, list[UUID]]): License IDs.
-        support_ids (Union[Unset, list[str]]): License IDs required to contact Veeam Support.
-        section_types (Union[Unset, list[BackupServerLicenseSectionTypesItem]]): Type of licensed units.
-        status (Union[Unset, BackupServerLicenseStatus]): Current status of the license.
-        cloud_connect (Union[Unset, BackupServerLicenseCloudConnect]): Indicates whether Veeam Cloud Connect is included
-            in a license.
-        sockets (Union[None, Unset, float]): Number of licensed sockets.
-        used_sockets (Union[None, Unset, float]): Number of used sockets.
-        capacity (Union[None, Unset, float]): Available protected capacity for NAS backup.
-        used_capacity (Union[None, Unset, float]): Consumed capacity for NAS backup.
-        units (Union[Unset, float]): Number of available license units.
-        used_units (Union[Unset, float]): Number of used license units.
-        unit_type (Union[Unset, BackupServerLicenseUnitType]): Type of license units.
-        type_ (Union[Unset, BackupServerLicenseType]): Type of the license.
+        expiration_date (datetime.datetime | None | Unset): License expiration date and time.
+        support_expiration_date (datetime.datetime | None | Unset): Support expiration date and time.
+        license_ids (list[UUID] | Unset): License IDs.
+        support_ids (list[str] | Unset): License IDs required to contact Veeam Support.
+        section_types (list[BackupServerLicenseSectionTypesItem] | Unset): Type of licensed units.
+        status (BackupServerLicenseStatus | Unset): Current status of the license.
+        cloud_connect (BackupServerLicenseCloudConnect | Unset): Indicates whether Veeam Cloud Connect is included in a
+            license.
+        sockets (float | None | Unset): Number of licensed sockets.
+        used_sockets (float | None | Unset): Number of used sockets.
+        capacity (float | None | Unset): Available protected capacity for NAS backup.
+        used_capacity (float | None | Unset): Consumed capacity for NAS backup.
+        units (float | Unset): Number of available license units.
+        used_units (float | Unset): Number of used license units.
+        unit_type (BackupServerLicenseUnitType | Unset): Type of license units.
+        type_ (BackupServerLicenseType | Unset): Type of the license.
     """
 
     auto_update_enabled: bool
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    edition: Union[None, Unset, str] = UNSET
-    monitoring: Union[None, Unset, bool] = UNSET
-    packages: Union[Unset, list[BackupServerLicensePackagesItem]] = UNSET
-    company: Union[Unset, str] = UNSET
-    email: Union[Unset, str] = UNSET
-    contact_person: Union[Unset, str] = UNSET
-    expiration_date: Union[None, Unset, datetime.datetime] = UNSET
-    support_expiration_date: Union[None, Unset, datetime.datetime] = UNSET
-    license_ids: Union[Unset, list[UUID]] = UNSET
-    support_ids: Union[Unset, list[str]] = UNSET
-    section_types: Union[Unset, list[BackupServerLicenseSectionTypesItem]] = UNSET
-    status: Union[Unset, BackupServerLicenseStatus] = UNSET
-    cloud_connect: Union[Unset, BackupServerLicenseCloudConnect] = UNSET
-    sockets: Union[None, Unset, float] = UNSET
-    used_sockets: Union[None, Unset, float] = UNSET
-    capacity: Union[None, Unset, float] = UNSET
-    used_capacity: Union[None, Unset, float] = UNSET
-    units: Union[Unset, float] = UNSET
-    used_units: Union[Unset, float] = UNSET
-    unit_type: Union[Unset, BackupServerLicenseUnitType] = UNSET
-    type_: Union[Unset, BackupServerLicenseType] = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    edition: None | str | Unset = UNSET
+    monitoring: bool | None | Unset = UNSET
+    packages: list[BackupServerLicensePackagesItem] | Unset = UNSET
+    company: str | Unset = UNSET
+    email: str | Unset = UNSET
+    contact_person: str | Unset = UNSET
+    expiration_date: datetime.datetime | None | Unset = UNSET
+    support_expiration_date: datetime.datetime | None | Unset = UNSET
+    license_ids: list[UUID] | Unset = UNSET
+    support_ids: list[str] | Unset = UNSET
+    section_types: list[BackupServerLicenseSectionTypesItem] | Unset = UNSET
+    status: BackupServerLicenseStatus | Unset = UNSET
+    cloud_connect: BackupServerLicenseCloudConnect | Unset = UNSET
+    sockets: float | None | Unset = UNSET
+    used_sockets: float | None | Unset = UNSET
+    capacity: float | None | Unset = UNSET
+    used_capacity: float | None | Unset = UNSET
+    units: float | Unset = UNSET
+    used_units: float | Unset = UNSET
+    unit_type: BackupServerLicenseUnitType | Unset = UNSET
+    type_: BackupServerLicenseType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         auto_update_enabled = self.auto_update_enabled
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        edition: Union[None, Unset, str]
+        edition: None | str | Unset
         if isinstance(self.edition, Unset):
             edition = UNSET
         else:
             edition = self.edition
 
-        monitoring: Union[None, Unset, bool]
+        monitoring: bool | None | Unset
         if isinstance(self.monitoring, Unset):
             monitoring = UNSET
         else:
             monitoring = self.monitoring
 
-        packages: Union[Unset, list[str]] = UNSET
+        packages: list[str] | Unset = UNSET
         if not isinstance(self.packages, Unset):
             packages = []
             for packages_item_data in self.packages:
@@ -114,7 +117,7 @@ class BackupServerLicense:
 
         contact_person = self.contact_person
 
-        expiration_date: Union[None, Unset, str]
+        expiration_date: None | str | Unset
         if isinstance(self.expiration_date, Unset):
             expiration_date = UNSET
         elif isinstance(self.expiration_date, datetime.datetime):
@@ -122,7 +125,7 @@ class BackupServerLicense:
         else:
             expiration_date = self.expiration_date
 
-        support_expiration_date: Union[None, Unset, str]
+        support_expiration_date: None | str | Unset
         if isinstance(self.support_expiration_date, Unset):
             support_expiration_date = UNSET
         elif isinstance(self.support_expiration_date, datetime.datetime):
@@ -130,51 +133,51 @@ class BackupServerLicense:
         else:
             support_expiration_date = self.support_expiration_date
 
-        license_ids: Union[Unset, list[str]] = UNSET
+        license_ids: list[str] | Unset = UNSET
         if not isinstance(self.license_ids, Unset):
             license_ids = []
             for license_ids_item_data in self.license_ids:
                 license_ids_item = str(license_ids_item_data)
                 license_ids.append(license_ids_item)
 
-        support_ids: Union[Unset, list[str]] = UNSET
+        support_ids: list[str] | Unset = UNSET
         if not isinstance(self.support_ids, Unset):
             support_ids = self.support_ids
 
-        section_types: Union[Unset, list[str]] = UNSET
+        section_types: list[str] | Unset = UNSET
         if not isinstance(self.section_types, Unset):
             section_types = []
             for section_types_item_data in self.section_types:
                 section_types_item = section_types_item_data.value
                 section_types.append(section_types_item)
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        cloud_connect: Union[Unset, str] = UNSET
+        cloud_connect: str | Unset = UNSET
         if not isinstance(self.cloud_connect, Unset):
             cloud_connect = self.cloud_connect.value
 
-        sockets: Union[None, Unset, float]
+        sockets: float | None | Unset
         if isinstance(self.sockets, Unset):
             sockets = UNSET
         else:
             sockets = self.sockets
 
-        used_sockets: Union[None, Unset, float]
+        used_sockets: float | None | Unset
         if isinstance(self.used_sockets, Unset):
             used_sockets = UNSET
         else:
             used_sockets = self.used_sockets
 
-        capacity: Union[None, Unset, float]
+        capacity: float | None | Unset
         if isinstance(self.capacity, Unset):
             capacity = UNSET
         else:
             capacity = self.capacity
 
-        used_capacity: Union[None, Unset, float]
+        used_capacity: float | None | Unset
         if isinstance(self.used_capacity, Unset):
             used_capacity = UNSET
         else:
@@ -184,11 +187,11 @@ class BackupServerLicense:
 
         used_units = self.used_units
 
-        unit_type: Union[Unset, str] = UNSET
+        unit_type: str | Unset = UNSET
         if not isinstance(self.unit_type, Unset):
             unit_type = self.unit_type.value
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -247,41 +250,43 @@ class BackupServerLicense:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         auto_update_enabled = d.pop("autoUpdateEnabled")
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
-        def _parse_edition(data: object) -> Union[None, Unset, str]:
+        def _parse_edition(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         edition = _parse_edition(d.pop("edition", UNSET))
 
-        def _parse_monitoring(data: object) -> Union[None, Unset, bool]:
+        def _parse_monitoring(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         monitoring = _parse_monitoring(d.pop("monitoring", UNSET))
 
-        packages = []
         _packages = d.pop("packages", UNSET)
-        for packages_item_data in _packages or []:
-            packages_item = BackupServerLicensePackagesItem(packages_item_data)
+        packages: list[BackupServerLicensePackagesItem] | Unset = UNSET
+        if _packages is not UNSET:
+            packages = []
+            for packages_item_data in _packages:
+                packages_item = BackupServerLicensePackagesItem(packages_item_data)
 
-            packages.append(packages_item)
+                packages.append(packages_item)
 
         company = d.pop("company", UNSET)
 
@@ -289,7 +294,7 @@ class BackupServerLicense:
 
         contact_person = d.pop("contactPerson", UNSET)
 
-        def _parse_expiration_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_expiration_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -297,16 +302,18 @@ class BackupServerLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expiration_date_type_0 = isoparse(data)
+                expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expiration_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         expiration_date = _parse_expiration_date(d.pop("expirationDate", UNSET))
 
-        def _parse_support_expiration_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_support_expiration_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -314,78 +321,86 @@ class BackupServerLicense:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                support_expiration_date_type_0 = isoparse(data)
+                support_expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return support_expiration_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        support_expiration_date = _parse_support_expiration_date(d.pop("supportExpirationDate", UNSET))
+        support_expiration_date = _parse_support_expiration_date(
+            d.pop("supportExpirationDate", UNSET)
+        )
 
-        license_ids = []
         _license_ids = d.pop("licenseIds", UNSET)
-        for license_ids_item_data in _license_ids or []:
-            license_ids_item = UUID(license_ids_item_data)
+        license_ids: list[UUID] | Unset = UNSET
+        if _license_ids is not UNSET:
+            license_ids = []
+            for license_ids_item_data in _license_ids:
+                license_ids_item = UUID(license_ids_item_data)
 
-            license_ids.append(license_ids_item)
+                license_ids.append(license_ids_item)
 
         support_ids = cast(list[str], d.pop("supportIds", UNSET))
 
-        section_types = []
         _section_types = d.pop("sectionTypes", UNSET)
-        for section_types_item_data in _section_types or []:
-            section_types_item = BackupServerLicenseSectionTypesItem(section_types_item_data)
+        section_types: list[BackupServerLicenseSectionTypesItem] | Unset = UNSET
+        if _section_types is not UNSET:
+            section_types = []
+            for section_types_item_data in _section_types:
+                section_types_item = BackupServerLicenseSectionTypesItem(
+                    section_types_item_data
+                )
 
-            section_types.append(section_types_item)
+                section_types.append(section_types_item)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BackupServerLicenseStatus]
+        status: BackupServerLicenseStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = BackupServerLicenseStatus(_status)
 
         _cloud_connect = d.pop("cloudConnect", UNSET)
-        cloud_connect: Union[Unset, BackupServerLicenseCloudConnect]
+        cloud_connect: BackupServerLicenseCloudConnect | Unset
         if isinstance(_cloud_connect, Unset):
             cloud_connect = UNSET
         else:
             cloud_connect = BackupServerLicenseCloudConnect(_cloud_connect)
 
-        def _parse_sockets(data: object) -> Union[None, Unset, float]:
+        def _parse_sockets(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         sockets = _parse_sockets(d.pop("sockets", UNSET))
 
-        def _parse_used_sockets(data: object) -> Union[None, Unset, float]:
+        def _parse_used_sockets(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         used_sockets = _parse_used_sockets(d.pop("usedSockets", UNSET))
 
-        def _parse_capacity(data: object) -> Union[None, Unset, float]:
+        def _parse_capacity(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         capacity = _parse_capacity(d.pop("capacity", UNSET))
 
-        def _parse_used_capacity(data: object) -> Union[None, Unset, float]:
+        def _parse_used_capacity(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         used_capacity = _parse_used_capacity(d.pop("usedCapacity", UNSET))
 
@@ -394,14 +409,14 @@ class BackupServerLicense:
         used_units = d.pop("usedUnits", UNSET)
 
         _unit_type = d.pop("unitType", UNSET)
-        unit_type: Union[Unset, BackupServerLicenseUnitType]
+        unit_type: BackupServerLicenseUnitType | Unset
         if isinstance(_unit_type, Unset):
             unit_type = UNSET
         else:
             unit_type = BackupServerLicenseUnitType(_unit_type)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, BackupServerLicenseType]
+        type_: BackupServerLicenseType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

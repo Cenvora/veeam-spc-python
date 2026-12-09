@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,20 +21,20 @@ class EmbeddedForWindowsDiscoveryRuleChildren:
     """Resource representation of the related Windows discovery rule entity.
 
     Attributes:
-        discovery_rule (Union[Unset, DiscoveryRule]):
-        windows_discovery_rule (Union[Unset, WindowsDiscoveryRule]):
+        discovery_rule (DiscoveryRule | Unset):
+        windows_discovery_rule (WindowsDiscoveryRule | Unset):
     """
 
-    discovery_rule: Union[Unset, "DiscoveryRule"] = UNSET
-    windows_discovery_rule: Union[Unset, "WindowsDiscoveryRule"] = UNSET
+    discovery_rule: DiscoveryRule | Unset = UNSET
+    windows_discovery_rule: WindowsDiscoveryRule | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        discovery_rule: Union[Unset, dict[str, Any]] = UNSET
+        discovery_rule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.discovery_rule, Unset):
             discovery_rule = self.discovery_rule.to_dict()
 
-        windows_discovery_rule: Union[Unset, dict[str, Any]] = UNSET
+        windows_discovery_rule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.windows_discovery_rule, Unset):
             windows_discovery_rule = self.windows_discovery_rule.to_dict()
 
@@ -47,24 +49,26 @@ class EmbeddedForWindowsDiscoveryRuleChildren:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule import DiscoveryRule
         from ..models.windows_discovery_rule import WindowsDiscoveryRule
 
         d = dict(src_dict)
         _discovery_rule = d.pop("discoveryRule", UNSET)
-        discovery_rule: Union[Unset, DiscoveryRule]
+        discovery_rule: DiscoveryRule | Unset
         if isinstance(_discovery_rule, Unset):
             discovery_rule = UNSET
         else:
             discovery_rule = DiscoveryRule.from_dict(_discovery_rule)
 
         _windows_discovery_rule = d.pop("windowsDiscoveryRule", UNSET)
-        windows_discovery_rule: Union[Unset, WindowsDiscoveryRule]
+        windows_discovery_rule: WindowsDiscoveryRule | Unset
         if isinstance(_windows_discovery_rule, Unset):
             windows_discovery_rule = UNSET
         else:
-            windows_discovery_rule = WindowsDiscoveryRule.from_dict(_windows_discovery_rule)
+            windows_discovery_rule = WindowsDiscoveryRule.from_dict(
+                _windows_discovery_rule
+            )
 
         embedded_for_windows_discovery_rule_children = cls(
             discovery_rule=discovery_rule,

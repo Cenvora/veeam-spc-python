@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.linux_daily_schedule_settings_daily_mode import LinuxDailyScheduleSettingsDailyMode
+from ..models.linux_daily_schedule_settings_daily_mode import (
+    LinuxDailyScheduleSettingsDailyMode,
+)
 from ..models.linux_daily_schedule_settings_specific_days_type_0_item import (
     LinuxDailyScheduleSettingsSpecificDaysType0Item,
 )
@@ -17,27 +21,31 @@ T = TypeVar("T", bound="LinuxDailyScheduleSettings")
 class LinuxDailyScheduleSettings:
     """
     Attributes:
-        time (Union[Unset, str]): Time of the day when a job must start, in the `hh:mm` format. Default: '0:30'.
-        daily_mode (Union[Unset, LinuxDailyScheduleSettingsDailyMode]): Type of the daily schedule. Default:
+        time (str | Unset): Time of the day when a job must start, in the `hh:mm` format. Default: '0:30'.
+        daily_mode (LinuxDailyScheduleSettingsDailyMode | Unset): Type of the daily schedule. Default:
             LinuxDailyScheduleSettingsDailyMode.EVERYDAY.
-        specific_days (Union[None, Unset, list[LinuxDailyScheduleSettingsSpecificDaysType0Item]]): Array of the week
-            days on which a job must start.
+        specific_days (list[LinuxDailyScheduleSettingsSpecificDaysType0Item] | None | Unset): Array of the week days on
+            which a job must start.
             > Required for the `SpecificDays` type of the daily schedule.
     """
 
-    time: Union[Unset, str] = "0:30"
-    daily_mode: Union[Unset, LinuxDailyScheduleSettingsDailyMode] = LinuxDailyScheduleSettingsDailyMode.EVERYDAY
-    specific_days: Union[None, Unset, list[LinuxDailyScheduleSettingsSpecificDaysType0Item]] = UNSET
+    time: str | Unset = "0:30"
+    daily_mode: LinuxDailyScheduleSettingsDailyMode | Unset = (
+        LinuxDailyScheduleSettingsDailyMode.EVERYDAY
+    )
+    specific_days: (
+        list[LinuxDailyScheduleSettingsSpecificDaysType0Item] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         time = self.time
 
-        daily_mode: Union[Unset, str] = UNSET
+        daily_mode: str | Unset = UNSET
         if not isinstance(self.daily_mode, Unset):
             daily_mode = self.daily_mode.value
 
-        specific_days: Union[None, Unset, list[str]]
+        specific_days: list[str] | None | Unset
         if isinstance(self.specific_days, Unset):
             specific_days = UNSET
         elif isinstance(self.specific_days, list):
@@ -62,12 +70,12 @@ class LinuxDailyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         time = d.pop("time", UNSET)
 
         _daily_mode = d.pop("dailyMode", UNSET)
-        daily_mode: Union[Unset, LinuxDailyScheduleSettingsDailyMode]
+        daily_mode: LinuxDailyScheduleSettingsDailyMode | Unset
         if isinstance(_daily_mode, Unset):
             daily_mode = UNSET
         else:
@@ -75,7 +83,7 @@ class LinuxDailyScheduleSettings:
 
         def _parse_specific_days(
             data: object,
-        ) -> Union[None, Unset, list[LinuxDailyScheduleSettingsSpecificDaysType0Item]]:
+        ) -> list[LinuxDailyScheduleSettingsSpecificDaysType0Item] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -86,16 +94,21 @@ class LinuxDailyScheduleSettings:
                 specific_days_type_0 = []
                 _specific_days_type_0 = data
                 for specific_days_type_0_item_data in _specific_days_type_0:
-                    specific_days_type_0_item = LinuxDailyScheduleSettingsSpecificDaysType0Item(
-                        specific_days_type_0_item_data
+                    specific_days_type_0_item = (
+                        LinuxDailyScheduleSettingsSpecificDaysType0Item(
+                            specific_days_type_0_item_data
+                        )
                     )
 
                     specific_days_type_0.append(specific_days_type_0_item)
 
                 return specific_days_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[LinuxDailyScheduleSettingsSpecificDaysType0Item]], data)
+            return cast(
+                list[LinuxDailyScheduleSettingsSpecificDaysType0Item] | None | Unset,
+                data,
+            )
 
         specific_days = _parse_specific_days(d.pop("specificDays", UNSET))
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TotalProductLicenseUsageProductType(str, Enum):
+class TotalProductLicenseUsageProductType(StrEnum):
     BACKUPANDREPLICATION = "BackupAndReplication"
     CLOUDCONNECT = "CloudConnect"
     ENTERPRISEMANAGER = "EnterpriseManager"

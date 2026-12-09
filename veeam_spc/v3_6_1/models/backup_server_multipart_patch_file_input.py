@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,12 +17,12 @@ class BackupServerMultipartPatchFileInput:
     Attributes:
         name (str): Name of a file.
         file_size (int): File size, in bytes.
-        target_directory (Union[None, Unset, str]): Path to a target directory under %VBR_ROOT%.
+        target_directory (None | str | Unset): Path to a target directory under %VBR_ROOT%.
     """
 
     name: str
     file_size: int
-    target_directory: Union[None, Unset, str] = UNSET
+    target_directory: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -28,7 +30,7 @@ class BackupServerMultipartPatchFileInput:
 
         file_size = self.file_size
 
-        target_directory: Union[None, Unset, str]
+        target_directory: None | str | Unset
         if isinstance(self.target_directory, Unset):
             target_directory = UNSET
         else:
@@ -48,18 +50,18 @@ class BackupServerMultipartPatchFileInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
         file_size = d.pop("fileSize")
 
-        def _parse_target_directory(data: object) -> Union[None, Unset, str]:
+        def _parse_target_directory(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         target_directory = _parse_target_directory(d.pop("targetDirectory", UNSET))
 

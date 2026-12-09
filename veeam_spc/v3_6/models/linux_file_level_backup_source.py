@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,26 +16,26 @@ class LinuxFileLevelBackupSource:
     """
     Attributes:
         directories (list[str]): Array of paths to folders containing the files that must be protected.
-        inclusion_masks (Union[Unset, list[str]]): Array of inclusion masks.
+        inclusion_masks (list[str] | Unset): Array of inclusion masks.
             > Use `*` to represent any amount of letters, and `?` to represent a single letter.
-        exclusion_masks (Union[Unset, list[str]]): Array of exclusion masks.
+        exclusion_masks (list[str] | Unset): Array of exclusion masks.
             > Use `*` to represent any amount of letters, and `?` to represent a single letter. You can additionally specify
             path to a folder.
     """
 
     directories: list[str]
-    inclusion_masks: Union[Unset, list[str]] = UNSET
-    exclusion_masks: Union[Unset, list[str]] = UNSET
+    inclusion_masks: list[str] | Unset = UNSET
+    exclusion_masks: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         directories = self.directories
 
-        inclusion_masks: Union[Unset, list[str]] = UNSET
+        inclusion_masks: list[str] | Unset = UNSET
         if not isinstance(self.inclusion_masks, Unset):
             inclusion_masks = self.inclusion_masks
 
-        exclusion_masks: Union[Unset, list[str]] = UNSET
+        exclusion_masks: list[str] | Unset = UNSET
         if not isinstance(self.exclusion_masks, Unset):
             exclusion_masks = self.exclusion_masks
 
@@ -52,7 +54,7 @@ class LinuxFileLevelBackupSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         directories = cast(list[str], d.pop("directories"))
 

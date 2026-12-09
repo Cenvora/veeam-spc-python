@@ -1,23 +1,26 @@
 import datetime
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
-from ...models.get_licensing_reports_for_date_response_200 import GetLicensingReportsForDateResponse200
+from ...models.get_licensing_reports_for_date_response_200 import (
+    GetLicensingReportsForDateResponse200,
+)
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     date: datetime.date,
     *,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -36,7 +39,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/licensing/reports/{date}",
+        "url": "/licensing/reports/{date}".format(
+            date=quote(str(date), safe=""),
+        ),
         "params": params,
     }
 
@@ -45,8 +50,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetLicensingReportsForDateResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetLicensingReportsForDateResponse200:
     if response.status_code == 200:
         response_200 = GetLicensingReportsForDateResponse200.from_dict(response.json())
 
@@ -62,8 +67,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetLicensingReportsForDateResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetLicensingReportsForDateResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -75,12 +80,12 @@ def _build_response(
 def sync_detailed(
     date: datetime.date,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetLicensingReportsForDateResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetLicensingReportsForDateResponse200]:
     """Get License Usage Reports for Date
 
      Returns a collection resource representation of the Veeam license usage reports with the specified
@@ -88,17 +93,17 @@ def sync_detailed(
 
     Args:
         date (datetime.date):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetLicensingReportsForDateResponse200]]
+        Response[Any | ErrorResponse | GetLicensingReportsForDateResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -119,12 +124,12 @@ def sync_detailed(
 def sync(
     date: datetime.date,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetLicensingReportsForDateResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetLicensingReportsForDateResponse200 | None:
     """Get License Usage Reports for Date
 
      Returns a collection resource representation of the Veeam license usage reports with the specified
@@ -132,17 +137,17 @@ def sync(
 
     Args:
         date (datetime.date):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetLicensingReportsForDateResponse200]
+        Any | ErrorResponse | GetLicensingReportsForDateResponse200
     """
 
     return sync_detailed(
@@ -158,12 +163,12 @@ def sync(
 async def asyncio_detailed(
     date: datetime.date,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetLicensingReportsForDateResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetLicensingReportsForDateResponse200]:
     """Get License Usage Reports for Date
 
      Returns a collection resource representation of the Veeam license usage reports with the specified
@@ -171,17 +176,17 @@ async def asyncio_detailed(
 
     Args:
         date (datetime.date):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetLicensingReportsForDateResponse200]]
+        Response[Any | ErrorResponse | GetLicensingReportsForDateResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -200,12 +205,12 @@ async def asyncio_detailed(
 async def asyncio(
     date: datetime.date,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetLicensingReportsForDateResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetLicensingReportsForDateResponse200 | None:
     """Get License Usage Reports for Date
 
      Returns a collection resource representation of the Veeam license usage reports with the specified
@@ -213,17 +218,17 @@ async def asyncio(
 
     Args:
         date (datetime.date):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetLicensingReportsForDateResponse200]
+        Any | ErrorResponse | GetLicensingReportsForDateResponse200
     """
 
     return (

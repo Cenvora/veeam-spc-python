@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,17 +18,17 @@ class OAuth2ClientSettings:
     Attributes:
         kind (OAuth2ClientSettingsKind): Type of OAuth 2.0 identity provider.
         client_id (str): ID assigned to a client.
-        client_secret (Union[None, Unset, str]): Client secret.
-        scope (Union[None, Unset, str]): Access token scope.
+        client_secret (None | str | Unset): Client secret.
+        scope (None | str | Unset): Access token scope.
             > Leave empty to use default scope.
-        tenant_id (Union[None, Unset, str]): Tenant ID for Azure OAuth 2.0 service provider.
+        tenant_id (None | str | Unset): Tenant ID for Azure OAuth 2.0 service provider.
     """
 
     kind: OAuth2ClientSettingsKind
     client_id: str
-    client_secret: Union[None, Unset, str] = UNSET
-    scope: Union[None, Unset, str] = UNSET
-    tenant_id: Union[None, Unset, str] = UNSET
+    client_secret: None | str | Unset = UNSET
+    scope: None | str | Unset = UNSET
+    tenant_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,19 +36,19 @@ class OAuth2ClientSettings:
 
         client_id = self.client_id
 
-        client_secret: Union[None, Unset, str]
+        client_secret: None | str | Unset
         if isinstance(self.client_secret, Unset):
             client_secret = UNSET
         else:
             client_secret = self.client_secret
 
-        scope: Union[None, Unset, str]
+        scope: None | str | Unset
         if isinstance(self.scope, Unset):
             scope = UNSET
         else:
             scope = self.scope
 
-        tenant_id: Union[None, Unset, str]
+        tenant_id: None | str | Unset
         if isinstance(self.tenant_id, Unset):
             tenant_id = UNSET
         else:
@@ -70,36 +72,36 @@ class OAuth2ClientSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         kind = OAuth2ClientSettingsKind(d.pop("kind"))
 
         client_id = d.pop("clientId")
 
-        def _parse_client_secret(data: object) -> Union[None, Unset, str]:
+        def _parse_client_secret(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         client_secret = _parse_client_secret(d.pop("clientSecret", UNSET))
 
-        def _parse_scope(data: object) -> Union[None, Unset, str]:
+        def _parse_scope(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         scope = _parse_scope(d.pop("scope", UNSET))
 
-        def _parse_tenant_id(data: object) -> Union[None, Unset, str]:
+        def _parse_tenant_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         tenant_id = _parse_tenant_id(d.pop("tenantId", UNSET))
 

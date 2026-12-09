@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,20 +22,22 @@ class BackupServerBackupJobAdvancedSettingsVSphere:
     """VMware vSphere settings.
 
     Attributes:
-        enable_vm_ware_tools_quiescence (Union[Unset, bool]): Indicates whether VMware Tools quiescence is enabled for
+        enable_vm_ware_tools_quiescence (bool | Unset): Indicates whether VMware Tools quiescence is enabled for
             freezing the VM file system and application data. Default: False.
-        changed_block_tracking (Union[Unset, BackupServerVSphereChangedBlockTrackingSettings]): Changed block tracking
+        changed_block_tracking (BackupServerVSphereChangedBlockTrackingSettings | Unset): Changed block tracking
             settings.
     """
 
-    enable_vm_ware_tools_quiescence: Union[Unset, bool] = False
-    changed_block_tracking: Union[Unset, "BackupServerVSphereChangedBlockTrackingSettings"] = UNSET
+    enable_vm_ware_tools_quiescence: bool | Unset = False
+    changed_block_tracking: BackupServerVSphereChangedBlockTrackingSettings | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         enable_vm_ware_tools_quiescence = self.enable_vm_ware_tools_quiescence
 
-        changed_block_tracking: Union[Unset, dict[str, Any]] = UNSET
+        changed_block_tracking: dict[str, Any] | Unset = UNSET
         if not isinstance(self.changed_block_tracking, Unset):
             changed_block_tracking = self.changed_block_tracking.to_dict()
 
@@ -48,7 +52,7 @@ class BackupServerBackupJobAdvancedSettingsVSphere:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_v_sphere_changed_block_tracking_settings import (
             BackupServerVSphereChangedBlockTrackingSettings,
         )
@@ -57,11 +61,15 @@ class BackupServerBackupJobAdvancedSettingsVSphere:
         enable_vm_ware_tools_quiescence = d.pop("enableVMWareToolsQuiescence", UNSET)
 
         _changed_block_tracking = d.pop("changedBlockTracking", UNSET)
-        changed_block_tracking: Union[Unset, BackupServerVSphereChangedBlockTrackingSettings]
+        changed_block_tracking: BackupServerVSphereChangedBlockTrackingSettings | Unset
         if isinstance(_changed_block_tracking, Unset):
             changed_block_tracking = UNSET
         else:
-            changed_block_tracking = BackupServerVSphereChangedBlockTrackingSettings.from_dict(_changed_block_tracking)
+            changed_block_tracking = (
+                BackupServerVSphereChangedBlockTrackingSettings.from_dict(
+                    _changed_block_tracking
+                )
+            )
 
         backup_server_backup_job_advanced_settings_v_sphere = cls(
             enable_vm_ware_tools_quiescence=enable_vm_ware_tools_quiescence,

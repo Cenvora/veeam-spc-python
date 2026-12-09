@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,16 +15,16 @@ T = TypeVar("T", bound="Vb365DeviceCode")
 class Vb365DeviceCode:
     """
     Attributes:
-        user_code (Union[Unset, str]): Device code.
-        verification_url (Union[Unset, str]): Verification URL.
-        expires_in (Union[Unset, int]): Lifespan of the code in milliseconds.
-        message (Union[Unset, str]): Help message.
+        user_code (str | Unset): Device code.
+        verification_url (str | Unset): Verification URL.
+        expires_in (int | Unset): Lifespan of the code in milliseconds.
+        message (str | Unset): Help message.
     """
 
-    user_code: Union[Unset, str] = UNSET
-    verification_url: Union[Unset, str] = UNSET
-    expires_in: Union[Unset, int] = UNSET
-    message: Union[Unset, str] = UNSET
+    user_code: str | Unset = UNSET
+    verification_url: str | Unset = UNSET
+    expires_in: int | Unset = UNSET
+    message: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,7 +51,7 @@ class Vb365DeviceCode:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         user_code = d.pop("userCode", UNSET)
 

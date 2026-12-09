@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,22 +17,22 @@ T = TypeVar("T", bound="SubscriptionPlanExternalCharge")
 class SubscriptionPlanExternalCharge:
     """
     Attributes:
-        charge_uid (Union[Unset, UUID]): UID assigned to a charge rate.
-        measure_type (Union[Unset, MeasureUnitType]): Measurement units of provided services.
-        price (Union[Unset, float]): Charge rate.
+        charge_uid (UUID | Unset): UID assigned to a charge rate.
+        measure_type (MeasureUnitType | Unset): Measurement units of provided services.
+        price (float | Unset): Charge rate.
     """
 
-    charge_uid: Union[Unset, UUID] = UNSET
-    measure_type: Union[Unset, MeasureUnitType] = UNSET
-    price: Union[Unset, float] = UNSET
+    charge_uid: UUID | Unset = UNSET
+    measure_type: MeasureUnitType | Unset = UNSET
+    price: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        charge_uid: Union[Unset, str] = UNSET
+        charge_uid: str | Unset = UNSET
         if not isinstance(self.charge_uid, Unset):
             charge_uid = str(self.charge_uid)
 
-        measure_type: Union[Unset, str] = UNSET
+        measure_type: str | Unset = UNSET
         if not isinstance(self.measure_type, Unset):
             measure_type = self.measure_type.value
 
@@ -49,17 +51,17 @@ class SubscriptionPlanExternalCharge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _charge_uid = d.pop("chargeUid", UNSET)
-        charge_uid: Union[Unset, UUID]
+        charge_uid: UUID | Unset
         if isinstance(_charge_uid, Unset):
             charge_uid = UNSET
         else:
             charge_uid = UUID(_charge_uid)
 
         _measure_type = d.pop("measureType", UNSET)
-        measure_type: Union[Unset, MeasureUnitType]
+        measure_type: MeasureUnitType | Unset
         if isinstance(_measure_type, Unset):
             measure_type = UNSET
         else:

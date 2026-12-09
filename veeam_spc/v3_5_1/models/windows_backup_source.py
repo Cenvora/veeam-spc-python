@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -8,9 +10,13 @@ from ..models.windows_backup_source_backup_mode import WindowsBackupSourceBackup
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.windows_computer_level_backup_source import WindowsComputerLevelBackupSource
+    from ..models.windows_computer_level_backup_source import (
+        WindowsComputerLevelBackupSource,
+    )
     from ..models.windows_file_level_backup_source import WindowsFileLevelBackupSource
-    from ..models.windows_volume_level_backup_source import WindowsVolumeLevelBackupSource
+    from ..models.windows_volume_level_backup_source import (
+        WindowsVolumeLevelBackupSource,
+    )
 
 
 T = TypeVar("T", bound="WindowsBackupSource")
@@ -21,29 +27,29 @@ class WindowsBackupSource:
     """
     Attributes:
         backup_mode (WindowsBackupSourceBackupMode): Backup mode.
-        computer_level_options (Union[Unset, WindowsComputerLevelBackupSource]):
-        volume_level_options (Union[Unset, WindowsVolumeLevelBackupSource]):
-        file_level_options (Union[Unset, WindowsFileLevelBackupSource]):
+        computer_level_options (WindowsComputerLevelBackupSource | Unset):
+        volume_level_options (WindowsVolumeLevelBackupSource | Unset):
+        file_level_options (WindowsFileLevelBackupSource | Unset):
     """
 
     backup_mode: WindowsBackupSourceBackupMode
-    computer_level_options: Union[Unset, "WindowsComputerLevelBackupSource"] = UNSET
-    volume_level_options: Union[Unset, "WindowsVolumeLevelBackupSource"] = UNSET
-    file_level_options: Union[Unset, "WindowsFileLevelBackupSource"] = UNSET
+    computer_level_options: WindowsComputerLevelBackupSource | Unset = UNSET
+    volume_level_options: WindowsVolumeLevelBackupSource | Unset = UNSET
+    file_level_options: WindowsFileLevelBackupSource | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         backup_mode = self.backup_mode.value
 
-        computer_level_options: Union[Unset, dict[str, Any]] = UNSET
+        computer_level_options: dict[str, Any] | Unset = UNSET
         if not isinstance(self.computer_level_options, Unset):
             computer_level_options = self.computer_level_options.to_dict()
 
-        volume_level_options: Union[Unset, dict[str, Any]] = UNSET
+        volume_level_options: dict[str, Any] | Unset = UNSET
         if not isinstance(self.volume_level_options, Unset):
             volume_level_options = self.volume_level_options.to_dict()
 
-        file_level_options: Union[Unset, dict[str, Any]] = UNSET
+        file_level_options: dict[str, Any] | Unset = UNSET
         if not isinstance(self.file_level_options, Unset):
             file_level_options = self.file_level_options.to_dict()
 
@@ -64,34 +70,46 @@ class WindowsBackupSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_computer_level_backup_source import WindowsComputerLevelBackupSource
-        from ..models.windows_file_level_backup_source import WindowsFileLevelBackupSource
-        from ..models.windows_volume_level_backup_source import WindowsVolumeLevelBackupSource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_computer_level_backup_source import (
+            WindowsComputerLevelBackupSource,
+        )
+        from ..models.windows_file_level_backup_source import (
+            WindowsFileLevelBackupSource,
+        )
+        from ..models.windows_volume_level_backup_source import (
+            WindowsVolumeLevelBackupSource,
+        )
 
         d = dict(src_dict)
         backup_mode = WindowsBackupSourceBackupMode(d.pop("backupMode"))
 
         _computer_level_options = d.pop("computerLevelOptions", UNSET)
-        computer_level_options: Union[Unset, WindowsComputerLevelBackupSource]
+        computer_level_options: WindowsComputerLevelBackupSource | Unset
         if isinstance(_computer_level_options, Unset):
             computer_level_options = UNSET
         else:
-            computer_level_options = WindowsComputerLevelBackupSource.from_dict(_computer_level_options)
+            computer_level_options = WindowsComputerLevelBackupSource.from_dict(
+                _computer_level_options
+            )
 
         _volume_level_options = d.pop("volumeLevelOptions", UNSET)
-        volume_level_options: Union[Unset, WindowsVolumeLevelBackupSource]
+        volume_level_options: WindowsVolumeLevelBackupSource | Unset
         if isinstance(_volume_level_options, Unset):
             volume_level_options = UNSET
         else:
-            volume_level_options = WindowsVolumeLevelBackupSource.from_dict(_volume_level_options)
+            volume_level_options = WindowsVolumeLevelBackupSource.from_dict(
+                _volume_level_options
+            )
 
         _file_level_options = d.pop("fileLevelOptions", UNSET)
-        file_level_options: Union[Unset, WindowsFileLevelBackupSource]
+        file_level_options: WindowsFileLevelBackupSource | Unset
         if isinstance(_file_level_options, Unset):
             file_level_options = UNSET
         else:
-            file_level_options = WindowsFileLevelBackupSource.from_dict(_file_level_options)
+            file_level_options = WindowsFileLevelBackupSource.from_dict(
+                _file_level_options
+            )
 
         windows_backup_source = cls(
             backup_mode=backup_mode,

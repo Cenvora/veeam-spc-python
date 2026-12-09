@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobStatus(str, Enum):
+class BackupServerJobStatus(StrEnum):
     DISABLING = "Disabling"
     ENABLING = "Enabling"
     FAILED = "Failed"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -47,7 +47,7 @@ class PublicCloudAwsAddExistingApplianceInputGuestOsCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         guest_os_credentials_uid = UUID(d.pop("guestOsCredentialsUid"))
 
@@ -58,7 +58,9 @@ class PublicCloudAwsAddExistingApplianceInputGuestOsCredentials:
                 return data
             return cast(None | str | Unset, data)
 
-        certificate_thumbprint = _parse_certificate_thumbprint(d.pop("certificateThumbprint", UNSET))
+        certificate_thumbprint = _parse_certificate_thumbprint(
+            d.pop("certificateThumbprint", UNSET)
+        )
 
         public_cloud_aws_add_existing_appliance_input_guest_os_credentials = cls(
             guest_os_credentials_uid=guest_os_credentials_uid,
