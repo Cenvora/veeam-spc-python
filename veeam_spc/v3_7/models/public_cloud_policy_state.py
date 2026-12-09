@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudPolicyState(str, Enum):
+class PublicCloudPolicyState(StrEnum):
     DISABLED = "Disabled"
     DISABLING = "Disabling"
     ENABLED = "Enabled"

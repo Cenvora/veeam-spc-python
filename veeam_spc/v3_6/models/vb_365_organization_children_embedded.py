@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,14 +19,14 @@ T = TypeVar("T", bound="Vb365OrganizationChildrenEmbedded")
 class Vb365OrganizationChildrenEmbedded:
     """
     Attributes:
-        organization_base (Union[Unset, Vb365OrganizationBase]):
+        organization_base (Vb365OrganizationBase | Unset):
     """
 
-    organization_base: Union[Unset, "Vb365OrganizationBase"] = UNSET
+    organization_base: Vb365OrganizationBase | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        organization_base: Union[Unset, dict[str, Any]] = UNSET
+        organization_base: dict[str, Any] | Unset = UNSET
         if not isinstance(self.organization_base, Unset):
             organization_base = self.organization_base.to_dict()
 
@@ -37,12 +39,12 @@ class Vb365OrganizationChildrenEmbedded:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_organization_base import Vb365OrganizationBase
 
         d = dict(src_dict)
         _organization_base = d.pop("organizationBase", UNSET)
-        organization_base: Union[Unset, Vb365OrganizationBase]
+        organization_base: Vb365OrganizationBase | Unset
         if isinstance(_organization_base, Unset):
             organization_base = UNSET
         else:

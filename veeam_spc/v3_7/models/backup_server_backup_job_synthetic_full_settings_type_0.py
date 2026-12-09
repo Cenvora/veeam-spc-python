@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -31,8 +31,12 @@ class BackupServerBackupJobSyntheticFullSettingsType0:
     """
 
     is_enabled: bool
-    weekly: BackupServerBackupJobAdvancedStorageScheduleWeeklyType0 | None | Unset = UNSET
-    monthly: BackupServerBackupJobAdvancedStorageScheduleMonthlyType0 | None | Unset = UNSET
+    weekly: BackupServerBackupJobAdvancedStorageScheduleWeeklyType0 | None | Unset = (
+        UNSET
+    )
+    monthly: BackupServerBackupJobAdvancedStorageScheduleMonthlyType0 | None | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -48,7 +52,9 @@ class BackupServerBackupJobSyntheticFullSettingsType0:
         weekly: dict[str, Any] | None | Unset
         if isinstance(self.weekly, Unset):
             weekly = UNSET
-        elif isinstance(self.weekly, BackupServerBackupJobAdvancedStorageScheduleWeeklyType0):
+        elif isinstance(
+            self.weekly, BackupServerBackupJobAdvancedStorageScheduleWeeklyType0
+        ):
             weekly = self.weekly.to_dict()
         else:
             weekly = self.weekly
@@ -56,7 +62,9 @@ class BackupServerBackupJobSyntheticFullSettingsType0:
         monthly: dict[str, Any] | None | Unset
         if isinstance(self.monthly, Unset):
             monthly = UNSET
-        elif isinstance(self.monthly, BackupServerBackupJobAdvancedStorageScheduleMonthlyType0):
+        elif isinstance(
+            self.monthly, BackupServerBackupJobAdvancedStorageScheduleMonthlyType0
+        ):
             monthly = self.monthly.to_dict()
         else:
             monthly = self.monthly
@@ -76,7 +84,7 @@ class BackupServerBackupJobSyntheticFullSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_advanced_storage_schedule_monthly_type_0 import (
             BackupServerBackupJobAdvancedStorageScheduleMonthlyType0,
         )
@@ -87,7 +95,9 @@ class BackupServerBackupJobSyntheticFullSettingsType0:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
-        def _parse_weekly(data: object) -> BackupServerBackupJobAdvancedStorageScheduleWeeklyType0 | None | Unset:
+        def _parse_weekly(
+            data: object,
+        ) -> BackupServerBackupJobAdvancedStorageScheduleWeeklyType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -95,18 +105,23 @@ class BackupServerBackupJobSyntheticFullSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_advanced_storage_schedule_weekly_type_0 = (
-                    BackupServerBackupJobAdvancedStorageScheduleWeeklyType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_advanced_storage_schedule_weekly_type_0 = BackupServerBackupJobAdvancedStorageScheduleWeeklyType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_advanced_storage_schedule_weekly_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerBackupJobAdvancedStorageScheduleWeeklyType0 | None | Unset, data)
+            return cast(
+                BackupServerBackupJobAdvancedStorageScheduleWeeklyType0 | None | Unset,
+                data,
+            )
 
         weekly = _parse_weekly(d.pop("weekly", UNSET))
 
-        def _parse_monthly(data: object) -> BackupServerBackupJobAdvancedStorageScheduleMonthlyType0 | None | Unset:
+        def _parse_monthly(
+            data: object,
+        ) -> BackupServerBackupJobAdvancedStorageScheduleMonthlyType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -114,14 +129,17 @@ class BackupServerBackupJobSyntheticFullSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_advanced_storage_schedule_monthly_type_0 = (
-                    BackupServerBackupJobAdvancedStorageScheduleMonthlyType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_advanced_storage_schedule_monthly_type_0 = BackupServerBackupJobAdvancedStorageScheduleMonthlyType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_advanced_storage_schedule_monthly_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerBackupJobAdvancedStorageScheduleMonthlyType0 | None | Unset, data)
+            return cast(
+                BackupServerBackupJobAdvancedStorageScheduleMonthlyType0 | None | Unset,
+                data,
+            )
 
         monthly = _parse_monthly(d.pop("monthly", UNSET))
 

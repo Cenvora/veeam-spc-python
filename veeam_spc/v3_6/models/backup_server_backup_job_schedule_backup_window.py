@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_window_setting import BackupServerBackupJobWindowSetting
+    from ..models.backup_server_backup_job_window_setting import (
+        BackupServerBackupJobWindowSetting,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobScheduleBackupWindow")
@@ -19,18 +23,17 @@ class BackupServerBackupJobScheduleBackupWindow:
 
     Attributes:
         is_enabled (bool): Indicates whether backup window is enabled. Default: False.
-        backup_window (Union[Unset, BackupServerBackupJobWindowSetting]): Array of daily schemes that define backup
-            window.
+        backup_window (BackupServerBackupJobWindowSetting | Unset): Array of daily schemes that define backup window.
     """
 
     is_enabled: bool = False
-    backup_window: Union[Unset, "BackupServerBackupJobWindowSetting"] = UNSET
+    backup_window: BackupServerBackupJobWindowSetting | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        backup_window: Union[Unset, dict[str, Any]] = UNSET
+        backup_window: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_window, Unset):
             backup_window = self.backup_window.to_dict()
 
@@ -47,14 +50,16 @@ class BackupServerBackupJobScheduleBackupWindow:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_window_setting import BackupServerBackupJobWindowSetting
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_window_setting import (
+            BackupServerBackupJobWindowSetting,
+        )
 
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
         _backup_window = d.pop("backupWindow", UNSET)
-        backup_window: Union[Unset, BackupServerBackupJobWindowSetting]
+        backup_window: BackupServerBackupJobWindowSetting | Unset
         if isinstance(_backup_window, Unset):
             backup_window = UNSET
         else:

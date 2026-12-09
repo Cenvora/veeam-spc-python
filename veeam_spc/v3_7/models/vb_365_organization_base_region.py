@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365OrganizationBaseRegion(str, Enum):
+class Vb365OrganizationBaseRegion(StrEnum):
     CHINA = "China"
     DEFAULT = "Default"
     GERMANY = "Germany"

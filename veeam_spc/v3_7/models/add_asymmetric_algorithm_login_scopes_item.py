@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AddAsymmetricAlgorithmLoginScopesItem(str, Enum):
+class AddAsymmetricAlgorithmLoginScopesItem(StrEnum):
     INTEGRATION = "integration"
     REST = "rest"
     UI = "ui"

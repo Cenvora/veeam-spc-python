@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,62 +20,62 @@ T = TypeVar("T", bound="PublicCloudVirtualMachinePolicyObject")
 class PublicCloudVirtualMachinePolicyObject:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a cloud VM.
-        instance_name (Union[Unset, str]): Name of a cloud VM.
-        policy_uid (Union[Unset, UUID]): UID assigned to cloud VM policy.
-        policy_name (Union[Unset, str]): Name of a cloud VM policy.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        resource_id (Union[Unset, str]): Resource ID assigned to a cloud VM.
-        last_backup (Union[Unset, PublicCloudPolicySession]):
-        last_archive (Union[Unset, PublicCloudPolicySession]):
-        last_replica_snapshot (Union[Unset, PublicCloudPolicySession]):
-        last_snapshot (Union[Unset, PublicCloudPolicySession]):
+        instance_uid (UUID | Unset): UID assigned to a cloud VM.
+        instance_name (str | Unset): Name of a cloud VM.
+        policy_uid (UUID | Unset): UID assigned to cloud VM policy.
+        policy_name (str | Unset): Name of a cloud VM policy.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        resource_id (str | Unset): Resource ID assigned to a cloud VM.
+        last_backup (PublicCloudPolicySession | Unset):
+        last_archive (PublicCloudPolicySession | Unset):
+        last_replica_snapshot (PublicCloudPolicySession | Unset):
+        last_snapshot (PublicCloudPolicySession | Unset):
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    instance_name: Union[Unset, str] = UNSET
-    policy_uid: Union[Unset, UUID] = UNSET
-    policy_name: Union[Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    resource_id: Union[Unset, str] = UNSET
-    last_backup: Union[Unset, "PublicCloudPolicySession"] = UNSET
-    last_archive: Union[Unset, "PublicCloudPolicySession"] = UNSET
-    last_replica_snapshot: Union[Unset, "PublicCloudPolicySession"] = UNSET
-    last_snapshot: Union[Unset, "PublicCloudPolicySession"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    instance_name: str | Unset = UNSET
+    policy_uid: UUID | Unset = UNSET
+    policy_name: str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    resource_id: str | Unset = UNSET
+    last_backup: PublicCloudPolicySession | Unset = UNSET
+    last_archive: PublicCloudPolicySession | Unset = UNSET
+    last_replica_snapshot: PublicCloudPolicySession | Unset = UNSET
+    last_snapshot: PublicCloudPolicySession | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         instance_name = self.instance_name
 
-        policy_uid: Union[Unset, str] = UNSET
+        policy_uid: str | Unset = UNSET
         if not isinstance(self.policy_uid, Unset):
             policy_uid = str(self.policy_uid)
 
         policy_name = self.policy_name
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
         resource_id = self.resource_id
 
-        last_backup: Union[Unset, dict[str, Any]] = UNSET
+        last_backup: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_backup, Unset):
             last_backup = self.last_backup.to_dict()
 
-        last_archive: Union[Unset, dict[str, Any]] = UNSET
+        last_archive: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_archive, Unset):
             last_archive = self.last_archive.to_dict()
 
-        last_replica_snapshot: Union[Unset, dict[str, Any]] = UNSET
+        last_replica_snapshot: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_replica_snapshot, Unset):
             last_replica_snapshot = self.last_replica_snapshot.to_dict()
 
-        last_snapshot: Union[Unset, dict[str, Any]] = UNSET
+        last_snapshot: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_snapshot, Unset):
             last_snapshot = self.last_snapshot.to_dict()
 
@@ -104,12 +106,12 @@ class PublicCloudVirtualMachinePolicyObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.public_cloud_policy_session import PublicCloudPolicySession
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -118,7 +120,7 @@ class PublicCloudVirtualMachinePolicyObject:
         instance_name = d.pop("instanceName", UNSET)
 
         _policy_uid = d.pop("policyUid", UNSET)
-        policy_uid: Union[Unset, UUID]
+        policy_uid: UUID | Unset
         if isinstance(_policy_uid, Unset):
             policy_uid = UNSET
         else:
@@ -127,7 +129,7 @@ class PublicCloudVirtualMachinePolicyObject:
         policy_name = d.pop("policyName", UNSET)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
@@ -136,28 +138,30 @@ class PublicCloudVirtualMachinePolicyObject:
         resource_id = d.pop("resourceId", UNSET)
 
         _last_backup = d.pop("lastBackup", UNSET)
-        last_backup: Union[Unset, PublicCloudPolicySession]
+        last_backup: PublicCloudPolicySession | Unset
         if isinstance(_last_backup, Unset):
             last_backup = UNSET
         else:
             last_backup = PublicCloudPolicySession.from_dict(_last_backup)
 
         _last_archive = d.pop("lastArchive", UNSET)
-        last_archive: Union[Unset, PublicCloudPolicySession]
+        last_archive: PublicCloudPolicySession | Unset
         if isinstance(_last_archive, Unset):
             last_archive = UNSET
         else:
             last_archive = PublicCloudPolicySession.from_dict(_last_archive)
 
         _last_replica_snapshot = d.pop("lastReplicaSnapshot", UNSET)
-        last_replica_snapshot: Union[Unset, PublicCloudPolicySession]
+        last_replica_snapshot: PublicCloudPolicySession | Unset
         if isinstance(_last_replica_snapshot, Unset):
             last_replica_snapshot = UNSET
         else:
-            last_replica_snapshot = PublicCloudPolicySession.from_dict(_last_replica_snapshot)
+            last_replica_snapshot = PublicCloudPolicySession.from_dict(
+                _last_replica_snapshot
+            )
 
         _last_snapshot = d.pop("lastSnapshot", UNSET)
-        last_snapshot: Union[Unset, PublicCloudPolicySession]
+        last_snapshot: PublicCloudPolicySession | Unset
         if isinstance(_last_snapshot, Unset):
             last_snapshot = UNSET
         else:

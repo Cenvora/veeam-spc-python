@@ -1,14 +1,17 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_server_job_bottleneck import BackupServerJobBottleneck
-from ..models.backup_server_job_retention_limit_type import BackupServerJobRetentionLimitType
+from ..models.backup_server_job_retention_limit_type import (
+    BackupServerJobRetentionLimitType,
+)
 from ..models.backup_server_job_schedule_type import BackupServerJobScheduleType
 from ..models.backup_server_job_status import BackupServerJobStatus
 from ..models.backup_server_job_target_type import BackupServerJobTargetType
@@ -24,7 +27,7 @@ T = TypeVar("T", bound="BackupServerJob")
 
 @_attrs_define
 class BackupServerJob:
-    r"""
+    """
     Example:
         {'instanceUid': 'EDEB5975-B409-49B5-8ECE-FFFECB13494F', 'name': 'Web server Backup to Cloud', 'backupServerUid':
             'DF997BD3-4AE9-4841-8152-8FF5CC703EAB', 'status': 'Success', 'type': 'BackupVm', 'lastRun':
@@ -38,72 +41,71 @@ class BackupServerJob:
             > Can be changed to `Running` or `Stopping` using the PATCH operation.
         is_enabled (bool): Indicates whether a job schedule is enabled.
             > Can be changed using the PATCH operation.
-        instance_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Backup & Replication.
-        unique_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Service Provider Console.
-        name (Union[Unset, str]): Name of a job.
-        description (Union[Unset, str]): Description of a job.
-        created_by (Union[Unset, str]): Name of a user that created a job.
-        creation_time (Union[Unset, datetime.datetime]): Date and time when a job was created.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        location_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server location.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization that owns a Veeam Backup & Replication
-            server.
-        mapped_organization_uid (Union[Unset, UUID]): UID assigned to an organization to whom the job is assigned.
-        type_ (Union[Unset, BackupServerJobType]): Type of a job.
-        last_run (Union[Unset, datetime.datetime]): Date and time when the latest job session started.
-        last_end_time (Union[Unset, datetime.datetime]): Date and time when the latest job session ended.
-        last_duration (Union[Unset, int]): Duration of the latest job session, in seconds.
-        processing_rate (Union[Unset, float]): Rate at which VM data was processed during the latest job session.
-        avg_duration (Union[Unset, int]): Average time a job session takes to complete, in seconds.
-        transferred_data (Union[Unset, int]): Total amount of data that was transferred to target during the latest job
+        instance_uid (UUID | Unset): UID assigned to a job in Veeam Backup & Replication.
+        unique_uid (UUID | Unset): UID assigned to a job in Veeam Service Provider Console.
+        name (str | Unset): Name of a job.
+        description (str | Unset): Description of a job.
+        created_by (str | Unset): Name of a user that created a job.
+        creation_time (datetime.datetime | Unset): Date and time when a job was created.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        location_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server location.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        organization_uid (UUID | Unset): UID assigned to an organization that owns a Veeam Backup & Replication server.
+        mapped_organization_uid (UUID | Unset): UID assigned to an organization to whom the job is assigned.
+        type_ (BackupServerJobType | Unset): Type of a job.
+        last_run (datetime.datetime | Unset): Date and time when the latest job session started.
+        last_end_time (datetime.datetime | Unset): Date and time when the latest job session ended.
+        last_duration (int | Unset): Duration of the latest job session, in seconds.
+        processing_rate (float | Unset): Rate at which VM data was processed during the latest job session.
+        avg_duration (int | Unset): Average time a job session takes to complete, in seconds.
+        transferred_data (int | Unset): Total amount of data that was transferred to target during the latest job
             session, in bytes.
-        backup_chain_size (Union[Unset, int]): Size of all backup files created by the backup job, in bytes.
+        backup_chain_size (int | Unset): Size of all backup files created by the backup job, in bytes.
             > Available only for VMware vSphere and Microsoft HyperV VMs.
-        bottleneck (Union[Unset, BackupServerJobBottleneck]): Bottleneck in the process of transferring the data from
-            source to target.
-        schedule_type (Union[Unset, BackupServerJobScheduleType]): Type of a schedule configured for a job.
-        failure_message (Union[Unset, str]): Message that is displayed in case a backup job fails.
-            > Every line break is represented by the `\r\n` control characters.
-        target_type (Union[Unset, BackupServerJobTargetType]): Type of a target backup location.
-        destination (Union[Unset, str]): Name of a target backup location.
-        retention_limit (Union[Unset, int]): Number of retention policy units.
-        retention_limit_type (Union[Unset, BackupServerJobRetentionLimitType]): Type of retention policy units.
-        is_gfs_option_enabled (Union[Unset, bool]): Indicates whether the GFS retention is enabled.
-        last_session_tasks (Union[Unset, list['BackupServerJobSessionTask']]): Latest job session tasks.
+        bottleneck (BackupServerJobBottleneck | Unset): Bottleneck in the process of transferring the data from source
+            to target.
+        schedule_type (BackupServerJobScheduleType | Unset): Type of a schedule configured for a job.
+        failure_message (str | Unset): Message that is displayed in case a backup job fails.
+            > Every line break is represented by the `\\r\\n` control characters.
+        target_type (BackupServerJobTargetType | Unset): Type of a target backup location.
+        destination (str | Unset): Name of a target backup location.
+        retention_limit (int | Unset): Number of retention policy units.
+        retention_limit_type (BackupServerJobRetentionLimitType | Unset): Type of retention policy units.
+        is_gfs_option_enabled (bool | Unset): Indicates whether the GFS retention is enabled.
+        last_session_tasks (list[BackupServerJobSessionTask] | Unset): Latest job session tasks.
             > Available only for VM backup and replication jobs.
     """
 
     status: BackupServerJobStatus
     is_enabled: bool
-    instance_uid: Union[Unset, UUID] = UNSET
-    unique_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    creation_time: Union[Unset, datetime.datetime] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    mapped_organization_uid: Union[Unset, UUID] = UNSET
-    type_: Union[Unset, BackupServerJobType] = UNSET
-    last_run: Union[Unset, datetime.datetime] = UNSET
-    last_end_time: Union[Unset, datetime.datetime] = UNSET
-    last_duration: Union[Unset, int] = UNSET
-    processing_rate: Union[Unset, float] = UNSET
-    avg_duration: Union[Unset, int] = UNSET
-    transferred_data: Union[Unset, int] = UNSET
-    backup_chain_size: Union[Unset, int] = UNSET
-    bottleneck: Union[Unset, BackupServerJobBottleneck] = UNSET
-    schedule_type: Union[Unset, BackupServerJobScheduleType] = UNSET
-    failure_message: Union[Unset, str] = UNSET
-    target_type: Union[Unset, BackupServerJobTargetType] = UNSET
-    destination: Union[Unset, str] = UNSET
-    retention_limit: Union[Unset, int] = UNSET
-    retention_limit_type: Union[Unset, BackupServerJobRetentionLimitType] = UNSET
-    is_gfs_option_enabled: Union[Unset, bool] = UNSET
-    last_session_tasks: Union[Unset, list["BackupServerJobSessionTask"]] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    unique_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    description: str | Unset = UNSET
+    created_by: str | Unset = UNSET
+    creation_time: datetime.datetime | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    location_uid: UUID | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    mapped_organization_uid: UUID | Unset = UNSET
+    type_: BackupServerJobType | Unset = UNSET
+    last_run: datetime.datetime | Unset = UNSET
+    last_end_time: datetime.datetime | Unset = UNSET
+    last_duration: int | Unset = UNSET
+    processing_rate: float | Unset = UNSET
+    avg_duration: int | Unset = UNSET
+    transferred_data: int | Unset = UNSET
+    backup_chain_size: int | Unset = UNSET
+    bottleneck: BackupServerJobBottleneck | Unset = UNSET
+    schedule_type: BackupServerJobScheduleType | Unset = UNSET
+    failure_message: str | Unset = UNSET
+    target_type: BackupServerJobTargetType | Unset = UNSET
+    destination: str | Unset = UNSET
+    retention_limit: int | Unset = UNSET
+    retention_limit_type: BackupServerJobRetentionLimitType | Unset = UNSET
+    is_gfs_option_enabled: bool | Unset = UNSET
+    last_session_tasks: list[BackupServerJobSessionTask] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -111,11 +113,11 @@ class BackupServerJob:
 
         is_enabled = self.is_enabled
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        unique_uid: Union[Unset, str] = UNSET
+        unique_uid: str | Unset = UNSET
         if not isinstance(self.unique_uid, Unset):
             unique_uid = str(self.unique_uid)
 
@@ -125,39 +127,39 @@ class BackupServerJob:
 
         created_by = self.created_by
 
-        creation_time: Union[Unset, str] = UNSET
+        creation_time: str | Unset = UNSET
         if not isinstance(self.creation_time, Unset):
             creation_time = self.creation_time.isoformat()
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        mapped_organization_uid: Union[Unset, str] = UNSET
+        mapped_organization_uid: str | Unset = UNSET
         if not isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = str(self.mapped_organization_uid)
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        last_run: Union[Unset, str] = UNSET
+        last_run: str | Unset = UNSET
         if not isinstance(self.last_run, Unset):
             last_run = self.last_run.isoformat()
 
-        last_end_time: Union[Unset, str] = UNSET
+        last_end_time: str | Unset = UNSET
         if not isinstance(self.last_end_time, Unset):
             last_end_time = self.last_end_time.isoformat()
 
@@ -171,17 +173,17 @@ class BackupServerJob:
 
         backup_chain_size = self.backup_chain_size
 
-        bottleneck: Union[Unset, str] = UNSET
+        bottleneck: str | Unset = UNSET
         if not isinstance(self.bottleneck, Unset):
             bottleneck = self.bottleneck.value
 
-        schedule_type: Union[Unset, str] = UNSET
+        schedule_type: str | Unset = UNSET
         if not isinstance(self.schedule_type, Unset):
             schedule_type = self.schedule_type.value
 
         failure_message = self.failure_message
 
-        target_type: Union[Unset, str] = UNSET
+        target_type: str | Unset = UNSET
         if not isinstance(self.target_type, Unset):
             target_type = self.target_type.value
 
@@ -189,13 +191,13 @@ class BackupServerJob:
 
         retention_limit = self.retention_limit
 
-        retention_limit_type: Union[Unset, str] = UNSET
+        retention_limit_type: str | Unset = UNSET
         if not isinstance(self.retention_limit_type, Unset):
             retention_limit_type = self.retention_limit_type.value
 
         is_gfs_option_enabled = self.is_gfs_option_enabled
 
-        last_session_tasks: Union[Unset, list[dict[str, Any]]] = UNSET
+        last_session_tasks: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.last_session_tasks, Unset):
             last_session_tasks = []
             for last_session_tasks_item_data in self.last_session_tasks:
@@ -270,7 +272,7 @@ class BackupServerJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_job_session_task import BackupServerJobSessionTask
 
         d = dict(src_dict)
@@ -279,14 +281,14 @@ class BackupServerJob:
         is_enabled = d.pop("isEnabled")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _unique_uid = d.pop("uniqueUid", UNSET)
-        unique_uid: Union[Unset, UUID]
+        unique_uid: UUID | Unset
         if isinstance(_unique_uid, Unset):
             unique_uid = UNSET
         else:
@@ -299,67 +301,67 @@ class BackupServerJob:
         created_by = d.pop("createdBy", UNSET)
 
         _creation_time = d.pop("creationTime", UNSET)
-        creation_time: Union[Unset, datetime.datetime]
+        creation_time: datetime.datetime | Unset
         if isinstance(_creation_time, Unset):
             creation_time = UNSET
         else:
-            creation_time = isoparse(_creation_time)
+            creation_time = datetime.datetime.fromisoformat(_creation_time)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:
             location_uid = UUID(_location_uid)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
         _mapped_organization_uid = d.pop("mappedOrganizationUid", UNSET)
-        mapped_organization_uid: Union[Unset, UUID]
+        mapped_organization_uid: UUID | Unset
         if isinstance(_mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         else:
             mapped_organization_uid = UUID(_mapped_organization_uid)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, BackupServerJobType]
+        type_: BackupServerJobType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = BackupServerJobType(_type_)
 
         _last_run = d.pop("lastRun", UNSET)
-        last_run: Union[Unset, datetime.datetime]
+        last_run: datetime.datetime | Unset
         if isinstance(_last_run, Unset):
             last_run = UNSET
         else:
-            last_run = isoparse(_last_run)
+            last_run = datetime.datetime.fromisoformat(_last_run)
 
         _last_end_time = d.pop("lastEndTime", UNSET)
-        last_end_time: Union[Unset, datetime.datetime]
+        last_end_time: datetime.datetime | Unset
         if isinstance(_last_end_time, Unset):
             last_end_time = UNSET
         else:
-            last_end_time = isoparse(_last_end_time)
+            last_end_time = datetime.datetime.fromisoformat(_last_end_time)
 
         last_duration = d.pop("lastDuration", UNSET)
 
@@ -372,14 +374,14 @@ class BackupServerJob:
         backup_chain_size = d.pop("backupChainSize", UNSET)
 
         _bottleneck = d.pop("bottleneck", UNSET)
-        bottleneck: Union[Unset, BackupServerJobBottleneck]
+        bottleneck: BackupServerJobBottleneck | Unset
         if isinstance(_bottleneck, Unset):
             bottleneck = UNSET
         else:
             bottleneck = BackupServerJobBottleneck(_bottleneck)
 
         _schedule_type = d.pop("scheduleType", UNSET)
-        schedule_type: Union[Unset, BackupServerJobScheduleType]
+        schedule_type: BackupServerJobScheduleType | Unset
         if isinstance(_schedule_type, Unset):
             schedule_type = UNSET
         else:
@@ -388,7 +390,7 @@ class BackupServerJob:
         failure_message = d.pop("failureMessage", UNSET)
 
         _target_type = d.pop("targetType", UNSET)
-        target_type: Union[Unset, BackupServerJobTargetType]
+        target_type: BackupServerJobTargetType | Unset
         if isinstance(_target_type, Unset):
             target_type = UNSET
         else:
@@ -399,20 +401,26 @@ class BackupServerJob:
         retention_limit = d.pop("retentionLimit", UNSET)
 
         _retention_limit_type = d.pop("retentionLimitType", UNSET)
-        retention_limit_type: Union[Unset, BackupServerJobRetentionLimitType]
+        retention_limit_type: BackupServerJobRetentionLimitType | Unset
         if isinstance(_retention_limit_type, Unset):
             retention_limit_type = UNSET
         else:
-            retention_limit_type = BackupServerJobRetentionLimitType(_retention_limit_type)
+            retention_limit_type = BackupServerJobRetentionLimitType(
+                _retention_limit_type
+            )
 
         is_gfs_option_enabled = d.pop("isGfsOptionEnabled", UNSET)
 
-        last_session_tasks = []
         _last_session_tasks = d.pop("lastSessionTasks", UNSET)
-        for last_session_tasks_item_data in _last_session_tasks or []:
-            last_session_tasks_item = BackupServerJobSessionTask.from_dict(last_session_tasks_item_data)
+        last_session_tasks: list[BackupServerJobSessionTask] | Unset = UNSET
+        if _last_session_tasks is not UNSET:
+            last_session_tasks = []
+            for last_session_tasks_item_data in _last_session_tasks:
+                last_session_tasks_item = BackupServerJobSessionTask.from_dict(
+                    last_session_tasks_item_data
+                )
 
-            last_session_tasks.append(last_session_tasks_item)
+                last_session_tasks.append(last_session_tasks_item)
 
         backup_server_job = cls(
             status=status,

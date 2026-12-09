@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,14 +18,14 @@ class BackupServerCredentialsStandardInput:
     Attributes:
         username (str): User name.
         password (str): Password.
-        description (Union[Unset, str]): Credentials description.
-        mapped_organization_uid (Union[Unset, UUID]): UID of a company to whom credentials are assigned.
+        description (str | Unset): Credentials description.
+        mapped_organization_uid (UUID | Unset): UID of a company to whom credentials are assigned.
     """
 
     username: str
     password: str
-    description: Union[Unset, str] = UNSET
-    mapped_organization_uid: Union[Unset, UUID] = UNSET
+    description: str | Unset = UNSET
+    mapped_organization_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,7 +35,7 @@ class BackupServerCredentialsStandardInput:
 
         description = self.description
 
-        mapped_organization_uid: Union[Unset, str] = UNSET
+        mapped_organization_uid: str | Unset = UNSET
         if not isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = str(self.mapped_organization_uid)
 
@@ -53,7 +55,7 @@ class BackupServerCredentialsStandardInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         username = d.pop("username")
 
@@ -62,7 +64,7 @@ class BackupServerCredentialsStandardInput:
         description = d.pop("description", UNSET)
 
         _mapped_organization_uid = d.pop("mappedOrganizationUid", UNSET)
-        mapped_organization_uid: Union[Unset, UUID]
+        mapped_organization_uid: UUID | Unset
         if isinstance(_mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         else:

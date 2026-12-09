@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Saml2ServiceCertificateConfigurationUse(str, Enum):
+class Saml2ServiceCertificateConfigurationUse(StrEnum):
     BOTH = "Both"
     ENCRYPTION = "Encryption"
     SIGNING = "Signing"

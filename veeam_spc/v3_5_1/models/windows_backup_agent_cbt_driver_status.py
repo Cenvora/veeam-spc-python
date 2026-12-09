@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsBackupAgentCbtDriverStatus(str, Enum):
+class WindowsBackupAgentCbtDriverStatus(StrEnum):
     ERROR = "Error"
     INSTALLED = "Installed"
     INSTALLING = "Installing"

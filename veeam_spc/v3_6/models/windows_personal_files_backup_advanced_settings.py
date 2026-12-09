@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,12 +20,12 @@ class WindowsPersonalFilesBackupAdvancedSettings:
     Attributes:
         inclusions (list[WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem]): Profile folders that must be
             included in the backup scope.
-        exclude_network_account (Union[Unset, bool]): Indicates whether roaming user profiles must be excluded from the
-            backup scope. Default: False.
+        exclude_network_account (bool | Unset): Indicates whether roaming user profiles must be excluded from the backup
+            scope. Default: False.
     """
 
     inclusions: list[WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem]
-    exclude_network_account: Union[Unset, bool] = False
+    exclude_network_account: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -47,12 +49,14 @@ class WindowsPersonalFilesBackupAdvancedSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         inclusions = []
         _inclusions = d.pop("inclusions")
         for inclusions_item_data in _inclusions:
-            inclusions_item = WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem(inclusions_item_data)
+            inclusions_item = WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem(
+                inclusions_item_data
+            )
 
             inclusions.append(inclusions_item)
 

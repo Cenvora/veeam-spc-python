@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365JobLastStatus(str, Enum):
+class Vb365JobLastStatus(StrEnum):
     DELETING = "Deleting"
     DISCONNECTED = "Disconnected"
     FAILED = "Failed"

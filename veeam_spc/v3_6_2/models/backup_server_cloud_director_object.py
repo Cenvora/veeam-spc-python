@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_cloud_director_inventory_type import BackupServerCloudDirectorInventoryType
+from ..models.backup_server_cloud_director_inventory_type import (
+    BackupServerCloudDirectorInventoryType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerCloudDirectorObject")
@@ -90,7 +92,7 @@ class BackupServerCloudDirectorObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         host_name = d.pop("hostName")
 
@@ -123,7 +125,9 @@ class BackupServerCloudDirectorObject:
                 return data
             return cast(None | str | Unset, data)
 
-        vcd_organization_name = _parse_vcd_organization_name(d.pop("vcdOrganizationName", UNSET))
+        vcd_organization_name = _parse_vcd_organization_name(
+            d.pop("vcdOrganizationName", UNSET)
+        )
 
         def _parse_vcd_organization_uid(data: object) -> None | Unset | UUID:
             if data is None:
@@ -140,7 +144,9 @@ class BackupServerCloudDirectorObject:
                 pass
             return cast(None | Unset | UUID, data)
 
-        vcd_organization_uid = _parse_vcd_organization_uid(d.pop("vcdOrganizationUid", UNSET))
+        vcd_organization_uid = _parse_vcd_organization_uid(
+            d.pop("vcdOrganizationUid", UNSET)
+        )
 
         backup_server_cloud_director_object = cls(
             host_name=host_name,

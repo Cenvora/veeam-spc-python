@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,26 +16,26 @@ class Vb365Microsoft365BasicAuthenticationCommonConnectionSettings:
     """
     Attributes:
         account (str): User name of an account.
-        password (Union[None, str]): Password of an account.
-        grant_admin_access (Union[Unset, bool]): Indicates whether the `ApplicationImpersonation` role is assigned to an
+        password (None | str): Password of an account.
+        grant_admin_access (bool | Unset): Indicates whether the `ApplicationImpersonation` role is assigned to an
             account. This role is required to back up Microsoft Exchange Online mailboxes.
             To assign the ApplicationImpersonation role, make sure the account that you use is a member of the Organization
             Management group and has been granted the Role Management role in advance.
              Default: False.
-        use_custom_veeam_aad_application (Union[Unset, bool]): Indicates whether Veeam Backup for Microsoft 365 must use
-            Veeam Azure AD Application to connect to a Microsoft organization. Default: False.
+        use_custom_veeam_aad_application (bool | Unset): Indicates whether Veeam Backup for Microsoft 365 must use Veeam
+            Azure AD Application to connect to a Microsoft organization. Default: False.
     """
 
     account: str
-    password: Union[None, str]
-    grant_admin_access: Union[Unset, bool] = False
-    use_custom_veeam_aad_application: Union[Unset, bool] = False
+    password: None | str
+    grant_admin_access: bool | Unset = False
+    use_custom_veeam_aad_application: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         account = self.account
 
-        password: Union[None, str]
+        password: None | str
         password = self.password
 
         grant_admin_access = self.grant_admin_access
@@ -51,19 +53,21 @@ class Vb365Microsoft365BasicAuthenticationCommonConnectionSettings:
         if grant_admin_access is not UNSET:
             field_dict["grantAdminAccess"] = grant_admin_access
         if use_custom_veeam_aad_application is not UNSET:
-            field_dict["useCustomVeeamAADApplication"] = use_custom_veeam_aad_application
+            field_dict["useCustomVeeamAADApplication"] = (
+                use_custom_veeam_aad_application
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         account = d.pop("account")
 
-        def _parse_password(data: object) -> Union[None, str]:
+        def _parse_password(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         password = _parse_password(d.pop("password"))
 

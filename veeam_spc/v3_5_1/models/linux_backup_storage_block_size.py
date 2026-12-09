@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxBackupStorageBlockSize(str, Enum):
+class LinuxBackupStorageBlockSize(StrEnum):
     LAN = "Lan"
     LOCAL = "Local"
     LOCAL100TBPLUSBACKUP = "Local100TbPlusBackup"

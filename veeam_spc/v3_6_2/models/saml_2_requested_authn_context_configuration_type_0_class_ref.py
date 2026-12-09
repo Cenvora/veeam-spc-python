@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Saml2RequestedAuthnContextConfigurationType0ClassRef(str, Enum):
+class Saml2RequestedAuthnContextConfigurationType0ClassRef(StrEnum):
     AUTHENTICATEDTELEPHONY = "AuthenticatedTelephony"
     INTERNETPROTOCOL = "InternetProtocol"
     INTERNETPROTOCOLPASSWORD = "InternetProtocolPassword"

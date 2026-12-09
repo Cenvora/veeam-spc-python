@@ -3,11 +3,13 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
-from ...models.predownload_v_one_server_iso_response_200 import PredownloadVOneServerIsoResponse200
+from ...models.predownload_v_one_server_iso_response_200 import (
+    PredownloadVOneServerIsoResponse200,
+)
 from ...models.v_one_iso_predownload_input import VOneIsoPredownloadInput
 from ...types import UNSET, Response, Unset
 
@@ -50,7 +52,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | ErrorResponse | PredownloadVOneServerIsoResponse200:
     if response.status_code == 200:
         response_200 = PredownloadVOneServerIsoResponse200.from_dict(response.json())
@@ -67,7 +69,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | ErrorResponse | PredownloadVOneServerIsoResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -86,7 +88,7 @@ def sync_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | ErrorResponse | PredownloadVOneServerIsoResponse200]:
-    r"""Download Veeam ONE Upgrade Setup File
+    """Download Veeam ONE Upgrade Setup File
 
      Downloads the Veeam ONE upgrade setup file for further installation to a server with the specified
     UID.
@@ -97,11 +99,11 @@ def sync_detailed(
         x_request_id (UUID | Unset):
         x_client_version (str | Unset):
         body (VOneIsoPredownloadInput): Setup file predownload configuration. Example: {'path':
-            'C:\\ProgramData\\Veeam\\Veeam Availability Console'}.
+            'C:\\\\ProgramData\\\\Veeam\\\\Veeam Availability Console'}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | PredownloadVOneServerIsoResponse200]
@@ -131,7 +133,7 @@ def sync(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | ErrorResponse | PredownloadVOneServerIsoResponse200 | None:
-    r"""Download Veeam ONE Upgrade Setup File
+    """Download Veeam ONE Upgrade Setup File
 
      Downloads the Veeam ONE upgrade setup file for further installation to a server with the specified
     UID.
@@ -142,11 +144,11 @@ def sync(
         x_request_id (UUID | Unset):
         x_client_version (str | Unset):
         body (VOneIsoPredownloadInput): Setup file predownload configuration. Example: {'path':
-            'C:\\ProgramData\\Veeam\\Veeam Availability Console'}.
+            'C:\\\\ProgramData\\\\Veeam\\\\Veeam Availability Console'}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | PredownloadVOneServerIsoResponse200
@@ -171,7 +173,7 @@ async def asyncio_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | ErrorResponse | PredownloadVOneServerIsoResponse200]:
-    r"""Download Veeam ONE Upgrade Setup File
+    """Download Veeam ONE Upgrade Setup File
 
      Downloads the Veeam ONE upgrade setup file for further installation to a server with the specified
     UID.
@@ -182,11 +184,11 @@ async def asyncio_detailed(
         x_request_id (UUID | Unset):
         x_client_version (str | Unset):
         body (VOneIsoPredownloadInput): Setup file predownload configuration. Example: {'path':
-            'C:\\ProgramData\\Veeam\\Veeam Availability Console'}.
+            'C:\\\\ProgramData\\\\Veeam\\\\Veeam Availability Console'}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | PredownloadVOneServerIsoResponse200]
@@ -214,7 +216,7 @@ async def asyncio(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | ErrorResponse | PredownloadVOneServerIsoResponse200 | None:
-    r"""Download Veeam ONE Upgrade Setup File
+    """Download Veeam ONE Upgrade Setup File
 
      Downloads the Veeam ONE upgrade setup file for further installation to a server with the specified
     UID.
@@ -225,11 +227,11 @@ async def asyncio(
         x_request_id (UUID | Unset):
         x_client_version (str | Unset):
         body (VOneIsoPredownloadInput): Setup file predownload configuration. Example: {'path':
-            'C:\\ProgramData\\Veeam\\Veeam Availability Console'}.
+            'C:\\\\ProgramData\\\\Veeam\\\\Veeam Availability Console'}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | PredownloadVOneServerIsoResponse200

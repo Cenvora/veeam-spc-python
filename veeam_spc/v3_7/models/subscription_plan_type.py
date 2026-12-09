@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionPlanType(str, Enum):
+class SubscriptionPlanType(StrEnum):
     PREDEFINED = "Predefined"
     PROVIDER = "Provider"
     RESELLER = "Reseller"

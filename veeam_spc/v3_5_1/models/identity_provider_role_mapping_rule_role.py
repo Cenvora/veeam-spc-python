@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class IdentityProviderRoleMappingRuleRole(str, Enum):
+class IdentityProviderRoleMappingRuleRole(StrEnum):
     COMPANYADMINISTRATOR = "CompanyAdministrator"
     COMPANYINVOICEAUDITOR = "CompanyInvoiceAuditor"
     COMPANYLOCATIONADMINISTRATOR = "CompanyLocationAdministrator"

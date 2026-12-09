@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.user_mfa_policy_configuration_status import UserMfaPolicyConfigurationStatus
+from ..models.user_mfa_policy_configuration_status import (
+    UserMfaPolicyConfigurationStatus,
+)
 from ..models.user_mfa_policy_status import UserMfaPolicyStatus
 from ..models.user_role import UserRole
 from ..models.user_status import UserStatus
@@ -36,7 +38,7 @@ class User:
             UserMfaPolicyStatus.DISABLED.
         mfa_policy_configuration_status (UserMfaPolicyConfigurationStatus | Unset): Status of user MFA policy
             configuration. Default: UserMfaPolicyConfigurationStatus.NOTCONFIGURED.
-        credentials (CredentialsInfo | Unset):
+        credentials (CredentialsInfo | None | Unset): User credentials.
     """
 
     role: UserRole
@@ -49,10 +51,12 @@ class User:
     mfa_policy_configuration_status: UserMfaPolicyConfigurationStatus | Unset = (
         UserMfaPolicyConfigurationStatus.NOTCONFIGURED
     )
-    credentials: CredentialsInfo | Unset = UNSET
+    credentials: CredentialsInfo | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.credentials_info import CredentialsInfo
+
         role = self.role.value
 
         profile = self.profile.to_dict()
@@ -79,9 +83,13 @@ class User:
         if not isinstance(self.mfa_policy_configuration_status, Unset):
             mfa_policy_configuration_status = self.mfa_policy_configuration_status.value
 
-        credentials: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.credentials, Unset):
+        credentials: dict[str, Any] | None | Unset
+        if isinstance(self.credentials, Unset):
+            credentials = UNSET
+        elif isinstance(self.credentials, CredentialsInfo):
             credentials = self.credentials.to_dict()
+        else:
+            credentials = self.credentials
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -109,7 +117,7 @@ class User:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.credentials_info import CredentialsInfo
         from ..models.user_profile import UserProfile
 
@@ -153,14 +161,26 @@ class User:
         if isinstance(_mfa_policy_configuration_status, Unset):
             mfa_policy_configuration_status = UNSET
         else:
-            mfa_policy_configuration_status = UserMfaPolicyConfigurationStatus(_mfa_policy_configuration_status)
+            mfa_policy_configuration_status = UserMfaPolicyConfigurationStatus(
+                _mfa_policy_configuration_status
+            )
 
-        _credentials = d.pop("credentials", UNSET)
-        credentials: CredentialsInfo | Unset
-        if isinstance(_credentials, Unset):
-            credentials = UNSET
-        else:
-            credentials = CredentialsInfo.from_dict(_credentials)
+        def _parse_credentials(data: object) -> CredentialsInfo | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                credentials_type_0 = CredentialsInfo.from_dict(data)
+
+                return credentials_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CredentialsInfo | None | Unset, data)
+
+        credentials = _parse_credentials(d.pop("credentials", UNSET))
 
         user = cls(
             role=role,

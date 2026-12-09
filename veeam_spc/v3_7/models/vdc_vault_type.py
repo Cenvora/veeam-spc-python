@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VdcVaultType(str, Enum):
+class VdcVaultType(StrEnum):
     STANDARD = "Standard"
     UNKNOWN = "Unknown"
 

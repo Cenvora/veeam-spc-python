@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,22 +16,22 @@ T = TypeVar("T", bound="CompanySiteTrafficResource")
 class CompanySiteTrafficResource:
     """
     Attributes:
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        data_transfer_out_quota (Union[Unset, int]): Maximum amount of data transfer out traffic available to a company,
-            in bytes.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        data_transfer_out_quota (int | Unset): Maximum amount of data transfer out traffic available to a company, in
+            bytes.
             > Minimum value is equal to 1 GB. <br>
             > If quota is unlimited, the property value is 0.'
-        is_data_transfer_out_quota_unlimited (Union[Unset, bool]): Indicates whether the amount of data transfer out
-            traffic available to a company is unlimited. Default: True.
+        is_data_transfer_out_quota_unlimited (bool | Unset): Indicates whether the amount of data transfer out traffic
+            available to a company is unlimited. Default: True.
     """
 
-    site_uid: Union[Unset, UUID] = UNSET
-    data_transfer_out_quota: Union[Unset, int] = UNSET
-    is_data_transfer_out_quota_unlimited: Union[Unset, bool] = True
+    site_uid: UUID | Unset = UNSET
+    data_transfer_out_quota: int | Unset = UNSET
+    is_data_transfer_out_quota_unlimited: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
@@ -45,15 +47,17 @@ class CompanySiteTrafficResource:
         if data_transfer_out_quota is not UNSET:
             field_dict["dataTransferOutQuota"] = data_transfer_out_quota
         if is_data_transfer_out_quota_unlimited is not UNSET:
-            field_dict["isDataTransferOutQuotaUnlimited"] = is_data_transfer_out_quota_unlimited
+            field_dict["isDataTransferOutQuotaUnlimited"] = (
+                is_data_transfer_out_quota_unlimited
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
@@ -61,7 +65,9 @@ class CompanySiteTrafficResource:
 
         data_transfer_out_quota = d.pop("dataTransferOutQuota", UNSET)
 
-        is_data_transfer_out_quota_unlimited = d.pop("isDataTransferOutQuotaUnlimited", UNSET)
+        is_data_transfer_out_quota_unlimited = d.pop(
+            "isDataTransferOutQuotaUnlimited", UNSET
+        )
 
         company_site_traffic_resource = cls(
             site_uid=site_uid,

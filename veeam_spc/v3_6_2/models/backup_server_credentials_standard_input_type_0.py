@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -63,7 +63,7 @@ class BackupServerCredentialsStandardInputType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         username = d.pop("username")
 
@@ -93,7 +93,9 @@ class BackupServerCredentialsStandardInputType0:
                 pass
             return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
         backup_server_credentials_standard_input_type_0 = cls(
             username=username,

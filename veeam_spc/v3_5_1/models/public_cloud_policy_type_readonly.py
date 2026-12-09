@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudPolicyTypeReadonly(str, Enum):
+class PublicCloudPolicyTypeReadonly(StrEnum):
     CLOUDNETWORK = "CloudNetwork"
     DATABASE = "Database"
     FILESHARE = "FileShare"

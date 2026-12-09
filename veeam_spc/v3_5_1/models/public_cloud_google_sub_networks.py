@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +15,14 @@ T = TypeVar("T", bound="PublicCloudGoogleSubNetworks")
 class PublicCloudGoogleSubNetworks:
     """
     Attributes:
-        sub_network_id (Union[Unset, str]): ID assigned to a subnet.
-        name (Union[Unset, str]): Name of a subnet.
-        range_ (Union[Unset, str]): IP address range of a subnet.
+        sub_network_id (str | Unset): ID assigned to a subnet.
+        name (str | Unset): Name of a subnet.
+        range_ (str | Unset): IP address range of a subnet.
     """
 
-    sub_network_id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    range_: Union[Unset, str] = UNSET
+    sub_network_id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    range_: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,7 +45,7 @@ class PublicCloudGoogleSubNetworks:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         sub_network_id = d.pop("subNetworkId", UNSET)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365ProtectedObjectType(str, Enum):
+class Vb365ProtectedObjectType(StrEnum):
     GROUP = "Group"
     SITE = "Site"
     TEAMS = "Teams"

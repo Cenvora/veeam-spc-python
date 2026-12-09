@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetBackupServerVirtualServerAllTagsNameSortingDirection(str, Enum):
+class GetBackupServerVirtualServerAllTagsNameSortingDirection(StrEnum):
     ASCENDING = "ascending"
     DESCENDING = "descending"
 

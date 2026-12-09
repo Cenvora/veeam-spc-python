@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,29 +17,29 @@ class CompanyVb365BackupResourceInput:
     """
     Attributes:
         repository_uid (UUID): UID assigned to a backup repository.
-        proxy_uid (Union[None, UUID, Unset]): UID assigned to a backup proxy.
-        proxy_pool_uid (Union[None, UUID, Unset]): UID assigned to a backup proxy pool.
-        users_quota (Union[None, Unset, int]): Maximum number of protected user accounts.
-        is_users_quota_unlimited (Union[Unset, bool]): Indicates whether a number of protected user accounts is
-            unlimited. Default: True.
-        storage_quota (Union[None, Unset, int]): Maximum amount of Veeam Backup for Microsoft 365 repository storage
-            space that a company is allowed to use, in GB.
-        is_storage_quota_unlimited (Union[Unset, bool]): Indicates whether a storage quota is unlimited. Default: True.
+        proxy_uid (None | Unset | UUID): UID assigned to a backup proxy.
+        proxy_pool_uid (None | Unset | UUID): UID assigned to a backup proxy pool.
+        users_quota (int | None | Unset): Maximum number of protected user accounts.
+        is_users_quota_unlimited (bool | Unset): Indicates whether a number of protected user accounts is unlimited.
+            Default: True.
+        storage_quota (int | None | Unset): Maximum amount of Veeam Backup for Microsoft 365 repository storage space
+            that a company is allowed to use, in GB.
+        is_storage_quota_unlimited (bool | Unset): Indicates whether a storage quota is unlimited. Default: True.
     """
 
     repository_uid: UUID
-    proxy_uid: Union[None, UUID, Unset] = UNSET
-    proxy_pool_uid: Union[None, UUID, Unset] = UNSET
-    users_quota: Union[None, Unset, int] = UNSET
-    is_users_quota_unlimited: Union[Unset, bool] = True
-    storage_quota: Union[None, Unset, int] = UNSET
-    is_storage_quota_unlimited: Union[Unset, bool] = True
+    proxy_uid: None | Unset | UUID = UNSET
+    proxy_pool_uid: None | Unset | UUID = UNSET
+    users_quota: int | None | Unset = UNSET
+    is_users_quota_unlimited: bool | Unset = True
+    storage_quota: int | None | Unset = UNSET
+    is_storage_quota_unlimited: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         repository_uid = str(self.repository_uid)
 
-        proxy_uid: Union[None, Unset, str]
+        proxy_uid: None | str | Unset
         if isinstance(self.proxy_uid, Unset):
             proxy_uid = UNSET
         elif isinstance(self.proxy_uid, UUID):
@@ -45,7 +47,7 @@ class CompanyVb365BackupResourceInput:
         else:
             proxy_uid = self.proxy_uid
 
-        proxy_pool_uid: Union[None, Unset, str]
+        proxy_pool_uid: None | str | Unset
         if isinstance(self.proxy_pool_uid, Unset):
             proxy_pool_uid = UNSET
         elif isinstance(self.proxy_pool_uid, UUID):
@@ -53,7 +55,7 @@ class CompanyVb365BackupResourceInput:
         else:
             proxy_pool_uid = self.proxy_pool_uid
 
-        users_quota: Union[None, Unset, int]
+        users_quota: int | None | Unset
         if isinstance(self.users_quota, Unset):
             users_quota = UNSET
         else:
@@ -61,7 +63,7 @@ class CompanyVb365BackupResourceInput:
 
         is_users_quota_unlimited = self.is_users_quota_unlimited
 
-        storage_quota: Union[None, Unset, int]
+        storage_quota: int | None | Unset
         if isinstance(self.storage_quota, Unset):
             storage_quota = UNSET
         else:
@@ -92,11 +94,11 @@ class CompanyVb365BackupResourceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         repository_uid = UUID(d.pop("repositoryUid"))
 
-        def _parse_proxy_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_proxy_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -107,13 +109,13 @@ class CompanyVb365BackupResourceInput:
                 proxy_uid_type_0 = UUID(data)
 
                 return proxy_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         proxy_uid = _parse_proxy_uid(d.pop("proxyUid", UNSET))
 
-        def _parse_proxy_pool_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_proxy_pool_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -124,29 +126,29 @@ class CompanyVb365BackupResourceInput:
                 proxy_pool_uid_type_0 = UUID(data)
 
                 return proxy_pool_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         proxy_pool_uid = _parse_proxy_pool_uid(d.pop("proxyPoolUid", UNSET))
 
-        def _parse_users_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_users_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         users_quota = _parse_users_quota(d.pop("usersQuota", UNSET))
 
         is_users_quota_unlimited = d.pop("isUsersQuotaUnlimited", UNSET)
 
-        def _parse_storage_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_storage_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         storage_quota = _parse_storage_quota(d.pop("storageQuota", UNSET))
 

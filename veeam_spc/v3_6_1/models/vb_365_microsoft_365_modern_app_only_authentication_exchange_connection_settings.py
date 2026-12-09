@@ -1,35 +1,39 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-T = TypeVar("T", bound="Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings")
+T = TypeVar(
+    "T", bound="Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings"
+)
 
 
 @_attrs_define
 class Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings:
     """
     Attributes:
-        office_organization_name (Union[Unset, str]): Name of a Microsoft Exchange Online organization in the following
+        office_organization_name (str | Unset): Name of a Microsoft Exchange Online organization in the following
             format: `<name>.onmicrosoft.com`.
             > Required only for an existing Azure AD application.
-        account (Union[None, Unset, str]): Name of a Microsoft Exchange Online organization account.
+        account (None | str | Unset): Name of a Microsoft Exchange Online organization account.
             > Required only for an existing Azure AD application.
             > Is not required if Microsoft SharePoint Online connection settings and the `officeOrganizationName` property
             value are specified.
     """
 
-    office_organization_name: Union[Unset, str] = UNSET
-    account: Union[None, Unset, str] = UNSET
+    office_organization_name: str | Unset = UNSET
+    account: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         office_organization_name = self.office_organization_name
 
-        account: Union[None, Unset, str]
+        account: None | str | Unset
         if isinstance(self.account, Unset):
             account = UNSET
         else:
@@ -46,16 +50,16 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         office_organization_name = d.pop("officeOrganizationName", UNSET)
 
-        def _parse_account(data: object) -> Union[None, Unset, str]:
+        def _parse_account(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         account = _parse_account(d.pop("account", UNSET))
 

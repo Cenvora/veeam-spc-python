@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CompanyPermissionsNullableItem(str, Enum):
+class CompanyPermissionsNullableItem(StrEnum):
     REST = "REST"
     UNKNOWN = "Unknown"
 

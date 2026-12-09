@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,16 +25,15 @@ class LinuxBackupPolicyInput:
         operation_mode (BackupJobOperationMode): Backup job operation mode.
         access_mode (BackupPolicyAccessMode): Backup policy access mode.
         job_configuration (LinuxBackupJobConfiguration):
-        description (Union[Unset, str]): Backup policy description. Default: ''.
-        create_subtenants (Union[Unset, bool]): Defines whether a subtenant must be created for each Veeam Agent for
-            Linux.
+        description (str | Unset): Backup policy description. Default: ''.
+        create_subtenants (bool | Unset): Defines whether a subtenant must be created for each Veeam Agent for Linux.
             > Available if a cloud repository is selected as backup destination.
              Default: True.
-        unlimited_subtenant_quota (Union[Unset, bool]): Defines whether a subtenant can consume unlimited amount of
-            space on a repository.
+        unlimited_subtenant_quota (bool | Unset): Defines whether a subtenant can consume unlimited amount of space on a
+            repository.
             > Available if a cloud repository is selected as backup destination.
              Default: False.
-        repository_quota_gb (Union[Unset, int]): Maximum amount of space that a subtenant can consume on a repository.
+        repository_quota_gb (int | Unset): Maximum amount of space that a subtenant can consume on a repository.
             > If a subtenant can consume unlimited amount of space, the value of this property is ignored. <br>
             > Available if a cloud repository is selected as backup destination.
              Default: 100.
@@ -41,11 +42,11 @@ class LinuxBackupPolicyInput:
     name: str
     operation_mode: BackupJobOperationMode
     access_mode: BackupPolicyAccessMode
-    job_configuration: "LinuxBackupJobConfiguration"
-    description: Union[Unset, str] = ""
-    create_subtenants: Union[Unset, bool] = True
-    unlimited_subtenant_quota: Union[Unset, bool] = False
-    repository_quota_gb: Union[Unset, int] = 100
+    job_configuration: LinuxBackupJobConfiguration
+    description: str | Unset = ""
+    create_subtenants: bool | Unset = True
+    unlimited_subtenant_quota: bool | Unset = False
+    repository_quota_gb: int | Unset = 100
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -87,7 +88,7 @@ class LinuxBackupPolicyInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_backup_job_configuration import LinuxBackupJobConfiguration
 
         d = dict(src_dict)
@@ -97,7 +98,9 @@ class LinuxBackupPolicyInput:
 
         access_mode = BackupPolicyAccessMode(d.pop("accessMode"))
 
-        job_configuration = LinuxBackupJobConfiguration.from_dict(d.pop("jobConfiguration"))
+        job_configuration = LinuxBackupJobConfiguration.from_dict(
+            d.pop("jobConfiguration")
+        )
 
         description = d.pop("description", UNSET)
 

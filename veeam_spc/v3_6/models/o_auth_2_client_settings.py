@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,17 +18,17 @@ class OAuth2ClientSettings:
     Attributes:
         kind (OAuth2ClientSettingsKind): Type of OAuth 2.0 identity provider.
         client_id (str): ID assigned to a client.
-        client_secret (Union[Unset, str]): Client secret.
-        scope (Union[Unset, str]): Access token scope.
+        client_secret (str | Unset): Client secret.
+        scope (str | Unset): Access token scope.
             > Leave empty to use default scope.
-        tenant_id (Union[Unset, str]): Tenant ID for Azure OAuth 2.0 service provider.
+        tenant_id (str | Unset): Tenant ID for Azure OAuth 2.0 service provider.
     """
 
     kind: OAuth2ClientSettingsKind
     client_id: str
-    client_secret: Union[Unset, str] = UNSET
-    scope: Union[Unset, str] = UNSET
-    tenant_id: Union[Unset, str] = UNSET
+    client_secret: str | Unset = UNSET
+    scope: str | Unset = UNSET
+    tenant_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -58,7 +60,7 @@ class OAuth2ClientSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         kind = OAuth2ClientSettingsKind(d.pop("kind"))
 

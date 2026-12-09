@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -70,13 +70,15 @@ class ActiveDirectoryTreeNode:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         name = d.pop("name", UNSET)
 
-        def _parse_children(data: object) -> list[ActiveDirectoryTreeNode] | None | Unset:
+        def _parse_children(
+            data: object,
+        ) -> list[ActiveDirectoryTreeNode] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -87,7 +89,9 @@ class ActiveDirectoryTreeNode:
                 children_type_0 = []
                 _children_type_0 = data
                 for children_type_0_item_data in _children_type_0:
-                    children_type_0_item = ActiveDirectoryTreeNode.from_dict(children_type_0_item_data)
+                    children_type_0_item = ActiveDirectoryTreeNode.from_dict(
+                        children_type_0_item_data
+                    )
 
                     children_type_0.append(children_type_0_item)
 

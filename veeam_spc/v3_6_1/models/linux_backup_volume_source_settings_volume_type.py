@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxBackupVolumeSourceSettingsVolumeType(str, Enum):
+class LinuxBackupVolumeSourceSettingsVolumeType(StrEnum):
     BTRFS = "BTRFS"
     DEVICE = "Device"
     LVM = "LVM"

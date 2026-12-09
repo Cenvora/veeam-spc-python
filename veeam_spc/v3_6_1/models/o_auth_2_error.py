@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,24 +20,24 @@ class OAuth2Error:
             or no sufficient rights.', 'error_uri': None}
 
     Attributes:
-        error (Union[Unset, OAuth2ErrorError]): Error type.
-        error_description (Union[Unset, str]): Error description.
-        error_uri (Union[None, Unset, str]): Error URI.
+        error (OAuth2ErrorError | Unset): Error type.
+        error_description (str | Unset): Error description.
+        error_uri (None | str | Unset): Error URI.
     """
 
-    error: Union[Unset, OAuth2ErrorError] = UNSET
-    error_description: Union[Unset, str] = UNSET
-    error_uri: Union[None, Unset, str] = UNSET
+    error: OAuth2ErrorError | Unset = UNSET
+    error_description: str | Unset = UNSET
+    error_uri: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        error: Union[Unset, str] = UNSET
+        error: str | Unset = UNSET
         if not isinstance(self.error, Unset):
             error = self.error.value
 
         error_description = self.error_description
 
-        error_uri: Union[None, Unset, str]
+        error_uri: None | str | Unset
         if isinstance(self.error_uri, Unset):
             error_uri = UNSET
         else:
@@ -54,10 +56,10 @@ class OAuth2Error:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _error = d.pop("error", UNSET)
-        error: Union[Unset, OAuth2ErrorError]
+        error: OAuth2ErrorError | Unset
         if isinstance(_error, Unset):
             error = UNSET
         else:
@@ -65,12 +67,12 @@ class OAuth2Error:
 
         error_description = d.pop("error_description", UNSET)
 
-        def _parse_error_uri(data: object) -> Union[None, Unset, str]:
+        def _parse_error_uri(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         error_uri = _parse_error_uri(d.pop("error_uri", UNSET))
 

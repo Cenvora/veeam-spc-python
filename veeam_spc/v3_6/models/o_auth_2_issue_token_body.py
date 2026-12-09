@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,38 +18,38 @@ class OAuth2IssueTokenBody:
     """
     Attributes:
         grant_type (OAuth2IssueTokenBodyGrantType): Grant type according to RFC 6749. Example: password.
-        username (Union[Unset, str]): User name.
+        username (str | Unset): User name.
             > Used with the `password` grant type.
              Example: restv3vacadministrator.
-        password (Union[Unset, str]): Password.
+        password (str | Unset): Password.
             > Used with the `password` grant type.
              Example: secretPassword.
-        refresh_token (Union[Unset, str]): Refresh token.
+        refresh_token (str | Unset): Refresh token.
             > Used with the `refresh_token` and `as` grant type.
-        mfa_token (Union[Unset, str]): Multi-factor authentication token.
+        mfa_token (str | Unset): Multi-factor authentication token.
             > Used with the `mfa` grant type.
-        mfa_code (Union[Unset, str]): Multi-factor authentication code.
+        mfa_code (str | Unset): Multi-factor authentication code.
             > Used with the `mfa` grant type.
-        code (Union[Unset, str]): Authorization code.
+        code (str | Unset): Authorization code.
             > Used with the `authorization_code` grant type.
-        public_key (Union[Unset, str]): Public key encoded in the Base64 format.
+        public_key (str | Unset): Public key encoded in the Base64 format.
             > Used with the `public_key` grant type.
-        user_uid (Union[Unset, UUID]): UID assigned to a user whose account must be used for authentication.
+        user_uid (UUID | Unset): UID assigned to a user whose account must be used for authentication.
             > Used with the `as` grant type.
-        read_only (Union[Unset, bool]): Defines whether a read-only access token must be issued.
+        read_only (bool | Unset): Defines whether a read-only access token must be issued.
             > Used with any grant type.
     """
 
     grant_type: OAuth2IssueTokenBodyGrantType
-    username: Union[Unset, str] = UNSET
-    password: Union[Unset, str] = UNSET
-    refresh_token: Union[Unset, str] = UNSET
-    mfa_token: Union[Unset, str] = UNSET
-    mfa_code: Union[Unset, str] = UNSET
-    code: Union[Unset, str] = UNSET
-    public_key: Union[Unset, str] = UNSET
-    user_uid: Union[Unset, UUID] = UNSET
-    read_only: Union[Unset, bool] = UNSET
+    username: str | Unset = UNSET
+    password: str | Unset = UNSET
+    refresh_token: str | Unset = UNSET
+    mfa_token: str | Unset = UNSET
+    mfa_code: str | Unset = UNSET
+    code: str | Unset = UNSET
+    public_key: str | Unset = UNSET
+    user_uid: UUID | Unset = UNSET
+    read_only: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -67,7 +69,7 @@ class OAuth2IssueTokenBody:
 
         public_key = self.public_key
 
-        user_uid: Union[Unset, str] = UNSET
+        user_uid: str | Unset = UNSET
         if not isinstance(self.user_uid, Unset):
             user_uid = str(self.user_uid)
 
@@ -102,7 +104,7 @@ class OAuth2IssueTokenBody:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         grant_type = OAuth2IssueTokenBodyGrantType(d.pop("grant_type"))
 
@@ -121,7 +123,7 @@ class OAuth2IssueTokenBody:
         public_key = d.pop("public_key", UNSET)
 
         _user_uid = d.pop("userUid", UNSET)
-        user_uid: Union[Unset, UUID]
+        user_uid: UUID | Unset
         if isinstance(_user_uid, Unset):
             user_uid = UNSET
         else:

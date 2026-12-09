@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MachinesNetworkTrustOptionsTrustOption(str, Enum):
+class MachinesNetworkTrustOptionsTrustOption(StrEnum):
     ALL = "All"
     KNOWNLIST = "KnownList"
     UNKNOWN = "Unknown"

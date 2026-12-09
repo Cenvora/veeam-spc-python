@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -52,7 +52,7 @@ class VbrPatchConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_allow_auto_reboot(data: object) -> bool | None | Unset:
@@ -71,7 +71,9 @@ class VbrPatchConfiguration:
                 return data
             return cast(bool | None | Unset, data)
 
-        stop_all_activities = _parse_stop_all_activities(d.pop("stopAllActivities", UNSET))
+        stop_all_activities = _parse_stop_all_activities(
+            d.pop("stopAllActivities", UNSET)
+        )
 
         vbr_patch_configuration = cls(
             allow_auto_reboot=allow_auto_reboot,

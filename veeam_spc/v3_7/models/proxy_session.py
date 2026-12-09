@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.proxy_product import ProxyProduct
 from ..types import UNSET, Unset
@@ -72,7 +71,7 @@ class ProxySession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _user_uid = d.pop("userUid", UNSET)
         user_uid: UUID | Unset
@@ -100,14 +99,14 @@ class ProxySession:
         if isinstance(_creation_time, Unset):
             creation_time = UNSET
         else:
-            creation_time = isoparse(_creation_time)
+            creation_time = datetime.datetime.fromisoformat(_creation_time)
 
         _last_action_time = d.pop("lastActionTime", UNSET)
         last_action_time: datetime.datetime | Unset
         if isinstance(_last_action_time, Unset):
             last_action_time = UNSET
         else:
-            last_action_time = isoparse(_last_action_time)
+            last_action_time = datetime.datetime.fromisoformat(_last_action_time)
 
         proxy_session = cls(
             user_uid=user_uid,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobScheduleType(str, Enum):
+class BackupServerJobScheduleType(StrEnum):
     BACKUPWINDOW = "BackupWindow"
     CHAINED = "Chained"
     CONTINUOUSLY = "Continuously"

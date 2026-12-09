@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,45 +24,48 @@ T = TypeVar("T", bound="BackupServerJobScheduleOptionsMonthly")
 class BackupServerJobScheduleOptionsMonthly:
     """
     Attributes:
-        time (Union[None, Unset, str]): Time of the day when a job must start.
-        time_utc (Union[None, Unset, str]): Time of the day when a job must start, in UTC.
-        day_number_in_month (Union[Unset, BackupServerJobScheduleOptionsMonthlyDayNumberInMonth]): Ordinal number of the
-            week on which a job must start.
-        day_of_week (Union[Unset, BackupServerJobScheduleOptionsMonthlyDayOfWeek]): Day of the week on which a job must
-            start.
-        months (Union[None, Unset, list[BackupServerJobScheduleOptionsMonthlyMonthsType0Item]]): Array of the monthswhen
-            a job must start.
+        time (None | str | Unset): Time of the day when a job must start.
+        time_utc (None | str | Unset): Time of the day when a job must start, in UTC.
+        day_number_in_month (BackupServerJobScheduleOptionsMonthlyDayNumberInMonth | Unset): Ordinal number of the week
+            on which a job must start.
+        day_of_week (BackupServerJobScheduleOptionsMonthlyDayOfWeek | Unset): Day of the week on which a job must start.
+        months (list[BackupServerJobScheduleOptionsMonthlyMonthsType0Item] | None | Unset): Array of the monthswhen a
+            job must start.
     """
 
-    time: Union[None, Unset, str] = UNSET
-    time_utc: Union[None, Unset, str] = UNSET
-    day_number_in_month: Union[Unset, BackupServerJobScheduleOptionsMonthlyDayNumberInMonth] = UNSET
-    day_of_week: Union[Unset, BackupServerJobScheduleOptionsMonthlyDayOfWeek] = UNSET
-    months: Union[None, Unset, list[BackupServerJobScheduleOptionsMonthlyMonthsType0Item]] = UNSET
+    time: None | str | Unset = UNSET
+    time_utc: None | str | Unset = UNSET
+    day_number_in_month: (
+        BackupServerJobScheduleOptionsMonthlyDayNumberInMonth | Unset
+    ) = UNSET
+    day_of_week: BackupServerJobScheduleOptionsMonthlyDayOfWeek | Unset = UNSET
+    months: (
+        list[BackupServerJobScheduleOptionsMonthlyMonthsType0Item] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        time: Union[None, Unset, str]
+        time: None | str | Unset
         if isinstance(self.time, Unset):
             time = UNSET
         else:
             time = self.time
 
-        time_utc: Union[None, Unset, str]
+        time_utc: None | str | Unset
         if isinstance(self.time_utc, Unset):
             time_utc = UNSET
         else:
             time_utc = self.time_utc
 
-        day_number_in_month: Union[Unset, str] = UNSET
+        day_number_in_month: str | Unset = UNSET
         if not isinstance(self.day_number_in_month, Unset):
             day_number_in_month = self.day_number_in_month.value
 
-        day_of_week: Union[Unset, str] = UNSET
+        day_of_week: str | Unset = UNSET
         if not isinstance(self.day_of_week, Unset):
             day_of_week = self.day_of_week.value
 
-        months: Union[None, Unset, list[str]]
+        months: list[str] | None | Unset
         if isinstance(self.months, Unset):
             months = UNSET
         elif isinstance(self.months, list):
@@ -89,36 +94,40 @@ class BackupServerJobScheduleOptionsMonthly:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_time(data: object) -> Union[None, Unset, str]:
+        def _parse_time(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         time = _parse_time(d.pop("time", UNSET))
 
-        def _parse_time_utc(data: object) -> Union[None, Unset, str]:
+        def _parse_time_utc(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         time_utc = _parse_time_utc(d.pop("timeUtc", UNSET))
 
         _day_number_in_month = d.pop("dayNumberInMonth", UNSET)
-        day_number_in_month: Union[Unset, BackupServerJobScheduleOptionsMonthlyDayNumberInMonth]
+        day_number_in_month: (
+            BackupServerJobScheduleOptionsMonthlyDayNumberInMonth | Unset
+        )
         if isinstance(_day_number_in_month, Unset):
             day_number_in_month = UNSET
         else:
-            day_number_in_month = BackupServerJobScheduleOptionsMonthlyDayNumberInMonth(_day_number_in_month)
+            day_number_in_month = BackupServerJobScheduleOptionsMonthlyDayNumberInMonth(
+                _day_number_in_month
+            )
 
         _day_of_week = d.pop("dayOfWeek", UNSET)
-        day_of_week: Union[Unset, BackupServerJobScheduleOptionsMonthlyDayOfWeek]
+        day_of_week: BackupServerJobScheduleOptionsMonthlyDayOfWeek | Unset
         if isinstance(_day_of_week, Unset):
             day_of_week = UNSET
         else:
@@ -126,7 +135,7 @@ class BackupServerJobScheduleOptionsMonthly:
 
         def _parse_months(
             data: object,
-        ) -> Union[None, Unset, list[BackupServerJobScheduleOptionsMonthlyMonthsType0Item]]:
+        ) -> list[BackupServerJobScheduleOptionsMonthlyMonthsType0Item] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -137,14 +146,23 @@ class BackupServerJobScheduleOptionsMonthly:
                 months_type_0 = []
                 _months_type_0 = data
                 for months_type_0_item_data in _months_type_0:
-                    months_type_0_item = BackupServerJobScheduleOptionsMonthlyMonthsType0Item(months_type_0_item_data)
+                    months_type_0_item = (
+                        BackupServerJobScheduleOptionsMonthlyMonthsType0Item(
+                            months_type_0_item_data
+                        )
+                    )
 
                     months_type_0.append(months_type_0_item)
 
                 return months_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[BackupServerJobScheduleOptionsMonthlyMonthsType0Item]], data)
+            return cast(
+                list[BackupServerJobScheduleOptionsMonthlyMonthsType0Item]
+                | None
+                | Unset,
+                data,
+            )
 
         months = _parse_months(d.pop("months", UNSET))
 

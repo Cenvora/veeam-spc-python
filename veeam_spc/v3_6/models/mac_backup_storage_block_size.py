@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MacBackupStorageBlockSize(str, Enum):
+class MacBackupStorageBlockSize(StrEnum):
     LAN512KB = "Lan512KB"
     LOCAL1MB = "Local1Mb"
     LOCALPB4MB = "LocalPb4MB"

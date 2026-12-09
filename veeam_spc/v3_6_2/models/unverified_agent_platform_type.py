@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UnverifiedAgentPlatformType(str, Enum):
+class UnverifiedAgentPlatformType(StrEnum):
     LINUX = "Linux"
     MAC = "Mac"
     UNKNOWN = "Unknown"

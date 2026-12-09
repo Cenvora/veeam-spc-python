@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsDailyScheduleSettingsSpecificDaysType0Item(str, Enum):
+class WindowsDailyScheduleSettingsSpecificDaysType0Item(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

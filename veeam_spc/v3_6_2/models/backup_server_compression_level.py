@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerCompressionLevel(str, Enum):
+class BackupServerCompressionLevel(StrEnum):
     DEDUPLICATIONFRIENDLY = "DeduplicationFriendly"
     EXTREME = "Extreme"
     HIGH = "High"

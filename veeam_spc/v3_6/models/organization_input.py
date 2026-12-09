@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,45 +16,45 @@ class OrganizationInput:
     """
     Attributes:
         name (str): Name of an organization.
-        alias (Union[Unset, str]): Alias of an organization.
-        tax_id (Union[Unset, str]): Organization Tax ID.
-        email (Union[Unset, str]): Contact email address.
-        phone (Union[Unset, str]): Telephone number of a primary contact of an organization.
-        country (Union[Unset, int]): System ID assigned to an organization country of residence.
-        state (Union[Unset, int]): System ID assigned to a USA state where an organization is located.
-        country_name (Union[Unset, str]): Country name.
-        region_name (Union[Unset, str]): Region name.
-        city (Union[Unset, str]): City where an organization is located.
-        street (Union[Unset, str]): Street where an organization is located.
-        location_admin_0_code (Union[Unset, str]): Code of a country where an organization is located.
-        location_admin_1_code (Union[Unset, str]): Code of a state, region or area where an organization is located.
-        location_admin_2_code (Union[Unset, str]): Code of a district or municipality where an organization is located.
-        notes (Union[Unset, str]): Additional information about an organization.
-        zip_code (Union[Unset, str]): Postal code.
-        website (Union[Unset, str]): Organization website.
-        veeam_tenant_id (Union[Unset, str]): ID of an organization used in Veeam records.
-        company_id (Union[Unset, str]): ID of an organization used for 3rd party applications.
+        alias (str | Unset): Alias of an organization.
+        tax_id (str | Unset): Organization Tax ID.
+        email (str | Unset): Contact email address.
+        phone (str | Unset): Telephone number of a primary contact of an organization.
+        country (int | Unset): System ID assigned to an organization country of residence.
+        state (int | Unset): System ID assigned to a USA state where an organization is located.
+        country_name (str | Unset): Country name.
+        region_name (str | Unset): Region name.
+        city (str | Unset): City where an organization is located.
+        street (str | Unset): Street where an organization is located.
+        location_admin_0_code (str | Unset): Code of a country where an organization is located.
+        location_admin_1_code (str | Unset): Code of a state, region or area where an organization is located.
+        location_admin_2_code (str | Unset): Code of a district or municipality where an organization is located.
+        notes (str | Unset): Additional information about an organization.
+        zip_code (str | Unset): Postal code.
+        website (str | Unset): Organization website.
+        veeam_tenant_id (str | Unset): ID of an organization used in Veeam records.
+        company_id (str | Unset): ID of an organization used for 3rd party applications.
     """
 
     name: str
-    alias: Union[Unset, str] = UNSET
-    tax_id: Union[Unset, str] = UNSET
-    email: Union[Unset, str] = UNSET
-    phone: Union[Unset, str] = UNSET
-    country: Union[Unset, int] = UNSET
-    state: Union[Unset, int] = UNSET
-    country_name: Union[Unset, str] = UNSET
-    region_name: Union[Unset, str] = UNSET
-    city: Union[Unset, str] = UNSET
-    street: Union[Unset, str] = UNSET
-    location_admin_0_code: Union[Unset, str] = UNSET
-    location_admin_1_code: Union[Unset, str] = UNSET
-    location_admin_2_code: Union[Unset, str] = UNSET
-    notes: Union[Unset, str] = UNSET
-    zip_code: Union[Unset, str] = UNSET
-    website: Union[Unset, str] = UNSET
-    veeam_tenant_id: Union[Unset, str] = UNSET
-    company_id: Union[Unset, str] = UNSET
+    alias: str | Unset = UNSET
+    tax_id: str | Unset = UNSET
+    email: str | Unset = UNSET
+    phone: str | Unset = UNSET
+    country: int | Unset = UNSET
+    state: int | Unset = UNSET
+    country_name: str | Unset = UNSET
+    region_name: str | Unset = UNSET
+    city: str | Unset = UNSET
+    street: str | Unset = UNSET
+    location_admin_0_code: str | Unset = UNSET
+    location_admin_1_code: str | Unset = UNSET
+    location_admin_2_code: str | Unset = UNSET
+    notes: str | Unset = UNSET
+    zip_code: str | Unset = UNSET
+    website: str | Unset = UNSET
+    veeam_tenant_id: str | Unset = UNSET
+    company_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -141,7 +143,7 @@ class OrganizationInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 

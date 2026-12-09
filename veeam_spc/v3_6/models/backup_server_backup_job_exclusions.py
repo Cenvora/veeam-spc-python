@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,9 +9,15 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_exclusions_templates import BackupServerBackupJobExclusionsTemplates
-    from ..models.backup_server_backup_job_vmware_object_disk import BackupServerBackupJobVmwareObjectDisk
-    from ..models.backup_server_backup_job_vmware_object_size import BackupServerBackupJobVmwareObjectSize
+    from ..models.backup_server_backup_job_exclusions_templates import (
+        BackupServerBackupJobExclusionsTemplates,
+    )
+    from ..models.backup_server_backup_job_vmware_object_disk import (
+        BackupServerBackupJobVmwareObjectDisk,
+    )
+    from ..models.backup_server_backup_job_vmware_object_size import (
+        BackupServerBackupJobVmwareObjectSize,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobExclusions")
@@ -20,33 +28,32 @@ class BackupServerBackupJobExclusions:
     """Array of objects excluded from a backup job.
 
     Attributes:
-        vms (Union[Unset, list['BackupServerBackupJobVmwareObjectSize']]): Array of VMs excluded from a backup job.
-        disks (Union[Unset, list['BackupServerBackupJobVmwareObjectDisk']]): Array of VM disks excluded from a backup
-            job.
-        templates (Union[Unset, BackupServerBackupJobExclusionsTemplates]): Excluded VM templates.
+        vms (list[BackupServerBackupJobVmwareObjectSize] | Unset): Array of VMs excluded from a backup job.
+        disks (list[BackupServerBackupJobVmwareObjectDisk] | Unset): Array of VM disks excluded from a backup job.
+        templates (BackupServerBackupJobExclusionsTemplates | Unset): Excluded VM templates.
     """
 
-    vms: Union[Unset, list["BackupServerBackupJobVmwareObjectSize"]] = UNSET
-    disks: Union[Unset, list["BackupServerBackupJobVmwareObjectDisk"]] = UNSET
-    templates: Union[Unset, "BackupServerBackupJobExclusionsTemplates"] = UNSET
+    vms: list[BackupServerBackupJobVmwareObjectSize] | Unset = UNSET
+    disks: list[BackupServerBackupJobVmwareObjectDisk] | Unset = UNSET
+    templates: BackupServerBackupJobExclusionsTemplates | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        vms: Union[Unset, list[dict[str, Any]]] = UNSET
+        vms: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.vms, Unset):
             vms = []
             for vms_item_data in self.vms:
                 vms_item = vms_item_data.to_dict()
                 vms.append(vms_item)
 
-        disks: Union[Unset, list[dict[str, Any]]] = UNSET
+        disks: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.disks, Unset):
             disks = []
             for disks_item_data in self.disks:
                 disks_item = disks_item_data.to_dict()
                 disks.append(disks_item)
 
-        templates: Union[Unset, dict[str, Any]] = UNSET
+        templates: dict[str, Any] | Unset = UNSET
         if not isinstance(self.templates, Unset):
             templates = self.templates.to_dict()
 
@@ -63,28 +70,42 @@ class BackupServerBackupJobExclusions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_exclusions_templates import BackupServerBackupJobExclusionsTemplates
-        from ..models.backup_server_backup_job_vmware_object_disk import BackupServerBackupJobVmwareObjectDisk
-        from ..models.backup_server_backup_job_vmware_object_size import BackupServerBackupJobVmwareObjectSize
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_exclusions_templates import (
+            BackupServerBackupJobExclusionsTemplates,
+        )
+        from ..models.backup_server_backup_job_vmware_object_disk import (
+            BackupServerBackupJobVmwareObjectDisk,
+        )
+        from ..models.backup_server_backup_job_vmware_object_size import (
+            BackupServerBackupJobVmwareObjectSize,
+        )
 
         d = dict(src_dict)
-        vms = []
         _vms = d.pop("vms", UNSET)
-        for vms_item_data in _vms or []:
-            vms_item = BackupServerBackupJobVmwareObjectSize.from_dict(vms_item_data)
+        vms: list[BackupServerBackupJobVmwareObjectSize] | Unset = UNSET
+        if _vms is not UNSET:
+            vms = []
+            for vms_item_data in _vms:
+                vms_item = BackupServerBackupJobVmwareObjectSize.from_dict(
+                    vms_item_data
+                )
 
-            vms.append(vms_item)
+                vms.append(vms_item)
 
-        disks = []
         _disks = d.pop("disks", UNSET)
-        for disks_item_data in _disks or []:
-            disks_item = BackupServerBackupJobVmwareObjectDisk.from_dict(disks_item_data)
+        disks: list[BackupServerBackupJobVmwareObjectDisk] | Unset = UNSET
+        if _disks is not UNSET:
+            disks = []
+            for disks_item_data in _disks:
+                disks_item = BackupServerBackupJobVmwareObjectDisk.from_dict(
+                    disks_item_data
+                )
 
-            disks.append(disks_item)
+                disks.append(disks_item)
 
         _templates = d.pop("templates", UNSET)
-        templates: Union[Unset, BackupServerBackupJobExclusionsTemplates]
+        templates: BackupServerBackupJobExclusionsTemplates | Unset
         if isinstance(_templates, Unset):
             templates = UNSET
         else:

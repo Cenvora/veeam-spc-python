@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,14 +18,14 @@ class BackupServerVirtualApplication:
     Attributes:
         urn (str): URN of a vApp.
         name (str): Name of a vApp.
-        vcd_organization_uid (Union[Unset, UUID]): UID assigned to a VMware Cloud Director organization.
-        vcd_organization_name (Union[Unset, str]): Name of a VMware Cloud Director organization.
+        vcd_organization_uid (UUID | Unset): UID assigned to a VMware Cloud Director organization.
+        vcd_organization_name (str | Unset): Name of a VMware Cloud Director organization.
     """
 
     urn: str
     name: str
-    vcd_organization_uid: Union[Unset, UUID] = UNSET
-    vcd_organization_name: Union[Unset, str] = UNSET
+    vcd_organization_uid: UUID | Unset = UNSET
+    vcd_organization_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,7 +33,7 @@ class BackupServerVirtualApplication:
 
         name = self.name
 
-        vcd_organization_uid: Union[Unset, str] = UNSET
+        vcd_organization_uid: str | Unset = UNSET
         if not isinstance(self.vcd_organization_uid, Unset):
             vcd_organization_uid = str(self.vcd_organization_uid)
 
@@ -53,14 +55,14 @@ class BackupServerVirtualApplication:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         urn = d.pop("urn")
 
         name = d.pop("name")
 
         _vcd_organization_uid = d.pop("vcdOrganizationUid", UNSET)
-        vcd_organization_uid: Union[Unset, UUID]
+        vcd_organization_uid: UUID | Unset
         if isinstance(_vcd_organization_uid, Unset):
             vcd_organization_uid = UNSET
         else:

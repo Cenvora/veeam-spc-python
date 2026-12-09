@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedComputerManagedByConsoleJobTargetType(str, Enum):
+class ProtectedComputerManagedByConsoleJobTargetType(StrEnum):
     CLOUD = "Cloud"
     LOCAL = "Local"
     UNKNOWN = "Unknown"

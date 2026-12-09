@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365BackupRepositoryDailyType(str, Enum):
+class Vb365BackupRepositoryDailyType(StrEnum):
     EVERYDAY = "Everyday"
     FRIDAY = "Friday"
     MONDAY = "Monday"

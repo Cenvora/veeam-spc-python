@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.public_cloud_sql_account_database_type import PublicCloudSqlAccountDatabaseType
+from ..models.public_cloud_sql_account_database_type import (
+    PublicCloudSqlAccountDatabaseType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="NewPublicCloudSqlAccount")
@@ -17,18 +21,18 @@ class NewPublicCloudSqlAccount:
     Attributes:
         account_name (str): Name of a public cloud SQL account.
         database_type (PublicCloudSqlAccountDatabaseType): Type of a public cloud SQL database.
-        user_name (Union[None, str]): User name.
-        password (Union[None, str]): Password.
+        user_name (None | str): User name.
+        password (None | str): Password.
         appliance_uid (UUID): UID assigned to a Veeam Backup for Public Clouds appliance.
-        description (Union[None, Unset, str]): Description of a public cloud SQL account.
+        description (None | str | Unset): Description of a public cloud SQL account.
     """
 
     account_name: str
     database_type: PublicCloudSqlAccountDatabaseType
-    user_name: Union[None, str]
-    password: Union[None, str]
+    user_name: None | str
+    password: None | str
     appliance_uid: UUID
-    description: Union[None, Unset, str] = UNSET
+    description: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,15 +40,15 @@ class NewPublicCloudSqlAccount:
 
         database_type = self.database_type.value
 
-        user_name: Union[None, str]
+        user_name: None | str
         user_name = self.user_name
 
-        password: Union[None, str]
+        password: None | str
         password = self.password
 
         appliance_uid = str(self.appliance_uid)
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
@@ -67,34 +71,34 @@ class NewPublicCloudSqlAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         account_name = d.pop("accountName")
 
         database_type = PublicCloudSqlAccountDatabaseType(d.pop("databaseType"))
 
-        def _parse_user_name(data: object) -> Union[None, str]:
+        def _parse_user_name(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         user_name = _parse_user_name(d.pop("userName"))
 
-        def _parse_password(data: object) -> Union[None, str]:
+        def _parse_password(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(Union[None, str], data)
+            return cast(None | str, data)
 
         password = _parse_password(d.pop("password"))
 
         appliance_uid = UUID(d.pop("applianceUid"))
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 

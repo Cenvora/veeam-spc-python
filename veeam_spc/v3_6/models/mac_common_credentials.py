@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,13 +16,13 @@ class MacCommonCredentials:
     """
     Attributes:
         username (str): User name.
-        password (Union[Unset, str]): Password.
-        domain (Union[Unset, str]): Domain.
+        password (str | Unset): Password.
+        domain (str | Unset): Domain.
     """
 
     username: str
-    password: Union[Unset, str] = UNSET
-    domain: Union[Unset, str] = UNSET
+    password: str | Unset = UNSET
+    domain: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,7 +47,7 @@ class MacCommonCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         username = d.pop("username")
 

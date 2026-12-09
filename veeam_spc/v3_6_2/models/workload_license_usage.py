@@ -1,16 +1,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.workload_license_usage_workload_type import WorkloadLicenseUsageWorkloadType
+from ..models.workload_license_usage_workload_type import (
+    WorkloadLicenseUsageWorkloadType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.workload_license_usage_by_platform import WorkloadLicenseUsageByPlatform
+    from ..models.workload_license_usage_by_platform import (
+        WorkloadLicenseUsageByPlatform,
+    )
 
 
 T = TypeVar("T", bound="WorkloadLicenseUsage")
@@ -88,8 +92,10 @@ class WorkloadLicenseUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workload_license_usage_by_platform import WorkloadLicenseUsageByPlatform
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.workload_license_usage_by_platform import (
+            WorkloadLicenseUsageByPlatform,
+        )
 
         d = dict(src_dict)
         _workload_type = d.pop("workloadType", UNSET)
@@ -116,7 +122,9 @@ class WorkloadLicenseUsage:
         if _workloads_by_platform is not UNSET:
             workloads_by_platform = []
             for workloads_by_platform_item_data in _workloads_by_platform:
-                workloads_by_platform_item = WorkloadLicenseUsageByPlatform.from_dict(workloads_by_platform_item_data)
+                workloads_by_platform_item = WorkloadLicenseUsageByPlatform.from_dict(
+                    workloads_by_platform_item_data
+                )
 
                 workloads_by_platform.append(workloads_by_platform_item)
 

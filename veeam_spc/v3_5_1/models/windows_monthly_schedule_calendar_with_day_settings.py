@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -27,46 +29,48 @@ class WindowsMonthlyScheduleCalendarWithDaySettings:
     Attributes:
         monthly_mode (WindowsMonthlyScheduleCalendarWithDaySettingsMonthlyMode): Schedule type. Default:
             WindowsMonthlyScheduleCalendarWithDaySettingsMonthlyMode.DAY.
-        week_day_number (Union[Unset, WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber]): Counting number of
-            the week day.
+        week_day_number (WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber | Unset): Counting number of the
+            week day.
             > Required for the `DaysOfWeek` schedule type.
              Default: WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber.FIRST.
-        day_of_week (Union[Unset, WindowsMonthlyScheduleCalendarWithDaySettingsDayOfWeek]): Name of the week day.
+        day_of_week (WindowsMonthlyScheduleCalendarWithDaySettingsDayOfWeek | Unset): Name of the week day.
             > Required for the `DaysOfWeek` schedule type.
              Default: WindowsMonthlyScheduleCalendarWithDaySettingsDayOfWeek.SUNDAY.
-        day (Union[Unset, int]): Day of the month.
+        day (int | Unset): Day of the month.
             > Required for the `Day` schedule type.
              Default: 1.
-        months (Union[Unset, list[WindowsMonthlyScheduleCalendarWithDaySettingsMonthsItem]]): Month.
+        months (list[WindowsMonthlyScheduleCalendarWithDaySettingsMonthsItem] | Unset): Month.
     """
 
     monthly_mode: WindowsMonthlyScheduleCalendarWithDaySettingsMonthlyMode = (
         WindowsMonthlyScheduleCalendarWithDaySettingsMonthlyMode.DAY
     )
-    week_day_number: Union[Unset, WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber] = (
-        WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber.FIRST
-    )
-    day_of_week: Union[Unset, WindowsMonthlyScheduleCalendarWithDaySettingsDayOfWeek] = (
+    week_day_number: (
+        WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber | Unset
+    ) = WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber.FIRST
+    day_of_week: WindowsMonthlyScheduleCalendarWithDaySettingsDayOfWeek | Unset = (
         WindowsMonthlyScheduleCalendarWithDaySettingsDayOfWeek.SUNDAY
     )
-    day: Union[Unset, int] = 1
-    months: Union[Unset, list[WindowsMonthlyScheduleCalendarWithDaySettingsMonthsItem]] = UNSET
+    day: int | Unset = 1
+    months: list[WindowsMonthlyScheduleCalendarWithDaySettingsMonthsItem] | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         monthly_mode = self.monthly_mode.value
 
-        week_day_number: Union[Unset, str] = UNSET
+        week_day_number: str | Unset = UNSET
         if not isinstance(self.week_day_number, Unset):
             week_day_number = self.week_day_number.value
 
-        day_of_week: Union[Unset, str] = UNSET
+        day_of_week: str | Unset = UNSET
         if not isinstance(self.day_of_week, Unset):
             day_of_week = self.day_of_week.value
 
         day = self.day
 
-        months: Union[Unset, list[str]] = UNSET
+        months: list[str] | Unset = UNSET
         if not isinstance(self.months, Unset):
             months = []
             for months_item_data in self.months:
@@ -92,32 +96,48 @@ class WindowsMonthlyScheduleCalendarWithDaySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        monthly_mode = WindowsMonthlyScheduleCalendarWithDaySettingsMonthlyMode(d.pop("monthlyMode"))
+        monthly_mode = WindowsMonthlyScheduleCalendarWithDaySettingsMonthlyMode(
+            d.pop("monthlyMode")
+        )
 
         _week_day_number = d.pop("weekDayNumber", UNSET)
-        week_day_number: Union[Unset, WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber]
+        week_day_number: (
+            WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber | Unset
+        )
         if isinstance(_week_day_number, Unset):
             week_day_number = UNSET
         else:
-            week_day_number = WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber(_week_day_number)
+            week_day_number = (
+                WindowsMonthlyScheduleCalendarWithDaySettingsWeekDayNumber(
+                    _week_day_number
+                )
+            )
 
         _day_of_week = d.pop("dayOfWeek", UNSET)
-        day_of_week: Union[Unset, WindowsMonthlyScheduleCalendarWithDaySettingsDayOfWeek]
+        day_of_week: WindowsMonthlyScheduleCalendarWithDaySettingsDayOfWeek | Unset
         if isinstance(_day_of_week, Unset):
             day_of_week = UNSET
         else:
-            day_of_week = WindowsMonthlyScheduleCalendarWithDaySettingsDayOfWeek(_day_of_week)
+            day_of_week = WindowsMonthlyScheduleCalendarWithDaySettingsDayOfWeek(
+                _day_of_week
+            )
 
         day = d.pop("day", UNSET)
 
-        months = []
         _months = d.pop("months", UNSET)
-        for months_item_data in _months or []:
-            months_item = WindowsMonthlyScheduleCalendarWithDaySettingsMonthsItem(months_item_data)
+        months: (
+            list[WindowsMonthlyScheduleCalendarWithDaySettingsMonthsItem] | Unset
+        ) = UNSET
+        if _months is not UNSET:
+            months = []
+            for months_item_data in _months:
+                months_item = WindowsMonthlyScheduleCalendarWithDaySettingsMonthsItem(
+                    months_item_data
+                )
 
-            months.append(months_item)
+                months.append(months_item)
 
         windows_monthly_schedule_calendar_with_day_settings = cls(
             monthly_mode=monthly_mode,

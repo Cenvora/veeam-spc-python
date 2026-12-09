@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,13 +19,13 @@ class JsonPatch:
         op (JsonPatchOp): Performed operation.
         value (str): Value that is added, replaced, tested or removed by the PATCH operation.
         path (str): JSON Pointer containing path to a target location where the PATCH operation is performed.
-        from_ (Union[Unset, str]): JSON Pointer containing path to a location from which data is moved or copied.
+        from_ (str | Unset): JSON Pointer containing path to a location from which data is moved or copied.
     """
 
     op: JsonPatchOp
     value: str
     path: str
-    from_: Union[Unset, str] = UNSET
+    from_: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,7 +52,7 @@ class JsonPatch:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         op = JsonPatchOp(d.pop("op"))
 

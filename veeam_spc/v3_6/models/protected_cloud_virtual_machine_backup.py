@@ -1,13 +1,16 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.protected_cloud_virtual_machine_backup_backup_type import ProtectedCloudVirtualMachineBackupBackupType
+from ..models.protected_cloud_virtual_machine_backup_backup_type import (
+    ProtectedCloudVirtualMachineBackupBackupType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ProtectedCloudVirtualMachineBackup")
@@ -17,39 +20,39 @@ T = TypeVar("T", bound="ProtectedCloudVirtualMachineBackup")
 class ProtectedCloudVirtualMachineBackup:
     """
     Attributes:
-        cloud_virtual_machine_uid (Union[Unset, UUID]): UID assigned to a cloud VM.
-        policy_uid (Union[Unset, UUID]): UID assigned to a backup policy.
-        policy_name (Union[Unset, str]): Name of a backup policy.
-        backup_type (Union[Unset, ProtectedCloudVirtualMachineBackupBackupType]): Backup policy type.
-        destination (Union[Unset, str]): Location where backup chain resides.
-        size (Union[Unset, int]): Total size of a backup chain, in bytes.
+        cloud_virtual_machine_uid (UUID | Unset): UID assigned to a cloud VM.
+        policy_uid (UUID | Unset): UID assigned to a backup policy.
+        policy_name (str | Unset): Name of a backup policy.
+        backup_type (ProtectedCloudVirtualMachineBackupBackupType | Unset): Backup policy type.
+        destination (str | Unset): Location where backup chain resides.
+        size (int | Unset): Total size of a backup chain, in bytes.
             > For the `Snapshot` and `ReplicaSnapshot` policy types, size of a cloud VM, in bytes.
-        restore_points (Union[Unset, int]): Number of restore points.
-        latest_restore_point_date (Union[Unset, datetime.datetime]): Time and date of the latest restore point creation.
+        restore_points (int | Unset): Number of restore points.
+        latest_restore_point_date (datetime.datetime | Unset): Time and date of the latest restore point creation.
     """
 
-    cloud_virtual_machine_uid: Union[Unset, UUID] = UNSET
-    policy_uid: Union[Unset, UUID] = UNSET
-    policy_name: Union[Unset, str] = UNSET
-    backup_type: Union[Unset, ProtectedCloudVirtualMachineBackupBackupType] = UNSET
-    destination: Union[Unset, str] = UNSET
-    size: Union[Unset, int] = UNSET
-    restore_points: Union[Unset, int] = UNSET
-    latest_restore_point_date: Union[Unset, datetime.datetime] = UNSET
+    cloud_virtual_machine_uid: UUID | Unset = UNSET
+    policy_uid: UUID | Unset = UNSET
+    policy_name: str | Unset = UNSET
+    backup_type: ProtectedCloudVirtualMachineBackupBackupType | Unset = UNSET
+    destination: str | Unset = UNSET
+    size: int | Unset = UNSET
+    restore_points: int | Unset = UNSET
+    latest_restore_point_date: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        cloud_virtual_machine_uid: Union[Unset, str] = UNSET
+        cloud_virtual_machine_uid: str | Unset = UNSET
         if not isinstance(self.cloud_virtual_machine_uid, Unset):
             cloud_virtual_machine_uid = str(self.cloud_virtual_machine_uid)
 
-        policy_uid: Union[Unset, str] = UNSET
+        policy_uid: str | Unset = UNSET
         if not isinstance(self.policy_uid, Unset):
             policy_uid = str(self.policy_uid)
 
         policy_name = self.policy_name
 
-        backup_type: Union[Unset, str] = UNSET
+        backup_type: str | Unset = UNSET
         if not isinstance(self.backup_type, Unset):
             backup_type = self.backup_type.value
 
@@ -59,7 +62,7 @@ class ProtectedCloudVirtualMachineBackup:
 
         restore_points = self.restore_points
 
-        latest_restore_point_date: Union[Unset, str] = UNSET
+        latest_restore_point_date: str | Unset = UNSET
         if not isinstance(self.latest_restore_point_date, Unset):
             latest_restore_point_date = self.latest_restore_point_date.isoformat()
 
@@ -86,17 +89,17 @@ class ProtectedCloudVirtualMachineBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _cloud_virtual_machine_uid = d.pop("cloudVirtualMachineUid", UNSET)
-        cloud_virtual_machine_uid: Union[Unset, UUID]
+        cloud_virtual_machine_uid: UUID | Unset
         if isinstance(_cloud_virtual_machine_uid, Unset):
             cloud_virtual_machine_uid = UNSET
         else:
             cloud_virtual_machine_uid = UUID(_cloud_virtual_machine_uid)
 
         _policy_uid = d.pop("policyUid", UNSET)
-        policy_uid: Union[Unset, UUID]
+        policy_uid: UUID | Unset
         if isinstance(_policy_uid, Unset):
             policy_uid = UNSET
         else:
@@ -105,7 +108,7 @@ class ProtectedCloudVirtualMachineBackup:
         policy_name = d.pop("policyName", UNSET)
 
         _backup_type = d.pop("backupType", UNSET)
-        backup_type: Union[Unset, ProtectedCloudVirtualMachineBackupBackupType]
+        backup_type: ProtectedCloudVirtualMachineBackupBackupType | Unset
         if isinstance(_backup_type, Unset):
             backup_type = UNSET
         else:
@@ -118,11 +121,13 @@ class ProtectedCloudVirtualMachineBackup:
         restore_points = d.pop("restorePoints", UNSET)
 
         _latest_restore_point_date = d.pop("latestRestorePointDate", UNSET)
-        latest_restore_point_date: Union[Unset, datetime.datetime]
+        latest_restore_point_date: datetime.datetime | Unset
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         protected_cloud_virtual_machine_backup = cls(
             cloud_virtual_machine_uid=cloud_virtual_machine_uid,

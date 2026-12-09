@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.v_one_server_multipart_patch_file_input import VOneServerMultipartPatchFileInput
+    from ..models.v_one_server_multipart_patch_file_input import (
+        VOneServerMultipartPatchFileInput,
+    )
 
 
 T = TypeVar("T", bound="CreateVOneServerMultipartPatchInput")
@@ -15,14 +19,14 @@ T = TypeVar("T", bound="CreateVOneServerMultipartPatchInput")
 class CreateVOneServerMultipartPatchInput:
     """
     Attributes:
-        files (list['VOneServerMultipartPatchFileInput']): Array of files included in a Veeam ONE server patch upload.
+        files (list[VOneServerMultipartPatchFileInput]): Array of files included in a Veeam ONE server patch upload.
         stop_all_activities (bool): Indicates whether all Veeam ONE activities must be stopped before patch installation
             begins.
         reboot_automatically (bool): Indicates whether a Veeam ONE server must be rebooted after the patch installation
             is finished.
     """
 
-    files: list["VOneServerMultipartPatchFileInput"]
+    files: list[VOneServerMultipartPatchFileInput]
     stop_all_activities: bool
     reboot_automatically: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -50,8 +54,10 @@ class CreateVOneServerMultipartPatchInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.v_one_server_multipart_patch_file_input import VOneServerMultipartPatchFileInput
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.v_one_server_multipart_patch_file_input import (
+            VOneServerMultipartPatchFileInput,
+        )
 
         d = dict(src_dict)
         files = []

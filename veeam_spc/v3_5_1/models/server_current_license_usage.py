@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.server_current_license_usage_server_type import ServerCurrentLicenseUsageServerType
+from ..models.server_current_license_usage_server_type import (
+    ServerCurrentLicenseUsageServerType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -19,26 +23,26 @@ T = TypeVar("T", bound="ServerCurrentLicenseUsage")
 class ServerCurrentLicenseUsage:
     """
     Attributes:
-        server_uid (Union[Unset, UUID]): Server UID.
-        server_type (Union[Unset, ServerCurrentLicenseUsageServerType]): Veeam product installed on the server.
-        workloads (Union[Unset, list['CurrentLicenseUsageWorkload']]): License usage by each workload type.
+        server_uid (UUID | Unset): Server UID.
+        server_type (ServerCurrentLicenseUsageServerType | Unset): Veeam product installed on the server.
+        workloads (list[CurrentLicenseUsageWorkload] | Unset): License usage by each workload type.
     """
 
-    server_uid: Union[Unset, UUID] = UNSET
-    server_type: Union[Unset, ServerCurrentLicenseUsageServerType] = UNSET
-    workloads: Union[Unset, list["CurrentLicenseUsageWorkload"]] = UNSET
+    server_uid: UUID | Unset = UNSET
+    server_type: ServerCurrentLicenseUsageServerType | Unset = UNSET
+    workloads: list[CurrentLicenseUsageWorkload] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        server_uid: Union[Unset, str] = UNSET
+        server_uid: str | Unset = UNSET
         if not isinstance(self.server_uid, Unset):
             server_uid = str(self.server_uid)
 
-        server_type: Union[Unset, str] = UNSET
+        server_type: str | Unset = UNSET
         if not isinstance(self.server_type, Unset):
             server_type = self.server_type.value
 
-        workloads: Union[Unset, list[dict[str, Any]]] = UNSET
+        workloads: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.workloads, Unset):
             workloads = []
             for workloads_item_data in self.workloads:
@@ -58,30 +62,34 @@ class ServerCurrentLicenseUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.current_license_usage_workload import CurrentLicenseUsageWorkload
 
         d = dict(src_dict)
         _server_uid = d.pop("serverUid", UNSET)
-        server_uid: Union[Unset, UUID]
+        server_uid: UUID | Unset
         if isinstance(_server_uid, Unset):
             server_uid = UNSET
         else:
             server_uid = UUID(_server_uid)
 
         _server_type = d.pop("serverType", UNSET)
-        server_type: Union[Unset, ServerCurrentLicenseUsageServerType]
+        server_type: ServerCurrentLicenseUsageServerType | Unset
         if isinstance(_server_type, Unset):
             server_type = UNSET
         else:
             server_type = ServerCurrentLicenseUsageServerType(_server_type)
 
-        workloads = []
         _workloads = d.pop("workloads", UNSET)
-        for workloads_item_data in _workloads or []:
-            workloads_item = CurrentLicenseUsageWorkload.from_dict(workloads_item_data)
+        workloads: list[CurrentLicenseUsageWorkload] | Unset = UNSET
+        if _workloads is not UNSET:
+            workloads = []
+            for workloads_item_data in _workloads:
+                workloads_item = CurrentLicenseUsageWorkload.from_dict(
+                    workloads_item_data
+                )
 
-            workloads.append(workloads_item)
+                workloads.append(workloads_item)
 
         server_current_license_usage = cls(
             server_uid=server_uid,

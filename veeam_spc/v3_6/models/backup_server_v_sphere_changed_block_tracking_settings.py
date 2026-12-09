@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,19 +16,19 @@ class BackupServerVSphereChangedBlockTrackingSettings:
     """Changed block tracking settings.
 
     Attributes:
-        is_enabled (Union[Unset, bool]): Indicates whether CBT is enabled. Default: True.
-        enable_cbt_automatically (Union[Unset, bool]): Indicates whether CBT is enabled for all processed VMs even if
-            CBT is disabled in VM configuration.
+        is_enabled (bool | Unset): Indicates whether CBT is enabled. Default: True.
+        enable_cbt_automatically (bool | Unset): Indicates whether CBT is enabled for all processed VMs even if CBT is
+            disabled in VM configuration.
             >CBT is used for VMs with virtual hardware version 7 or later.
             >VMs must not have existing snapshots.
              Default: True.
-        reset_cbt_on_active_full (Union[Unset, bool]): Indicates whether CBT is reset before creating active full
-            backups. Default: True.
+        reset_cbt_on_active_full (bool | Unset): Indicates whether CBT is reset before creating active full backups.
+            Default: True.
     """
 
-    is_enabled: Union[Unset, bool] = True
-    enable_cbt_automatically: Union[Unset, bool] = True
-    reset_cbt_on_active_full: Union[Unset, bool] = True
+    is_enabled: bool | Unset = True
+    enable_cbt_automatically: bool | Unset = True
+    reset_cbt_on_active_full: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,7 +51,7 @@ class BackupServerVSphereChangedBlockTrackingSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled", UNSET)
 

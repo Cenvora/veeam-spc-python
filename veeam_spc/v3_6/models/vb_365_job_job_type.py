@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365JobJobType(str, Enum):
+class Vb365JobJobType(StrEnum):
     BACKUPJOB = "BackupJob"
     COPYJOB = "CopyJob"
     UNKNOWN = "Unknown"

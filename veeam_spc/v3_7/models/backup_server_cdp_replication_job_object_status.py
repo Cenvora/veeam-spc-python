@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerCdpReplicationJobObjectStatus(str, Enum):
+class BackupServerCdpReplicationJobObjectStatus(StrEnum):
     FAILED = "Failed"
     INPROGRESS = "InProgress"
     PENDING = "Pending"

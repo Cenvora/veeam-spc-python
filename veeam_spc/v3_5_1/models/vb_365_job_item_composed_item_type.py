@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365JobItemComposedItemType(str, Enum):
+class Vb365JobItemComposedItemType(StrEnum):
     GROUP = "Group"
     ONEDRIVEFOLDERS = "OneDriveFolders"
     PARTIALORGANIZATION = "PartialOrganization"

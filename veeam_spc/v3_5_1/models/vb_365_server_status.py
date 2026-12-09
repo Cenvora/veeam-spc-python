@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365ServerStatus(str, Enum):
+class Vb365ServerStatus(StrEnum):
     HEALTHY = "Healthy"
     INACCESSIBLE = "Inaccessible"
     UNKNOWN = "Unknown"

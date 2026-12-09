@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,14 +25,14 @@ class PublicCloudApplianceConnectionValidationResult:
         error_type (PublicCloudApplianceConnectionValidationErrorType): Type of a Veeam Backup for Public Clouds
             appliance connection error.
         certificate_thumbprint (str): Thumbprint of a Veeam Backup for Public Clouds appliance security certificate.
-        error_message (Union[Unset, str]): Error message for failed Veeam Backup for Public Clouds appliance connection.
-        certificate (Union[Unset, Certificate]):
+        error_message (str | Unset): Error message for failed Veeam Backup for Public Clouds appliance connection.
+        certificate (Certificate | Unset):
     """
 
     error_type: PublicCloudApplianceConnectionValidationErrorType
     certificate_thumbprint: str
-    error_message: Union[Unset, str] = UNSET
-    certificate: Union[Unset, "Certificate"] = UNSET
+    error_message: str | Unset = UNSET
+    certificate: Certificate | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,7 +42,7 @@ class PublicCloudApplianceConnectionValidationResult:
 
         error_message = self.error_message
 
-        certificate: Union[Unset, dict[str, Any]] = UNSET
+        certificate: dict[str, Any] | Unset = UNSET
         if not isinstance(self.certificate, Unset):
             certificate = self.certificate.to_dict()
 
@@ -60,18 +62,20 @@ class PublicCloudApplianceConnectionValidationResult:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.certificate import Certificate
 
         d = dict(src_dict)
-        error_type = PublicCloudApplianceConnectionValidationErrorType(d.pop("errorType"))
+        error_type = PublicCloudApplianceConnectionValidationErrorType(
+            d.pop("errorType")
+        )
 
         certificate_thumbprint = d.pop("certificateThumbprint")
 
         error_message = d.pop("errorMessage", UNSET)
 
         _certificate = d.pop("certificate", UNSET)
-        certificate: Union[Unset, Certificate]
+        certificate: Certificate | Unset
         if isinstance(_certificate, Unset):
             certificate = UNSET
         else:

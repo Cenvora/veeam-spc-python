@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionPlanVb365HostedStandardStorageUsedSpaceUnits(str, Enum):
+class SubscriptionPlanVb365HostedStandardStorageUsedSpaceUnits(StrEnum):
     GB = "GB"
     TB = "TB"
 

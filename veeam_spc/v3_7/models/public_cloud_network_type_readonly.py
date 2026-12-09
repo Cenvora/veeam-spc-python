@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudNetworkTypeReadonly(str, Enum):
+class PublicCloudNetworkTypeReadonly(StrEnum):
     AWSVPC = "AwsVpc"
     AZUREVNET = "AzureVnet"
     UNKNOWN = "Unknown"

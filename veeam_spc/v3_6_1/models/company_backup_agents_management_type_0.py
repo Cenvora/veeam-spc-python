@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,26 +16,26 @@ class CompanyBackupAgentsManagementType0:
     """Number of Veeam backup agents that a company is allowed to manage.
 
     Attributes:
-        workstation_agents_quota (Union[None, Unset, int]): Maximum number of Veeam backup agents in the Workstation
-            mode that a company is allowed to manage.
+        workstation_agents_quota (int | None | Unset): Maximum number of Veeam backup agents in the Workstation mode
+            that a company is allowed to manage.
             > The `null` value indicates that the number is unlimited.
-        server_agents_quota (Union[None, Unset, int]): Maximum number of Veeam backup agents in the Server mode that a
+        server_agents_quota (int | None | Unset): Maximum number of Veeam backup agents in the Server mode that a
             company is allowed to manage.
             > The `null` value indicates that the number is unlimited.
     """
 
-    workstation_agents_quota: Union[None, Unset, int] = UNSET
-    server_agents_quota: Union[None, Unset, int] = UNSET
+    workstation_agents_quota: int | None | Unset = UNSET
+    server_agents_quota: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        workstation_agents_quota: Union[None, Unset, int]
+        workstation_agents_quota: int | None | Unset
         if isinstance(self.workstation_agents_quota, Unset):
             workstation_agents_quota = UNSET
         else:
             workstation_agents_quota = self.workstation_agents_quota
 
-        server_agents_quota: Union[None, Unset, int]
+        server_agents_quota: int | None | Unset
         if isinstance(self.server_agents_quota, Unset):
             server_agents_quota = UNSET
         else:
@@ -50,26 +52,30 @@ class CompanyBackupAgentsManagementType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_workstation_agents_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_workstation_agents_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        workstation_agents_quota = _parse_workstation_agents_quota(d.pop("workstationAgentsQuota", UNSET))
+        workstation_agents_quota = _parse_workstation_agents_quota(
+            d.pop("workstationAgentsQuota", UNSET)
+        )
 
-        def _parse_server_agents_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_server_agents_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        server_agents_quota = _parse_server_agents_quota(d.pop("serverAgentsQuota", UNSET))
+        server_agents_quota = _parse_server_agents_quota(
+            d.pop("serverAgentsQuota", UNSET)
+        )
 
         company_backup_agents_management_type_0 = cls(
             workstation_agents_quota=workstation_agents_quota,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsActiveDirectoryBasedDiscoveryRuleAdMethod(str, Enum):
+class WindowsActiveDirectoryBasedDiscoveryRuleAdMethod(StrEnum):
     CUSTOM = "Custom"
     QUERY = "Query"
     SEARCH = "Search"

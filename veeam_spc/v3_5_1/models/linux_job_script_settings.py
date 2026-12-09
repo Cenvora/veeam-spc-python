@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,36 +19,36 @@ T = TypeVar("T", bound="LinuxJobScriptSettings")
 class LinuxJobScriptSettings:
     """
     Attributes:
-        enabled (Union[Unset, bool]): Indicates whether script processing is enabled. Default: False.
-        pre_job_script (Union[Unset, LinuxJobScript]):
-        post_job_script (Union[Unset, LinuxJobScript]):
-        pre_freeze_script (Union[Unset, LinuxJobScript]):
-        post_thaw_script (Union[Unset, LinuxJobScript]):
+        enabled (bool | Unset): Indicates whether script processing is enabled. Default: False.
+        pre_job_script (LinuxJobScript | Unset):
+        post_job_script (LinuxJobScript | Unset):
+        pre_freeze_script (LinuxJobScript | Unset):
+        post_thaw_script (LinuxJobScript | Unset):
     """
 
-    enabled: Union[Unset, bool] = False
-    pre_job_script: Union[Unset, "LinuxJobScript"] = UNSET
-    post_job_script: Union[Unset, "LinuxJobScript"] = UNSET
-    pre_freeze_script: Union[Unset, "LinuxJobScript"] = UNSET
-    post_thaw_script: Union[Unset, "LinuxJobScript"] = UNSET
+    enabled: bool | Unset = False
+    pre_job_script: LinuxJobScript | Unset = UNSET
+    post_job_script: LinuxJobScript | Unset = UNSET
+    pre_freeze_script: LinuxJobScript | Unset = UNSET
+    post_thaw_script: LinuxJobScript | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         enabled = self.enabled
 
-        pre_job_script: Union[Unset, dict[str, Any]] = UNSET
+        pre_job_script: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pre_job_script, Unset):
             pre_job_script = self.pre_job_script.to_dict()
 
-        post_job_script: Union[Unset, dict[str, Any]] = UNSET
+        post_job_script: dict[str, Any] | Unset = UNSET
         if not isinstance(self.post_job_script, Unset):
             post_job_script = self.post_job_script.to_dict()
 
-        pre_freeze_script: Union[Unset, dict[str, Any]] = UNSET
+        pre_freeze_script: dict[str, Any] | Unset = UNSET
         if not isinstance(self.pre_freeze_script, Unset):
             pre_freeze_script = self.pre_freeze_script.to_dict()
 
-        post_thaw_script: Union[Unset, dict[str, Any]] = UNSET
+        post_thaw_script: dict[str, Any] | Unset = UNSET
         if not isinstance(self.post_thaw_script, Unset):
             post_thaw_script = self.post_thaw_script.to_dict()
 
@@ -67,35 +69,35 @@ class LinuxJobScriptSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_job_script import LinuxJobScript
 
         d = dict(src_dict)
         enabled = d.pop("enabled", UNSET)
 
         _pre_job_script = d.pop("preJobScript", UNSET)
-        pre_job_script: Union[Unset, LinuxJobScript]
+        pre_job_script: LinuxJobScript | Unset
         if isinstance(_pre_job_script, Unset):
             pre_job_script = UNSET
         else:
             pre_job_script = LinuxJobScript.from_dict(_pre_job_script)
 
         _post_job_script = d.pop("postJobScript", UNSET)
-        post_job_script: Union[Unset, LinuxJobScript]
+        post_job_script: LinuxJobScript | Unset
         if isinstance(_post_job_script, Unset):
             post_job_script = UNSET
         else:
             post_job_script = LinuxJobScript.from_dict(_post_job_script)
 
         _pre_freeze_script = d.pop("preFreezeScript", UNSET)
-        pre_freeze_script: Union[Unset, LinuxJobScript]
+        pre_freeze_script: LinuxJobScript | Unset
         if isinstance(_pre_freeze_script, Unset):
             pre_freeze_script = UNSET
         else:
             pre_freeze_script = LinuxJobScript.from_dict(_pre_freeze_script)
 
         _post_thaw_script = d.pop("postThawScript", UNSET)
-        post_thaw_script: Union[Unset, LinuxJobScript]
+        post_thaw_script: LinuxJobScript | Unset
         if isinstance(_post_thaw_script, Unset):
             post_thaw_script = UNSET
         else:

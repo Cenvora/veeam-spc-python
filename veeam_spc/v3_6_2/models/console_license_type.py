@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ConsoleLicenseType(str, Enum):
+class ConsoleLicenseType(StrEnum):
     COMMUNITY = "Community"
     EVALUATION = "Evaluation"
     FULL = "Full"

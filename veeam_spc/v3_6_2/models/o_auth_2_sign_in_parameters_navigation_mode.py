@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class OAuth2SignInParametersNavigationMode(str, Enum):
+class OAuth2SignInParametersNavigationMode(StrEnum):
     REDIRECT = "redirect"
 
     def __str__(self) -> str:

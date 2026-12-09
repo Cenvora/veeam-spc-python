@@ -1,11 +1,17 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.windows_backup_storage_compression_level import WindowsBackupStorageCompressionLevel
-from ..models.windows_backup_storage_storage_optimization import WindowsBackupStorageStorageOptimization
+from ..models.windows_backup_storage_compression_level import (
+    WindowsBackupStorageCompressionLevel,
+)
+from ..models.windows_backup_storage_storage_optimization import (
+    WindowsBackupStorageStorageOptimization,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsBackupStorage")
@@ -15,34 +21,36 @@ T = TypeVar("T", bound="WindowsBackupStorage")
 class WindowsBackupStorage:
     """
     Attributes:
-        compression_level (Union[Unset, WindowsBackupStorageCompressionLevel]): Compression level for the backup.
-            Default: WindowsBackupStorageCompressionLevel.OPTIMAL.
-        storage_optimization (Union[Unset, WindowsBackupStorageStorageOptimization]): Type of a backup target. Default:
+        compression_level (WindowsBackupStorageCompressionLevel | Unset): Compression level for the backup. Default:
+            WindowsBackupStorageCompressionLevel.OPTIMAL.
+        storage_optimization (WindowsBackupStorageStorageOptimization | Unset): Type of a backup target. Default:
             WindowsBackupStorageStorageOptimization.LOCAL1MB.
-        encryption_enabled (Union[Unset, bool]): Indicates whether encryption is enabled.
+        encryption_enabled (bool | Unset): Indicates whether encryption is enabled.
             > Encryption cannot be enabled for backup files stored on the Veeam backup repository.
              Default: False.
-        password (Union[Unset, str]): Password used for encryption.
+        password (str | Unset): Password used for encryption.
             > Required if encryption is enabled.
-        password_hint (Union[Unset, str]): Hint for the password.
+        password_hint (str | Unset): Hint for the password.
             > Must not consist of the password itself.
     """
 
-    compression_level: Union[Unset, WindowsBackupStorageCompressionLevel] = WindowsBackupStorageCompressionLevel.OPTIMAL
-    storage_optimization: Union[Unset, WindowsBackupStorageStorageOptimization] = (
+    compression_level: WindowsBackupStorageCompressionLevel | Unset = (
+        WindowsBackupStorageCompressionLevel.OPTIMAL
+    )
+    storage_optimization: WindowsBackupStorageStorageOptimization | Unset = (
         WindowsBackupStorageStorageOptimization.LOCAL1MB
     )
-    encryption_enabled: Union[Unset, bool] = False
-    password: Union[Unset, str] = UNSET
-    password_hint: Union[Unset, str] = UNSET
+    encryption_enabled: bool | Unset = False
+    password: str | Unset = UNSET
+    password_hint: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        compression_level: Union[Unset, str] = UNSET
+        compression_level: str | Unset = UNSET
         if not isinstance(self.compression_level, Unset):
             compression_level = self.compression_level.value
 
-        storage_optimization: Union[Unset, str] = UNSET
+        storage_optimization: str | Unset = UNSET
         if not isinstance(self.storage_optimization, Unset):
             storage_optimization = self.storage_optimization.value
 
@@ -69,21 +77,23 @@ class WindowsBackupStorage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _compression_level = d.pop("compressionLevel", UNSET)
-        compression_level: Union[Unset, WindowsBackupStorageCompressionLevel]
+        compression_level: WindowsBackupStorageCompressionLevel | Unset
         if isinstance(_compression_level, Unset):
             compression_level = UNSET
         else:
             compression_level = WindowsBackupStorageCompressionLevel(_compression_level)
 
         _storage_optimization = d.pop("storageOptimization", UNSET)
-        storage_optimization: Union[Unset, WindowsBackupStorageStorageOptimization]
+        storage_optimization: WindowsBackupStorageStorageOptimization | Unset
         if isinstance(_storage_optimization, Unset):
             storage_optimization = UNSET
         else:
-            storage_optimization = WindowsBackupStorageStorageOptimization(_storage_optimization)
+            storage_optimization = WindowsBackupStorageStorageOptimization(
+                _storage_optimization
+            )
 
         encryption_enabled = d.pop("encryptionEnabled", UNSET)
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -20,24 +22,24 @@ class BackupServerBackupJobGuestOsCredentialsPerMachine:
 
     Attributes:
         vm_object (BackupServerVmwareObject): VMware vSphere object.
-        windows_credentials_id (Union[Unset, UUID]): UID assigned to a credentials record that is used to access
-            Microsoft Windows VM.
-        linux_credentials_id (Union[Unset, UUID]): UID assigned to a credentials record that is used to access Linux VM.
+        windows_credentials_id (UUID | Unset): UID assigned to a credentials record that is used to access Microsoft
+            Windows VM.
+        linux_credentials_id (UUID | Unset): UID assigned to a credentials record that is used to access Linux VM.
     """
 
-    vm_object: "BackupServerVmwareObject"
-    windows_credentials_id: Union[Unset, UUID] = UNSET
-    linux_credentials_id: Union[Unset, UUID] = UNSET
+    vm_object: BackupServerVmwareObject
+    windows_credentials_id: UUID | Unset = UNSET
+    linux_credentials_id: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         vm_object = self.vm_object.to_dict()
 
-        windows_credentials_id: Union[Unset, str] = UNSET
+        windows_credentials_id: str | Unset = UNSET
         if not isinstance(self.windows_credentials_id, Unset):
             windows_credentials_id = str(self.windows_credentials_id)
 
-        linux_credentials_id: Union[Unset, str] = UNSET
+        linux_credentials_id: str | Unset = UNSET
         if not isinstance(self.linux_credentials_id, Unset):
             linux_credentials_id = str(self.linux_credentials_id)
 
@@ -56,21 +58,21 @@ class BackupServerBackupJobGuestOsCredentialsPerMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_vmware_object import BackupServerVmwareObject
 
         d = dict(src_dict)
         vm_object = BackupServerVmwareObject.from_dict(d.pop("vmObject"))
 
         _windows_credentials_id = d.pop("windowsCredentialsId", UNSET)
-        windows_credentials_id: Union[Unset, UUID]
+        windows_credentials_id: UUID | Unset
         if isinstance(_windows_credentials_id, Unset):
             windows_credentials_id = UNSET
         else:
             windows_credentials_id = UUID(_windows_credentials_id)
 
         _linux_credentials_id = d.pop("linuxCredentialsId", UNSET)
-        linux_credentials_id: Union[Unset, UUID]
+        linux_credentials_id: UUID | Unset
         if isinstance(_linux_credentials_id, Unset):
             linux_credentials_id = UNSET
         else:

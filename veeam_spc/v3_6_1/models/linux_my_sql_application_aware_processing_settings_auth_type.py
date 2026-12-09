@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxMySqlApplicationAwareProcessingSettingsAuthType(str, Enum):
+class LinuxMySqlApplicationAwareProcessingSettingsAuthType(StrEnum):
     MYSQLPASSWORD = "MySQLPassword"
     MYSQLPASSWORDFILE = "MySQLPasswordFile"
 

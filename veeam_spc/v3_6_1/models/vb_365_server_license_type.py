@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365ServerLicenseType(str, Enum):
+class Vb365ServerLicenseType(StrEnum):
     COMMUNITY = "Community"
     EVALUATION = "Evaluation"
     NFR = "NFR"

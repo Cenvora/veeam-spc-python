@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_linux_discovery_rule_children_type_0 import EmbeddedForLinuxDiscoveryRuleChildrenType0
+    from ..models.embedded_for_linux_discovery_rule_children_type_0 import (
+        EmbeddedForLinuxDiscoveryRuleChildrenType0,
+    )
 
 
 T = TypeVar("T", bound="LinuxCustomDiscoveryRule")
@@ -45,7 +47,9 @@ class LinuxCustomDiscoveryRule:
         field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
-        elif isinstance(self.field_embedded, EmbeddedForLinuxDiscoveryRuleChildrenType0):
+        elif isinstance(
+            self.field_embedded, EmbeddedForLinuxDiscoveryRuleChildrenType0
+        ):
             field_embedded = self.field_embedded.to_dict()
         else:
             field_embedded = self.field_embedded
@@ -65,7 +69,7 @@ class LinuxCustomDiscoveryRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.embedded_for_linux_discovery_rule_children_type_0 import (
             EmbeddedForLinuxDiscoveryRuleChildrenType0,
         )
@@ -80,7 +84,9 @@ class LinuxCustomDiscoveryRule:
         else:
             instance_uid = UUID(_instance_uid)
 
-        def _parse_field_embedded(data: object) -> EmbeddedForLinuxDiscoveryRuleChildrenType0 | None | Unset:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForLinuxDiscoveryRuleChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -92,7 +98,9 @@ class LinuxCustomDiscoveryRule:
                     EmbeddedForLinuxDiscoveryRuleChildrenType0.from_dict(data)
                 )
 
-                return componentsschemas_embedded_for_linux_discovery_rule_children_type_0
+                return (
+                    componentsschemas_embedded_for_linux_discovery_rule_children_type_0
+                )
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(EmbeddedForLinuxDiscoveryRuleChildrenType0 | None | Unset, data)

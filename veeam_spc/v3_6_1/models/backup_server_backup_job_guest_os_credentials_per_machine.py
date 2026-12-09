@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -20,21 +22,21 @@ class BackupServerBackupJobGuestOsCredentialsPerMachine:
 
     Attributes:
         vm_object (BackupServerVmwareObject): VMware vSphere object.
-        windows_credentials_id (Union[None, UUID, Unset]): UID assigned to a credentials record that is used to access
+        windows_credentials_id (None | Unset | UUID): UID assigned to a credentials record that is used to access
             Microsoft Windows VM.
-        linux_credentials_id (Union[None, UUID, Unset]): UID assigned to a credentials record that is used to access
-            Linux VM.
+        linux_credentials_id (None | Unset | UUID): UID assigned to a credentials record that is used to access Linux
+            VM.
     """
 
-    vm_object: "BackupServerVmwareObject"
-    windows_credentials_id: Union[None, UUID, Unset] = UNSET
-    linux_credentials_id: Union[None, UUID, Unset] = UNSET
+    vm_object: BackupServerVmwareObject
+    windows_credentials_id: None | Unset | UUID = UNSET
+    linux_credentials_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         vm_object = self.vm_object.to_dict()
 
-        windows_credentials_id: Union[None, Unset, str]
+        windows_credentials_id: None | str | Unset
         if isinstance(self.windows_credentials_id, Unset):
             windows_credentials_id = UNSET
         elif isinstance(self.windows_credentials_id, UUID):
@@ -42,7 +44,7 @@ class BackupServerBackupJobGuestOsCredentialsPerMachine:
         else:
             windows_credentials_id = self.windows_credentials_id
 
-        linux_credentials_id: Union[None, Unset, str]
+        linux_credentials_id: None | str | Unset
         if isinstance(self.linux_credentials_id, Unset):
             linux_credentials_id = UNSET
         elif isinstance(self.linux_credentials_id, UUID):
@@ -65,13 +67,13 @@ class BackupServerBackupJobGuestOsCredentialsPerMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_vmware_object import BackupServerVmwareObject
 
         d = dict(src_dict)
         vm_object = BackupServerVmwareObject.from_dict(d.pop("vmObject"))
 
-        def _parse_windows_credentials_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_windows_credentials_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -82,13 +84,15 @@ class BackupServerBackupJobGuestOsCredentialsPerMachine:
                 windows_credentials_id_type_0 = UUID(data)
 
                 return windows_credentials_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        windows_credentials_id = _parse_windows_credentials_id(d.pop("windowsCredentialsId", UNSET))
+        windows_credentials_id = _parse_windows_credentials_id(
+            d.pop("windowsCredentialsId", UNSET)
+        )
 
-        def _parse_linux_credentials_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_linux_credentials_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -99,11 +103,13 @@ class BackupServerBackupJobGuestOsCredentialsPerMachine:
                 linux_credentials_id_type_0 = UUID(data)
 
                 return linux_credentials_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        linux_credentials_id = _parse_linux_credentials_id(d.pop("linuxCredentialsId", UNSET))
+        linux_credentials_id = _parse_linux_credentials_id(
+            d.pop("linuxCredentialsId", UNSET)
+        )
 
         backup_server_backup_job_guest_os_credentials_per_machine = cls(
             vm_object=vm_object,

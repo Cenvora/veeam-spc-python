@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerMultipartPatchAction(str, Enum):
+class BackupServerMultipartPatchAction(StrEnum):
     EXECUTEFILE = "ExecuteFile"
     REPLACEFILESANDRESTART = "ReplaceFilesAndRestart"
 

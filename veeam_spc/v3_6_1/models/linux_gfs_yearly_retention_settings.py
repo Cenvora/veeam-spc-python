@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,24 +20,26 @@ class LinuxGfsYearlyRetentionSettings:
     Attributes:
         keep_yearly_backups_for_years (int): Number of years during which restore points must not be modified or
             deleted. Default: 1.
-        use_monthly_full_backup_for_the_following_month (Union[Unset,
-            LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth]): Month when Veeam Backup & Replication
-            must assign the yearly GFS flag to a full restore point. Default:
+        use_monthly_full_backup_for_the_following_month
+            (LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth | Unset): Month when Veeam Backup &
+            Replication must assign the yearly GFS flag to a full restore point. Default:
             LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth.JAN.
     """
 
     keep_yearly_backups_for_years: int = 1
-    use_monthly_full_backup_for_the_following_month: Union[
-        Unset, LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth
-    ] = LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth.JAN
+    use_monthly_full_backup_for_the_following_month: (
+        LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth | Unset
+    ) = LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth.JAN
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         keep_yearly_backups_for_years = self.keep_yearly_backups_for_years
 
-        use_monthly_full_backup_for_the_following_month: Union[Unset, str] = UNSET
+        use_monthly_full_backup_for_the_following_month: str | Unset = UNSET
         if not isinstance(self.use_monthly_full_backup_for_the_following_month, Unset):
-            use_monthly_full_backup_for_the_following_month = self.use_monthly_full_backup_for_the_following_month.value
+            use_monthly_full_backup_for_the_following_month = (
+                self.use_monthly_full_backup_for_the_following_month.value
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -45,19 +49,24 @@ class LinuxGfsYearlyRetentionSettings:
             }
         )
         if use_monthly_full_backup_for_the_following_month is not UNSET:
-            field_dict["useMonthlyFullBackupForTheFollowingMonth"] = use_monthly_full_backup_for_the_following_month
+            field_dict["useMonthlyFullBackupForTheFollowingMonth"] = (
+                use_monthly_full_backup_for_the_following_month
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         keep_yearly_backups_for_years = d.pop("keepYearlyBackupsForYears")
 
-        _use_monthly_full_backup_for_the_following_month = d.pop("useMonthlyFullBackupForTheFollowingMonth", UNSET)
-        use_monthly_full_backup_for_the_following_month: Union[
-            Unset, LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth
-        ]
+        _use_monthly_full_backup_for_the_following_month = d.pop(
+            "useMonthlyFullBackupForTheFollowingMonth", UNSET
+        )
+        use_monthly_full_backup_for_the_following_month: (
+            LinuxGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth
+            | Unset
+        )
         if isinstance(_use_monthly_full_backup_for_the_following_month, Unset):
             use_monthly_full_backup_for_the_following_month = UNSET
         else:

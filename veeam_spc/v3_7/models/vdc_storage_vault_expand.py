@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VdcStorageVaultExpand(str, Enum):
+class VdcStorageVaultExpand(StrEnum):
     VDCVAULTCOUNTRY = "VdcVaultCountry"
     VDCVAULTDATACENTER = "VdcVaultDataCenter"
     VDCVAULTSUBSCRIPTION = "VdcVaultSubscription"

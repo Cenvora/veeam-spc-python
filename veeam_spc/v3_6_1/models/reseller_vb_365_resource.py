@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -8,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.reseller_vb_365_repository_resource import ResellerVb365RepositoryResource
+    from ..models.reseller_vb_365_repository_resource import (
+        ResellerVb365RepositoryResource,
+    )
 
 
 T = TypeVar("T", bound="ResellerVb365Resource")
@@ -21,16 +25,16 @@ class ResellerVb365Resource:
         vb_365_server_uid (UUID): UID assigned to a Veeam Backup for Microsoft 365 server.
         friendly_name (str): Friendly name of a Veeam Backup for Microsoft 365 resource.
         reseller_uid (UUID): UID assigned to a reseller.
-        vb_365_repositories (list['ResellerVb365RepositoryResource']): Array of Veeam Backup for Microsoft 365 backup
+        vb_365_repositories (list[ResellerVb365RepositoryResource]): Array of Veeam Backup for Microsoft 365 backup
             repositories.
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 resource.
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 resource.
     """
 
     vb_365_server_uid: UUID
     friendly_name: str
     reseller_uid: UUID
-    vb_365_repositories: list["ResellerVb365RepositoryResource"]
-    instance_uid: Union[Unset, UUID] = UNSET
+    vb_365_repositories: list[ResellerVb365RepositoryResource]
+    instance_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,7 +49,7 @@ class ResellerVb365Resource:
             vb_365_repositories_item = vb_365_repositories_item_data.to_dict()
             vb_365_repositories.append(vb_365_repositories_item)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -65,8 +69,10 @@ class ResellerVb365Resource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.reseller_vb_365_repository_resource import ResellerVb365RepositoryResource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.reseller_vb_365_repository_resource import (
+            ResellerVb365RepositoryResource,
+        )
 
         d = dict(src_dict)
         vb_365_server_uid = UUID(d.pop("vb365ServerUid"))
@@ -78,12 +84,14 @@ class ResellerVb365Resource:
         vb_365_repositories = []
         _vb_365_repositories = d.pop("vb365Repositories")
         for vb_365_repositories_item_data in _vb_365_repositories:
-            vb_365_repositories_item = ResellerVb365RepositoryResource.from_dict(vb_365_repositories_item_data)
+            vb_365_repositories_item = ResellerVb365RepositoryResource.from_dict(
+                vb_365_repositories_item_data
+            )
 
             vb_365_repositories.append(vb_365_repositories_item)
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerVeeamVaultRepositoryExpand(str, Enum):
+class BackupServerVeeamVaultRepositoryExpand(StrEnum):
     BACKUPREPOSITORY = "BackupRepository"
 
     def __str__(self) -> str:

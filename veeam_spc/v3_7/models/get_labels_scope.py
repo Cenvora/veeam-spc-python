@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetLabelsScope(str, Enum):
+class GetLabelsScope(StrEnum):
     AGENTS = "Agents"
     VBRREPOSITORIES = "VbrRepositories"
 

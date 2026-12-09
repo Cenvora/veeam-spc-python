@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,11 +9,15 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.public_cloud_google_new_appliance_input_account import PublicCloudGoogleNewApplianceInputAccount
+    from ..models.public_cloud_google_new_appliance_input_account import (
+        PublicCloudGoogleNewApplianceInputAccount,
+    )
     from ..models.public_cloud_google_new_appliance_input_guest_os_credentials import (
         PublicCloudGoogleNewApplianceInputGuestOsCredentials,
     )
-    from ..models.public_cloud_google_new_appliance_input_ip_address import PublicCloudGoogleNewApplianceInputIpAddress
+    from ..models.public_cloud_google_new_appliance_input_ip_address import (
+        PublicCloudGoogleNewApplianceInputIpAddress,
+    )
     from ..models.public_cloud_google_new_appliance_input_network_type_0 import (
         PublicCloudGoogleNewApplianceInputNetworkType0,
     )
@@ -94,8 +98,10 @@ class PublicCloudGoogleNewApplianceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.public_cloud_google_new_appliance_input_account import PublicCloudGoogleNewApplianceInputAccount
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.public_cloud_google_new_appliance_input_account import (
+            PublicCloudGoogleNewApplianceInputAccount,
+        )
         from ..models.public_cloud_google_new_appliance_input_guest_os_credentials import (
             PublicCloudGoogleNewApplianceInputGuestOsCredentials,
         )
@@ -112,15 +118,23 @@ class PublicCloudGoogleNewApplianceInput:
         d = dict(src_dict)
         account = PublicCloudGoogleNewApplianceInputAccount.from_dict(d.pop("account"))
 
-        virtual_machine = PublicCloudGoogleNewApplianceInputVirtualMachine.from_dict(d.pop("virtualMachine"))
-
-        ip_address = PublicCloudGoogleNewApplianceInputIpAddress.from_dict(d.pop("ipAddress"))
-
-        guest_os_credentials = PublicCloudGoogleNewApplianceInputGuestOsCredentials.from_dict(
-            d.pop("guestOsCredentials")
+        virtual_machine = PublicCloudGoogleNewApplianceInputVirtualMachine.from_dict(
+            d.pop("virtualMachine")
         )
 
-        def _parse_network(data: object) -> None | PublicCloudGoogleNewApplianceInputNetworkType0 | Unset:
+        ip_address = PublicCloudGoogleNewApplianceInputIpAddress.from_dict(
+            d.pop("ipAddress")
+        )
+
+        guest_os_credentials = (
+            PublicCloudGoogleNewApplianceInputGuestOsCredentials.from_dict(
+                d.pop("guestOsCredentials")
+            )
+        )
+
+        def _parse_network(
+            data: object,
+        ) -> None | PublicCloudGoogleNewApplianceInputNetworkType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -128,12 +142,16 @@ class PublicCloudGoogleNewApplianceInput:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                network_type_0 = PublicCloudGoogleNewApplianceInputNetworkType0.from_dict(data)
+                network_type_0 = (
+                    PublicCloudGoogleNewApplianceInputNetworkType0.from_dict(data)
+                )
 
                 return network_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | PublicCloudGoogleNewApplianceInputNetworkType0 | Unset, data)
+            return cast(
+                None | PublicCloudGoogleNewApplianceInputNetworkType0 | Unset, data
+            )
 
         network = _parse_network(d.pop("network", UNSET))
 

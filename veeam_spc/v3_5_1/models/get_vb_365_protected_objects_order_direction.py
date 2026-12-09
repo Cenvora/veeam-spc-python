@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetVb365ProtectedObjectsOrderDirection(str, Enum):
+class GetVb365ProtectedObjectsOrderDirection(StrEnum):
     ASCENDING = "ascending"
     DESCENDING = "descending"
 

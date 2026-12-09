@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsOracleTransactionLogHandlingSettingsArchivedLogsRetentionMode(str, Enum):
+class WindowsOracleTransactionLogHandlingSettingsArchivedLogsRetentionMode(StrEnum):
     DELETELOGSOLDERTHANHOURS = "DeleteLogsOlderThanHours"
     DELETELOGSOVERGB = "DeleteLogsOverGb"
     DONOTDELETEARCHIVEDLOGS = "DoNotDeleteArchivedLogs"

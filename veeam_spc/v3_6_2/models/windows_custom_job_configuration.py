@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,9 @@ from ..models.backup_job_operation_mode import BackupJobOperationMode
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.cloud_repository_connection_settings_type_0 import CloudRepositoryConnectionSettingsType0
+    from ..models.cloud_repository_connection_settings_type_0 import (
+        CloudRepositoryConnectionSettingsType0,
+    )
     from ..models.windows_backup_job_configuration import WindowsBackupJobConfiguration
 
 
@@ -33,11 +35,15 @@ class WindowsCustomJobConfiguration:
     operation_mode: BackupJobOperationMode
     job_configuration: WindowsBackupJobConfiguration
     description: None | str | Unset = UNSET
-    cloud_repository_connection_settings: CloudRepositoryConnectionSettingsType0 | None | Unset = UNSET
+    cloud_repository_connection_settings: (
+        CloudRepositoryConnectionSettingsType0 | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.cloud_repository_connection_settings_type_0 import CloudRepositoryConnectionSettingsType0
+        from ..models.cloud_repository_connection_settings_type_0 import (
+            CloudRepositoryConnectionSettingsType0,
+        )
 
         name = self.name
 
@@ -54,10 +60,17 @@ class WindowsCustomJobConfiguration:
         cloud_repository_connection_settings: dict[str, Any] | None | Unset
         if isinstance(self.cloud_repository_connection_settings, Unset):
             cloud_repository_connection_settings = UNSET
-        elif isinstance(self.cloud_repository_connection_settings, CloudRepositoryConnectionSettingsType0):
-            cloud_repository_connection_settings = self.cloud_repository_connection_settings.to_dict()
+        elif isinstance(
+            self.cloud_repository_connection_settings,
+            CloudRepositoryConnectionSettingsType0,
+        ):
+            cloud_repository_connection_settings = (
+                self.cloud_repository_connection_settings.to_dict()
+            )
         else:
-            cloud_repository_connection_settings = self.cloud_repository_connection_settings
+            cloud_repository_connection_settings = (
+                self.cloud_repository_connection_settings
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,21 +84,29 @@ class WindowsCustomJobConfiguration:
         if description is not UNSET:
             field_dict["description"] = description
         if cloud_repository_connection_settings is not UNSET:
-            field_dict["cloudRepositoryConnectionSettings"] = cloud_repository_connection_settings
+            field_dict["cloudRepositoryConnectionSettings"] = (
+                cloud_repository_connection_settings
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cloud_repository_connection_settings_type_0 import CloudRepositoryConnectionSettingsType0
-        from ..models.windows_backup_job_configuration import WindowsBackupJobConfiguration
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.cloud_repository_connection_settings_type_0 import (
+            CloudRepositoryConnectionSettingsType0,
+        )
+        from ..models.windows_backup_job_configuration import (
+            WindowsBackupJobConfiguration,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
 
         operation_mode = BackupJobOperationMode(d.pop("operationMode"))
 
-        job_configuration = WindowsBackupJobConfiguration.from_dict(d.pop("jobConfiguration"))
+        job_configuration = WindowsBackupJobConfiguration.from_dict(
+            d.pop("jobConfiguration")
+        )
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
@@ -115,8 +136,10 @@ class WindowsCustomJobConfiguration:
                 pass
             return cast(CloudRepositoryConnectionSettingsType0 | None | Unset, data)
 
-        cloud_repository_connection_settings = _parse_cloud_repository_connection_settings(
-            d.pop("cloudRepositoryConnectionSettings", UNSET)
+        cloud_repository_connection_settings = (
+            _parse_cloud_repository_connection_settings(
+                d.pop("cloudRepositoryConnectionSettings", UNSET)
+            )
         )
 
         windows_custom_job_configuration = cls(

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,22 +24,24 @@ T = TypeVar("T", bound="MonthlyOrWeeklyScheduleWithDaySettings")
 class MonthlyOrWeeklyScheduleWithDaySettings:
     """
     Attributes:
-        monthly_settings (Union[Unset, WindowsMonthlyScheduleCalendarWithDaySettings]):
-        weekly_on_days (Union[Unset, list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysItem]]): Scheduling settings
-            for weekly full backup creation.
+        monthly_settings (WindowsMonthlyScheduleCalendarWithDaySettings | Unset):
+        weekly_on_days (list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysItem] | Unset): Scheduling settings for
+            weekly full backup creation.
             > If the `monthlySettings` property is also provided, it is ignored.
     """
 
-    monthly_settings: Union[Unset, "WindowsMonthlyScheduleCalendarWithDaySettings"] = UNSET
-    weekly_on_days: Union[Unset, list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysItem]] = UNSET
+    monthly_settings: WindowsMonthlyScheduleCalendarWithDaySettings | Unset = UNSET
+    weekly_on_days: (
+        list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysItem] | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        monthly_settings: Union[Unset, dict[str, Any]] = UNSET
+        monthly_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.monthly_settings, Unset):
             monthly_settings = self.monthly_settings.to_dict()
 
-        weekly_on_days: Union[Unset, list[str]] = UNSET
+        weekly_on_days: list[str] | Unset = UNSET
         if not isinstance(self.weekly_on_days, Unset):
             weekly_on_days = []
             for weekly_on_days_item_data in self.weekly_on_days:
@@ -55,25 +59,35 @@ class MonthlyOrWeeklyScheduleWithDaySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.windows_monthly_schedule_calendar_with_day_settings import (
             WindowsMonthlyScheduleCalendarWithDaySettings,
         )
 
         d = dict(src_dict)
         _monthly_settings = d.pop("monthlySettings", UNSET)
-        monthly_settings: Union[Unset, WindowsMonthlyScheduleCalendarWithDaySettings]
+        monthly_settings: WindowsMonthlyScheduleCalendarWithDaySettings | Unset
         if isinstance(_monthly_settings, Unset):
             monthly_settings = UNSET
         else:
-            monthly_settings = WindowsMonthlyScheduleCalendarWithDaySettings.from_dict(_monthly_settings)
+            monthly_settings = WindowsMonthlyScheduleCalendarWithDaySettings.from_dict(
+                _monthly_settings
+            )
 
-        weekly_on_days = []
         _weekly_on_days = d.pop("weeklyOnDays", UNSET)
-        for weekly_on_days_item_data in _weekly_on_days or []:
-            weekly_on_days_item = MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysItem(weekly_on_days_item_data)
+        weekly_on_days: (
+            list[MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysItem] | Unset
+        ) = UNSET
+        if _weekly_on_days is not UNSET:
+            weekly_on_days = []
+            for weekly_on_days_item_data in _weekly_on_days:
+                weekly_on_days_item = (
+                    MonthlyOrWeeklyScheduleWithDaySettingsWeeklyOnDaysItem(
+                        weekly_on_days_item_data
+                    )
+                )
 
-            weekly_on_days.append(weekly_on_days_item)
+                weekly_on_days.append(weekly_on_days_item)
 
         monthly_or_weekly_schedule_with_day_settings = cls(
             monthly_settings=monthly_settings,

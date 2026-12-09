@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,14 +20,16 @@ class BackupServerBackupJobGFSPolicySettingsYearly:
 
     Attributes:
         is_enabled (bool): Indicates whether the yearly GFS retention policy is enabled.
-        keep_for_number_of_years (Union[Unset, int]): Number of years during which restore points must be stored.
-        desired_time (Union[Unset, BackupServerBackupJobGFSPolicySettingsYearlyDesiredTime]): Month when the yearly
-            restore point must be created.
+        keep_for_number_of_years (int | Unset): Number of years during which restore points must be stored.
+        desired_time (BackupServerBackupJobGFSPolicySettingsYearlyDesiredTime | Unset): Month when the yearly restore
+            point must be created.
     """
 
     is_enabled: bool
-    keep_for_number_of_years: Union[Unset, int] = UNSET
-    desired_time: Union[Unset, BackupServerBackupJobGFSPolicySettingsYearlyDesiredTime] = UNSET
+    keep_for_number_of_years: int | Unset = UNSET
+    desired_time: BackupServerBackupJobGFSPolicySettingsYearlyDesiredTime | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,7 +37,7 @@ class BackupServerBackupJobGFSPolicySettingsYearly:
 
         keep_for_number_of_years = self.keep_for_number_of_years
 
-        desired_time: Union[Unset, str] = UNSET
+        desired_time: str | Unset = UNSET
         if not isinstance(self.desired_time, Unset):
             desired_time = self.desired_time.value
 
@@ -52,18 +56,20 @@ class BackupServerBackupJobGFSPolicySettingsYearly:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
         keep_for_number_of_years = d.pop("keepForNumberOfYears", UNSET)
 
         _desired_time = d.pop("desiredTime", UNSET)
-        desired_time: Union[Unset, BackupServerBackupJobGFSPolicySettingsYearlyDesiredTime]
+        desired_time: BackupServerBackupJobGFSPolicySettingsYearlyDesiredTime | Unset
         if isinstance(_desired_time, Unset):
             desired_time = UNSET
         else:
-            desired_time = BackupServerBackupJobGFSPolicySettingsYearlyDesiredTime(_desired_time)
+            desired_time = BackupServerBackupJobGFSPolicySettingsYearlyDesiredTime(
+                _desired_time
+            )
 
         backup_server_backup_job_gfs_policy_settings_yearly = cls(
             is_enabled=is_enabled,

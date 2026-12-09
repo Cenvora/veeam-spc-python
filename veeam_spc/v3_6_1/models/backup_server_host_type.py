@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerHostType(str, Enum):
+class BackupServerHostType(StrEnum):
     AMAZONS3BUCKET = "AmazonS3Bucket"
     AMAZONS3SERVER = "AmazonS3Server"
     AZUREBLOBSERVER = "AzureBlobServer"

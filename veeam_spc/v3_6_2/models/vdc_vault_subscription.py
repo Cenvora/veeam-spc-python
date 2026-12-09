@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.vdc_vault_subscription_edition import VdcVaultSubscriptionEdition
-from ..models.vdc_vault_subscription_managed_organization_type import VdcVaultSubscriptionManagedOrganizationType
+from ..models.vdc_vault_subscription_managed_organization_type import (
+    VdcVaultSubscriptionManagedOrganizationType,
+)
 from ..models.vdc_vault_subscription_status import VdcVaultSubscriptionStatus
 from ..models.vdc_vault_subscription_type import VdcVaultSubscriptionType
 from ..types import UNSET, Unset
@@ -34,7 +36,9 @@ class VdcVaultSubscription:
     edition: VdcVaultSubscriptionEdition | Unset = UNSET
     type_: VdcVaultSubscriptionType | Unset = UNSET
     status: VdcVaultSubscriptionStatus | Unset = UNSET
-    managed_organization_type: VdcVaultSubscriptionManagedOrganizationType | Unset = UNSET
+    managed_organization_type: VdcVaultSubscriptionManagedOrganizationType | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -79,7 +83,7 @@ class VdcVaultSubscription:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -116,7 +120,9 @@ class VdcVaultSubscription:
         if isinstance(_managed_organization_type, Unset):
             managed_organization_type = UNSET
         else:
-            managed_organization_type = VdcVaultSubscriptionManagedOrganizationType(_managed_organization_type)
+            managed_organization_type = VdcVaultSubscriptionManagedOrganizationType(
+                _managed_organization_type
+            )
 
         vdc_vault_subscription = cls(
             instance_uid=instance_uid,

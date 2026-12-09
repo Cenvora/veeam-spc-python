@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ComputerInfoApplicationsType0Item(str, Enum):
+class ComputerInfoApplicationsType0Item(StrEnum):
     APACHESERVER = "ApacheServer"
     MICROSOFTACTIVEDIRECTORY = "MicrosoftActiveDirectory"
     MICROSOFTEXCHANGESERVER = "MicrosoftExchangeServer"

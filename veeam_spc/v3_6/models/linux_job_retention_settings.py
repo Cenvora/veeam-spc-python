@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,11 +15,11 @@ T = TypeVar("T", bound="LinuxJobRetentionSettings")
 class LinuxJobRetentionSettings:
     """
     Attributes:
-        restore_points_count (Union[Unset, int]): Number of restore points that must be kept in the target location.
-            Default: 7.
+        restore_points_count (int | Unset): Number of restore points that must be kept in the target location. Default:
+            7.
     """
 
-    restore_points_count: Union[Unset, int] = 7
+    restore_points_count: int | Unset = 7
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -32,7 +34,7 @@ class LinuxJobRetentionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         restore_points_count = d.pop("restorePointsCount", UNSET)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsIndexingSettingsIndexingType(str, Enum):
+class WindowsIndexingSettingsIndexingType(StrEnum):
     EVERYTHING = "Everything"
     EXCEPTSPECIFIEDFOLDERS = "ExceptSpecifiedFolders"
     NONE = "None"

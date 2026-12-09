@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class FilterExpressionOperation(str, Enum):
+class FilterExpressionOperation(StrEnum):
     AND = "and"
     CONTAINS = "contains"
     EQUALS = "equals"

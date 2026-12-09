@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,26 +15,26 @@ T = TypeVar("T", bound="UpdatePluginAgentRulesRequest")
 class UpdatePluginAgentRulesRequest:
     """
     Attributes:
-        allow_agemt_ids (Union[Unset, list[str]]): Array of IDs assigned to management agents that are permitted to
-            access plugin.
-        deny_agent_ids (Union[Unset, list[str]]): Array of IDs assigned to management agents that are not permitted to
-            access plugin.
-        allow_agents_by_default (Union[Unset, bool]): Defines whether all other management agents are permitted to
-            access plugin by default.
+        allow_agemt_ids (list[str] | Unset): Array of IDs assigned to management agents that are permitted to access
+            plugin.
+        deny_agent_ids (list[str] | Unset): Array of IDs assigned to management agents that are not permitted to access
+            plugin.
+        allow_agents_by_default (bool | Unset): Defines whether all other management agents are permitted to access
+            plugin by default.
             > Provide the `null` value to keep the current settings.
     """
 
-    allow_agemt_ids: Union[Unset, list[str]] = UNSET
-    deny_agent_ids: Union[Unset, list[str]] = UNSET
-    allow_agents_by_default: Union[Unset, bool] = UNSET
+    allow_agemt_ids: list[str] | Unset = UNSET
+    deny_agent_ids: list[str] | Unset = UNSET
+    allow_agents_by_default: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        allow_agemt_ids: Union[Unset, list[str]] = UNSET
+        allow_agemt_ids: list[str] | Unset = UNSET
         if not isinstance(self.allow_agemt_ids, Unset):
             allow_agemt_ids = self.allow_agemt_ids
 
-        deny_agent_ids: Union[Unset, list[str]] = UNSET
+        deny_agent_ids: list[str] | Unset = UNSET
         if not isinstance(self.deny_agent_ids, Unset):
             deny_agent_ids = self.deny_agent_ids
 
@@ -51,7 +53,7 @@ class UpdatePluginAgentRulesRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         allow_agemt_ids = cast(list[str], d.pop("allowAgemtIds", UNSET))
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,14 +20,14 @@ class EmbeddedForOrganizationChildren:
     """Resource representation of the related organization entity.
 
     Attributes:
-        organization (Union[Unset, Organization]):
+        organization (Organization | Unset):
     """
 
-    organization: Union[Unset, "Organization"] = UNSET
+    organization: Organization | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        organization: Union[Unset, dict[str, Any]] = UNSET
+        organization: dict[str, Any] | Unset = UNSET
         if not isinstance(self.organization, Unset):
             organization = self.organization.to_dict()
 
@@ -38,12 +40,12 @@ class EmbeddedForOrganizationChildren:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.organization import Organization
 
         d = dict(src_dict)
         _organization = d.pop("organization", UNSET)
-        organization: Union[Unset, Organization]
+        organization: Organization | Unset
         if isinstance(_organization, Unset):
             organization = UNSET
         else:

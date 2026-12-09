@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,13 +19,13 @@ class PublicCloudAzureNewApplianceInputNetworkType0:
         Attributes:
             network_id (str): ID assigned to a network.
             subnet_name (str): Name of a subnet.
-            security_group_id (Union[None, Unset, str]): ID assigned to a security group. Send the `null` value to create a
-                new security group.
+            security_group_id (None | str | Unset): ID assigned to a security group. Send the `null` value to create a new
+                security group.
     """
 
     network_id: str
     subnet_name: str
-    security_group_id: Union[None, Unset, str] = UNSET
+    security_group_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,7 +33,7 @@ class PublicCloudAzureNewApplianceInputNetworkType0:
 
         subnet_name = self.subnet_name
 
-        security_group_id: Union[None, Unset, str]
+        security_group_id: None | str | Unset
         if isinstance(self.security_group_id, Unset):
             security_group_id = UNSET
         else:
@@ -51,18 +53,18 @@ class PublicCloudAzureNewApplianceInputNetworkType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         network_id = d.pop("networkId")
 
         subnet_name = d.pop("subnetName")
 
-        def _parse_security_group_id(data: object) -> Union[None, Unset, str]:
+        def _parse_security_group_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         security_group_id = _parse_security_group_id(d.pop("securityGroupId", UNSET))
 

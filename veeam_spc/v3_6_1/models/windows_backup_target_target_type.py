@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsBackupTargetTargetType(str, Enum):
+class WindowsBackupTargetTargetType(StrEnum):
     BACKUPREPOSITORY = "BackupRepository"
     CLOUDREPOSITORY = "CloudRepository"
     LOCALFOLDER = "LocalFolder"

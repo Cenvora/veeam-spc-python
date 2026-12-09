@@ -1,11 +1,13 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.create_windows_backup_policy_response_200 import CreateWindowsBackupPolicyResponse200
+from ...models.create_windows_backup_policy_response_200 import (
+    CreateWindowsBackupPolicyResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...models.windows_backup_policy_input import WindowsBackupPolicyInput
 from ...types import UNSET, Response, Unset
@@ -13,9 +15,9 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    body: WindowsBackupPolicyInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    body: WindowsBackupPolicyInput | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -29,7 +31,8 @@ def _get_kwargs(
         "url": "/configuration/backupPolicies/windows",
     }
 
-    _kwargs["json"] = body.to_dict()
+    if not isinstance(body, Unset):
+        _kwargs["json"] = body.to_dict()
 
     headers["Content-Type"] = "application/json"
 
@@ -38,8 +41,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CreateWindowsBackupPolicyResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse:
     if response.status_code == 200:
         response_200 = CreateWindowsBackupPolicyResponse200.from_dict(response.json())
 
@@ -55,8 +58,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CreateWindowsBackupPolicyResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -67,26 +70,26 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: WindowsBackupPolicyInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateWindowsBackupPolicyResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    body: WindowsBackupPolicyInput | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse]:
     """Create Backup Policy for Windows Computers
 
      Creates a backup policy for Microsoft Windows computers.
 
     Args:
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
-        body (WindowsBackupPolicyInput):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
+        body (WindowsBackupPolicyInput | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateWindowsBackupPolicyResponse200, ErrorResponse]]
+        Response[Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -104,26 +107,26 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: WindowsBackupPolicyInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateWindowsBackupPolicyResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    body: WindowsBackupPolicyInput | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse | None:
     """Create Backup Policy for Windows Computers
 
      Creates a backup policy for Microsoft Windows computers.
 
     Args:
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
-        body (WindowsBackupPolicyInput):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
+        body (WindowsBackupPolicyInput | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateWindowsBackupPolicyResponse200, ErrorResponse]
+        Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -136,26 +139,26 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: WindowsBackupPolicyInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateWindowsBackupPolicyResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    body: WindowsBackupPolicyInput | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse]:
     """Create Backup Policy for Windows Computers
 
      Creates a backup policy for Microsoft Windows computers.
 
     Args:
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
-        body (WindowsBackupPolicyInput):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
+        body (WindowsBackupPolicyInput | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateWindowsBackupPolicyResponse200, ErrorResponse]]
+        Response[Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -171,26 +174,26 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: WindowsBackupPolicyInput,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateWindowsBackupPolicyResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    body: WindowsBackupPolicyInput | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse | None:
     """Create Backup Policy for Windows Computers
 
      Creates a backup policy for Microsoft Windows computers.
 
     Args:
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
-        body (WindowsBackupPolicyInput):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
+        body (WindowsBackupPolicyInput | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateWindowsBackupPolicyResponse200, ErrorResponse]
+        Any | CreateWindowsBackupPolicyResponse200 | ErrorResponse
     """
 
     return (

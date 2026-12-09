@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.windows_backup_storage_compression_level import WindowsBackupStorageCompressionLevel
-from ..models.windows_backup_storage_storage_optimization import WindowsBackupStorageStorageOptimization
+from ..models.windows_backup_storage_compression_level import (
+    WindowsBackupStorageCompressionLevel,
+)
+from ..models.windows_backup_storage_storage_optimization import (
+    WindowsBackupStorageStorageOptimization,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsBackupStorage")
@@ -30,7 +34,9 @@ class WindowsBackupStorage:
             > Must not consist of the password itself.
     """
 
-    compression_level: WindowsBackupStorageCompressionLevel | Unset = WindowsBackupStorageCompressionLevel.OPTIMAL
+    compression_level: WindowsBackupStorageCompressionLevel | Unset = (
+        WindowsBackupStorageCompressionLevel.OPTIMAL
+    )
     storage_optimization: WindowsBackupStorageStorageOptimization | Unset = (
         WindowsBackupStorageStorageOptimization.LOCAL1MB
     )
@@ -79,7 +85,7 @@ class WindowsBackupStorage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _compression_level = d.pop("compressionLevel", UNSET)
         compression_level: WindowsBackupStorageCompressionLevel | Unset
@@ -93,7 +99,9 @@ class WindowsBackupStorage:
         if isinstance(_storage_optimization, Unset):
             storage_optimization = UNSET
         else:
-            storage_optimization = WindowsBackupStorageStorageOptimization(_storage_optimization)
+            storage_optimization = WindowsBackupStorageStorageOptimization(
+                _storage_optimization
+            )
 
         encryption_enabled = d.pop("encryptionEnabled", UNSET)
 

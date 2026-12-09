@@ -1,18 +1,24 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_file_share_job_archive_retention_unit import BackupServerFileShareJobArchiveRetentionUnit
-from ..models.backup_server_file_share_job_retention_unit import BackupServerFileShareJobRetentionUnit
+from ..models.backup_server_file_share_job_archive_retention_unit import (
+    BackupServerFileShareJobArchiveRetentionUnit,
+)
+from ..models.backup_server_file_share_job_retention_unit import (
+    BackupServerFileShareJobRetentionUnit,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    from ..models.embedded_for_backup_server_job_children_type_0 import (
+        EmbeddedForBackupServerJobChildrenType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerFileShareJob")
@@ -49,7 +55,9 @@ class BackupServerFileShareJob:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
         instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
@@ -120,8 +128,10 @@ class BackupServerFileShareJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
@@ -160,7 +170,9 @@ class BackupServerFileShareJob:
                 pass
             return cast(None | Unset | UUID, data)
 
-        archive_repository_uid = _parse_archive_repository_uid(d.pop("archiveRepositoryUid", UNSET))
+        archive_repository_uid = _parse_archive_repository_uid(
+            d.pop("archiveRepositoryUid", UNSET)
+        )
 
         retention = d.pop("retention", UNSET)
 
@@ -180,9 +192,13 @@ class BackupServerFileShareJob:
         if isinstance(_archive_retention_unit, Unset):
             archive_retention_unit = UNSET
         else:
-            archive_retention_unit = BackupServerFileShareJobArchiveRetentionUnit(_archive_retention_unit)
+            archive_retention_unit = BackupServerFileShareJobArchiveRetentionUnit(
+                _archive_retention_unit
+            )
 
-        def _parse_field_embedded(data: object) -> EmbeddedForBackupServerJobChildrenType0 | None | Unset:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForBackupServerJobChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

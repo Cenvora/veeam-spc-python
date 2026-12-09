@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -48,7 +48,7 @@ class LinuxJobRetentionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_restore_points_count(data: object) -> int | None | Unset:
@@ -58,7 +58,9 @@ class LinuxJobRetentionSettings:
                 return data
             return cast(int | None | Unset, data)
 
-        restore_points_count = _parse_restore_points_count(d.pop("restorePointsCount", UNSET))
+        restore_points_count = _parse_restore_points_count(
+            d.pop("restorePointsCount", UNSET)
+        )
 
         def _parse_retention_days(data: object) -> int | None | Unset:
             if data is None:

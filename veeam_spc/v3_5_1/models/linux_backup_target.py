@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,22 +22,22 @@ class LinuxBackupTarget:
     """
     Attributes:
         target_type (LinuxBackupTargetTargetType): Target location for the created backup.
-        local_path (Union[Unset, str]): Path to the folder where backup files must be stored.
+        local_path (str | Unset): Path to the folder where backup files must be stored.
             > Required for the `LocalFolder` target location.
-        shared_folder (Union[Unset, LinuxSharedFolderTarget]):
-        backup_repository (Union[Unset, LinuxBackupServerSettings]):
-        enable_deleted_files_retention (Union[Unset, bool]): Defines whether the deleted backup files must be removed
-            after a specific time period. Default: False.
-        remove_deleted_items_data_after (Union[Unset, int]): Number of days for which the deleted backup files are
-            stored. Default: 30.
+        shared_folder (LinuxSharedFolderTarget | Unset):
+        backup_repository (LinuxBackupServerSettings | Unset):
+        enable_deleted_files_retention (bool | Unset): Defines whether the deleted backup files must be removed after a
+            specific time period. Default: False.
+        remove_deleted_items_data_after (int | Unset): Number of days for which the deleted backup files are stored.
+            Default: 30.
     """
 
     target_type: LinuxBackupTargetTargetType
-    local_path: Union[Unset, str] = UNSET
-    shared_folder: Union[Unset, "LinuxSharedFolderTarget"] = UNSET
-    backup_repository: Union[Unset, "LinuxBackupServerSettings"] = UNSET
-    enable_deleted_files_retention: Union[Unset, bool] = False
-    remove_deleted_items_data_after: Union[Unset, int] = 30
+    local_path: str | Unset = UNSET
+    shared_folder: LinuxSharedFolderTarget | Unset = UNSET
+    backup_repository: LinuxBackupServerSettings | Unset = UNSET
+    enable_deleted_files_retention: bool | Unset = False
+    remove_deleted_items_data_after: int | Unset = 30
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,11 +45,11 @@ class LinuxBackupTarget:
 
         local_path = self.local_path
 
-        shared_folder: Union[Unset, dict[str, Any]] = UNSET
+        shared_folder: dict[str, Any] | Unset = UNSET
         if not isinstance(self.shared_folder, Unset):
             shared_folder = self.shared_folder.to_dict()
 
-        backup_repository: Union[Unset, dict[str, Any]] = UNSET
+        backup_repository: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_repository, Unset):
             backup_repository = self.backup_repository.to_dict()
 
@@ -76,7 +78,7 @@ class LinuxBackupTarget:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_backup_server_settings import LinuxBackupServerSettings
         from ..models.linux_shared_folder_target import LinuxSharedFolderTarget
 
@@ -86,14 +88,14 @@ class LinuxBackupTarget:
         local_path = d.pop("localPath", UNSET)
 
         _shared_folder = d.pop("sharedFolder", UNSET)
-        shared_folder: Union[Unset, LinuxSharedFolderTarget]
+        shared_folder: LinuxSharedFolderTarget | Unset
         if isinstance(_shared_folder, Unset):
             shared_folder = UNSET
         else:
             shared_folder = LinuxSharedFolderTarget.from_dict(_shared_folder)
 
         _backup_repository = d.pop("backupRepository", UNSET)
-        backup_repository: Union[Unset, LinuxBackupServerSettings]
+        backup_repository: LinuxBackupServerSettings | Unset
         if isinstance(_backup_repository, Unset):
             backup_repository = UNSET
         else:

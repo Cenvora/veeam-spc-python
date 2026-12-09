@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,31 +14,62 @@ if TYPE_CHECKING:
     )
 
 
-T = TypeVar("T", bound="Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings")
+T = TypeVar(
+    "T",
+    bound="Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings",
+)
 
 
 @_attrs_define
 class Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings:
     """
     Attributes:
-        share_point_settings (Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings | Unset):
-        exchange_settings (Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings | Unset):
+        share_point_settings (None | Unset |
+            Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings): Microsoft SharePoint Online
+            connection settings.
+        exchange_settings (None | Unset |
+            Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings): Microsoft Exchange Online
+            connection settings.
     """
 
-    share_point_settings: Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings | Unset = (
-        UNSET
-    )
-    exchange_settings: Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings | Unset = UNSET
+    share_point_settings: (
+        None
+        | Unset
+        | Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings
+    ) = UNSET
+    exchange_settings: (
+        None
+        | Unset
+        | Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        share_point_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.share_point_settings, Unset):
-            share_point_settings = self.share_point_settings.to_dict()
+        from ..models.vb_365_microsoft_365_modern_authentication_with_legacy_protocols_common_connection_settings import (
+            Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings,
+        )
 
-        exchange_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.exchange_settings, Unset):
+        share_point_settings: dict[str, Any] | None | Unset
+        if isinstance(self.share_point_settings, Unset):
+            share_point_settings = UNSET
+        elif isinstance(
+            self.share_point_settings,
+            Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings,
+        ):
+            share_point_settings = self.share_point_settings.to_dict()
+        else:
+            share_point_settings = self.share_point_settings
+
+        exchange_settings: dict[str, Any] | None | Unset
+        if isinstance(self.exchange_settings, Unset):
+            exchange_settings = UNSET
+        elif isinstance(
+            self.exchange_settings,
+            Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings,
+        ):
             exchange_settings = self.exchange_settings.to_dict()
+        else:
+            exchange_settings = self.exchange_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -51,33 +82,74 @@ class Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_microsoft_365_modern_authentication_with_legacy_protocols_common_connection_settings import (
             Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings,
         )
 
         d = dict(src_dict)
-        _share_point_settings = d.pop("sharePointSettings", UNSET)
-        share_point_settings: Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings | Unset
-        if isinstance(_share_point_settings, Unset):
-            share_point_settings = UNSET
-        else:
-            share_point_settings = (
-                Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings.from_dict(
-                    _share_point_settings
+
+        def _parse_share_point_settings(
+            data: object,
+        ) -> (
+            None
+            | Unset
+            | Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                share_point_settings_type_0 = Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings.from_dict(
+                    data
                 )
+
+                return share_point_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | Unset
+                | Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings,
+                data,
             )
 
-        _exchange_settings = d.pop("exchangeSettings", UNSET)
-        exchange_settings: Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings | Unset
-        if isinstance(_exchange_settings, Unset):
-            exchange_settings = UNSET
-        else:
-            exchange_settings = (
-                Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings.from_dict(
-                    _exchange_settings
+        share_point_settings = _parse_share_point_settings(
+            d.pop("sharePointSettings", UNSET)
+        )
+
+        def _parse_exchange_settings(
+            data: object,
+        ) -> (
+            None
+            | Unset
+            | Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                exchange_settings_type_0 = Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings.from_dict(
+                    data
                 )
+
+                return exchange_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | Unset
+                | Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings,
+                data,
             )
+
+        exchange_settings = _parse_exchange_settings(d.pop("exchangeSettings", UNSET))
 
         vb_365_microsoft_365_modern_authentication_with_legacy_protocols_connection_settings = cls(
             share_point_settings=share_point_settings,

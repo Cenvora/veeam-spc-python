@@ -3,7 +3,7 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
@@ -50,7 +50,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | ErrorResponse | UpgradeBackupServerResponse200:
     if response.status_code == 200:
         response_200 = UpgradeBackupServerResponse200.from_dict(response.json())
@@ -67,7 +67,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | ErrorResponse | UpgradeBackupServerResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -86,7 +86,7 @@ def sync_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | ErrorResponse | UpgradeBackupServerResponse200]:
-    r"""Update Veeam Backup & Replication on Server
+    """Update Veeam Backup & Replication on Server
 
      Installs the latest update of Veeam Backup & Replication on a server with the specified UID.
     > To track the installation progress, you can use the `WaitDeploymentTask` operation.
@@ -99,26 +99,28 @@ def sync_detailed(
         body (VbrDeploymentConfiguration): If the `distribution` and `usePredownloadedIso`
             properties have the `null` value, the most recent version of Veeam Backup & Replication
             will be downloaded automatically. Example: {'distribution': {'filePath':
-            '\\\\tech.local\\tech\\VSPC\\VBR\\13\\Butler\\VeeamBackup&Replication_13.iso', 'userName':
-            'vspc1\\admin', 'password': 'Password1'}, 'usePredownloadedIso': False, 'answerXml':
-            '<?xml version="1.0" encoding="utf-8"?>\r\n<unattendedInstallationConfiguration
-            bundle="VBR" mode="upgrade">\r\n  <properties>\r\n\r\n    <!--License agreements-->\r\n
-            <property name="ACCEPT_EULA" value="1" />\r\n    <property name="ACCEPT_LICENSING_POLICY"
-            value="1" />\r\n    <property name="ACCEPT_THIRDPARTY_LICENSES" value="1" />\r\n
-            <property name="ACCEPT_REQUIRED_SOFTWARE" value="1" />\r\n\r\n    <!--License file-->\r\n
-            <!--property name="VBR_LICENSE_FILE" value="" /-->\r\n    <property
-            name="VBR_LICENSE_AUTOUPDATE" value="1" />\r\n\r\n    <!--Service account-->\r\n    <!--
-            property name="VBR_SERVICE_PASSWORD" value="" hidden="1"/-->\r\n\r\n    <!--Database
-            configuration-->\r\n    <property name="VBR_SQLSERVER_PASSWORD" value="Password1"
-            hidden="1"/>\r\n\r\n    <!--Automatic update settings-->\r\n    <property
-            name="VBR_AUTO_UPGRADE" value="1" />\r\n\r\n
-            </properties>\r\n</unattendedInstallationConfiguration>\r\n', 'allowAutoReboot': True,
+            '\\\\\\\\tech.local\\\\tech\\\\VSPC\\\\VBR\\\\13\\\\Butler\\\\VeeamBackup&Re
+            plication_13.iso', 'userName': 'vspc1\\\\admin', 'password': 'Password1'},
+            'usePredownloadedIso': False, 'answerXml': '<?xml version="1.0"
+            encoding="utf-8"?>\\r\\n<unattendedInstallationConfiguration bundle="VBR"
+            mode="upgrade">\\r\\n  <properties>\\r\\n\\r\\n    <!--License agreements-->\\r\\n
+            <property name="ACCEPT_EULA" value="1" />\\r\\n    <property
+            name="ACCEPT_LICENSING_POLICY" value="1" />\\r\\n    <property
+            name="ACCEPT_THIRDPARTY_LICENSES" value="1" />\\r\\n    <property
+            name="ACCEPT_REQUIRED_SOFTWARE" value="1" />\\r\\n\\r\\n    <!--License file-->\\r\\n
+            <!--property name="VBR_LICENSE_FILE" value="" /-->\\r\\n    <property
+            name="VBR_LICENSE_AUTOUPDATE" value="1" />\\r\\n\\r\\n    <!--Service account-->\\r\\n
+            <!--property name="VBR_SERVICE_PASSWORD" value="" hidden="1"/-->\\r\\n\\r\\n    <!--
+            Database configuration-->\\r\\n    <property name="VBR_SQLSERVER_PASSWORD"
+            value="Password1" hidden="1"/>\\r\\n\\r\\n    <!--Automatic update settings-->\\r\\n
+            <property name="VBR_AUTO_UPGRADE" value="1" />\\r\\n\\r\\n
+            </properties>\\r\\n</unattendedInstallationConfiguration>\\r\\n', 'allowAutoReboot': True,
             'stopAllActivities': True, 'useManagementAgentCredentials': False, 'adminCredentials':
-            {'username': 'vspc1\\admin', 'password': 'Password1'}}.
+            {'username': 'vspc1\\\\admin', 'password': 'Password1'}}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | UpgradeBackupServerResponse200]
@@ -148,7 +150,7 @@ def sync(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | ErrorResponse | UpgradeBackupServerResponse200 | None:
-    r"""Update Veeam Backup & Replication on Server
+    """Update Veeam Backup & Replication on Server
 
      Installs the latest update of Veeam Backup & Replication on a server with the specified UID.
     > To track the installation progress, you can use the `WaitDeploymentTask` operation.
@@ -161,26 +163,28 @@ def sync(
         body (VbrDeploymentConfiguration): If the `distribution` and `usePredownloadedIso`
             properties have the `null` value, the most recent version of Veeam Backup & Replication
             will be downloaded automatically. Example: {'distribution': {'filePath':
-            '\\\\tech.local\\tech\\VSPC\\VBR\\13\\Butler\\VeeamBackup&Replication_13.iso', 'userName':
-            'vspc1\\admin', 'password': 'Password1'}, 'usePredownloadedIso': False, 'answerXml':
-            '<?xml version="1.0" encoding="utf-8"?>\r\n<unattendedInstallationConfiguration
-            bundle="VBR" mode="upgrade">\r\n  <properties>\r\n\r\n    <!--License agreements-->\r\n
-            <property name="ACCEPT_EULA" value="1" />\r\n    <property name="ACCEPT_LICENSING_POLICY"
-            value="1" />\r\n    <property name="ACCEPT_THIRDPARTY_LICENSES" value="1" />\r\n
-            <property name="ACCEPT_REQUIRED_SOFTWARE" value="1" />\r\n\r\n    <!--License file-->\r\n
-            <!--property name="VBR_LICENSE_FILE" value="" /-->\r\n    <property
-            name="VBR_LICENSE_AUTOUPDATE" value="1" />\r\n\r\n    <!--Service account-->\r\n    <!--
-            property name="VBR_SERVICE_PASSWORD" value="" hidden="1"/-->\r\n\r\n    <!--Database
-            configuration-->\r\n    <property name="VBR_SQLSERVER_PASSWORD" value="Password1"
-            hidden="1"/>\r\n\r\n    <!--Automatic update settings-->\r\n    <property
-            name="VBR_AUTO_UPGRADE" value="1" />\r\n\r\n
-            </properties>\r\n</unattendedInstallationConfiguration>\r\n', 'allowAutoReboot': True,
+            '\\\\\\\\tech.local\\\\tech\\\\VSPC\\\\VBR\\\\13\\\\Butler\\\\VeeamBackup&Re
+            plication_13.iso', 'userName': 'vspc1\\\\admin', 'password': 'Password1'},
+            'usePredownloadedIso': False, 'answerXml': '<?xml version="1.0"
+            encoding="utf-8"?>\\r\\n<unattendedInstallationConfiguration bundle="VBR"
+            mode="upgrade">\\r\\n  <properties>\\r\\n\\r\\n    <!--License agreements-->\\r\\n
+            <property name="ACCEPT_EULA" value="1" />\\r\\n    <property
+            name="ACCEPT_LICENSING_POLICY" value="1" />\\r\\n    <property
+            name="ACCEPT_THIRDPARTY_LICENSES" value="1" />\\r\\n    <property
+            name="ACCEPT_REQUIRED_SOFTWARE" value="1" />\\r\\n\\r\\n    <!--License file-->\\r\\n
+            <!--property name="VBR_LICENSE_FILE" value="" /-->\\r\\n    <property
+            name="VBR_LICENSE_AUTOUPDATE" value="1" />\\r\\n\\r\\n    <!--Service account-->\\r\\n
+            <!--property name="VBR_SERVICE_PASSWORD" value="" hidden="1"/-->\\r\\n\\r\\n    <!--
+            Database configuration-->\\r\\n    <property name="VBR_SQLSERVER_PASSWORD"
+            value="Password1" hidden="1"/>\\r\\n\\r\\n    <!--Automatic update settings-->\\r\\n
+            <property name="VBR_AUTO_UPGRADE" value="1" />\\r\\n\\r\\n
+            </properties>\\r\\n</unattendedInstallationConfiguration>\\r\\n', 'allowAutoReboot': True,
             'stopAllActivities': True, 'useManagementAgentCredentials': False, 'adminCredentials':
-            {'username': 'vspc1\\admin', 'password': 'Password1'}}.
+            {'username': 'vspc1\\\\admin', 'password': 'Password1'}}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | UpgradeBackupServerResponse200
@@ -205,7 +209,7 @@ async def asyncio_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | ErrorResponse | UpgradeBackupServerResponse200]:
-    r"""Update Veeam Backup & Replication on Server
+    """Update Veeam Backup & Replication on Server
 
      Installs the latest update of Veeam Backup & Replication on a server with the specified UID.
     > To track the installation progress, you can use the `WaitDeploymentTask` operation.
@@ -218,26 +222,28 @@ async def asyncio_detailed(
         body (VbrDeploymentConfiguration): If the `distribution` and `usePredownloadedIso`
             properties have the `null` value, the most recent version of Veeam Backup & Replication
             will be downloaded automatically. Example: {'distribution': {'filePath':
-            '\\\\tech.local\\tech\\VSPC\\VBR\\13\\Butler\\VeeamBackup&Replication_13.iso', 'userName':
-            'vspc1\\admin', 'password': 'Password1'}, 'usePredownloadedIso': False, 'answerXml':
-            '<?xml version="1.0" encoding="utf-8"?>\r\n<unattendedInstallationConfiguration
-            bundle="VBR" mode="upgrade">\r\n  <properties>\r\n\r\n    <!--License agreements-->\r\n
-            <property name="ACCEPT_EULA" value="1" />\r\n    <property name="ACCEPT_LICENSING_POLICY"
-            value="1" />\r\n    <property name="ACCEPT_THIRDPARTY_LICENSES" value="1" />\r\n
-            <property name="ACCEPT_REQUIRED_SOFTWARE" value="1" />\r\n\r\n    <!--License file-->\r\n
-            <!--property name="VBR_LICENSE_FILE" value="" /-->\r\n    <property
-            name="VBR_LICENSE_AUTOUPDATE" value="1" />\r\n\r\n    <!--Service account-->\r\n    <!--
-            property name="VBR_SERVICE_PASSWORD" value="" hidden="1"/-->\r\n\r\n    <!--Database
-            configuration-->\r\n    <property name="VBR_SQLSERVER_PASSWORD" value="Password1"
-            hidden="1"/>\r\n\r\n    <!--Automatic update settings-->\r\n    <property
-            name="VBR_AUTO_UPGRADE" value="1" />\r\n\r\n
-            </properties>\r\n</unattendedInstallationConfiguration>\r\n', 'allowAutoReboot': True,
+            '\\\\\\\\tech.local\\\\tech\\\\VSPC\\\\VBR\\\\13\\\\Butler\\\\VeeamBackup&Re
+            plication_13.iso', 'userName': 'vspc1\\\\admin', 'password': 'Password1'},
+            'usePredownloadedIso': False, 'answerXml': '<?xml version="1.0"
+            encoding="utf-8"?>\\r\\n<unattendedInstallationConfiguration bundle="VBR"
+            mode="upgrade">\\r\\n  <properties>\\r\\n\\r\\n    <!--License agreements-->\\r\\n
+            <property name="ACCEPT_EULA" value="1" />\\r\\n    <property
+            name="ACCEPT_LICENSING_POLICY" value="1" />\\r\\n    <property
+            name="ACCEPT_THIRDPARTY_LICENSES" value="1" />\\r\\n    <property
+            name="ACCEPT_REQUIRED_SOFTWARE" value="1" />\\r\\n\\r\\n    <!--License file-->\\r\\n
+            <!--property name="VBR_LICENSE_FILE" value="" /-->\\r\\n    <property
+            name="VBR_LICENSE_AUTOUPDATE" value="1" />\\r\\n\\r\\n    <!--Service account-->\\r\\n
+            <!--property name="VBR_SERVICE_PASSWORD" value="" hidden="1"/-->\\r\\n\\r\\n    <!--
+            Database configuration-->\\r\\n    <property name="VBR_SQLSERVER_PASSWORD"
+            value="Password1" hidden="1"/>\\r\\n\\r\\n    <!--Automatic update settings-->\\r\\n
+            <property name="VBR_AUTO_UPGRADE" value="1" />\\r\\n\\r\\n
+            </properties>\\r\\n</unattendedInstallationConfiguration>\\r\\n', 'allowAutoReboot': True,
             'stopAllActivities': True, 'useManagementAgentCredentials': False, 'adminCredentials':
-            {'username': 'vspc1\\admin', 'password': 'Password1'}}.
+            {'username': 'vspc1\\\\admin', 'password': 'Password1'}}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | UpgradeBackupServerResponse200]
@@ -265,7 +271,7 @@ async def asyncio(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | ErrorResponse | UpgradeBackupServerResponse200 | None:
-    r"""Update Veeam Backup & Replication on Server
+    """Update Veeam Backup & Replication on Server
 
      Installs the latest update of Veeam Backup & Replication on a server with the specified UID.
     > To track the installation progress, you can use the `WaitDeploymentTask` operation.
@@ -278,26 +284,28 @@ async def asyncio(
         body (VbrDeploymentConfiguration): If the `distribution` and `usePredownloadedIso`
             properties have the `null` value, the most recent version of Veeam Backup & Replication
             will be downloaded automatically. Example: {'distribution': {'filePath':
-            '\\\\tech.local\\tech\\VSPC\\VBR\\13\\Butler\\VeeamBackup&Replication_13.iso', 'userName':
-            'vspc1\\admin', 'password': 'Password1'}, 'usePredownloadedIso': False, 'answerXml':
-            '<?xml version="1.0" encoding="utf-8"?>\r\n<unattendedInstallationConfiguration
-            bundle="VBR" mode="upgrade">\r\n  <properties>\r\n\r\n    <!--License agreements-->\r\n
-            <property name="ACCEPT_EULA" value="1" />\r\n    <property name="ACCEPT_LICENSING_POLICY"
-            value="1" />\r\n    <property name="ACCEPT_THIRDPARTY_LICENSES" value="1" />\r\n
-            <property name="ACCEPT_REQUIRED_SOFTWARE" value="1" />\r\n\r\n    <!--License file-->\r\n
-            <!--property name="VBR_LICENSE_FILE" value="" /-->\r\n    <property
-            name="VBR_LICENSE_AUTOUPDATE" value="1" />\r\n\r\n    <!--Service account-->\r\n    <!--
-            property name="VBR_SERVICE_PASSWORD" value="" hidden="1"/-->\r\n\r\n    <!--Database
-            configuration-->\r\n    <property name="VBR_SQLSERVER_PASSWORD" value="Password1"
-            hidden="1"/>\r\n\r\n    <!--Automatic update settings-->\r\n    <property
-            name="VBR_AUTO_UPGRADE" value="1" />\r\n\r\n
-            </properties>\r\n</unattendedInstallationConfiguration>\r\n', 'allowAutoReboot': True,
+            '\\\\\\\\tech.local\\\\tech\\\\VSPC\\\\VBR\\\\13\\\\Butler\\\\VeeamBackup&Re
+            plication_13.iso', 'userName': 'vspc1\\\\admin', 'password': 'Password1'},
+            'usePredownloadedIso': False, 'answerXml': '<?xml version="1.0"
+            encoding="utf-8"?>\\r\\n<unattendedInstallationConfiguration bundle="VBR"
+            mode="upgrade">\\r\\n  <properties>\\r\\n\\r\\n    <!--License agreements-->\\r\\n
+            <property name="ACCEPT_EULA" value="1" />\\r\\n    <property
+            name="ACCEPT_LICENSING_POLICY" value="1" />\\r\\n    <property
+            name="ACCEPT_THIRDPARTY_LICENSES" value="1" />\\r\\n    <property
+            name="ACCEPT_REQUIRED_SOFTWARE" value="1" />\\r\\n\\r\\n    <!--License file-->\\r\\n
+            <!--property name="VBR_LICENSE_FILE" value="" /-->\\r\\n    <property
+            name="VBR_LICENSE_AUTOUPDATE" value="1" />\\r\\n\\r\\n    <!--Service account-->\\r\\n
+            <!--property name="VBR_SERVICE_PASSWORD" value="" hidden="1"/-->\\r\\n\\r\\n    <!--
+            Database configuration-->\\r\\n    <property name="VBR_SQLSERVER_PASSWORD"
+            value="Password1" hidden="1"/>\\r\\n\\r\\n    <!--Automatic update settings-->\\r\\n
+            <property name="VBR_AUTO_UPGRADE" value="1" />\\r\\n\\r\\n
+            </properties>\\r\\n</unattendedInstallationConfiguration>\\r\\n', 'allowAutoReboot': True,
             'stopAllActivities': True, 'useManagementAgentCredentials': False, 'adminCredentials':
-            {'username': 'vspc1\\admin', 'password': 'Password1'}}.
+            {'username': 'vspc1\\\\admin', 'password': 'Password1'}}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | UpgradeBackupServerResponse200

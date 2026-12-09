@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.tenant_vcd_replication_resource_data_center import TenantVcdReplicationResourceDataCenter
+    from ..models.tenant_vcd_replication_resource_data_center import (
+        TenantVcdReplicationResourceDataCenter,
+    )
 
 
 T = TypeVar("T", bound="TenantVcdReplicationResourceInput")
@@ -17,17 +21,17 @@ T = TypeVar("T", bound="TenantVcdReplicationResourceInput")
 class TenantVcdReplicationResourceInput:
     """
     Attributes:
-        data_centers (Union[Unset, list['TenantVcdReplicationResourceDataCenter']]): Array of organization VDCs.
-        is_failover_capabilities_enabled (Union[Unset, bool]): Indicates whether performing failover is available to a
+        data_centers (list[TenantVcdReplicationResourceDataCenter] | Unset): Array of organization VDCs.
+        is_failover_capabilities_enabled (bool | Unset): Indicates whether performing failover is available to a
             company. Default: False.
     """
 
-    data_centers: Union[Unset, list["TenantVcdReplicationResourceDataCenter"]] = UNSET
-    is_failover_capabilities_enabled: Union[Unset, bool] = False
+    data_centers: list[TenantVcdReplicationResourceDataCenter] | Unset = UNSET
+    is_failover_capabilities_enabled: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        data_centers: Union[Unset, list[dict[str, Any]]] = UNSET
+        data_centers: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.data_centers, Unset):
             data_centers = []
             for data_centers_item_data in self.data_centers:
@@ -42,21 +46,29 @@ class TenantVcdReplicationResourceInput:
         if data_centers is not UNSET:
             field_dict["dataCenters"] = data_centers
         if is_failover_capabilities_enabled is not UNSET:
-            field_dict["isFailoverCapabilitiesEnabled"] = is_failover_capabilities_enabled
+            field_dict["isFailoverCapabilitiesEnabled"] = (
+                is_failover_capabilities_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.tenant_vcd_replication_resource_data_center import TenantVcdReplicationResourceDataCenter
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.tenant_vcd_replication_resource_data_center import (
+            TenantVcdReplicationResourceDataCenter,
+        )
 
         d = dict(src_dict)
-        data_centers = []
         _data_centers = d.pop("dataCenters", UNSET)
-        for data_centers_item_data in _data_centers or []:
-            data_centers_item = TenantVcdReplicationResourceDataCenter.from_dict(data_centers_item_data)
+        data_centers: list[TenantVcdReplicationResourceDataCenter] | Unset = UNSET
+        if _data_centers is not UNSET:
+            data_centers = []
+            for data_centers_item_data in _data_centers:
+                data_centers_item = TenantVcdReplicationResourceDataCenter.from_dict(
+                    data_centers_item_data
+                )
 
-            data_centers.append(data_centers_item)
+                data_centers.append(data_centers_item)
 
         is_failover_capabilities_enabled = d.pop("isFailoverCapabilitiesEnabled", UNSET)
 

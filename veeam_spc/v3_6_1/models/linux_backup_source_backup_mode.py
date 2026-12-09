@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxBackupSourceBackupMode(str, Enum):
+class LinuxBackupSourceBackupMode(StrEnum):
     ENTIRECOMPUTER = "EntireComputer"
     FILESFOLDERS = "FilesFolders"
     UNKNOWN = "Unknown"

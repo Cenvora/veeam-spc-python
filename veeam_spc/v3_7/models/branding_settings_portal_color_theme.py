@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BrandingSettingsPortalColorTheme(str, Enum):
+class BrandingSettingsPortalColorTheme(StrEnum):
     BLUE = "Blue"
     GREEN = "Green"
     GREY = "Grey"

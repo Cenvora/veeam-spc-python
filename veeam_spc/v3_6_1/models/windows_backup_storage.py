@@ -1,11 +1,17 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.windows_backup_storage_compression_level import WindowsBackupStorageCompressionLevel
-from ..models.windows_backup_storage_storage_optimization import WindowsBackupStorageStorageOptimization
+from ..models.windows_backup_storage_compression_level import (
+    WindowsBackupStorageCompressionLevel,
+)
+from ..models.windows_backup_storage_storage_optimization import (
+    WindowsBackupStorageStorageOptimization,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsBackupStorage")
@@ -15,46 +21,48 @@ T = TypeVar("T", bound="WindowsBackupStorage")
 class WindowsBackupStorage:
     """
     Attributes:
-        compression_level (Union[Unset, WindowsBackupStorageCompressionLevel]): Compression level for the backup.
-            Default: WindowsBackupStorageCompressionLevel.OPTIMAL.
-        storage_optimization (Union[Unset, WindowsBackupStorageStorageOptimization]): Type of a backup target. Default:
+        compression_level (WindowsBackupStorageCompressionLevel | Unset): Compression level for the backup. Default:
+            WindowsBackupStorageCompressionLevel.OPTIMAL.
+        storage_optimization (WindowsBackupStorageStorageOptimization | Unset): Type of a backup target. Default:
             WindowsBackupStorageStorageOptimization.LOCAL1MB.
-        encryption_enabled (Union[Unset, bool]): Indicates whether encryption is enabled.
+        encryption_enabled (bool | Unset): Indicates whether encryption is enabled.
             > Encryption cannot be enabled for backup files stored on the Veeam backup repository.
              Default: False.
-        password (Union[None, Unset, str]): Password used for encryption.
+        password (None | str | Unset): Password used for encryption.
             > Required if encryption is enabled.
-        password_hint (Union[None, Unset, str]): Hint for the password.
+        password_hint (None | str | Unset): Hint for the password.
             > Must not consist of the password itself.
     """
 
-    compression_level: Union[Unset, WindowsBackupStorageCompressionLevel] = WindowsBackupStorageCompressionLevel.OPTIMAL
-    storage_optimization: Union[Unset, WindowsBackupStorageStorageOptimization] = (
+    compression_level: WindowsBackupStorageCompressionLevel | Unset = (
+        WindowsBackupStorageCompressionLevel.OPTIMAL
+    )
+    storage_optimization: WindowsBackupStorageStorageOptimization | Unset = (
         WindowsBackupStorageStorageOptimization.LOCAL1MB
     )
-    encryption_enabled: Union[Unset, bool] = False
-    password: Union[None, Unset, str] = UNSET
-    password_hint: Union[None, Unset, str] = UNSET
+    encryption_enabled: bool | Unset = False
+    password: None | str | Unset = UNSET
+    password_hint: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        compression_level: Union[Unset, str] = UNSET
+        compression_level: str | Unset = UNSET
         if not isinstance(self.compression_level, Unset):
             compression_level = self.compression_level.value
 
-        storage_optimization: Union[Unset, str] = UNSET
+        storage_optimization: str | Unset = UNSET
         if not isinstance(self.storage_optimization, Unset):
             storage_optimization = self.storage_optimization.value
 
         encryption_enabled = self.encryption_enabled
 
-        password: Union[None, Unset, str]
+        password: None | str | Unset
         if isinstance(self.password, Unset):
             password = UNSET
         else:
             password = self.password
 
-        password_hint: Union[None, Unset, str]
+        password_hint: None | str | Unset
         if isinstance(self.password_hint, Unset):
             password_hint = UNSET
         else:
@@ -77,39 +85,41 @@ class WindowsBackupStorage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _compression_level = d.pop("compressionLevel", UNSET)
-        compression_level: Union[Unset, WindowsBackupStorageCompressionLevel]
+        compression_level: WindowsBackupStorageCompressionLevel | Unset
         if isinstance(_compression_level, Unset):
             compression_level = UNSET
         else:
             compression_level = WindowsBackupStorageCompressionLevel(_compression_level)
 
         _storage_optimization = d.pop("storageOptimization", UNSET)
-        storage_optimization: Union[Unset, WindowsBackupStorageStorageOptimization]
+        storage_optimization: WindowsBackupStorageStorageOptimization | Unset
         if isinstance(_storage_optimization, Unset):
             storage_optimization = UNSET
         else:
-            storage_optimization = WindowsBackupStorageStorageOptimization(_storage_optimization)
+            storage_optimization = WindowsBackupStorageStorageOptimization(
+                _storage_optimization
+            )
 
         encryption_enabled = d.pop("encryptionEnabled", UNSET)
 
-        def _parse_password(data: object) -> Union[None, Unset, str]:
+        def _parse_password(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         password = _parse_password(d.pop("password", UNSET))
 
-        def _parse_password_hint(data: object) -> Union[None, Unset, str]:
+        def _parse_password_hint(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         password_hint = _parse_password_hint(d.pop("passwordHint", UNSET))
 

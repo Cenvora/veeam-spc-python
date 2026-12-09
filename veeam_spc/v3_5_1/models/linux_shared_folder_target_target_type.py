@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxSharedFolderTargetTargetType(str, Enum):
+class LinuxSharedFolderTargetTargetType(StrEnum):
     NFS = "NFS"
     SMB = "SMB"
 

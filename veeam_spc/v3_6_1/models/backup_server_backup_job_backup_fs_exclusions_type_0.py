@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_exclusion_policy import BackupServerBackupJobExclusionPolicy
+from ..models.backup_server_backup_job_exclusion_policy import (
+    BackupServerBackupJobExclusionPolicy,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerBackupJobBackupFSExclusionsType0")
@@ -16,19 +20,19 @@ class BackupServerBackupJobBackupFSExclusionsType0:
 
     Attributes:
         exclusion_policy (BackupServerBackupJobExclusionPolicy): Exclusion type.
-        items_list (Union[None, Unset, list[str]]): Array of included or excluded files and folders.
+        items_list (list[str] | None | Unset): Array of included or excluded files and folders.
             >Full paths to files and folders, environmental variables and file masks with the asterisk (*) and question mark
             (?) characters can be used.
     """
 
     exclusion_policy: BackupServerBackupJobExclusionPolicy
-    items_list: Union[None, Unset, list[str]] = UNSET
+    items_list: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         exclusion_policy = self.exclusion_policy.value
 
-        items_list: Union[None, Unset, list[str]]
+        items_list: list[str] | None | Unset
         if isinstance(self.items_list, Unset):
             items_list = UNSET
         elif isinstance(self.items_list, list):
@@ -50,11 +54,13 @@ class BackupServerBackupJobBackupFSExclusionsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        exclusion_policy = BackupServerBackupJobExclusionPolicy(d.pop("exclusionPolicy"))
+        exclusion_policy = BackupServerBackupJobExclusionPolicy(
+            d.pop("exclusionPolicy")
+        )
 
-        def _parse_items_list(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_items_list(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -65,9 +71,9 @@ class BackupServerBackupJobBackupFSExclusionsType0:
                 items_list_type_0 = cast(list[str], data)
 
                 return items_list_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
         items_list = _parse_items_list(d.pop("itemsList", UNSET))
 

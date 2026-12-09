@@ -1,15 +1,22 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.company_site_resource_cloud_tenant_type import CompanySiteResourceCloudTenantType
-from ..models.company_site_resource_gateway_selection_type import CompanySiteResourceGatewaySelectionType
-from ..models.company_site_resource_throttling_unit import CompanySiteResourceThrottlingUnit
+from ..models.company_site_resource_cloud_tenant_type import (
+    CompanySiteResourceCloudTenantType,
+)
+from ..models.company_site_resource_gateway_selection_type import (
+    CompanySiteResourceGatewaySelectionType,
+)
+from ..models.company_site_resource_throttling_unit import (
+    CompanySiteResourceThrottlingUnit,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -25,56 +32,60 @@ class CompanySiteResource:
     Attributes:
         site_uid (UUID): UID assigned to a Veeam Cloud Connect site.
         owner_credentials (OwnerCredentials):
-        cloud_tenant_type (Union[Unset, CompanySiteResourceCloudTenantType]): Tenant type in Veeam Cloud Connect.
-            Default: CompanySiteResourceCloudTenantType.GENERAL.
-        company_uid (Union[Unset, UUID]): UID assigned to a company.
-        cloud_tenant_uid (Union[Unset, UUID]): UID assigned to a company tenant.
-        v_cloud_organization_uid (Union[Unset, UUID]): UID assigned to a VMware Cloud Director organization.
-        last_active (Union[Unset, datetime.datetime]): The last time when a tenant was active.
-        lease_expiration_enabled (Union[Unset, bool]): Indicates whether a company account must be disabled
-            automatically. Default: False.
-        lease_expiration_date (Union[Unset, datetime.datetime]): Date and time when a company account must be disabled.
-        description (Union[Unset, str]): Company description.
-        throttling_enabled (Union[Unset, bool]): Indicates whether incoming network traffic that will be accepted from a
-            company is limited. Default: False.
-        throttling_value (Union[Unset, int]): Maximum incoming network traffic bandwidth that will be accepted from a
-            company. Default: 1.
-        throttling_unit (Union[Unset, CompanySiteResourceThrottlingUnit]): Measurement units of incoming network traffic
-            accepted from a company. Default: CompanySiteResourceThrottlingUnit.MBYTEPERSEC.
-        max_concurrent_task (Union[Unset, int]): Maximum number of concurrent tasks available to a company. Default: 1.
-        backup_protection_enabled (Union[Unset, bool]): Indicates whether deleted backup file protection is enabled.
+        cloud_tenant_type (CompanySiteResourceCloudTenantType | Unset): Tenant type in Veeam Cloud Connect. Default:
+            CompanySiteResourceCloudTenantType.GENERAL.
+        company_uid (UUID | Unset): UID assigned to a company.
+        cloud_tenant_uid (UUID | Unset): UID assigned to a company tenant.
+        v_cloud_organization_uid (UUID | Unset): UID assigned to a VMware Cloud Director organization.
+        last_active (datetime.datetime | Unset): The last time when a tenant was active.
+        lease_expiration_enabled (bool | Unset): Indicates whether a company account must be disabled automatically.
             Default: False.
-        backup_protection_period_days (Union[Unset, int]): Number of days during which deleted backup files must be kept
-            in the recycle bin on the Veeam Cloud Connect server. Default: 7.
-        gateway_selection_type (Union[Unset, CompanySiteResourceGatewaySelectionType]): Type of cloud gateway selection.
+        lease_expiration_date (datetime.datetime | Unset): Date and time when a company account must be disabled.
+        description (str | Unset): Company description.
+        throttling_enabled (bool | Unset): Indicates whether incoming network traffic that will be accepted from a
+            company is limited. Default: False.
+        throttling_value (int | Unset): Maximum incoming network traffic bandwidth that will be accepted from a company.
+            Default: 1.
+        throttling_unit (CompanySiteResourceThrottlingUnit | Unset): Measurement units of incoming network traffic
+            accepted from a company. Default: CompanySiteResourceThrottlingUnit.MBYTEPERSEC.
+        max_concurrent_task (int | Unset): Maximum number of concurrent tasks available to a company. Default: 1.
+        backup_protection_enabled (bool | Unset): Indicates whether deleted backup file protection is enabled. Default:
+            False.
+        backup_protection_period_days (int | Unset): Number of days during which deleted backup files must be kept in
+            the recycle bin on the Veeam Cloud Connect server. Default: 7.
+        gateway_selection_type (CompanySiteResourceGatewaySelectionType | Unset): Type of cloud gateway selection.
             Default: CompanySiteResourceGatewaySelectionType.STANDALONEGATEWAYS.
-        gateway_pools_uids (Union[Unset, list[UUID]]): Collection of UIDs assigned to gateway pools that are allocated
-            to a company. If the collection is empty, company will automatically use a standalone gateway.
-        is_gateway_failover_enabled (Union[Unset, bool]): Indicates whether a company is allowed to fail over to a cloud
+        gateway_pools_uids (list[UUID] | Unset): Collection of UIDs assigned to gateway pools that are allocated to a
+            company. If the collection is empty, company will automatically use a standalone gateway.
+        is_gateway_failover_enabled (bool | Unset): Indicates whether a company is allowed to fail over to a cloud
             gateway that is not added to a selected cloud gateway pool. Default: False.
     """
 
     site_uid: UUID
-    owner_credentials: "OwnerCredentials"
-    cloud_tenant_type: Union[Unset, CompanySiteResourceCloudTenantType] = CompanySiteResourceCloudTenantType.GENERAL
-    company_uid: Union[Unset, UUID] = UNSET
-    cloud_tenant_uid: Union[Unset, UUID] = UNSET
-    v_cloud_organization_uid: Union[Unset, UUID] = UNSET
-    last_active: Union[Unset, datetime.datetime] = UNSET
-    lease_expiration_enabled: Union[Unset, bool] = False
-    lease_expiration_date: Union[Unset, datetime.datetime] = UNSET
-    description: Union[Unset, str] = UNSET
-    throttling_enabled: Union[Unset, bool] = False
-    throttling_value: Union[Unset, int] = 1
-    throttling_unit: Union[Unset, CompanySiteResourceThrottlingUnit] = CompanySiteResourceThrottlingUnit.MBYTEPERSEC
-    max_concurrent_task: Union[Unset, int] = 1
-    backup_protection_enabled: Union[Unset, bool] = False
-    backup_protection_period_days: Union[Unset, int] = 7
-    gateway_selection_type: Union[Unset, CompanySiteResourceGatewaySelectionType] = (
+    owner_credentials: OwnerCredentials
+    cloud_tenant_type: CompanySiteResourceCloudTenantType | Unset = (
+        CompanySiteResourceCloudTenantType.GENERAL
+    )
+    company_uid: UUID | Unset = UNSET
+    cloud_tenant_uid: UUID | Unset = UNSET
+    v_cloud_organization_uid: UUID | Unset = UNSET
+    last_active: datetime.datetime | Unset = UNSET
+    lease_expiration_enabled: bool | Unset = False
+    lease_expiration_date: datetime.datetime | Unset = UNSET
+    description: str | Unset = UNSET
+    throttling_enabled: bool | Unset = False
+    throttling_value: int | Unset = 1
+    throttling_unit: CompanySiteResourceThrottlingUnit | Unset = (
+        CompanySiteResourceThrottlingUnit.MBYTEPERSEC
+    )
+    max_concurrent_task: int | Unset = 1
+    backup_protection_enabled: bool | Unset = False
+    backup_protection_period_days: int | Unset = 7
+    gateway_selection_type: CompanySiteResourceGatewaySelectionType | Unset = (
         CompanySiteResourceGatewaySelectionType.STANDALONEGATEWAYS
     )
-    gateway_pools_uids: Union[Unset, list[UUID]] = UNSET
-    is_gateway_failover_enabled: Union[Unset, bool] = False
+    gateway_pools_uids: list[UUID] | Unset = UNSET
+    is_gateway_failover_enabled: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -82,29 +93,29 @@ class CompanySiteResource:
 
         owner_credentials = self.owner_credentials.to_dict()
 
-        cloud_tenant_type: Union[Unset, str] = UNSET
+        cloud_tenant_type: str | Unset = UNSET
         if not isinstance(self.cloud_tenant_type, Unset):
             cloud_tenant_type = self.cloud_tenant_type.value
 
-        company_uid: Union[Unset, str] = UNSET
+        company_uid: str | Unset = UNSET
         if not isinstance(self.company_uid, Unset):
             company_uid = str(self.company_uid)
 
-        cloud_tenant_uid: Union[Unset, str] = UNSET
+        cloud_tenant_uid: str | Unset = UNSET
         if not isinstance(self.cloud_tenant_uid, Unset):
             cloud_tenant_uid = str(self.cloud_tenant_uid)
 
-        v_cloud_organization_uid: Union[Unset, str] = UNSET
+        v_cloud_organization_uid: str | Unset = UNSET
         if not isinstance(self.v_cloud_organization_uid, Unset):
             v_cloud_organization_uid = str(self.v_cloud_organization_uid)
 
-        last_active: Union[Unset, str] = UNSET
+        last_active: str | Unset = UNSET
         if not isinstance(self.last_active, Unset):
             last_active = self.last_active.isoformat()
 
         lease_expiration_enabled = self.lease_expiration_enabled
 
-        lease_expiration_date: Union[Unset, str] = UNSET
+        lease_expiration_date: str | Unset = UNSET
         if not isinstance(self.lease_expiration_date, Unset):
             lease_expiration_date = self.lease_expiration_date.isoformat()
 
@@ -114,7 +125,7 @@ class CompanySiteResource:
 
         throttling_value = self.throttling_value
 
-        throttling_unit: Union[Unset, str] = UNSET
+        throttling_unit: str | Unset = UNSET
         if not isinstance(self.throttling_unit, Unset):
             throttling_unit = self.throttling_unit.value
 
@@ -124,11 +135,11 @@ class CompanySiteResource:
 
         backup_protection_period_days = self.backup_protection_period_days
 
-        gateway_selection_type: Union[Unset, str] = UNSET
+        gateway_selection_type: str | Unset = UNSET
         if not isinstance(self.gateway_selection_type, Unset):
             gateway_selection_type = self.gateway_selection_type.value
 
-        gateway_pools_uids: Union[Unset, list[str]] = UNSET
+        gateway_pools_uids: list[str] | Unset = UNSET
         if not isinstance(self.gateway_pools_uids, Unset):
             gateway_pools_uids = []
             for gateway_pools_uids_item_data in self.gateway_pools_uids:
@@ -183,7 +194,7 @@ class CompanySiteResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.owner_credentials import OwnerCredentials
 
         d = dict(src_dict)
@@ -192,48 +203,50 @@ class CompanySiteResource:
         owner_credentials = OwnerCredentials.from_dict(d.pop("ownerCredentials"))
 
         _cloud_tenant_type = d.pop("cloudTenantType", UNSET)
-        cloud_tenant_type: Union[Unset, CompanySiteResourceCloudTenantType]
+        cloud_tenant_type: CompanySiteResourceCloudTenantType | Unset
         if isinstance(_cloud_tenant_type, Unset):
             cloud_tenant_type = UNSET
         else:
             cloud_tenant_type = CompanySiteResourceCloudTenantType(_cloud_tenant_type)
 
         _company_uid = d.pop("companyUid", UNSET)
-        company_uid: Union[Unset, UUID]
+        company_uid: UUID | Unset
         if isinstance(_company_uid, Unset):
             company_uid = UNSET
         else:
             company_uid = UUID(_company_uid)
 
         _cloud_tenant_uid = d.pop("cloudTenantUid", UNSET)
-        cloud_tenant_uid: Union[Unset, UUID]
+        cloud_tenant_uid: UUID | Unset
         if isinstance(_cloud_tenant_uid, Unset):
             cloud_tenant_uid = UNSET
         else:
             cloud_tenant_uid = UUID(_cloud_tenant_uid)
 
         _v_cloud_organization_uid = d.pop("vCloudOrganizationUid", UNSET)
-        v_cloud_organization_uid: Union[Unset, UUID]
+        v_cloud_organization_uid: UUID | Unset
         if isinstance(_v_cloud_organization_uid, Unset):
             v_cloud_organization_uid = UNSET
         else:
             v_cloud_organization_uid = UUID(_v_cloud_organization_uid)
 
         _last_active = d.pop("lastActive", UNSET)
-        last_active: Union[Unset, datetime.datetime]
+        last_active: datetime.datetime | Unset
         if isinstance(_last_active, Unset):
             last_active = UNSET
         else:
-            last_active = isoparse(_last_active)
+            last_active = datetime.datetime.fromisoformat(_last_active)
 
         lease_expiration_enabled = d.pop("leaseExpirationEnabled", UNSET)
 
         _lease_expiration_date = d.pop("leaseExpirationDate", UNSET)
-        lease_expiration_date: Union[Unset, datetime.datetime]
+        lease_expiration_date: datetime.datetime | Unset
         if isinstance(_lease_expiration_date, Unset):
             lease_expiration_date = UNSET
         else:
-            lease_expiration_date = isoparse(_lease_expiration_date)
+            lease_expiration_date = datetime.datetime.fromisoformat(
+                _lease_expiration_date
+            )
 
         description = d.pop("description", UNSET)
 
@@ -242,7 +255,7 @@ class CompanySiteResource:
         throttling_value = d.pop("throttlingValue", UNSET)
 
         _throttling_unit = d.pop("throttlingUnit", UNSET)
-        throttling_unit: Union[Unset, CompanySiteResourceThrottlingUnit]
+        throttling_unit: CompanySiteResourceThrottlingUnit | Unset
         if isinstance(_throttling_unit, Unset):
             throttling_unit = UNSET
         else:
@@ -255,18 +268,22 @@ class CompanySiteResource:
         backup_protection_period_days = d.pop("backupProtectionPeriodDays", UNSET)
 
         _gateway_selection_type = d.pop("gatewaySelectionType", UNSET)
-        gateway_selection_type: Union[Unset, CompanySiteResourceGatewaySelectionType]
+        gateway_selection_type: CompanySiteResourceGatewaySelectionType | Unset
         if isinstance(_gateway_selection_type, Unset):
             gateway_selection_type = UNSET
         else:
-            gateway_selection_type = CompanySiteResourceGatewaySelectionType(_gateway_selection_type)
+            gateway_selection_type = CompanySiteResourceGatewaySelectionType(
+                _gateway_selection_type
+            )
 
-        gateway_pools_uids = []
         _gateway_pools_uids = d.pop("gatewayPoolsUids", UNSET)
-        for gateway_pools_uids_item_data in _gateway_pools_uids or []:
-            gateway_pools_uids_item = UUID(gateway_pools_uids_item_data)
+        gateway_pools_uids: list[UUID] | Unset = UNSET
+        if _gateway_pools_uids is not UNSET:
+            gateway_pools_uids = []
+            for gateway_pools_uids_item_data in _gateway_pools_uids:
+                gateway_pools_uids_item = UUID(gateway_pools_uids_item_data)
 
-            gateway_pools_uids.append(gateway_pools_uids_item)
+                gateway_pools_uids.append(gateway_pools_uids_item)
 
         is_gateway_failover_enabled = d.pop("isGatewayFailoverEnabled", UNSET)
 

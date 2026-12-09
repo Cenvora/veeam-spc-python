@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PluginFeature(str, Enum):
+class PluginFeature(StrEnum):
     AGENT = "Agent"
     DATAPURGE = "DataPurge"
     HEALTHMONITORING = "HealthMonitoring"

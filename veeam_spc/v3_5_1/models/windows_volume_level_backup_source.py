@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.windows_volume_level_backup_source_mode import WindowsVolumeLevelBackupSourceMode
+from ..models.windows_volume_level_backup_source_mode import (
+    WindowsVolumeLevelBackupSourceMode,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsVolumeLevelBackupSource")
@@ -12,40 +16,39 @@ T = TypeVar("T", bound="WindowsVolumeLevelBackupSource")
 
 @_attrs_define
 class WindowsVolumeLevelBackupSource:
-    r"""
+    """
     Attributes:
-        mode (Union[Unset, WindowsVolumeLevelBackupSourceMode]): Filter type. Default:
+        mode (WindowsVolumeLevelBackupSourceMode | Unset): Filter type. Default:
             WindowsVolumeLevelBackupSourceMode.INCLUSIONMODE.
-        backup_operating_system (Union[Unset, bool]): Indicates whether agent operating system is included in a backup
-            scope.
+        backup_operating_system (bool | Unset): Indicates whether agent operating system is included in a backup scope.
             >Available only if the `InclusionMode` filter type is selected.
              Default: False.
-        inclusions (Union[Unset, list[str]]): Array of drive letters of volumes that must be included in the backup
-            scope.
-            > Drive letters must be specified in the following format: `C:\`.
-        exclusions (Union[Unset, list[str]]): Array of drive letters of volumes that must be excluded from the backup
-            scope.
-            > Drive letters must be specified in the following format: `C:\`.
+        inclusions (list[str] | Unset): Array of drive letters of volumes that must be included in the backup scope.
+            > Drive letters must be specified in the following format: `C:\\`.
+        exclusions (list[str] | Unset): Array of drive letters of volumes that must be excluded from the backup scope.
+            > Drive letters must be specified in the following format: `C:\\`.
     """
 
-    mode: Union[Unset, WindowsVolumeLevelBackupSourceMode] = WindowsVolumeLevelBackupSourceMode.INCLUSIONMODE
-    backup_operating_system: Union[Unset, bool] = False
-    inclusions: Union[Unset, list[str]] = UNSET
-    exclusions: Union[Unset, list[str]] = UNSET
+    mode: WindowsVolumeLevelBackupSourceMode | Unset = (
+        WindowsVolumeLevelBackupSourceMode.INCLUSIONMODE
+    )
+    backup_operating_system: bool | Unset = False
+    inclusions: list[str] | Unset = UNSET
+    exclusions: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        mode: Union[Unset, str] = UNSET
+        mode: str | Unset = UNSET
         if not isinstance(self.mode, Unset):
             mode = self.mode.value
 
         backup_operating_system = self.backup_operating_system
 
-        inclusions: Union[Unset, list[str]] = UNSET
+        inclusions: list[str] | Unset = UNSET
         if not isinstance(self.inclusions, Unset):
             inclusions = self.inclusions
 
-        exclusions: Union[Unset, list[str]] = UNSET
+        exclusions: list[str] | Unset = UNSET
         if not isinstance(self.exclusions, Unset):
             exclusions = self.exclusions
 
@@ -64,10 +67,10 @@ class WindowsVolumeLevelBackupSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _mode = d.pop("mode", UNSET)
-        mode: Union[Unset, WindowsVolumeLevelBackupSourceMode]
+        mode: WindowsVolumeLevelBackupSourceMode | Unset
         if isinstance(_mode, Unset):
             mode = UNSET
         else:

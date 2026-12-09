@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -31,18 +31,22 @@ class UserInput:
         credentials (Credentials):
         mfa_policy_status (UserInputMfaPolicyStatus | Unset): Status of MFA configuration requirement for user. Default:
             UserInputMfaPolicyStatus.DISABLED.
-        backup_resource (UserBackupResourceInput | Unset):
+        backup_resource (None | Unset | UserBackupResourceInput): Backup resource configured for a subtenant account.
     """
 
     organization_uid: UUID
     role: UserInputRole
     profile: UserProfile
     credentials: Credentials
-    mfa_policy_status: UserInputMfaPolicyStatus | Unset = UserInputMfaPolicyStatus.DISABLED
-    backup_resource: UserBackupResourceInput | Unset = UNSET
+    mfa_policy_status: UserInputMfaPolicyStatus | Unset = (
+        UserInputMfaPolicyStatus.DISABLED
+    )
+    backup_resource: None | Unset | UserBackupResourceInput = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.user_backup_resource_input import UserBackupResourceInput
+
         organization_uid = str(self.organization_uid)
 
         role = self.role.value
@@ -55,9 +59,13 @@ class UserInput:
         if not isinstance(self.mfa_policy_status, Unset):
             mfa_policy_status = self.mfa_policy_status.value
 
-        backup_resource: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.backup_resource, Unset):
+        backup_resource: dict[str, Any] | None | Unset
+        if isinstance(self.backup_resource, Unset):
+            backup_resource = UNSET
+        elif isinstance(self.backup_resource, UserBackupResourceInput):
             backup_resource = self.backup_resource.to_dict()
+        else:
+            backup_resource = self.backup_resource
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -77,7 +85,7 @@ class UserInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.credentials import Credentials
         from ..models.user_backup_resource_input import UserBackupResourceInput
         from ..models.user_profile import UserProfile
@@ -98,12 +106,24 @@ class UserInput:
         else:
             mfa_policy_status = UserInputMfaPolicyStatus(_mfa_policy_status)
 
-        _backup_resource = d.pop("backupResource", UNSET)
-        backup_resource: UserBackupResourceInput | Unset
-        if isinstance(_backup_resource, Unset):
-            backup_resource = UNSET
-        else:
-            backup_resource = UserBackupResourceInput.from_dict(_backup_resource)
+        def _parse_backup_resource(
+            data: object,
+        ) -> None | Unset | UserBackupResourceInput:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                backup_resource_type_0 = UserBackupResourceInput.from_dict(data)
+
+                return backup_resource_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UserBackupResourceInput, data)
+
+        backup_resource = _parse_backup_resource(d.pop("backupResource", UNSET))
 
         user_input = cls(
             organization_uid=organization_uid,

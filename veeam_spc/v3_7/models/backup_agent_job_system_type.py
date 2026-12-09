@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentJobSystemType(str, Enum):
+class BackupAgentJobSystemType(StrEnum):
     LINUX = "Linux"
     MAC = "Mac"
     UNKNOWN = "Unknown"

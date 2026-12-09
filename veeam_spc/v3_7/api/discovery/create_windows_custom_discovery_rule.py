@@ -2,12 +2,16 @@ from http import HTTPStatus
 from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.create_windows_custom_discovery_rule_response_200 import CreateWindowsCustomDiscoveryRuleResponse200
+from ...models.create_windows_custom_discovery_rule_response_200 import (
+    CreateWindowsCustomDiscoveryRuleResponse200,
+)
 from ...models.error_response import ErrorResponse
-from ...models.windows_custom_discovery_rule_input import WindowsCustomDiscoveryRuleInput
+from ...models.windows_custom_discovery_rule_input import (
+    WindowsCustomDiscoveryRuleInput,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -46,10 +50,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateWindowsCustomDiscoveryRuleResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateWindowsCustomDiscoveryRuleResponse200.from_dict(response.json())
+        response_200 = CreateWindowsCustomDiscoveryRuleResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -63,7 +69,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | CreateWindowsCustomDiscoveryRuleResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -81,7 +87,7 @@ def sync_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateWindowsCustomDiscoveryRuleResponse200 | ErrorResponse]:
-    r"""Create Import-Based Discovery Rule for Windows
+    """Create Import-Based Discovery Rule for Windows
 
      Creates a Windows rule based on a list of IP addresses and DNS names.
 
@@ -92,7 +98,7 @@ def sync_detailed(
         body (WindowsCustomDiscoveryRuleInput):  Example: {'name': 'Complex Custom Rule',
             'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5', 'hosts': ['vaw2rule.tech.local',
             '173.27.21.161'], 'useMasterManagementAgentCredentials': True, 'accessAccount':
-            {'userName': '.\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask':
+            {'userName': '.\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask':
             ['string'], 'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer',
             'WindowsWorkstation'], 'applications': ['MicrosoftExchangeServer'], 'customApplication':
             None, 'platforms': ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings':
@@ -111,7 +117,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateWindowsCustomDiscoveryRuleResponse200 | ErrorResponse]
@@ -139,7 +145,7 @@ def sync(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateWindowsCustomDiscoveryRuleResponse200 | ErrorResponse | None:
-    r"""Create Import-Based Discovery Rule for Windows
+    """Create Import-Based Discovery Rule for Windows
 
      Creates a Windows rule based on a list of IP addresses and DNS names.
 
@@ -150,7 +156,7 @@ def sync(
         body (WindowsCustomDiscoveryRuleInput):  Example: {'name': 'Complex Custom Rule',
             'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5', 'hosts': ['vaw2rule.tech.local',
             '173.27.21.161'], 'useMasterManagementAgentCredentials': True, 'accessAccount':
-            {'userName': '.\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask':
+            {'userName': '.\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask':
             ['string'], 'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer',
             'WindowsWorkstation'], 'applications': ['MicrosoftExchangeServer'], 'customApplication':
             None, 'platforms': ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings':
@@ -169,7 +175,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateWindowsCustomDiscoveryRuleResponse200 | ErrorResponse
@@ -192,7 +198,7 @@ async def asyncio_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateWindowsCustomDiscoveryRuleResponse200 | ErrorResponse]:
-    r"""Create Import-Based Discovery Rule for Windows
+    """Create Import-Based Discovery Rule for Windows
 
      Creates a Windows rule based on a list of IP addresses and DNS names.
 
@@ -203,7 +209,7 @@ async def asyncio_detailed(
         body (WindowsCustomDiscoveryRuleInput):  Example: {'name': 'Complex Custom Rule',
             'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5', 'hosts': ['vaw2rule.tech.local',
             '173.27.21.161'], 'useMasterManagementAgentCredentials': True, 'accessAccount':
-            {'userName': '.\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask':
+            {'userName': '.\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask':
             ['string'], 'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer',
             'WindowsWorkstation'], 'applications': ['MicrosoftExchangeServer'], 'customApplication':
             None, 'platforms': ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings':
@@ -222,7 +228,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateWindowsCustomDiscoveryRuleResponse200 | ErrorResponse]
@@ -248,7 +254,7 @@ async def asyncio(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateWindowsCustomDiscoveryRuleResponse200 | ErrorResponse | None:
-    r"""Create Import-Based Discovery Rule for Windows
+    """Create Import-Based Discovery Rule for Windows
 
      Creates a Windows rule based on a list of IP addresses and DNS names.
 
@@ -259,7 +265,7 @@ async def asyncio(
         body (WindowsCustomDiscoveryRuleInput):  Example: {'name': 'Complex Custom Rule',
             'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5', 'hosts': ['vaw2rule.tech.local',
             '173.27.21.161'], 'useMasterManagementAgentCredentials': True, 'accessAccount':
-            {'userName': '.\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask':
+            {'userName': '.\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask':
             ['string'], 'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer',
             'WindowsWorkstation'], 'applications': ['MicrosoftExchangeServer'], 'customApplication':
             None, 'platforms': ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings':
@@ -278,7 +284,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateWindowsCustomDiscoveryRuleResponse200 | ErrorResponse

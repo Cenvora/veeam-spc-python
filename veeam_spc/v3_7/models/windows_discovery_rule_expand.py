@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsDiscoveryRuleExpand(str, Enum):
+class WindowsDiscoveryRuleExpand(StrEnum):
     DISCOVERYRULE = "DiscoveryRule"
 
     def __str__(self) -> str:

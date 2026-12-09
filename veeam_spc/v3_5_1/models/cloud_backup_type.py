@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CloudBackupType(str, Enum):
+class CloudBackupType(StrEnum):
     AHV = "AHV"
     AMAZON = "Amazon"
     AZURE = "Azure"

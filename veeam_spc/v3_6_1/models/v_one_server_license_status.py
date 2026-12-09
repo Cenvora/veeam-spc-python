@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VOneServerLicenseStatus(str, Enum):
+class VOneServerLicenseStatus(StrEnum):
     ERROR = "Error"
     EXPIRED = "Expired"
     UNKNOWN = "Unknown"

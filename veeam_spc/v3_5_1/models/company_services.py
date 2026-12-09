@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,25 +15,24 @@ T = TypeVar("T", bound="CompanyServices")
 class CompanyServices:
     """
     Attributes:
-        is_backup_agent_management_enabled (Union[Unset, bool]): Indicates whether Veeam backup agent management tools
-            are displayed to company users. Default: True.
-        is_backup_server_management_enabled (Union[Unset, bool]): Indicates whether Veeam Backup & Replication server
+        is_backup_agent_management_enabled (bool | Unset): Indicates whether Veeam backup agent management tools are
+            displayed to company users. Default: True.
+        is_backup_server_management_enabled (bool | Unset): Indicates whether Veeam Backup & Replication server
             management tools are displayed to company users. Default: True.
-        is_vb_public_cloud_management_enabled (Union[Unset, bool]): Indicates whether integration with Veeam Backup for
-            Public Clouds is available to company users. Default: True.
-        backup_agent_server_quota (Union[Unset, int]): Maximum number of Veeam backup server agents that a company can
-            manage.
-        backup_agent_workstation_quota (Union[Unset, int]): Maximum number of Veeam backup workstation agents that a
-            company can manage.
-        storage_quota (Union[Unset, int]): Amount of space allocated to a company, in bytes.
+        is_vb_public_cloud_management_enabled (bool | Unset): Indicates whether integration with Veeam Backup for Public
+            Clouds is available to company users. Default: True.
+        backup_agent_server_quota (int | Unset): Maximum number of Veeam backup server agents that a company can manage.
+        backup_agent_workstation_quota (int | Unset): Maximum number of Veeam backup workstation agents that a company
+            can manage.
+        storage_quota (int | Unset): Amount of space allocated to a company, in bytes.
     """
 
-    is_backup_agent_management_enabled: Union[Unset, bool] = True
-    is_backup_server_management_enabled: Union[Unset, bool] = True
-    is_vb_public_cloud_management_enabled: Union[Unset, bool] = True
-    backup_agent_server_quota: Union[Unset, int] = UNSET
-    backup_agent_workstation_quota: Union[Unset, int] = UNSET
-    storage_quota: Union[Unset, int] = UNSET
+    is_backup_agent_management_enabled: bool | Unset = True
+    is_backup_server_management_enabled: bool | Unset = True
+    is_vb_public_cloud_management_enabled: bool | Unset = True
+    backup_agent_server_quota: int | Unset = UNSET
+    backup_agent_workstation_quota: int | Unset = UNSET
+    storage_quota: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,7 +40,9 @@ class CompanyServices:
 
         is_backup_server_management_enabled = self.is_backup_server_management_enabled
 
-        is_vb_public_cloud_management_enabled = self.is_vb_public_cloud_management_enabled
+        is_vb_public_cloud_management_enabled = (
+            self.is_vb_public_cloud_management_enabled
+        )
 
         backup_agent_server_quota = self.backup_agent_server_quota
 
@@ -51,11 +54,17 @@ class CompanyServices:
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if is_backup_agent_management_enabled is not UNSET:
-            field_dict["isBackupAgentManagementEnabled"] = is_backup_agent_management_enabled
+            field_dict["isBackupAgentManagementEnabled"] = (
+                is_backup_agent_management_enabled
+            )
         if is_backup_server_management_enabled is not UNSET:
-            field_dict["isBackupServerManagementEnabled"] = is_backup_server_management_enabled
+            field_dict["isBackupServerManagementEnabled"] = (
+                is_backup_server_management_enabled
+            )
         if is_vb_public_cloud_management_enabled is not UNSET:
-            field_dict["isVBPublicCloudManagementEnabled"] = is_vb_public_cloud_management_enabled
+            field_dict["isVBPublicCloudManagementEnabled"] = (
+                is_vb_public_cloud_management_enabled
+            )
         if backup_agent_server_quota is not UNSET:
             field_dict["backupAgentServerQuota"] = backup_agent_server_quota
         if backup_agent_workstation_quota is not UNSET:
@@ -66,13 +75,19 @@ class CompanyServices:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        is_backup_agent_management_enabled = d.pop("isBackupAgentManagementEnabled", UNSET)
+        is_backup_agent_management_enabled = d.pop(
+            "isBackupAgentManagementEnabled", UNSET
+        )
 
-        is_backup_server_management_enabled = d.pop("isBackupServerManagementEnabled", UNSET)
+        is_backup_server_management_enabled = d.pop(
+            "isBackupServerManagementEnabled", UNSET
+        )
 
-        is_vb_public_cloud_management_enabled = d.pop("isVBPublicCloudManagementEnabled", UNSET)
+        is_vb_public_cloud_management_enabled = d.pop(
+            "isVBPublicCloudManagementEnabled", UNSET
+        )
 
         backup_agent_server_quota = d.pop("backupAgentServerQuota", UNSET)
 

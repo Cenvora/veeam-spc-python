@@ -2,18 +2,19 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_server_credentials_type import BackupServerCredentialsType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_credentials_record_linux_details import BackupServerCredentialsRecordLinuxDetails
+    from ..models.backup_server_credentials_record_linux_details import (
+        BackupServerCredentialsRecordLinuxDetails,
+    )
 
 
 T = TypeVar("T", bound="BackupServerCredentialsRecord")
@@ -31,8 +32,8 @@ class BackupServerCredentialsRecord:
         description (None | str | Unset): Description of credentials.
         mapped_organization_uid (None | Unset | UUID): UID of a company to whom credentials are assigned.
         mapped_organization_name (None | str | Unset): Name of a company to whom credentials are assigned.
-        linux_credentials_details (BackupServerCredentialsRecordLinuxDetails | Unset): Details of credentials used to
-            access Linux computers.
+        linux_credentials_details (BackupServerCredentialsRecordLinuxDetails | None | Unset): Details of credentials
+            used to access Linux computers.
     """
 
     instance_uid: UUID
@@ -42,10 +43,16 @@ class BackupServerCredentialsRecord:
     description: None | str | Unset = UNSET
     mapped_organization_uid: None | Unset | UUID = UNSET
     mapped_organization_name: None | str | Unset = UNSET
-    linux_credentials_details: BackupServerCredentialsRecordLinuxDetails | Unset = UNSET
+    linux_credentials_details: (
+        BackupServerCredentialsRecordLinuxDetails | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.backup_server_credentials_record_linux_details import (
+            BackupServerCredentialsRecordLinuxDetails,
+        )
+
         instance_uid = str(self.instance_uid)
 
         type_ = self.type_.value
@@ -74,9 +81,15 @@ class BackupServerCredentialsRecord:
         else:
             mapped_organization_name = self.mapped_organization_name
 
-        linux_credentials_details: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.linux_credentials_details, Unset):
+        linux_credentials_details: dict[str, Any] | None | Unset
+        if isinstance(self.linux_credentials_details, Unset):
+            linux_credentials_details = UNSET
+        elif isinstance(
+            self.linux_credentials_details, BackupServerCredentialsRecordLinuxDetails
+        ):
             linux_credentials_details = self.linux_credentials_details.to_dict()
+        else:
+            linux_credentials_details = self.linux_credentials_details
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -100,8 +113,10 @@ class BackupServerCredentialsRecord:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_credentials_record_linux_details import BackupServerCredentialsRecordLinuxDetails
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_credentials_record_linux_details import (
+            BackupServerCredentialsRecordLinuxDetails,
+        )
 
         d = dict(src_dict)
         instance_uid = UUID(d.pop("instanceUid"))
@@ -110,7 +125,7 @@ class BackupServerCredentialsRecord:
 
         username = d.pop("username")
 
-        creation_time = isoparse(d.pop("creationTime"))
+        creation_time = datetime.datetime.fromisoformat(d.pop("creationTime"))
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
@@ -136,7 +151,9 @@ class BackupServerCredentialsRecord:
                 pass
             return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
         def _parse_mapped_organization_name(data: object) -> None | str | Unset:
             if data is None:
@@ -145,14 +162,32 @@ class BackupServerCredentialsRecord:
                 return data
             return cast(None | str | Unset, data)
 
-        mapped_organization_name = _parse_mapped_organization_name(d.pop("mappedOrganizationName", UNSET))
+        mapped_organization_name = _parse_mapped_organization_name(
+            d.pop("mappedOrganizationName", UNSET)
+        )
 
-        _linux_credentials_details = d.pop("linuxCredentialsDetails", UNSET)
-        linux_credentials_details: BackupServerCredentialsRecordLinuxDetails | Unset
-        if isinstance(_linux_credentials_details, Unset):
-            linux_credentials_details = UNSET
-        else:
-            linux_credentials_details = BackupServerCredentialsRecordLinuxDetails.from_dict(_linux_credentials_details)
+        def _parse_linux_credentials_details(
+            data: object,
+        ) -> BackupServerCredentialsRecordLinuxDetails | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                linux_credentials_details_type_0 = (
+                    BackupServerCredentialsRecordLinuxDetails.from_dict(data)
+                )
+
+                return linux_credentials_details_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerCredentialsRecordLinuxDetails | None | Unset, data)
+
+        linux_credentials_details = _parse_linux_credentials_details(
+            d.pop("linuxCredentialsDetails", UNSET)
+        )
 
         backup_server_credentials_record = cls(
             instance_uid=instance_uid,

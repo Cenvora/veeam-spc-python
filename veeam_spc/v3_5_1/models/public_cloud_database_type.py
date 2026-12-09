@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudDatabaseType(str, Enum):
+class PublicCloudDatabaseType(StrEnum):
     AWSDYNAMODB = "AwsDynamoDb"
     AWSRDS = "AwsRds"
     AWSREDSHIFT = "AwsRedshift"

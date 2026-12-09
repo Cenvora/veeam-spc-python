@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PatchEntityPermissionsEntityType(str, Enum):
+class PatchEntityPermissionsEntityType(StrEnum):
     COMPANY = "Company"
     UNKNOWN = "Unknown"
 

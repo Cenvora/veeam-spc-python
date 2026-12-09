@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+    from ..models.embedded_for_organization_children_type_0 import (
+        EmbeddedForOrganizationChildrenType0,
+    )
 
 
 T = TypeVar("T", bound="Provider")
@@ -30,7 +32,9 @@ class Provider:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+        from ..models.embedded_for_organization_children_type_0 import (
+            EmbeddedForOrganizationChildrenType0,
+        )
 
         instance_uid = str(self.instance_uid)
 
@@ -55,13 +59,17 @@ class Provider:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_organization_children_type_0 import (
+            EmbeddedForOrganizationChildrenType0,
+        )
 
         d = dict(src_dict)
         instance_uid = UUID(d.pop("instanceUid"))
 
-        def _parse_field_embedded(data: object) -> EmbeddedForOrganizationChildrenType0 | None | Unset:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForOrganizationChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -57,7 +57,7 @@ class OrganizationLoginUrlAndSuggestion:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_login_url(data: object) -> None | str | Unset:
@@ -78,7 +78,9 @@ class OrganizationLoginUrlAndSuggestion:
                 return data
             return cast(None | str | Unset, data)
 
-        login_url_suggestion = _parse_login_url_suggestion(d.pop("loginUrlSuggestion", UNSET))
+        login_url_suggestion = _parse_login_url_suggestion(
+            d.pop("loginUrlSuggestion", UNSET)
+        )
 
         organization_login_url_and_suggestion = cls(
             login_url=login_url,

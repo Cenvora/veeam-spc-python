@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserMfaPolicyStatus(str, Enum):
+class UserMfaPolicyStatus(StrEnum):
     DISABLED = "Disabled"
     ENABLED = "Enabled"
     ENABLEDBYINHERITANCE = "EnabledByInheritance"

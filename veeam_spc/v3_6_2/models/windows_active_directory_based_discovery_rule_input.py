@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,9 +15,13 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.discovery_rule_credentials import DiscoveryRuleCredentials
     from ..models.discovery_rule_filter import DiscoveryRuleFilter
-    from ..models.discovery_rule_notification_settings import DiscoveryRuleNotificationSettings
+    from ..models.discovery_rule_notification_settings import (
+        DiscoveryRuleNotificationSettings,
+    )
     from ..models.discovery_rule_schedule_settings import DiscoveryRuleScheduleSettings
-    from ..models.windows_discovery_rule_deployment_settings import WindowsDiscoveryRuleDeploymentSettings
+    from ..models.windows_discovery_rule_deployment_settings import (
+        WindowsDiscoveryRuleDeploymentSettings,
+    )
 
 
 T = TypeVar("T", bound="WindowsActiveDirectoryBasedDiscoveryRuleInput")
@@ -36,12 +40,12 @@ class WindowsActiveDirectoryBasedDiscoveryRuleInput:
         custom_query (None | str | Unset): LDAP query that returns a list of computers to scan.
         use_master_management_agent_credentials (bool | Unset): Indicates whether credentials specified in the master
             management agent configuration must be used. Default: True.
-        filter_ (DiscoveryRuleFilter | Unset):
-        notification_settings (DiscoveryRuleNotificationSettings | Unset):  Example: {'isEnabled': True, 'scheduleType':
-            'Days', 'scheduleTime': '12:30', 'scheduleDay': 'Sunday', 'to': 'administrator@vac.com', 'subject': 'VSPC
-            Discovery Results', 'notifyOnTheFirstRun': False}.
-        deployment_settings (WindowsDiscoveryRuleDeploymentSettings | Unset):
-        schedule_settings (DiscoveryRuleScheduleSettings | Unset):
+        filter_ (DiscoveryRuleFilter | None | Unset): Discovery filter.
+        notification_settings (DiscoveryRuleNotificationSettings | None | Unset): Settings configured for email
+            notifications about discovery results.
+        deployment_settings (None | Unset | WindowsDiscoveryRuleDeploymentSettings): Settings configured for Veeam
+            backup agent deployment.
+        schedule_settings (DiscoveryRuleScheduleSettings | None | Unset): Discovery scheduling settings.
     """
 
     name: str
@@ -51,13 +55,24 @@ class WindowsActiveDirectoryBasedDiscoveryRuleInput:
     skip_offline_computers_days: int | None | Unset = UNSET
     custom_query: None | str | Unset = UNSET
     use_master_management_agent_credentials: bool | Unset = True
-    filter_: DiscoveryRuleFilter | Unset = UNSET
-    notification_settings: DiscoveryRuleNotificationSettings | Unset = UNSET
-    deployment_settings: WindowsDiscoveryRuleDeploymentSettings | Unset = UNSET
-    schedule_settings: DiscoveryRuleScheduleSettings | Unset = UNSET
+    filter_: DiscoveryRuleFilter | None | Unset = UNSET
+    notification_settings: DiscoveryRuleNotificationSettings | None | Unset = UNSET
+    deployment_settings: None | Unset | WindowsDiscoveryRuleDeploymentSettings = UNSET
+    schedule_settings: DiscoveryRuleScheduleSettings | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.discovery_rule_filter import DiscoveryRuleFilter
+        from ..models.discovery_rule_notification_settings import (
+            DiscoveryRuleNotificationSettings,
+        )
+        from ..models.discovery_rule_schedule_settings import (
+            DiscoveryRuleScheduleSettings,
+        )
+        from ..models.windows_discovery_rule_deployment_settings import (
+            WindowsDiscoveryRuleDeploymentSettings,
+        )
+
         name = self.name
 
         master_agent_uid = str(self.master_agent_uid)
@@ -78,23 +93,43 @@ class WindowsActiveDirectoryBasedDiscoveryRuleInput:
         else:
             custom_query = self.custom_query
 
-        use_master_management_agent_credentials = self.use_master_management_agent_credentials
+        use_master_management_agent_credentials = (
+            self.use_master_management_agent_credentials
+        )
 
-        filter_: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.filter_, Unset):
+        filter_: dict[str, Any] | None | Unset
+        if isinstance(self.filter_, Unset):
+            filter_ = UNSET
+        elif isinstance(self.filter_, DiscoveryRuleFilter):
             filter_ = self.filter_.to_dict()
+        else:
+            filter_ = self.filter_
 
-        notification_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.notification_settings, Unset):
+        notification_settings: dict[str, Any] | None | Unset
+        if isinstance(self.notification_settings, Unset):
+            notification_settings = UNSET
+        elif isinstance(self.notification_settings, DiscoveryRuleNotificationSettings):
             notification_settings = self.notification_settings.to_dict()
+        else:
+            notification_settings = self.notification_settings
 
-        deployment_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.deployment_settings, Unset):
+        deployment_settings: dict[str, Any] | None | Unset
+        if isinstance(self.deployment_settings, Unset):
+            deployment_settings = UNSET
+        elif isinstance(
+            self.deployment_settings, WindowsDiscoveryRuleDeploymentSettings
+        ):
             deployment_settings = self.deployment_settings.to_dict()
+        else:
+            deployment_settings = self.deployment_settings
 
-        schedule_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.schedule_settings, Unset):
+        schedule_settings: dict[str, Any] | None | Unset
+        if isinstance(self.schedule_settings, Unset):
+            schedule_settings = UNSET
+        elif isinstance(self.schedule_settings, DiscoveryRuleScheduleSettings):
             schedule_settings = self.schedule_settings.to_dict()
+        else:
+            schedule_settings = self.schedule_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -111,7 +146,9 @@ class WindowsActiveDirectoryBasedDiscoveryRuleInput:
         if custom_query is not UNSET:
             field_dict["customQuery"] = custom_query
         if use_master_management_agent_credentials is not UNSET:
-            field_dict["useMasterManagementAgentCredentials"] = use_master_management_agent_credentials
+            field_dict["useMasterManagementAgentCredentials"] = (
+                use_master_management_agent_credentials
+            )
         if filter_ is not UNSET:
             field_dict["filter"] = filter_
         if notification_settings is not UNSET:
@@ -124,19 +161,27 @@ class WindowsActiveDirectoryBasedDiscoveryRuleInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_credentials import DiscoveryRuleCredentials
         from ..models.discovery_rule_filter import DiscoveryRuleFilter
-        from ..models.discovery_rule_notification_settings import DiscoveryRuleNotificationSettings
-        from ..models.discovery_rule_schedule_settings import DiscoveryRuleScheduleSettings
-        from ..models.windows_discovery_rule_deployment_settings import WindowsDiscoveryRuleDeploymentSettings
+        from ..models.discovery_rule_notification_settings import (
+            DiscoveryRuleNotificationSettings,
+        )
+        from ..models.discovery_rule_schedule_settings import (
+            DiscoveryRuleScheduleSettings,
+        )
+        from ..models.windows_discovery_rule_deployment_settings import (
+            WindowsDiscoveryRuleDeploymentSettings,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
 
         master_agent_uid = UUID(d.pop("masterAgentUid"))
 
-        ad_method = WindowsActiveDirectoryBasedDiscoveryRuleInputAdMethod(d.pop("adMethod"))
+        ad_method = WindowsActiveDirectoryBasedDiscoveryRuleInputAdMethod(
+            d.pop("adMethod")
+        )
 
         access_account = DiscoveryRuleCredentials.from_dict(d.pop("accessAccount"))
 
@@ -147,7 +192,9 @@ class WindowsActiveDirectoryBasedDiscoveryRuleInput:
                 return data
             return cast(int | None | Unset, data)
 
-        skip_offline_computers_days = _parse_skip_offline_computers_days(d.pop("skipOfflineComputersDays", UNSET))
+        skip_offline_computers_days = _parse_skip_offline_computers_days(
+            d.pop("skipOfflineComputersDays", UNSET)
+        )
 
         def _parse_custom_query(data: object) -> None | str | Unset:
             if data is None:
@@ -158,35 +205,91 @@ class WindowsActiveDirectoryBasedDiscoveryRuleInput:
 
         custom_query = _parse_custom_query(d.pop("customQuery", UNSET))
 
-        use_master_management_agent_credentials = d.pop("useMasterManagementAgentCredentials", UNSET)
+        use_master_management_agent_credentials = d.pop(
+            "useMasterManagementAgentCredentials", UNSET
+        )
 
-        _filter_ = d.pop("filter", UNSET)
-        filter_: DiscoveryRuleFilter | Unset
-        if isinstance(_filter_, Unset):
-            filter_ = UNSET
-        else:
-            filter_ = DiscoveryRuleFilter.from_dict(_filter_)
+        def _parse_filter_(data: object) -> DiscoveryRuleFilter | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                filter_type_0 = DiscoveryRuleFilter.from_dict(data)
 
-        _notification_settings = d.pop("notificationSettings", UNSET)
-        notification_settings: DiscoveryRuleNotificationSettings | Unset
-        if isinstance(_notification_settings, Unset):
-            notification_settings = UNSET
-        else:
-            notification_settings = DiscoveryRuleNotificationSettings.from_dict(_notification_settings)
+                return filter_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DiscoveryRuleFilter | None | Unset, data)
 
-        _deployment_settings = d.pop("deploymentSettings", UNSET)
-        deployment_settings: WindowsDiscoveryRuleDeploymentSettings | Unset
-        if isinstance(_deployment_settings, Unset):
-            deployment_settings = UNSET
-        else:
-            deployment_settings = WindowsDiscoveryRuleDeploymentSettings.from_dict(_deployment_settings)
+        filter_ = _parse_filter_(d.pop("filter", UNSET))
 
-        _schedule_settings = d.pop("scheduleSettings", UNSET)
-        schedule_settings: DiscoveryRuleScheduleSettings | Unset
-        if isinstance(_schedule_settings, Unset):
-            schedule_settings = UNSET
-        else:
-            schedule_settings = DiscoveryRuleScheduleSettings.from_dict(_schedule_settings)
+        def _parse_notification_settings(
+            data: object,
+        ) -> DiscoveryRuleNotificationSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                notification_settings_type_0 = (
+                    DiscoveryRuleNotificationSettings.from_dict(data)
+                )
+
+                return notification_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DiscoveryRuleNotificationSettings | None | Unset, data)
+
+        notification_settings = _parse_notification_settings(
+            d.pop("notificationSettings", UNSET)
+        )
+
+        def _parse_deployment_settings(
+            data: object,
+        ) -> None | Unset | WindowsDiscoveryRuleDeploymentSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                deployment_settings_type_0 = (
+                    WindowsDiscoveryRuleDeploymentSettings.from_dict(data)
+                )
+
+                return deployment_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsDiscoveryRuleDeploymentSettings, data)
+
+        deployment_settings = _parse_deployment_settings(
+            d.pop("deploymentSettings", UNSET)
+        )
+
+        def _parse_schedule_settings(
+            data: object,
+        ) -> DiscoveryRuleScheduleSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                schedule_settings_type_0 = DiscoveryRuleScheduleSettings.from_dict(data)
+
+                return schedule_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DiscoveryRuleScheduleSettings | None | Unset, data)
+
+        schedule_settings = _parse_schedule_settings(d.pop("scheduleSettings", UNSET))
 
         windows_active_directory_based_discovery_rule_input = cls(
             name=name,

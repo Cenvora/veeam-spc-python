@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -66,7 +66,9 @@ class CloudAgent:
 
         maintenance_mode_is_enabled = self.maintenance_mode_is_enabled
 
-        tenant_management_in_cloud_connect_is_enabled = self.tenant_management_in_cloud_connect_is_enabled
+        tenant_management_in_cloud_connect_is_enabled = (
+            self.tenant_management_in_cloud_connect_is_enabled
+        )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -88,12 +90,14 @@ class CloudAgent:
         if maintenance_mode_is_enabled is not UNSET:
             field_dict["maintenanceModeIsEnabled"] = maintenance_mode_is_enabled
         if tenant_management_in_cloud_connect_is_enabled is not UNSET:
-            field_dict["tenantManagementInCloudConnectIsEnabled"] = tenant_management_in_cloud_connect_is_enabled
+            field_dict["tenantManagementInCloudConnectIsEnabled"] = (
+                tenant_management_in_cloud_connect_is_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         site_name = d.pop("siteName")
 
@@ -131,7 +135,9 @@ class CloudAgent:
 
         maintenance_mode_is_enabled = d.pop("maintenanceModeIsEnabled", UNSET)
 
-        tenant_management_in_cloud_connect_is_enabled = d.pop("tenantManagementInCloudConnectIsEnabled", UNSET)
+        tenant_management_in_cloud_connect_is_enabled = d.pop(
+            "tenantManagementInCloudConnectIsEnabled", UNSET
+        )
 
         cloud_agent = cls(
             site_name=site_name,

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +15,14 @@ T = TypeVar("T", bound="NotificationLicenseSettings")
 class NotificationLicenseSettings:
     """
     Attributes:
-        from_ (Union[Unset, str]): Email address from which notifications must be sent.
-        to (Union[Unset, str]): Email address at which notifications must be sent.
-        enabled (Union[Unset, bool]): Indicates whether notifications are enabled.
+        from_ (str | Unset): Email address from which notifications must be sent.
+        to (str | Unset): Email address at which notifications must be sent.
+        enabled (bool | Unset): Indicates whether notifications are enabled.
     """
 
-    from_: Union[Unset, str] = UNSET
-    to: Union[Unset, str] = UNSET
-    enabled: Union[Unset, bool] = UNSET
+    from_: str | Unset = UNSET
+    to: str | Unset = UNSET
+    enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,7 +45,7 @@ class NotificationLicenseSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         from_ = d.pop("from", UNSET)
 

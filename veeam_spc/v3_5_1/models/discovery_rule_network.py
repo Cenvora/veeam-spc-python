@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,13 +25,13 @@ class DiscoveryRuleNetwork:
         network_name (str): Name of a network configured in Veeam Service Provider Console.
         first_ip (str): First IP-address in the range set for discovery.
         last_ip (str): Last IP-address in the range set for discovery.
-        trust_options (Union[Unset, MachinesNetworkTrustOptions]):
+        trust_options (MachinesNetworkTrustOptions | Unset):
     """
 
     network_name: str
     first_ip: str
     last_ip: str
-    trust_options: Union[Unset, "MachinesNetworkTrustOptions"] = UNSET
+    trust_options: MachinesNetworkTrustOptions | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,7 +41,7 @@ class DiscoveryRuleNetwork:
 
         last_ip = self.last_ip
 
-        trust_options: Union[Unset, dict[str, Any]] = UNSET
+        trust_options: dict[str, Any] | Unset = UNSET
         if not isinstance(self.trust_options, Unset):
             trust_options = self.trust_options.to_dict()
 
@@ -58,7 +60,7 @@ class DiscoveryRuleNetwork:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.machines_network_trust_options import MachinesNetworkTrustOptions
 
         d = dict(src_dict)
@@ -69,7 +71,7 @@ class DiscoveryRuleNetwork:
         last_ip = d.pop("lastIp")
 
         _trust_options = d.pop("trustOptions", UNSET)
-        trust_options: Union[Unset, MachinesNetworkTrustOptions]
+        trust_options: MachinesNetworkTrustOptions | Unset
         if isinstance(_trust_options, Unset):
             trust_options = UNSET
         else:

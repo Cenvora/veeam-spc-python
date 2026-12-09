@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveryRuleFilterApplicationsItem(str, Enum):
+class DiscoveryRuleFilterApplicationsItem(StrEnum):
     APACHESERVER = "ApacheServer"
     MICROSOFTACTIVEDIRECTORY = "MicrosoftActiveDirectory"
     MICROSOFTEXCHANGESERVER = "MicrosoftExchangeServer"

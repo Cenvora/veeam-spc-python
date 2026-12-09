@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerCdpReplicationJobShortTermRetentionUnit(str, Enum):
+class BackupServerCdpReplicationJobShortTermRetentionUnit(StrEnum):
     DAYS = "Days"
     HOURS = "Hours"
     MINUTES = "Minutes"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_repository_advanced_settings import BackupServerRepositoryAdvancedSettings
+    from ..models.backup_server_repository_advanced_settings import (
+        BackupServerRepositoryAdvancedSettings,
+    )
 
 
 T = TypeVar("T", bound="BackupServerWindowsLocalRepositorySettings")
@@ -24,7 +26,7 @@ class BackupServerWindowsLocalRepositorySettings:
         read_write_limit_enabled (bool | None | Unset): Indicates whether read/write rate limit is enabled.
         read_write_rate (int | None | Unset): Read/write rate limit, in MB/s.
         task_limit_enabled (bool | None | Unset): Indicates whether task limit is enabled.
-        advanced_settings (BackupServerRepositoryAdvancedSettings | Unset):
+        advanced_settings (BackupServerRepositoryAdvancedSettings | None | Unset): Advanced repository settings.
     """
 
     max_task_count: int | None | Unset = UNSET
@@ -32,10 +34,14 @@ class BackupServerWindowsLocalRepositorySettings:
     read_write_limit_enabled: bool | None | Unset = UNSET
     read_write_rate: int | None | Unset = UNSET
     task_limit_enabled: bool | None | Unset = UNSET
-    advanced_settings: BackupServerRepositoryAdvancedSettings | Unset = UNSET
+    advanced_settings: BackupServerRepositoryAdvancedSettings | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.backup_server_repository_advanced_settings import (
+            BackupServerRepositoryAdvancedSettings,
+        )
+
         max_task_count: int | None | Unset
         if isinstance(self.max_task_count, Unset):
             max_task_count = UNSET
@@ -66,9 +72,13 @@ class BackupServerWindowsLocalRepositorySettings:
         else:
             task_limit_enabled = self.task_limit_enabled
 
-        advanced_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.advanced_settings, Unset):
+        advanced_settings: dict[str, Any] | None | Unset
+        if isinstance(self.advanced_settings, Unset):
+            advanced_settings = UNSET
+        elif isinstance(self.advanced_settings, BackupServerRepositoryAdvancedSettings):
             advanced_settings = self.advanced_settings.to_dict()
+        else:
+            advanced_settings = self.advanced_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -89,8 +99,10 @@ class BackupServerWindowsLocalRepositorySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_repository_advanced_settings import BackupServerRepositoryAdvancedSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_repository_advanced_settings import (
+            BackupServerRepositoryAdvancedSettings,
+        )
 
         d = dict(src_dict)
 
@@ -119,7 +131,9 @@ class BackupServerWindowsLocalRepositorySettings:
                 return data
             return cast(bool | None | Unset, data)
 
-        read_write_limit_enabled = _parse_read_write_limit_enabled(d.pop("readWriteLimitEnabled", UNSET))
+        read_write_limit_enabled = _parse_read_write_limit_enabled(
+            d.pop("readWriteLimitEnabled", UNSET)
+        )
 
         def _parse_read_write_rate(data: object) -> int | None | Unset:
             if data is None:
@@ -139,12 +153,26 @@ class BackupServerWindowsLocalRepositorySettings:
 
         task_limit_enabled = _parse_task_limit_enabled(d.pop("taskLimitEnabled", UNSET))
 
-        _advanced_settings = d.pop("advancedSettings", UNSET)
-        advanced_settings: BackupServerRepositoryAdvancedSettings | Unset
-        if isinstance(_advanced_settings, Unset):
-            advanced_settings = UNSET
-        else:
-            advanced_settings = BackupServerRepositoryAdvancedSettings.from_dict(_advanced_settings)
+        def _parse_advanced_settings(
+            data: object,
+        ) -> BackupServerRepositoryAdvancedSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                advanced_settings_type_0 = (
+                    BackupServerRepositoryAdvancedSettings.from_dict(data)
+                )
+
+                return advanced_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerRepositoryAdvancedSettings | None | Unset, data)
+
+        advanced_settings = _parse_advanced_settings(d.pop("advancedSettings", UNSET))
 
         backup_server_windows_local_repository_settings = cls(
             max_task_count=max_task_count,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EActionResultStatus(str, Enum):
+class EActionResultStatus(StrEnum):
     ERROR = "error"
     INFO = "info"
     SUCCESS = "success"

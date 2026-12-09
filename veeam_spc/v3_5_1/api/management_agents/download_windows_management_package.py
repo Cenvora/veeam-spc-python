@@ -1,28 +1,32 @@
 from http import HTTPStatus
 from io import BytesIO
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.download_windows_management_package_os_type import DownloadWindowsManagementPackageOsType
-from ...models.download_windows_management_package_package_type import DownloadWindowsManagementPackagePackageType
+from ...models.download_windows_management_package_os_type import (
+    DownloadWindowsManagementPackageOsType,
+)
+from ...models.download_windows_management_package_package_type import (
+    DownloadWindowsManagementPackagePackageType,
+)
 from ...models.error_response import ErrorResponse
 from ...types import UNSET, File, Response, Unset
 
 
 def _get_kwargs(
     *,
-    organization_uid: Union[Unset, UUID] = UNSET,
-    location_uid: Union[Unset, UUID] = UNSET,
-    token_expiry_period_days: Union[Unset, int] = 365,
-    package_type: Union[
-        Unset, DownloadWindowsManagementPackagePackageType
-    ] = DownloadWindowsManagementPackagePackageType.EXE,
-    os_type: Union[Unset, DownloadWindowsManagementPackageOsType] = DownloadWindowsManagementPackageOsType.X64,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    organization_uid: UUID | Unset = UNSET,
+    location_uid: UUID | Unset = UNSET,
+    token_expiry_period_days: int | Unset = 365,
+    package_type: DownloadWindowsManagementPackagePackageType
+    | Unset = DownloadWindowsManagementPackagePackageType.EXE,
+    os_type: DownloadWindowsManagementPackageOsType
+    | Unset = DownloadWindowsManagementPackageOsType.X64,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -33,25 +37,25 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_organization_uid: Union[Unset, str] = UNSET
+    json_organization_uid: str | Unset = UNSET
     if not isinstance(organization_uid, Unset):
         json_organization_uid = str(organization_uid)
     params["organizationUid"] = json_organization_uid
 
-    json_location_uid: Union[Unset, str] = UNSET
+    json_location_uid: str | Unset = UNSET
     if not isinstance(location_uid, Unset):
         json_location_uid = str(location_uid)
     params["locationUid"] = json_location_uid
 
     params["tokenExpiryPeriodDays"] = token_expiry_period_days
 
-    json_package_type: Union[Unset, str] = UNSET
+    json_package_type: str | Unset = UNSET
     if not isinstance(package_type, Unset):
         json_package_type = package_type.value
 
     params["packageType"] = json_package_type
 
-    json_os_type: Union[Unset, str] = UNSET
+    json_os_type: str | Unset = UNSET
     if not isinstance(os_type, Unset):
         json_os_type = os_type.value
 
@@ -70,8 +74,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, File]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | File:
     if response.status_code == 200:
         response_200 = File(payload=BytesIO(response.content))
 
@@ -92,8 +96,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, File]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | File]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -104,39 +108,39 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    organization_uid: Union[Unset, UUID] = UNSET,
-    location_uid: Union[Unset, UUID] = UNSET,
-    token_expiry_period_days: Union[Unset, int] = 365,
-    package_type: Union[
-        Unset, DownloadWindowsManagementPackagePackageType
-    ] = DownloadWindowsManagementPackagePackageType.EXE,
-    os_type: Union[Unset, DownloadWindowsManagementPackageOsType] = DownloadWindowsManagementPackageOsType.X64,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, File]]:
+    client: AuthenticatedClient | Client,
+    organization_uid: UUID | Unset = UNSET,
+    location_uid: UUID | Unset = UNSET,
+    token_expiry_period_days: int | Unset = 365,
+    package_type: DownloadWindowsManagementPackagePackageType
+    | Unset = DownloadWindowsManagementPackagePackageType.EXE,
+    os_type: DownloadWindowsManagementPackageOsType
+    | Unset = DownloadWindowsManagementPackageOsType.X64,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | File]:
     """Download Management Agent Setup File for Windows
 
      Returns a download link to a management agent setup file in the `EXE` or `MSI` format for Microsoft
     Windows computers.
 
     Args:
-        organization_uid (Union[Unset, UUID]):
-        location_uid (Union[Unset, UUID]):
-        token_expiry_period_days (Union[Unset, int]):  Default: 365.
-        package_type (Union[Unset, DownloadWindowsManagementPackagePackageType]):  Default:
+        organization_uid (UUID | Unset):
+        location_uid (UUID | Unset):
+        token_expiry_period_days (int | Unset):  Default: 365.
+        package_type (DownloadWindowsManagementPackagePackageType | Unset):  Default:
             DownloadWindowsManagementPackagePackageType.EXE.
-        os_type (Union[Unset, DownloadWindowsManagementPackageOsType]):  Default:
+        os_type (DownloadWindowsManagementPackageOsType | Unset):  Default:
             DownloadWindowsManagementPackageOsType.X64.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, File]]
+        Response[Any | ErrorResponse | File]
     """
 
     kwargs = _get_kwargs(
@@ -158,39 +162,39 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    organization_uid: Union[Unset, UUID] = UNSET,
-    location_uid: Union[Unset, UUID] = UNSET,
-    token_expiry_period_days: Union[Unset, int] = 365,
-    package_type: Union[
-        Unset, DownloadWindowsManagementPackagePackageType
-    ] = DownloadWindowsManagementPackagePackageType.EXE,
-    os_type: Union[Unset, DownloadWindowsManagementPackageOsType] = DownloadWindowsManagementPackageOsType.X64,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, File]]:
+    client: AuthenticatedClient | Client,
+    organization_uid: UUID | Unset = UNSET,
+    location_uid: UUID | Unset = UNSET,
+    token_expiry_period_days: int | Unset = 365,
+    package_type: DownloadWindowsManagementPackagePackageType
+    | Unset = DownloadWindowsManagementPackagePackageType.EXE,
+    os_type: DownloadWindowsManagementPackageOsType
+    | Unset = DownloadWindowsManagementPackageOsType.X64,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | File | None:
     """Download Management Agent Setup File for Windows
 
      Returns a download link to a management agent setup file in the `EXE` or `MSI` format for Microsoft
     Windows computers.
 
     Args:
-        organization_uid (Union[Unset, UUID]):
-        location_uid (Union[Unset, UUID]):
-        token_expiry_period_days (Union[Unset, int]):  Default: 365.
-        package_type (Union[Unset, DownloadWindowsManagementPackagePackageType]):  Default:
+        organization_uid (UUID | Unset):
+        location_uid (UUID | Unset):
+        token_expiry_period_days (int | Unset):  Default: 365.
+        package_type (DownloadWindowsManagementPackagePackageType | Unset):  Default:
             DownloadWindowsManagementPackagePackageType.EXE.
-        os_type (Union[Unset, DownloadWindowsManagementPackageOsType]):  Default:
+        os_type (DownloadWindowsManagementPackageOsType | Unset):  Default:
             DownloadWindowsManagementPackageOsType.X64.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, File]
+        Any | ErrorResponse | File
     """
 
     return sync_detailed(
@@ -207,39 +211,39 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    organization_uid: Union[Unset, UUID] = UNSET,
-    location_uid: Union[Unset, UUID] = UNSET,
-    token_expiry_period_days: Union[Unset, int] = 365,
-    package_type: Union[
-        Unset, DownloadWindowsManagementPackagePackageType
-    ] = DownloadWindowsManagementPackagePackageType.EXE,
-    os_type: Union[Unset, DownloadWindowsManagementPackageOsType] = DownloadWindowsManagementPackageOsType.X64,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, File]]:
+    client: AuthenticatedClient | Client,
+    organization_uid: UUID | Unset = UNSET,
+    location_uid: UUID | Unset = UNSET,
+    token_expiry_period_days: int | Unset = 365,
+    package_type: DownloadWindowsManagementPackagePackageType
+    | Unset = DownloadWindowsManagementPackagePackageType.EXE,
+    os_type: DownloadWindowsManagementPackageOsType
+    | Unset = DownloadWindowsManagementPackageOsType.X64,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | File]:
     """Download Management Agent Setup File for Windows
 
      Returns a download link to a management agent setup file in the `EXE` or `MSI` format for Microsoft
     Windows computers.
 
     Args:
-        organization_uid (Union[Unset, UUID]):
-        location_uid (Union[Unset, UUID]):
-        token_expiry_period_days (Union[Unset, int]):  Default: 365.
-        package_type (Union[Unset, DownloadWindowsManagementPackagePackageType]):  Default:
+        organization_uid (UUID | Unset):
+        location_uid (UUID | Unset):
+        token_expiry_period_days (int | Unset):  Default: 365.
+        package_type (DownloadWindowsManagementPackagePackageType | Unset):  Default:
             DownloadWindowsManagementPackagePackageType.EXE.
-        os_type (Union[Unset, DownloadWindowsManagementPackageOsType]):  Default:
+        os_type (DownloadWindowsManagementPackageOsType | Unset):  Default:
             DownloadWindowsManagementPackageOsType.X64.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, File]]
+        Response[Any | ErrorResponse | File]
     """
 
     kwargs = _get_kwargs(
@@ -259,39 +263,39 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    organization_uid: Union[Unset, UUID] = UNSET,
-    location_uid: Union[Unset, UUID] = UNSET,
-    token_expiry_period_days: Union[Unset, int] = 365,
-    package_type: Union[
-        Unset, DownloadWindowsManagementPackagePackageType
-    ] = DownloadWindowsManagementPackagePackageType.EXE,
-    os_type: Union[Unset, DownloadWindowsManagementPackageOsType] = DownloadWindowsManagementPackageOsType.X64,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, File]]:
+    client: AuthenticatedClient | Client,
+    organization_uid: UUID | Unset = UNSET,
+    location_uid: UUID | Unset = UNSET,
+    token_expiry_period_days: int | Unset = 365,
+    package_type: DownloadWindowsManagementPackagePackageType
+    | Unset = DownloadWindowsManagementPackagePackageType.EXE,
+    os_type: DownloadWindowsManagementPackageOsType
+    | Unset = DownloadWindowsManagementPackageOsType.X64,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | File | None:
     """Download Management Agent Setup File for Windows
 
      Returns a download link to a management agent setup file in the `EXE` or `MSI` format for Microsoft
     Windows computers.
 
     Args:
-        organization_uid (Union[Unset, UUID]):
-        location_uid (Union[Unset, UUID]):
-        token_expiry_period_days (Union[Unset, int]):  Default: 365.
-        package_type (Union[Unset, DownloadWindowsManagementPackagePackageType]):  Default:
+        organization_uid (UUID | Unset):
+        location_uid (UUID | Unset):
+        token_expiry_period_days (int | Unset):  Default: 365.
+        package_type (DownloadWindowsManagementPackagePackageType | Unset):  Default:
             DownloadWindowsManagementPackagePackageType.EXE.
-        os_type (Union[Unset, DownloadWindowsManagementPackageOsType]):  Default:
+        os_type (DownloadWindowsManagementPackageOsType | Unset):  Default:
             DownloadWindowsManagementPackageOsType.X64.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, File]
+        Any | ErrorResponse | File
     """
 
     return (

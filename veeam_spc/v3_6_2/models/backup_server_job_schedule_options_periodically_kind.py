@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobScheduleOptionsPeriodicallyKind(str, Enum):
+class BackupServerJobScheduleOptionsPeriodicallyKind(StrEnum):
     DAYS = "Days"
     HOURS = "Hours"
     MINUTES = "Minutes"

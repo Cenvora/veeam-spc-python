@@ -1,16 +1,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.current_license_usage_workload_unit_type import CurrentLicenseUsageWorkloadUnitType
+from ..models.current_license_usage_workload_unit_type import (
+    CurrentLicenseUsageWorkloadUnitType,
+)
 
 if TYPE_CHECKING:
-    from ..models.current_license_usage_workload_by_platform import CurrentLicenseUsageWorkloadByPlatform
+    from ..models.current_license_usage_workload_by_platform import (
+        CurrentLicenseUsageWorkloadByPlatform,
+    )
 
 
 T = TypeVar("T", bound="CurrentLicenseUsageWorkload")
@@ -91,8 +95,10 @@ class CurrentLicenseUsageWorkload:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.current_license_usage_workload_by_platform import CurrentLicenseUsageWorkloadByPlatform
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.current_license_usage_workload_by_platform import (
+            CurrentLicenseUsageWorkloadByPlatform,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -116,8 +122,10 @@ class CurrentLicenseUsageWorkload:
         workloads_by_platform = []
         _workloads_by_platform = d.pop("workloadsByPlatform")
         for workloads_by_platform_item_data in _workloads_by_platform:
-            workloads_by_platform_item = CurrentLicenseUsageWorkloadByPlatform.from_dict(
-                workloads_by_platform_item_data
+            workloads_by_platform_item = (
+                CurrentLicenseUsageWorkloadByPlatform.from_dict(
+                    workloads_by_platform_item_data
+                )
             )
 
             workloads_by_platform.append(workloads_by_platform_item)

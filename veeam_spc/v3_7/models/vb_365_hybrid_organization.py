@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,10 +11,18 @@ from ..models.vb_365_organization_region import Vb365OrganizationRegion
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.vb_365_microsoft_365_connection_settings import Vb365Microsoft365ConnectionSettings
-    from ..models.vb_365_on_premises_microsoft_exchange_settings import Vb365OnPremisesMicrosoftExchangeSettings
-    from ..models.vb_365_on_premises_microsoft_share_point_settings import Vb365OnPremisesMicrosoftSharePointSettings
-    from ..models.vb_365_organization_children_embedded import Vb365OrganizationChildrenEmbedded
+    from ..models.vb_365_microsoft_365_connection_settings import (
+        Vb365Microsoft365ConnectionSettings,
+    )
+    from ..models.vb_365_on_premises_microsoft_exchange_settings import (
+        Vb365OnPremisesMicrosoftExchangeSettings,
+    )
+    from ..models.vb_365_on_premises_microsoft_share_point_settings import (
+        Vb365OnPremisesMicrosoftSharePointSettings,
+    )
+    from ..models.vb_365_organization_children_embedded import (
+        Vb365OrganizationChildrenEmbedded,
+    )
 
 
 T = TypeVar("T", bound="Vb365HybridOrganization")
@@ -36,23 +44,40 @@ class Vb365HybridOrganization:
              Default: False.
         region (Vb365OrganizationRegion | Unset): Region where a Microsoft organization is located.
             > Available only for Microsoft 365 and hybrid organizations.
-        share_point_settings (Vb365OnPremisesMicrosoftSharePointSettings | Unset):
-        exchange_settings (Vb365OnPremisesMicrosoftExchangeSettings | Unset):
-        field_embedded (Vb365OrganizationChildrenEmbedded | Unset):
+        share_point_settings (None | Unset | Vb365OnPremisesMicrosoftSharePointSettings): Microsoft SharePoint Online
+            connection settings.
+        exchange_settings (None | Unset | Vb365OnPremisesMicrosoftExchangeSettings): Microsoft Exchange Online
+            connection settings.
+        field_embedded (None | Unset | Vb365OrganizationChildrenEmbedded): Information about a source Microsoft
+            organization.
     """
 
-    exchange_and_share_point_online_connection_settings: Vb365Microsoft365ConnectionSettings
+    exchange_and_share_point_online_connection_settings: (
+        Vb365Microsoft365ConnectionSettings
+    )
     instance_uid: UUID | Unset = UNSET
     name: str | Unset = UNSET
     is_teams_online: bool | Unset = False
     is_teams_chats_online: bool | Unset = False
     region: Vb365OrganizationRegion | Unset = UNSET
-    share_point_settings: Vb365OnPremisesMicrosoftSharePointSettings | Unset = UNSET
-    exchange_settings: Vb365OnPremisesMicrosoftExchangeSettings | Unset = UNSET
-    field_embedded: Vb365OrganizationChildrenEmbedded | Unset = UNSET
+    share_point_settings: None | Unset | Vb365OnPremisesMicrosoftSharePointSettings = (
+        UNSET
+    )
+    exchange_settings: None | Unset | Vb365OnPremisesMicrosoftExchangeSettings = UNSET
+    field_embedded: None | Unset | Vb365OrganizationChildrenEmbedded = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.vb_365_on_premises_microsoft_exchange_settings import (
+            Vb365OnPremisesMicrosoftExchangeSettings,
+        )
+        from ..models.vb_365_on_premises_microsoft_share_point_settings import (
+            Vb365OnPremisesMicrosoftSharePointSettings,
+        )
+        from ..models.vb_365_organization_children_embedded import (
+            Vb365OrganizationChildrenEmbedded,
+        )
+
         exchange_and_share_point_online_connection_settings = (
             self.exchange_and_share_point_online_connection_settings.to_dict()
         )
@@ -71,17 +96,33 @@ class Vb365HybridOrganization:
         if not isinstance(self.region, Unset):
             region = self.region.value
 
-        share_point_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.share_point_settings, Unset):
+        share_point_settings: dict[str, Any] | None | Unset
+        if isinstance(self.share_point_settings, Unset):
+            share_point_settings = UNSET
+        elif isinstance(
+            self.share_point_settings, Vb365OnPremisesMicrosoftSharePointSettings
+        ):
             share_point_settings = self.share_point_settings.to_dict()
+        else:
+            share_point_settings = self.share_point_settings
 
-        exchange_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.exchange_settings, Unset):
+        exchange_settings: dict[str, Any] | None | Unset
+        if isinstance(self.exchange_settings, Unset):
+            exchange_settings = UNSET
+        elif isinstance(
+            self.exchange_settings, Vb365OnPremisesMicrosoftExchangeSettings
+        ):
             exchange_settings = self.exchange_settings.to_dict()
+        else:
+            exchange_settings = self.exchange_settings
 
-        field_embedded: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.field_embedded, Unset):
+        field_embedded: dict[str, Any] | None | Unset
+        if isinstance(self.field_embedded, Unset):
+            field_embedded = UNSET
+        elif isinstance(self.field_embedded, Vb365OrganizationChildrenEmbedded):
             field_embedded = self.field_embedded.to_dict()
+        else:
+            field_embedded = self.field_embedded
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -110,17 +151,25 @@ class Vb365HybridOrganization:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.vb_365_microsoft_365_connection_settings import Vb365Microsoft365ConnectionSettings
-        from ..models.vb_365_on_premises_microsoft_exchange_settings import Vb365OnPremisesMicrosoftExchangeSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.vb_365_microsoft_365_connection_settings import (
+            Vb365Microsoft365ConnectionSettings,
+        )
+        from ..models.vb_365_on_premises_microsoft_exchange_settings import (
+            Vb365OnPremisesMicrosoftExchangeSettings,
+        )
         from ..models.vb_365_on_premises_microsoft_share_point_settings import (
             Vb365OnPremisesMicrosoftSharePointSettings,
         )
-        from ..models.vb_365_organization_children_embedded import Vb365OrganizationChildrenEmbedded
+        from ..models.vb_365_organization_children_embedded import (
+            Vb365OrganizationChildrenEmbedded,
+        )
 
         d = dict(src_dict)
-        exchange_and_share_point_online_connection_settings = Vb365Microsoft365ConnectionSettings.from_dict(
-            d.pop("exchangeAndSharePointOnlineConnectionSettings")
+        exchange_and_share_point_online_connection_settings = (
+            Vb365Microsoft365ConnectionSettings.from_dict(
+                d.pop("exchangeAndSharePointOnlineConnectionSettings")
+            )
         )
 
         _instance_uid = d.pop("instanceUid", UNSET)
@@ -143,26 +192,70 @@ class Vb365HybridOrganization:
         else:
             region = Vb365OrganizationRegion(_region)
 
-        _share_point_settings = d.pop("sharePointSettings", UNSET)
-        share_point_settings: Vb365OnPremisesMicrosoftSharePointSettings | Unset
-        if isinstance(_share_point_settings, Unset):
-            share_point_settings = UNSET
-        else:
-            share_point_settings = Vb365OnPremisesMicrosoftSharePointSettings.from_dict(_share_point_settings)
+        def _parse_share_point_settings(
+            data: object,
+        ) -> None | Unset | Vb365OnPremisesMicrosoftSharePointSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                share_point_settings_type_0 = (
+                    Vb365OnPremisesMicrosoftSharePointSettings.from_dict(data)
+                )
 
-        _exchange_settings = d.pop("exchangeSettings", UNSET)
-        exchange_settings: Vb365OnPremisesMicrosoftExchangeSettings | Unset
-        if isinstance(_exchange_settings, Unset):
-            exchange_settings = UNSET
-        else:
-            exchange_settings = Vb365OnPremisesMicrosoftExchangeSettings.from_dict(_exchange_settings)
+                return share_point_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Vb365OnPremisesMicrosoftSharePointSettings, data)
 
-        _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Vb365OrganizationChildrenEmbedded | Unset
-        if isinstance(_field_embedded, Unset):
-            field_embedded = UNSET
-        else:
-            field_embedded = Vb365OrganizationChildrenEmbedded.from_dict(_field_embedded)
+        share_point_settings = _parse_share_point_settings(
+            d.pop("sharePointSettings", UNSET)
+        )
+
+        def _parse_exchange_settings(
+            data: object,
+        ) -> None | Unset | Vb365OnPremisesMicrosoftExchangeSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                exchange_settings_type_0 = (
+                    Vb365OnPremisesMicrosoftExchangeSettings.from_dict(data)
+                )
+
+                return exchange_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Vb365OnPremisesMicrosoftExchangeSettings, data)
+
+        exchange_settings = _parse_exchange_settings(d.pop("exchangeSettings", UNSET))
+
+        def _parse_field_embedded(
+            data: object,
+        ) -> None | Unset | Vb365OrganizationChildrenEmbedded:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                field_embedded_type_0 = Vb365OrganizationChildrenEmbedded.from_dict(
+                    data
+                )
+
+                return field_embedded_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Vb365OrganizationChildrenEmbedded, data)
+
+        field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 
         vb_365_hybrid_organization = cls(
             exchange_and_share_point_online_connection_settings=exchange_and_share_point_online_connection_settings,

@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_job_schedule_options_periodically_kind import BackupServerJobScheduleOptionsPeriodicallyKind
+from ..models.backup_server_job_schedule_options_periodically_kind import (
+    BackupServerJobScheduleOptionsPeriodicallyKind,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -67,7 +69,7 @@ class BackupServerJobScheduleOptionsPeriodically:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_job_time_period import BackupServerJobTimePeriod
 
         d = dict(src_dict)
@@ -87,7 +89,9 @@ class BackupServerJobScheduleOptionsPeriodically:
 
         full_period = _parse_full_period(d.pop("fullPeriod", UNSET))
 
-        def _parse_schedule(data: object) -> list[BackupServerJobTimePeriod] | None | Unset:
+        def _parse_schedule(
+            data: object,
+        ) -> list[BackupServerJobTimePeriod] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -98,7 +102,9 @@ class BackupServerJobScheduleOptionsPeriodically:
                 schedule_type_0 = []
                 _schedule_type_0 = data
                 for schedule_type_0_item_data in _schedule_type_0:
-                    schedule_type_0_item = BackupServerJobTimePeriod.from_dict(schedule_type_0_item_data)
+                    schedule_type_0_item = BackupServerJobTimePeriod.from_dict(
+                        schedule_type_0_item_data
+                    )
 
                     schedule_type_0.append(schedule_type_0_item)
 

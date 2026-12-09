@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,19 +23,19 @@ class ResellerInput:
     Attributes:
         organization_input (OrganizationInput):
         owner_credentials (OwnerCredentials):
-        description (Union[Unset, str]): Description of a reseller.
-        pro_partner_id (Union[Unset, str]): ProPartner Portal ID assigned to a reseller.
-        reseller_services (Union[Unset, ResellerServices]):
-        is_rest_access_enabled (Union[Unset, bool]): Defines whether access to REST API is enabled for a reseller.
-            Default: False.
+        description (str | Unset): Description of a reseller.
+        pro_partner_id (str | Unset): ProPartner Portal ID assigned to a reseller.
+        reseller_services (ResellerServices | Unset):
+        is_rest_access_enabled (bool | Unset): Defines whether access to REST API is enabled for a reseller. Default:
+            False.
     """
 
-    organization_input: "OrganizationInput"
-    owner_credentials: "OwnerCredentials"
-    description: Union[Unset, str] = UNSET
-    pro_partner_id: Union[Unset, str] = UNSET
-    reseller_services: Union[Unset, "ResellerServices"] = UNSET
-    is_rest_access_enabled: Union[Unset, bool] = False
+    organization_input: OrganizationInput
+    owner_credentials: OwnerCredentials
+    description: str | Unset = UNSET
+    pro_partner_id: str | Unset = UNSET
+    reseller_services: ResellerServices | Unset = UNSET
+    is_rest_access_enabled: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,7 +47,7 @@ class ResellerInput:
 
         pro_partner_id = self.pro_partner_id
 
-        reseller_services: Union[Unset, dict[str, Any]] = UNSET
+        reseller_services: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reseller_services, Unset):
             reseller_services = self.reseller_services.to_dict()
 
@@ -71,7 +73,7 @@ class ResellerInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.organization_input import OrganizationInput
         from ..models.owner_credentials import OwnerCredentials
         from ..models.reseller_services import ResellerServices
@@ -86,7 +88,7 @@ class ResellerInput:
         pro_partner_id = d.pop("proPartnerId", UNSET)
 
         _reseller_services = d.pop("resellerServices", UNSET)
-        reseller_services: Union[Unset, ResellerServices]
+        reseller_services: ResellerServices | Unset
         if isinstance(_reseller_services, Unset):
             reseller_services = UNSET
         else:

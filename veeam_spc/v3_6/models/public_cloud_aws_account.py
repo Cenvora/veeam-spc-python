@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,36 +17,35 @@ class PublicCloudAwsAccount:
     """
     Attributes:
         access_key (str): AWS access key.
-        account_uid (Union[Unset, UUID]): UID assigned to an AWS account.
-        credential_tag (Union[Unset, UUID]): UID assigned to an account in AWS.
-        secret_key (Union[Unset, str]): AWS access secret key.
-        description (Union[Unset, str]): Description of an AWS account.
-        created_by (Union[Unset, str]): Name of a user that created an AWS account.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site on which an AWS account is registered.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization associated with an AWS account.
-        appliances (Union[Unset, list[UUID]]): Array of UIDs assigned to associated Veeam Backup for Public Clouds
-            appliances.
+        account_uid (UUID | Unset): UID assigned to an AWS account.
+        credential_tag (UUID | Unset): UID assigned to an account in AWS.
+        secret_key (str | Unset): AWS access secret key.
+        description (str | Unset): Description of an AWS account.
+        created_by (str | Unset): Name of a user that created an AWS account.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site on which an AWS account is registered.
+        organization_uid (UUID | Unset): UID assigned to an organization associated with an AWS account.
+        appliances (list[UUID] | Unset): Array of UIDs assigned to associated Veeam Backup for Public Clouds appliances.
     """
 
     access_key: str
-    account_uid: Union[Unset, UUID] = UNSET
-    credential_tag: Union[Unset, UUID] = UNSET
-    secret_key: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    appliances: Union[Unset, list[UUID]] = UNSET
+    account_uid: UUID | Unset = UNSET
+    credential_tag: UUID | Unset = UNSET
+    secret_key: str | Unset = UNSET
+    description: str | Unset = UNSET
+    created_by: str | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    appliances: list[UUID] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         access_key = self.access_key
 
-        account_uid: Union[Unset, str] = UNSET
+        account_uid: str | Unset = UNSET
         if not isinstance(self.account_uid, Unset):
             account_uid = str(self.account_uid)
 
-        credential_tag: Union[Unset, str] = UNSET
+        credential_tag: str | Unset = UNSET
         if not isinstance(self.credential_tag, Unset):
             credential_tag = str(self.credential_tag)
 
@@ -54,15 +55,15 @@ class PublicCloudAwsAccount:
 
         created_by = self.created_by
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        appliances: Union[Unset, list[str]] = UNSET
+        appliances: list[str] | Unset = UNSET
         if not isinstance(self.appliances, Unset):
             appliances = []
             for appliances_item_data in self.appliances:
@@ -96,19 +97,19 @@ class PublicCloudAwsAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         access_key = d.pop("accessKey")
 
         _account_uid = d.pop("accountUid", UNSET)
-        account_uid: Union[Unset, UUID]
+        account_uid: UUID | Unset
         if isinstance(_account_uid, Unset):
             account_uid = UNSET
         else:
             account_uid = UUID(_account_uid)
 
         _credential_tag = d.pop("credentialTag", UNSET)
-        credential_tag: Union[Unset, UUID]
+        credential_tag: UUID | Unset
         if isinstance(_credential_tag, Unset):
             credential_tag = UNSET
         else:
@@ -121,25 +122,27 @@ class PublicCloudAwsAccount:
         created_by = d.pop("createdBy", UNSET)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
-        appliances = []
         _appliances = d.pop("appliances", UNSET)
-        for appliances_item_data in _appliances or []:
-            appliances_item = UUID(appliances_item_data)
+        appliances: list[UUID] | Unset = UNSET
+        if _appliances is not UNSET:
+            appliances = []
+            for appliances_item_data in _appliances:
+                appliances_item = UUID(appliances_item_data)
 
-            appliances.append(appliances_item)
+                appliances.append(appliances_item)
 
         public_cloud_aws_account = cls(
             access_key=access_key,

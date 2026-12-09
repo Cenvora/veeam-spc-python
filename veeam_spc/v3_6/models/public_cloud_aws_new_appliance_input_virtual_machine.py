@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,11 +17,11 @@ class PublicCloudAwsNewApplianceInputVirtualMachine:
     Attributes:
         virtual_machine_name (str): Name of a EC2 instance where Veeam Backup for Public Clouds appliance will be
             deployed.
-        description (Union[Unset, str]): Description of a VM.
+        description (str | Unset): Description of a VM.
     """
 
     virtual_machine_name: str
-    description: Union[Unset, str] = UNSET
+    description: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,7 +42,7 @@ class PublicCloudAwsNewApplianceInputVirtualMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         virtual_machine_name = d.pop("virtualMachineName")
 

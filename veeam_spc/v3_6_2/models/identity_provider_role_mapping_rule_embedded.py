@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,18 +20,22 @@ class IdentityProviderRoleMappingRuleEmbedded:
     """Resource representation of the related identity provider entity.
 
     Attributes:
-        provider_info (IdentityProvider | Unset):  Example: {'name': 'adfs', 'displayName': 'Microsoft Entra ID
-            Federation Services', 'template': 'ADFS', 'type': 'SAML2', 'organizationUid':
-            '0242e3ca-1cc2-4d90-8285-0e7a9b375418', 'enabled': True}.
+        provider_info (IdentityProvider | None | Unset): Resource representation of an identity provider.
     """
 
-    provider_info: IdentityProvider | Unset = UNSET
+    provider_info: IdentityProvider | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        provider_info: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.provider_info, Unset):
+        from ..models.identity_provider import IdentityProvider
+
+        provider_info: dict[str, Any] | None | Unset
+        if isinstance(self.provider_info, Unset):
+            provider_info = UNSET
+        elif isinstance(self.provider_info, IdentityProvider):
             provider_info = self.provider_info.to_dict()
+        else:
+            provider_info = self.provider_info
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -42,16 +46,27 @@ class IdentityProviderRoleMappingRuleEmbedded:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.identity_provider import IdentityProvider
 
         d = dict(src_dict)
-        _provider_info = d.pop("providerInfo", UNSET)
-        provider_info: IdentityProvider | Unset
-        if isinstance(_provider_info, Unset):
-            provider_info = UNSET
-        else:
-            provider_info = IdentityProvider.from_dict(_provider_info)
+
+        def _parse_provider_info(data: object) -> IdentityProvider | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                provider_info_type_0 = IdentityProvider.from_dict(data)
+
+                return provider_info_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(IdentityProvider | None | Unset, data)
+
+        provider_info = _parse_provider_info(d.pop("providerInfo", UNSET))
 
         identity_provider_role_mapping_rule_embedded = cls(
             provider_info=provider_info,

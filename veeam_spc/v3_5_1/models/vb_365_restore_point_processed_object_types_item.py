@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365RestorePointProcessedObjectTypesItem(str, Enum):
+class Vb365RestorePointProcessedObjectTypesItem(StrEnum):
     ARCHIVE = "Archive"
     MAILBOX = "Mailbox"
     ONEDRIVE = "OneDrive"

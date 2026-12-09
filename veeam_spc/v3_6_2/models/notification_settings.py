@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -28,7 +28,7 @@ class NotificationSettings:
         discovery (NotificationDiscoverySettings):
         alarms (NotificationAlarmsSettings):
         license_ (NotificationLicenseSettings):
-        smtp (SmtpSettings | Unset):
+        smtp (None | SmtpSettings | Unset): SMTP server settings.
         level (NotificationSettingsLevel | Unset): Level of notifications. Default: NotificationSettingsLevel.DISABLED.
         default_sender_name (None | str | Unset): Name of a sender.
         default_from (None | str | Unset): Default email address from which notification messages must be sent.
@@ -38,13 +38,15 @@ class NotificationSettings:
     discovery: NotificationDiscoverySettings
     alarms: NotificationAlarmsSettings
     license_: NotificationLicenseSettings
-    smtp: SmtpSettings | Unset = UNSET
+    smtp: None | SmtpSettings | Unset = UNSET
     level: NotificationSettingsLevel | Unset = NotificationSettingsLevel.DISABLED
     default_sender_name: None | str | Unset = UNSET
     default_from: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.smtp_settings import SmtpSettings
+
         billing = self.billing.to_dict()
 
         discovery = self.discovery.to_dict()
@@ -53,9 +55,13 @@ class NotificationSettings:
 
         license_ = self.license_.to_dict()
 
-        smtp: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.smtp, Unset):
+        smtp: dict[str, Any] | None | Unset
+        if isinstance(self.smtp, Unset):
+            smtp = UNSET
+        elif isinstance(self.smtp, SmtpSettings):
             smtp = self.smtp.to_dict()
+        else:
+            smtp = self.smtp
 
         level: str | Unset = UNSET
         if not isinstance(self.level, Unset):
@@ -95,10 +101,12 @@ class NotificationSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.notification_alarms_settings import NotificationAlarmsSettings
         from ..models.notification_billing_settings import NotificationBillingSettings
-        from ..models.notification_discovery_settings import NotificationDiscoverySettings
+        from ..models.notification_discovery_settings import (
+            NotificationDiscoverySettings,
+        )
         from ..models.notification_license_settings import NotificationLicenseSettings
         from ..models.smtp_settings import SmtpSettings
 
@@ -111,12 +119,22 @@ class NotificationSettings:
 
         license_ = NotificationLicenseSettings.from_dict(d.pop("license"))
 
-        _smtp = d.pop("smtp", UNSET)
-        smtp: SmtpSettings | Unset
-        if isinstance(_smtp, Unset):
-            smtp = UNSET
-        else:
-            smtp = SmtpSettings.from_dict(_smtp)
+        def _parse_smtp(data: object) -> None | SmtpSettings | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                smtp_type_0 = SmtpSettings.from_dict(data)
+
+                return smtp_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SmtpSettings | Unset, data)
+
+        smtp = _parse_smtp(d.pop("smtp", UNSET))
 
         _level = d.pop("level", UNSET)
         level: NotificationSettingsLevel | Unset
@@ -132,7 +150,9 @@ class NotificationSettings:
                 return data
             return cast(None | str | Unset, data)
 
-        default_sender_name = _parse_default_sender_name(d.pop("defaultSenderName", UNSET))
+        default_sender_name = _parse_default_sender_name(
+            d.pop("defaultSenderName", UNSET)
+        )
 
         def _parse_default_from(data: object) -> None | str | Unset:
             if data is None:

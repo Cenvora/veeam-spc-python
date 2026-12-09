@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -31,122 +33,146 @@ T = TypeVar("T", bound="SubscriptionPlanFileShareBackup")
 class SubscriptionPlanFileShareBackup:
     """
     Attributes:
-        file_share_backup_used_space_price (Union[Unset, float]): Charge rate for one GB or TB of backup repository
-            space consumed by file share backups. Default: 0.0.
-        file_share_backup_used_space_units (Union[Unset, SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits]):
+        file_share_backup_used_space_price (float | Unset): Charge rate for one GB or TB of backup repository space
+            consumed by file share backups. Default: 0.0.
+        file_share_backup_used_space_units (SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits | Unset):
             Measurement units of backup repository space consumed by file share backups. Default:
             SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits.GB.
-        free_file_share_backup_used_space (Union[Unset, int]): Amount of backup repository space that can be consumed by
+        free_file_share_backup_used_space (int | Unset): Amount of backup repository space that can be consumed by file
+            share backups for free.
+            > Maximum value is `1048576` for GB and `1024` for TB.
+        free_file_share_backup_used_space_units (SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits |
+            Unset): Measurement units of backup repository space that can be consumed by file share backups for free.
+            Default: SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits.GB.
+        file_share_archive_used_space_price (float | Unset): Charge rate for one GB or TB of archive repository space
+            consumed by file share backups. Default: 0.0.
+        file_share_archive_used_space_units (SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits | Unset):
+            Measurement units of archive repository space consumed by file share backups. Default:
+            SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits.GB.
+        free_file_share_archive_used_space (int | Unset): Amount of archive repository space that can be consumed by
             file share backups for free.
             > Maximum value is `1048576` for GB and `1024` for TB.
-        free_file_share_backup_used_space_units (Union[Unset,
-            SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits]): Measurement units of backup repository space
-            that can be consumed by file share backups for free. Default:
-            SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits.GB.
-        file_share_archive_used_space_price (Union[Unset, float]): Charge rate for one GB or TB of archive repository
-            space consumed by file share backups. Default: 0.0.
-        file_share_archive_used_space_units (Union[Unset,
-            SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits]): Measurement units of archive repository space
-            consumed by file share backups. Default: SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits.GB.
-        free_file_share_archive_used_space (Union[Unset, int]): Amount of archive repository space that can be consumed
-            by file share backups for free.
+        free_file_share_archive_used_space_units (SubscriptionPlanFileShareBackupFreeFileShareArchiveUsedSpaceUnits |
+            Unset): Measurement units of archive repository space that can be consumed by file share backups for free.
+            Default: SubscriptionPlanFileShareBackupFreeFileShareArchiveUsedSpaceUnits.GB.
+        source_amount_of_data_price (float | Unset): Charge rate for one GB or TB of source data. Default: 0.0.
+        source_amount_of_data_units (SubscriptionPlanFileShareBackupSourceAmountOfDataUnits | Unset): Measurement units
+            of source data. Default: SubscriptionPlanFileShareBackupSourceAmountOfDataUnits.GB.
+        free_source_amount_of_data (int | Unset): Amount of source data that is processed for free.
             > Maximum value is `1048576` for GB and `1024` for TB.
-        free_file_share_archive_used_space_units (Union[Unset,
-            SubscriptionPlanFileShareBackupFreeFileShareArchiveUsedSpaceUnits]): Measurement units of archive repository
-            space that can be consumed by file share backups for free. Default:
-            SubscriptionPlanFileShareBackupFreeFileShareArchiveUsedSpaceUnits.GB.
-        source_amount_of_data_price (Union[Unset, float]): Charge rate for one GB or TB of source data. Default: 0.0.
-        source_amount_of_data_units (Union[Unset, SubscriptionPlanFileShareBackupSourceAmountOfDataUnits]): Measurement
-            units of source data. Default: SubscriptionPlanFileShareBackupSourceAmountOfDataUnits.GB.
-        free_source_amount_of_data (Union[Unset, int]): Amount of source data that is processed for free.
-            > Maximum value is `1048576` for GB and `1024` for TB.
-        free_source_amount_of_data_units (Union[Unset, SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits]):
+        free_source_amount_of_data_units (SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits | Unset):
             Measurement units of source data that is processed for free. Default:
             SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits.GB.
     """
 
-    file_share_backup_used_space_price: Union[Unset, float] = 0.0
-    file_share_backup_used_space_units: Union[Unset, SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits] = (
-        SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits.GB
-    )
-    free_file_share_backup_used_space: Union[Unset, int] = UNSET
-    free_file_share_backup_used_space_units: Union[
-        Unset, SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits
-    ] = SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits.GB
-    file_share_archive_used_space_price: Union[Unset, float] = 0.0
-    file_share_archive_used_space_units: Union[Unset, SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits] = (
-        SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits.GB
-    )
-    free_file_share_archive_used_space: Union[Unset, int] = UNSET
-    free_file_share_archive_used_space_units: Union[
-        Unset, SubscriptionPlanFileShareBackupFreeFileShareArchiveUsedSpaceUnits
-    ] = SubscriptionPlanFileShareBackupFreeFileShareArchiveUsedSpaceUnits.GB
-    source_amount_of_data_price: Union[Unset, float] = 0.0
-    source_amount_of_data_units: Union[Unset, SubscriptionPlanFileShareBackupSourceAmountOfDataUnits] = (
-        SubscriptionPlanFileShareBackupSourceAmountOfDataUnits.GB
-    )
-    free_source_amount_of_data: Union[Unset, int] = UNSET
-    free_source_amount_of_data_units: Union[Unset, SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits] = (
-        SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits.GB
-    )
+    file_share_backup_used_space_price: float | Unset = 0.0
+    file_share_backup_used_space_units: (
+        SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits.GB
+    free_file_share_backup_used_space: int | Unset = UNSET
+    free_file_share_backup_used_space_units: (
+        SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits.GB
+    file_share_archive_used_space_price: float | Unset = 0.0
+    file_share_archive_used_space_units: (
+        SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits | Unset
+    ) = SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits.GB
+    free_file_share_archive_used_space: int | Unset = UNSET
+    free_file_share_archive_used_space_units: (
+        SubscriptionPlanFileShareBackupFreeFileShareArchiveUsedSpaceUnits | Unset
+    ) = SubscriptionPlanFileShareBackupFreeFileShareArchiveUsedSpaceUnits.GB
+    source_amount_of_data_price: float | Unset = 0.0
+    source_amount_of_data_units: (
+        SubscriptionPlanFileShareBackupSourceAmountOfDataUnits | Unset
+    ) = SubscriptionPlanFileShareBackupSourceAmountOfDataUnits.GB
+    free_source_amount_of_data: int | Unset = UNSET
+    free_source_amount_of_data_units: (
+        SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits | Unset
+    ) = SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits.GB
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         file_share_backup_used_space_price = self.file_share_backup_used_space_price
 
-        file_share_backup_used_space_units: Union[Unset, str] = UNSET
+        file_share_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.file_share_backup_used_space_units, Unset):
-            file_share_backup_used_space_units = self.file_share_backup_used_space_units.value
+            file_share_backup_used_space_units = (
+                self.file_share_backup_used_space_units.value
+            )
 
         free_file_share_backup_used_space = self.free_file_share_backup_used_space
 
-        free_file_share_backup_used_space_units: Union[Unset, str] = UNSET
+        free_file_share_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_file_share_backup_used_space_units, Unset):
-            free_file_share_backup_used_space_units = self.free_file_share_backup_used_space_units.value
+            free_file_share_backup_used_space_units = (
+                self.free_file_share_backup_used_space_units.value
+            )
 
         file_share_archive_used_space_price = self.file_share_archive_used_space_price
 
-        file_share_archive_used_space_units: Union[Unset, str] = UNSET
+        file_share_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.file_share_archive_used_space_units, Unset):
-            file_share_archive_used_space_units = self.file_share_archive_used_space_units.value
+            file_share_archive_used_space_units = (
+                self.file_share_archive_used_space_units.value
+            )
 
         free_file_share_archive_used_space = self.free_file_share_archive_used_space
 
-        free_file_share_archive_used_space_units: Union[Unset, str] = UNSET
+        free_file_share_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_file_share_archive_used_space_units, Unset):
-            free_file_share_archive_used_space_units = self.free_file_share_archive_used_space_units.value
+            free_file_share_archive_used_space_units = (
+                self.free_file_share_archive_used_space_units.value
+            )
 
         source_amount_of_data_price = self.source_amount_of_data_price
 
-        source_amount_of_data_units: Union[Unset, str] = UNSET
+        source_amount_of_data_units: str | Unset = UNSET
         if not isinstance(self.source_amount_of_data_units, Unset):
             source_amount_of_data_units = self.source_amount_of_data_units.value
 
         free_source_amount_of_data = self.free_source_amount_of_data
 
-        free_source_amount_of_data_units: Union[Unset, str] = UNSET
+        free_source_amount_of_data_units: str | Unset = UNSET
         if not isinstance(self.free_source_amount_of_data_units, Unset):
-            free_source_amount_of_data_units = self.free_source_amount_of_data_units.value
+            free_source_amount_of_data_units = (
+                self.free_source_amount_of_data_units.value
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if file_share_backup_used_space_price is not UNSET:
-            field_dict["fileShareBackupUsedSpacePrice"] = file_share_backup_used_space_price
+            field_dict["fileShareBackupUsedSpacePrice"] = (
+                file_share_backup_used_space_price
+            )
         if file_share_backup_used_space_units is not UNSET:
-            field_dict["fileShareBackupUsedSpaceUnits"] = file_share_backup_used_space_units
+            field_dict["fileShareBackupUsedSpaceUnits"] = (
+                file_share_backup_used_space_units
+            )
         if free_file_share_backup_used_space is not UNSET:
-            field_dict["freeFileShareBackupUsedSpace"] = free_file_share_backup_used_space
+            field_dict["freeFileShareBackupUsedSpace"] = (
+                free_file_share_backup_used_space
+            )
         if free_file_share_backup_used_space_units is not UNSET:
-            field_dict["freeFileShareBackupUsedSpaceUnits"] = free_file_share_backup_used_space_units
+            field_dict["freeFileShareBackupUsedSpaceUnits"] = (
+                free_file_share_backup_used_space_units
+            )
         if file_share_archive_used_space_price is not UNSET:
-            field_dict["fileShareArchiveUsedSpacePrice"] = file_share_archive_used_space_price
+            field_dict["fileShareArchiveUsedSpacePrice"] = (
+                file_share_archive_used_space_price
+            )
         if file_share_archive_used_space_units is not UNSET:
-            field_dict["fileShareArchiveUsedSpaceUnits"] = file_share_archive_used_space_units
+            field_dict["fileShareArchiveUsedSpaceUnits"] = (
+                file_share_archive_used_space_units
+            )
         if free_file_share_archive_used_space is not UNSET:
-            field_dict["freeFileShareArchiveUsedSpace"] = free_file_share_archive_used_space
+            field_dict["freeFileShareArchiveUsedSpace"] = (
+                free_file_share_archive_used_space
+            )
         if free_file_share_archive_used_space_units is not UNSET:
-            field_dict["freeFileShareArchiveUsedSpaceUnits"] = free_file_share_archive_used_space_units
+            field_dict["freeFileShareArchiveUsedSpaceUnits"] = (
+                free_file_share_archive_used_space_units
+            )
         if source_amount_of_data_price is not UNSET:
             field_dict["sourceAmountOfDataPrice"] = source_amount_of_data_price
         if source_amount_of_data_units is not UNSET:
@@ -159,49 +185,73 @@ class SubscriptionPlanFileShareBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        file_share_backup_used_space_price = d.pop("fileShareBackupUsedSpacePrice", UNSET)
+        file_share_backup_used_space_price = d.pop(
+            "fileShareBackupUsedSpacePrice", UNSET
+        )
 
-        _file_share_backup_used_space_units = d.pop("fileShareBackupUsedSpaceUnits", UNSET)
-        file_share_backup_used_space_units: Union[Unset, SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits]
+        _file_share_backup_used_space_units = d.pop(
+            "fileShareBackupUsedSpaceUnits", UNSET
+        )
+        file_share_backup_used_space_units: (
+            SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_file_share_backup_used_space_units, Unset):
             file_share_backup_used_space_units = UNSET
         else:
-            file_share_backup_used_space_units = SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits(
-                _file_share_backup_used_space_units
+            file_share_backup_used_space_units = (
+                SubscriptionPlanFileShareBackupFileShareBackupUsedSpaceUnits(
+                    _file_share_backup_used_space_units
+                )
             )
 
         free_file_share_backup_used_space = d.pop("freeFileShareBackupUsedSpace", UNSET)
 
-        _free_file_share_backup_used_space_units = d.pop("freeFileShareBackupUsedSpaceUnits", UNSET)
-        free_file_share_backup_used_space_units: Union[
-            Unset, SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits
-        ]
+        _free_file_share_backup_used_space_units = d.pop(
+            "freeFileShareBackupUsedSpaceUnits", UNSET
+        )
+        free_file_share_backup_used_space_units: (
+            SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_free_file_share_backup_used_space_units, Unset):
             free_file_share_backup_used_space_units = UNSET
         else:
-            free_file_share_backup_used_space_units = SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits(
-                _free_file_share_backup_used_space_units
+            free_file_share_backup_used_space_units = (
+                SubscriptionPlanFileShareBackupFreeFileShareBackupUsedSpaceUnits(
+                    _free_file_share_backup_used_space_units
+                )
             )
 
-        file_share_archive_used_space_price = d.pop("fileShareArchiveUsedSpacePrice", UNSET)
+        file_share_archive_used_space_price = d.pop(
+            "fileShareArchiveUsedSpacePrice", UNSET
+        )
 
-        _file_share_archive_used_space_units = d.pop("fileShareArchiveUsedSpaceUnits", UNSET)
-        file_share_archive_used_space_units: Union[Unset, SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits]
+        _file_share_archive_used_space_units = d.pop(
+            "fileShareArchiveUsedSpaceUnits", UNSET
+        )
+        file_share_archive_used_space_units: (
+            SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits | Unset
+        )
         if isinstance(_file_share_archive_used_space_units, Unset):
             file_share_archive_used_space_units = UNSET
         else:
-            file_share_archive_used_space_units = SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits(
-                _file_share_archive_used_space_units
+            file_share_archive_used_space_units = (
+                SubscriptionPlanFileShareBackupFileShareArchiveUsedSpaceUnits(
+                    _file_share_archive_used_space_units
+                )
             )
 
-        free_file_share_archive_used_space = d.pop("freeFileShareArchiveUsedSpace", UNSET)
+        free_file_share_archive_used_space = d.pop(
+            "freeFileShareArchiveUsedSpace", UNSET
+        )
 
-        _free_file_share_archive_used_space_units = d.pop("freeFileShareArchiveUsedSpaceUnits", UNSET)
-        free_file_share_archive_used_space_units: Union[
-            Unset, SubscriptionPlanFileShareBackupFreeFileShareArchiveUsedSpaceUnits
-        ]
+        _free_file_share_archive_used_space_units = d.pop(
+            "freeFileShareArchiveUsedSpaceUnits", UNSET
+        )
+        free_file_share_archive_used_space_units: (
+            SubscriptionPlanFileShareBackupFreeFileShareArchiveUsedSpaceUnits | Unset
+        )
         if isinstance(_free_file_share_archive_used_space_units, Unset):
             free_file_share_archive_used_space_units = UNSET
         else:
@@ -214,23 +264,31 @@ class SubscriptionPlanFileShareBackup:
         source_amount_of_data_price = d.pop("sourceAmountOfDataPrice", UNSET)
 
         _source_amount_of_data_units = d.pop("sourceAmountOfDataUnits", UNSET)
-        source_amount_of_data_units: Union[Unset, SubscriptionPlanFileShareBackupSourceAmountOfDataUnits]
+        source_amount_of_data_units: (
+            SubscriptionPlanFileShareBackupSourceAmountOfDataUnits | Unset
+        )
         if isinstance(_source_amount_of_data_units, Unset):
             source_amount_of_data_units = UNSET
         else:
-            source_amount_of_data_units = SubscriptionPlanFileShareBackupSourceAmountOfDataUnits(
-                _source_amount_of_data_units
+            source_amount_of_data_units = (
+                SubscriptionPlanFileShareBackupSourceAmountOfDataUnits(
+                    _source_amount_of_data_units
+                )
             )
 
         free_source_amount_of_data = d.pop("freeSourceAmountOfData", UNSET)
 
         _free_source_amount_of_data_units = d.pop("freeSourceAmountOfDataUnits", UNSET)
-        free_source_amount_of_data_units: Union[Unset, SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits]
+        free_source_amount_of_data_units: (
+            SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits | Unset
+        )
         if isinstance(_free_source_amount_of_data_units, Unset):
             free_source_amount_of_data_units = UNSET
         else:
-            free_source_amount_of_data_units = SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits(
-                _free_source_amount_of_data_units
+            free_source_amount_of_data_units = (
+                SubscriptionPlanFileShareBackupFreeSourceAmountOfDataUnits(
+                    _free_source_amount_of_data_units
+                )
             )
 
         subscription_plan_file_share_backup = cls(

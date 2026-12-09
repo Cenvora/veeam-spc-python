@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_email_notification_settings_type_0 import BackupServerEmailNotificationSettingsType0
+    from ..models.backup_server_email_notification_settings_type_0 import (
+        BackupServerEmailNotificationSettingsType0,
+    )
     from ..models.backup_server_notification_vm_attribute_settings_type_0 import (
         BackupServerNotificationVmAttributeSettingsType0,
     )
@@ -30,12 +32,18 @@ class BackupServerBackupJobNotificationSettingsType0:
     """
 
     send_snmp_notifications: bool | Unset = False
-    email_notifications: BackupServerEmailNotificationSettingsType0 | None | Unset = UNSET
-    vm_attribute: BackupServerNotificationVmAttributeSettingsType0 | None | Unset = UNSET
+    email_notifications: BackupServerEmailNotificationSettingsType0 | None | Unset = (
+        UNSET
+    )
+    vm_attribute: BackupServerNotificationVmAttributeSettingsType0 | None | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.backup_server_email_notification_settings_type_0 import BackupServerEmailNotificationSettingsType0
+        from ..models.backup_server_email_notification_settings_type_0 import (
+            BackupServerEmailNotificationSettingsType0,
+        )
         from ..models.backup_server_notification_vm_attribute_settings_type_0 import (
             BackupServerNotificationVmAttributeSettingsType0,
         )
@@ -45,7 +53,9 @@ class BackupServerBackupJobNotificationSettingsType0:
         email_notifications: dict[str, Any] | None | Unset
         if isinstance(self.email_notifications, Unset):
             email_notifications = UNSET
-        elif isinstance(self.email_notifications, BackupServerEmailNotificationSettingsType0):
+        elif isinstance(
+            self.email_notifications, BackupServerEmailNotificationSettingsType0
+        ):
             email_notifications = self.email_notifications.to_dict()
         else:
             email_notifications = self.email_notifications
@@ -53,7 +63,9 @@ class BackupServerBackupJobNotificationSettingsType0:
         vm_attribute: dict[str, Any] | None | Unset
         if isinstance(self.vm_attribute, Unset):
             vm_attribute = UNSET
-        elif isinstance(self.vm_attribute, BackupServerNotificationVmAttributeSettingsType0):
+        elif isinstance(
+            self.vm_attribute, BackupServerNotificationVmAttributeSettingsType0
+        ):
             vm_attribute = self.vm_attribute.to_dict()
         else:
             vm_attribute = self.vm_attribute
@@ -71,8 +83,10 @@ class BackupServerBackupJobNotificationSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_email_notification_settings_type_0 import BackupServerEmailNotificationSettingsType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_email_notification_settings_type_0 import (
+            BackupServerEmailNotificationSettingsType0,
+        )
         from ..models.backup_server_notification_vm_attribute_settings_type_0 import (
             BackupServerNotificationVmAttributeSettingsType0,
         )
@@ -80,7 +94,9 @@ class BackupServerBackupJobNotificationSettingsType0:
         d = dict(src_dict)
         send_snmp_notifications = d.pop("sendSNMPNotifications", UNSET)
 
-        def _parse_email_notifications(data: object) -> BackupServerEmailNotificationSettingsType0 | None | Unset:
+        def _parse_email_notifications(
+            data: object,
+        ) -> BackupServerEmailNotificationSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -92,14 +108,20 @@ class BackupServerBackupJobNotificationSettingsType0:
                     BackupServerEmailNotificationSettingsType0.from_dict(data)
                 )
 
-                return componentsschemas_backup_server_email_notification_settings_type_0
+                return (
+                    componentsschemas_backup_server_email_notification_settings_type_0
+                )
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(BackupServerEmailNotificationSettingsType0 | None | Unset, data)
 
-        email_notifications = _parse_email_notifications(d.pop("emailNotifications", UNSET))
+        email_notifications = _parse_email_notifications(
+            d.pop("emailNotifications", UNSET)
+        )
 
-        def _parse_vm_attribute(data: object) -> BackupServerNotificationVmAttributeSettingsType0 | None | Unset:
+        def _parse_vm_attribute(
+            data: object,
+        ) -> BackupServerNotificationVmAttributeSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -107,14 +129,16 @@ class BackupServerBackupJobNotificationSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_notification_vm_attribute_settings_type_0 = (
-                    BackupServerNotificationVmAttributeSettingsType0.from_dict(data)
+                componentsschemas_backup_server_notification_vm_attribute_settings_type_0 = BackupServerNotificationVmAttributeSettingsType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_notification_vm_attribute_settings_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerNotificationVmAttributeSettingsType0 | None | Unset, data)
+            return cast(
+                BackupServerNotificationVmAttributeSettingsType0 | None | Unset, data
+            )
 
         vm_attribute = _parse_vm_attribute(d.pop("vmAttribute", UNSET))
 

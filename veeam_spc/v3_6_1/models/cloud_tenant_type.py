@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CloudTenantType(str, Enum):
+class CloudTenantType(StrEnum):
     GENERAL = "General"
     UNKNOWN = "Unknown"
     VCD = "VCD"

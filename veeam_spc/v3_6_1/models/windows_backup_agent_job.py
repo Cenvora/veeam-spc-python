@@ -1,19 +1,24 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_agent_job_backup_mode import BackupAgentJobBackupMode
 from ..models.backup_agent_job_schedule_type import BackupAgentJobScheduleType
 from ..models.backup_agent_job_status import BackupAgentJobStatus
 from ..models.backup_agent_operation_mode import BackupAgentOperationMode
 from ..models.backup_policy_assign_status import BackupPolicyAssignStatus
-from ..models.windows_backup_agent_job_schedule_events_item import WindowsBackupAgentJobScheduleEventsItem
-from ..models.windows_backup_agent_job_target_type import WindowsBackupAgentJobTargetType
+from ..models.windows_backup_agent_job_schedule_events_item import (
+    WindowsBackupAgentJobScheduleEventsItem,
+)
+from ..models.windows_backup_agent_job_target_type import (
+    WindowsBackupAgentJobTargetType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsBackupAgentJob")
@@ -21,118 +26,117 @@ T = TypeVar("T", bound="WindowsBackupAgentJob")
 
 @_attrs_define
 class WindowsBackupAgentJob:
-    r"""
+    """
     Example:
         {'backupAgentUid': 'CCEB5975-B409-49B5-8ECE-FFFECB13494F', 'name': 'VAW job 2 Cloud', 'configUid':
             'AF097BD3-4AE9-4841-8152-8FF5CC703EAB', 'status': 'Success', 'operationMode': 'Server', 'backupMode': 'File',
-            'destination': '\\\\share\\backup\\test', 'restorePoints': 4, 'lastRun': '2018-11-01T10:35:00.0000000+00:00',
-            'lastEndTime': '2018-11-01T10:45:00.0000000+00:00', 'lastDuration': 600, 'nextRun':
-            '2018-12-01T10:35:00.0000000+00:00', 'avgDuration': 575, 'targetType': 'Local', 'isEnabled': True,
+            'destination': '\\\\\\\\share\\\\backup\\\\test', 'restorePoints': 4, 'lastRun':
+            '2018-11-01T10:35:00.0000000+00:00', 'lastEndTime': '2018-11-01T10:45:00.0000000+00:00', 'lastDuration': 600,
+            'nextRun': '2018-12-01T10:35:00.0000000+00:00', 'avgDuration': 575, 'targetType': 'Local', 'isEnabled': True,
             'schedulingType': 'Periodically', 'failureMessage': '', 'lastModifiedDate': '2018-11-01T10:45:00.0000000+00:00',
             'lastModifiedBy': 'someuser', 'backedUpSize': 12550788}
 
     Attributes:
         status (BackupAgentJobStatus): Status of the latest job session.
             > Can be changed to `Running` or `Stopping` using the PATCH endpoint.
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Agent for Microsoft Windows job.
-        backup_agent_uid (Union[Unset, UUID]): UID assigned to a Veeam backup agent.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        name (Union[None, Unset, str]): Name of a Veeam Agent for Microsoft Windows job.
-        description (Union[None, Unset, str]): Description of a Veeam Agent for Microsoft Windows job.
-        config_uid (Union[Unset, UUID]): UID assigned to a backup job configuration.
-        backup_policy_uid (Union[None, UUID, Unset]): UID of a backup policy assigned to a Veeam backup agent.
-        backup_policy_name (Union[None, Unset, str]): Name of a backup policy assigned to a Veeam backup agent.
-        backup_policy_assign_status (Union[Unset, BackupPolicyAssignStatus]):
-        backup_policy_failure_message (Union[None, Unset, str]): Message that is displayed in case a backup policy job
-            fails.
-        operation_mode (Union[Unset, BackupAgentOperationMode]): Backup job operation mode.
-        destination (Union[None, Unset, str]): Location where backup files for a Veeam backup agent reside.
-        restore_points (Union[None, Unset, int]): Number of restore points.
-        last_run (Union[None, Unset, datetime.datetime]): Date and time when the latest job session started.
-        last_end_time (Union[None, Unset, datetime.datetime]): Date and time when the latest job session finished.
-        last_duration (Union[None, Unset, int]): Duration of the latest backup job session, in seconds.
-        next_run (Union[None, Unset, datetime.datetime]): Date and time of the next scheduled backup job session.
-        avg_duration (Union[None, Unset, int]): Average duration of a backup job session, in seconds.
-        backup_mode (Union[Unset, BackupAgentJobBackupMode]): Type of backup operation mode.
-        target_type (Union[Unset, WindowsBackupAgentJobTargetType]): Type of a location where backup files for a Veeam
-            backup agent reside.
-        is_enabled (Union[Unset, bool]): Indicates whether a job schedule is enabled.
+        instance_uid (UUID | Unset): UID assigned to a Veeam Agent for Microsoft Windows job.
+        backup_agent_uid (UUID | Unset): UID assigned to a Veeam backup agent.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        name (None | str | Unset): Name of a Veeam Agent for Microsoft Windows job.
+        description (None | str | Unset): Description of a Veeam Agent for Microsoft Windows job.
+        config_uid (UUID | Unset): UID assigned to a backup job configuration.
+        backup_policy_uid (None | Unset | UUID): UID of a backup policy assigned to a Veeam backup agent.
+        backup_policy_name (None | str | Unset): Name of a backup policy assigned to a Veeam backup agent.
+        backup_policy_assign_status (BackupPolicyAssignStatus | Unset):
+        backup_policy_failure_message (None | str | Unset): Message that is displayed in case a backup policy job fails.
+        operation_mode (BackupAgentOperationMode | Unset): Backup job operation mode.
+        destination (None | str | Unset): Location where backup files for a Veeam backup agent reside.
+        restore_points (int | None | Unset): Number of restore points.
+        last_run (datetime.datetime | None | Unset): Date and time when the latest job session started.
+        last_end_time (datetime.datetime | None | Unset): Date and time when the latest job session finished.
+        last_duration (int | None | Unset): Duration of the latest backup job session, in seconds.
+        next_run (datetime.datetime | None | Unset): Date and time of the next scheduled backup job session.
+        avg_duration (int | None | Unset): Average duration of a backup job session, in seconds.
+        backup_mode (BackupAgentJobBackupMode | Unset): Type of backup operation mode.
+        target_type (WindowsBackupAgentJobTargetType | Unset): Type of a location where backup files for a Veeam backup
+            agent reside.
+        is_enabled (bool | Unset): Indicates whether a job schedule is enabled.
             > Can be changed using the PATCH endpoint.
-        schedule_type (Union[Unset, BackupAgentJobScheduleType]): Type of schedule configured for the job.
-        schedule_events (Union[Unset, list[WindowsBackupAgentJobScheduleEventsItem]]): Events that trigger the backup
-            job launch.
-        last_modified_date (Union[None, Unset, datetime.datetime]): Date and time when settings of the backup job were
-            last modified.
-        last_modified_by (Union[None, Unset, str]): Name of the user who last modified job settings.
-        failure_message (Union[None, Unset, str]): Message that is displayed in case a backup job fails.
-        backed_up_size (Union[None, Unset, int]): Total size of all restore points, in bytes.
-        free_space (Union[None, Unset, int]): Amount of free space available on the target repository.
+        schedule_type (BackupAgentJobScheduleType | Unset): Type of schedule configured for the job.
+        schedule_events (list[WindowsBackupAgentJobScheduleEventsItem] | Unset): Events that trigger the backup job
+            launch.
+        last_modified_date (datetime.datetime | None | Unset): Date and time when settings of the backup job were last
+            modified.
+        last_modified_by (None | str | Unset): Name of the user who last modified job settings.
+        failure_message (None | str | Unset): Message that is displayed in case a backup job fails.
+        backed_up_size (int | None | Unset): Total size of all restore points, in bytes.
+        free_space (int | None | Unset): Amount of free space available on the target repository.
             > If the job has never been run, the property value is `null`.
     """
 
     status: BackupAgentJobStatus
-    instance_uid: Union[Unset, UUID] = UNSET
-    backup_agent_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    name: Union[None, Unset, str] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    config_uid: Union[Unset, UUID] = UNSET
-    backup_policy_uid: Union[None, UUID, Unset] = UNSET
-    backup_policy_name: Union[None, Unset, str] = UNSET
-    backup_policy_assign_status: Union[Unset, BackupPolicyAssignStatus] = UNSET
-    backup_policy_failure_message: Union[None, Unset, str] = UNSET
-    operation_mode: Union[Unset, BackupAgentOperationMode] = UNSET
-    destination: Union[None, Unset, str] = UNSET
-    restore_points: Union[None, Unset, int] = UNSET
-    last_run: Union[None, Unset, datetime.datetime] = UNSET
-    last_end_time: Union[None, Unset, datetime.datetime] = UNSET
-    last_duration: Union[None, Unset, int] = UNSET
-    next_run: Union[None, Unset, datetime.datetime] = UNSET
-    avg_duration: Union[None, Unset, int] = UNSET
-    backup_mode: Union[Unset, BackupAgentJobBackupMode] = UNSET
-    target_type: Union[Unset, WindowsBackupAgentJobTargetType] = UNSET
-    is_enabled: Union[Unset, bool] = UNSET
-    schedule_type: Union[Unset, BackupAgentJobScheduleType] = UNSET
-    schedule_events: Union[Unset, list[WindowsBackupAgentJobScheduleEventsItem]] = UNSET
-    last_modified_date: Union[None, Unset, datetime.datetime] = UNSET
-    last_modified_by: Union[None, Unset, str] = UNSET
-    failure_message: Union[None, Unset, str] = UNSET
-    backed_up_size: Union[None, Unset, int] = UNSET
-    free_space: Union[None, Unset, int] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    backup_agent_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    name: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
+    config_uid: UUID | Unset = UNSET
+    backup_policy_uid: None | Unset | UUID = UNSET
+    backup_policy_name: None | str | Unset = UNSET
+    backup_policy_assign_status: BackupPolicyAssignStatus | Unset = UNSET
+    backup_policy_failure_message: None | str | Unset = UNSET
+    operation_mode: BackupAgentOperationMode | Unset = UNSET
+    destination: None | str | Unset = UNSET
+    restore_points: int | None | Unset = UNSET
+    last_run: datetime.datetime | None | Unset = UNSET
+    last_end_time: datetime.datetime | None | Unset = UNSET
+    last_duration: int | None | Unset = UNSET
+    next_run: datetime.datetime | None | Unset = UNSET
+    avg_duration: int | None | Unset = UNSET
+    backup_mode: BackupAgentJobBackupMode | Unset = UNSET
+    target_type: WindowsBackupAgentJobTargetType | Unset = UNSET
+    is_enabled: bool | Unset = UNSET
+    schedule_type: BackupAgentJobScheduleType | Unset = UNSET
+    schedule_events: list[WindowsBackupAgentJobScheduleEventsItem] | Unset = UNSET
+    last_modified_date: datetime.datetime | None | Unset = UNSET
+    last_modified_by: None | str | Unset = UNSET
+    failure_message: None | str | Unset = UNSET
+    backed_up_size: int | None | Unset = UNSET
+    free_space: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         status = self.status.value
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        backup_agent_uid: Union[Unset, str] = UNSET
+        backup_agent_uid: str | Unset = UNSET
         if not isinstance(self.backup_agent_uid, Unset):
             backup_agent_uid = str(self.backup_agent_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        name: Union[None, Unset, str]
+        name: None | str | Unset
         if isinstance(self.name, Unset):
             name = UNSET
         else:
             name = self.name
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        config_uid: Union[Unset, str] = UNSET
+        config_uid: str | Unset = UNSET
         if not isinstance(self.config_uid, Unset):
             config_uid = str(self.config_uid)
 
-        backup_policy_uid: Union[None, Unset, str]
+        backup_policy_uid: None | str | Unset
         if isinstance(self.backup_policy_uid, Unset):
             backup_policy_uid = UNSET
         elif isinstance(self.backup_policy_uid, UUID):
@@ -140,39 +144,39 @@ class WindowsBackupAgentJob:
         else:
             backup_policy_uid = self.backup_policy_uid
 
-        backup_policy_name: Union[None, Unset, str]
+        backup_policy_name: None | str | Unset
         if isinstance(self.backup_policy_name, Unset):
             backup_policy_name = UNSET
         else:
             backup_policy_name = self.backup_policy_name
 
-        backup_policy_assign_status: Union[Unset, str] = UNSET
+        backup_policy_assign_status: str | Unset = UNSET
         if not isinstance(self.backup_policy_assign_status, Unset):
             backup_policy_assign_status = self.backup_policy_assign_status.value
 
-        backup_policy_failure_message: Union[None, Unset, str]
+        backup_policy_failure_message: None | str | Unset
         if isinstance(self.backup_policy_failure_message, Unset):
             backup_policy_failure_message = UNSET
         else:
             backup_policy_failure_message = self.backup_policy_failure_message
 
-        operation_mode: Union[Unset, str] = UNSET
+        operation_mode: str | Unset = UNSET
         if not isinstance(self.operation_mode, Unset):
             operation_mode = self.operation_mode.value
 
-        destination: Union[None, Unset, str]
+        destination: None | str | Unset
         if isinstance(self.destination, Unset):
             destination = UNSET
         else:
             destination = self.destination
 
-        restore_points: Union[None, Unset, int]
+        restore_points: int | None | Unset
         if isinstance(self.restore_points, Unset):
             restore_points = UNSET
         else:
             restore_points = self.restore_points
 
-        last_run: Union[None, Unset, str]
+        last_run: None | str | Unset
         if isinstance(self.last_run, Unset):
             last_run = UNSET
         elif isinstance(self.last_run, datetime.datetime):
@@ -180,7 +184,7 @@ class WindowsBackupAgentJob:
         else:
             last_run = self.last_run
 
-        last_end_time: Union[None, Unset, str]
+        last_end_time: None | str | Unset
         if isinstance(self.last_end_time, Unset):
             last_end_time = UNSET
         elif isinstance(self.last_end_time, datetime.datetime):
@@ -188,13 +192,13 @@ class WindowsBackupAgentJob:
         else:
             last_end_time = self.last_end_time
 
-        last_duration: Union[None, Unset, int]
+        last_duration: int | None | Unset
         if isinstance(self.last_duration, Unset):
             last_duration = UNSET
         else:
             last_duration = self.last_duration
 
-        next_run: Union[None, Unset, str]
+        next_run: None | str | Unset
         if isinstance(self.next_run, Unset):
             next_run = UNSET
         elif isinstance(self.next_run, datetime.datetime):
@@ -202,34 +206,34 @@ class WindowsBackupAgentJob:
         else:
             next_run = self.next_run
 
-        avg_duration: Union[None, Unset, int]
+        avg_duration: int | None | Unset
         if isinstance(self.avg_duration, Unset):
             avg_duration = UNSET
         else:
             avg_duration = self.avg_duration
 
-        backup_mode: Union[Unset, str] = UNSET
+        backup_mode: str | Unset = UNSET
         if not isinstance(self.backup_mode, Unset):
             backup_mode = self.backup_mode.value
 
-        target_type: Union[Unset, str] = UNSET
+        target_type: str | Unset = UNSET
         if not isinstance(self.target_type, Unset):
             target_type = self.target_type.value
 
         is_enabled = self.is_enabled
 
-        schedule_type: Union[Unset, str] = UNSET
+        schedule_type: str | Unset = UNSET
         if not isinstance(self.schedule_type, Unset):
             schedule_type = self.schedule_type.value
 
-        schedule_events: Union[Unset, list[str]] = UNSET
+        schedule_events: list[str] | Unset = UNSET
         if not isinstance(self.schedule_events, Unset):
             schedule_events = []
             for schedule_events_item_data in self.schedule_events:
                 schedule_events_item = schedule_events_item_data.value
                 schedule_events.append(schedule_events_item)
 
-        last_modified_date: Union[None, Unset, str]
+        last_modified_date: None | str | Unset
         if isinstance(self.last_modified_date, Unset):
             last_modified_date = UNSET
         elif isinstance(self.last_modified_date, datetime.datetime):
@@ -237,25 +241,25 @@ class WindowsBackupAgentJob:
         else:
             last_modified_date = self.last_modified_date
 
-        last_modified_by: Union[None, Unset, str]
+        last_modified_by: None | str | Unset
         if isinstance(self.last_modified_by, Unset):
             last_modified_by = UNSET
         else:
             last_modified_by = self.last_modified_by
 
-        failure_message: Union[None, Unset, str]
+        failure_message: None | str | Unset
         if isinstance(self.failure_message, Unset):
             failure_message = UNSET
         else:
             failure_message = self.failure_message
 
-        backed_up_size: Union[None, Unset, int]
+        backed_up_size: int | None | Unset
         if isinstance(self.backed_up_size, Unset):
             backed_up_size = UNSET
         else:
             backed_up_size = self.backed_up_size
 
-        free_space: Union[None, Unset, int]
+        free_space: int | None | Unset
         if isinstance(self.free_space, Unset):
             free_space = UNSET
         else:
@@ -328,57 +332,57 @@ class WindowsBackupAgentJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         status = BackupAgentJobStatus(d.pop("status"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _backup_agent_uid = d.pop("backupAgentUid", UNSET)
-        backup_agent_uid: Union[Unset, UUID]
+        backup_agent_uid: UUID | Unset
         if isinstance(_backup_agent_uid, Unset):
             backup_agent_uid = UNSET
         else:
             backup_agent_uid = UUID(_backup_agent_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
-        def _parse_name(data: object) -> Union[None, Unset, str]:
+        def _parse_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         name = _parse_name(d.pop("name", UNSET))
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
         _config_uid = d.pop("configUid", UNSET)
-        config_uid: Union[Unset, UUID]
+        config_uid: UUID | Unset
         if isinstance(_config_uid, Unset):
             config_uid = UNSET
         else:
             config_uid = UUID(_config_uid)
 
-        def _parse_backup_policy_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_backup_policy_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -389,63 +393,67 @@ class WindowsBackupAgentJob:
                 backup_policy_uid_type_0 = UUID(data)
 
                 return backup_policy_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         backup_policy_uid = _parse_backup_policy_uid(d.pop("backupPolicyUid", UNSET))
 
-        def _parse_backup_policy_name(data: object) -> Union[None, Unset, str]:
+        def _parse_backup_policy_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         backup_policy_name = _parse_backup_policy_name(d.pop("backupPolicyName", UNSET))
 
         _backup_policy_assign_status = d.pop("backupPolicyAssignStatus", UNSET)
-        backup_policy_assign_status: Union[Unset, BackupPolicyAssignStatus]
+        backup_policy_assign_status: BackupPolicyAssignStatus | Unset
         if isinstance(_backup_policy_assign_status, Unset):
             backup_policy_assign_status = UNSET
         else:
-            backup_policy_assign_status = BackupPolicyAssignStatus(_backup_policy_assign_status)
+            backup_policy_assign_status = BackupPolicyAssignStatus(
+                _backup_policy_assign_status
+            )
 
-        def _parse_backup_policy_failure_message(data: object) -> Union[None, Unset, str]:
+        def _parse_backup_policy_failure_message(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        backup_policy_failure_message = _parse_backup_policy_failure_message(d.pop("backupPolicyFailureMessage", UNSET))
+        backup_policy_failure_message = _parse_backup_policy_failure_message(
+            d.pop("backupPolicyFailureMessage", UNSET)
+        )
 
         _operation_mode = d.pop("operationMode", UNSET)
-        operation_mode: Union[Unset, BackupAgentOperationMode]
+        operation_mode: BackupAgentOperationMode | Unset
         if isinstance(_operation_mode, Unset):
             operation_mode = UNSET
         else:
             operation_mode = BackupAgentOperationMode(_operation_mode)
 
-        def _parse_destination(data: object) -> Union[None, Unset, str]:
+        def _parse_destination(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         destination = _parse_destination(d.pop("destination", UNSET))
 
-        def _parse_restore_points(data: object) -> Union[None, Unset, int]:
+        def _parse_restore_points(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         restore_points = _parse_restore_points(d.pop("restorePoints", UNSET))
 
-        def _parse_last_run(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_run(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -453,16 +461,16 @@ class WindowsBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_run_type_0 = isoparse(data)
+                last_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_run_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         last_run = _parse_last_run(d.pop("lastRun", UNSET))
 
-        def _parse_last_end_time(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_end_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -470,25 +478,25 @@ class WindowsBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_end_time_type_0 = isoparse(data)
+                last_end_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_end_time_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         last_end_time = _parse_last_end_time(d.pop("lastEndTime", UNSET))
 
-        def _parse_last_duration(data: object) -> Union[None, Unset, int]:
+        def _parse_last_duration(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         last_duration = _parse_last_duration(d.pop("lastDuration", UNSET))
 
-        def _parse_next_run(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_next_run(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -496,33 +504,33 @@ class WindowsBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_run_type_0 = isoparse(data)
+                next_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_run_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         next_run = _parse_next_run(d.pop("nextRun", UNSET))
 
-        def _parse_avg_duration(data: object) -> Union[None, Unset, int]:
+        def _parse_avg_duration(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         avg_duration = _parse_avg_duration(d.pop("avgDuration", UNSET))
 
         _backup_mode = d.pop("backupMode", UNSET)
-        backup_mode: Union[Unset, BackupAgentJobBackupMode]
+        backup_mode: BackupAgentJobBackupMode | Unset
         if isinstance(_backup_mode, Unset):
             backup_mode = UNSET
         else:
             backup_mode = BackupAgentJobBackupMode(_backup_mode)
 
         _target_type = d.pop("targetType", UNSET)
-        target_type: Union[Unset, WindowsBackupAgentJobTargetType]
+        target_type: WindowsBackupAgentJobTargetType | Unset
         if isinstance(_target_type, Unset):
             target_type = UNSET
         else:
@@ -531,20 +539,24 @@ class WindowsBackupAgentJob:
         is_enabled = d.pop("isEnabled", UNSET)
 
         _schedule_type = d.pop("scheduleType", UNSET)
-        schedule_type: Union[Unset, BackupAgentJobScheduleType]
+        schedule_type: BackupAgentJobScheduleType | Unset
         if isinstance(_schedule_type, Unset):
             schedule_type = UNSET
         else:
             schedule_type = BackupAgentJobScheduleType(_schedule_type)
 
-        schedule_events = []
         _schedule_events = d.pop("scheduleEvents", UNSET)
-        for schedule_events_item_data in _schedule_events or []:
-            schedule_events_item = WindowsBackupAgentJobScheduleEventsItem(schedule_events_item_data)
+        schedule_events: list[WindowsBackupAgentJobScheduleEventsItem] | Unset = UNSET
+        if _schedule_events is not UNSET:
+            schedule_events = []
+            for schedule_events_item_data in _schedule_events:
+                schedule_events_item = WindowsBackupAgentJobScheduleEventsItem(
+                    schedule_events_item_data
+                )
 
-            schedule_events.append(schedule_events_item)
+                schedule_events.append(schedule_events_item)
 
-        def _parse_last_modified_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_modified_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -552,48 +564,48 @@ class WindowsBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_modified_date_type_0 = isoparse(data)
+                last_modified_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_modified_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         last_modified_date = _parse_last_modified_date(d.pop("lastModifiedDate", UNSET))
 
-        def _parse_last_modified_by(data: object) -> Union[None, Unset, str]:
+        def _parse_last_modified_by(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         last_modified_by = _parse_last_modified_by(d.pop("lastModifiedBy", UNSET))
 
-        def _parse_failure_message(data: object) -> Union[None, Unset, str]:
+        def _parse_failure_message(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         failure_message = _parse_failure_message(d.pop("failureMessage", UNSET))
 
-        def _parse_backed_up_size(data: object) -> Union[None, Unset, int]:
+        def _parse_backed_up_size(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         backed_up_size = _parse_backed_up_size(d.pop("backedUpSize", UNSET))
 
-        def _parse_free_space(data: object) -> Union[None, Unset, int]:
+        def _parse_free_space(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         free_space = _parse_free_space(d.pop("freeSpace", UNSET))
 

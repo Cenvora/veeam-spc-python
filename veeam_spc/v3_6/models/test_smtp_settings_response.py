@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,29 +23,29 @@ class TestSmtpSettingsResponse:
     """
     Attributes:
         result (TestSmtpSettingsResponseResult):
-        smtp_settings (Union[Unset, SmtpSettings]):
-        server_certificate (Union[Unset, SmtpServerCertificateInfo]): Server X509 certificate information.
-        error (Union[Unset, ResponseError]):
+        smtp_settings (SmtpSettings | Unset):
+        server_certificate (SmtpServerCertificateInfo | Unset): Server X509 certificate information.
+        error (ResponseError | Unset):
     """
 
     result: TestSmtpSettingsResponseResult
-    smtp_settings: Union[Unset, "SmtpSettings"] = UNSET
-    server_certificate: Union[Unset, "SmtpServerCertificateInfo"] = UNSET
-    error: Union[Unset, "ResponseError"] = UNSET
+    smtp_settings: SmtpSettings | Unset = UNSET
+    server_certificate: SmtpServerCertificateInfo | Unset = UNSET
+    error: ResponseError | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         result = self.result.value
 
-        smtp_settings: Union[Unset, dict[str, Any]] = UNSET
+        smtp_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.smtp_settings, Unset):
             smtp_settings = self.smtp_settings.to_dict()
 
-        server_certificate: Union[Unset, dict[str, Any]] = UNSET
+        server_certificate: dict[str, Any] | Unset = UNSET
         if not isinstance(self.server_certificate, Unset):
             server_certificate = self.server_certificate.to_dict()
 
-        error: Union[Unset, dict[str, Any]] = UNSET
+        error: dict[str, Any] | Unset = UNSET
         if not isinstance(self.error, Unset):
             error = self.error.to_dict()
 
@@ -64,7 +66,7 @@ class TestSmtpSettingsResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
         from ..models.smtp_server_certificate_info import SmtpServerCertificateInfo
         from ..models.smtp_settings import SmtpSettings
@@ -73,21 +75,23 @@ class TestSmtpSettingsResponse:
         result = TestSmtpSettingsResponseResult(d.pop("result"))
 
         _smtp_settings = d.pop("smtpSettings", UNSET)
-        smtp_settings: Union[Unset, SmtpSettings]
+        smtp_settings: SmtpSettings | Unset
         if isinstance(_smtp_settings, Unset):
             smtp_settings = UNSET
         else:
             smtp_settings = SmtpSettings.from_dict(_smtp_settings)
 
         _server_certificate = d.pop("serverCertificate", UNSET)
-        server_certificate: Union[Unset, SmtpServerCertificateInfo]
+        server_certificate: SmtpServerCertificateInfo | Unset
         if isinstance(_server_certificate, Unset):
             server_certificate = UNSET
         else:
-            server_certificate = SmtpServerCertificateInfo.from_dict(_server_certificate)
+            server_certificate = SmtpServerCertificateInfo.from_dict(
+                _server_certificate
+            )
 
         _error = d.pop("error", UNSET)
-        error: Union[Unset, ResponseError]
+        error: ResponseError | Unset
         if isinstance(_error, Unset):
             error = UNSET
         else:

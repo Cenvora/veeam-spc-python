@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MacActiveFullSettingsWeeklyOnDaysItem(str, Enum):
+class MacActiveFullSettingsWeeklyOnDaysItem(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

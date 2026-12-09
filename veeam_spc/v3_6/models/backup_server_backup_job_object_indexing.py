@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_guest_fs_indexing_mode import BackupServerBackupJobGuestFSIndexingMode
+from ..models.backup_server_backup_job_guest_fs_indexing_mode import (
+    BackupServerBackupJobGuestFSIndexingMode,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerBackupJobObjectIndexing")
@@ -16,18 +20,18 @@ class BackupServerBackupJobObjectIndexing:
 
     Attributes:
         guest_fs_indexing_mode (BackupServerBackupJobGuestFSIndexingMode): Indexing mode.
-        indexing_list (Union[Unset, list[str]]): Array of folders.
+        indexing_list (list[str] | Unset): Array of folders.
             >Environmental variables and full paths to folders can be used.
     """
 
     guest_fs_indexing_mode: BackupServerBackupJobGuestFSIndexingMode
-    indexing_list: Union[Unset, list[str]] = UNSET
+    indexing_list: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         guest_fs_indexing_mode = self.guest_fs_indexing_mode.value
 
-        indexing_list: Union[Unset, list[str]] = UNSET
+        indexing_list: list[str] | Unset = UNSET
         if not isinstance(self.indexing_list, Unset):
             indexing_list = self.indexing_list
 
@@ -44,9 +48,11 @@ class BackupServerBackupJobObjectIndexing:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        guest_fs_indexing_mode = BackupServerBackupJobGuestFSIndexingMode(d.pop("guestFSIndexingMode"))
+        guest_fs_indexing_mode = BackupServerBackupJobGuestFSIndexingMode(
+            d.pop("guestFSIndexingMode")
+        )
 
         indexing_list = cast(list[str], d.pop("indexingList", UNSET))
 

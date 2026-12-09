@@ -1,11 +1,17 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.mac_daily_schedule_settings_daily_mode import MacDailyScheduleSettingsDailyMode
-from ..models.mac_daily_schedule_settings_specific_days_item import MacDailyScheduleSettingsSpecificDaysItem
+from ..models.mac_daily_schedule_settings_daily_mode import (
+    MacDailyScheduleSettingsDailyMode,
+)
+from ..models.mac_daily_schedule_settings_specific_days_item import (
+    MacDailyScheduleSettingsSpecificDaysItem,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="MacDailyScheduleSettings")
@@ -15,27 +21,29 @@ T = TypeVar("T", bound="MacDailyScheduleSettings")
 class MacDailyScheduleSettings:
     """
     Attributes:
-        time (Union[Unset, str]): Time when a job must start, in the `hh:mm` format. Default: '0:30'.
-        daily_mode (Union[Unset, MacDailyScheduleSettingsDailyMode]): Type of the daily schedule. Default:
+        time (str | Unset): Time when a job must start, in the `hh:mm` format. Default: '0:30'.
+        daily_mode (MacDailyScheduleSettingsDailyMode | Unset): Type of the daily schedule. Default:
             MacDailyScheduleSettingsDailyMode.EVERYDAY.
-        specific_days (Union[Unset, list[MacDailyScheduleSettingsSpecificDaysItem]]): Array of the week days on which a
-            job must start.
+        specific_days (list[MacDailyScheduleSettingsSpecificDaysItem] | Unset): Array of the week days on which a job
+            must start.
             > Required for the `SpecificDays` type of the daily schedule.
     """
 
-    time: Union[Unset, str] = "0:30"
-    daily_mode: Union[Unset, MacDailyScheduleSettingsDailyMode] = MacDailyScheduleSettingsDailyMode.EVERYDAY
-    specific_days: Union[Unset, list[MacDailyScheduleSettingsSpecificDaysItem]] = UNSET
+    time: str | Unset = "0:30"
+    daily_mode: MacDailyScheduleSettingsDailyMode | Unset = (
+        MacDailyScheduleSettingsDailyMode.EVERYDAY
+    )
+    specific_days: list[MacDailyScheduleSettingsSpecificDaysItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         time = self.time
 
-        daily_mode: Union[Unset, str] = UNSET
+        daily_mode: str | Unset = UNSET
         if not isinstance(self.daily_mode, Unset):
             daily_mode = self.daily_mode.value
 
-        specific_days: Union[Unset, list[str]] = UNSET
+        specific_days: list[str] | Unset = UNSET
         if not isinstance(self.specific_days, Unset):
             specific_days = []
             for specific_days_item_data in self.specific_days:
@@ -55,23 +63,27 @@ class MacDailyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         time = d.pop("time", UNSET)
 
         _daily_mode = d.pop("dailyMode", UNSET)
-        daily_mode: Union[Unset, MacDailyScheduleSettingsDailyMode]
+        daily_mode: MacDailyScheduleSettingsDailyMode | Unset
         if isinstance(_daily_mode, Unset):
             daily_mode = UNSET
         else:
             daily_mode = MacDailyScheduleSettingsDailyMode(_daily_mode)
 
-        specific_days = []
         _specific_days = d.pop("specificDays", UNSET)
-        for specific_days_item_data in _specific_days or []:
-            specific_days_item = MacDailyScheduleSettingsSpecificDaysItem(specific_days_item_data)
+        specific_days: list[MacDailyScheduleSettingsSpecificDaysItem] | Unset = UNSET
+        if _specific_days is not UNSET:
+            specific_days = []
+            for specific_days_item_data in _specific_days:
+                specific_days_item = MacDailyScheduleSettingsSpecificDaysItem(
+                    specific_days_item_data
+                )
 
-            specific_days.append(specific_days_item)
+                specific_days.append(specific_days_item)
 
         mac_daily_schedule_settings = cls(
             time=time,

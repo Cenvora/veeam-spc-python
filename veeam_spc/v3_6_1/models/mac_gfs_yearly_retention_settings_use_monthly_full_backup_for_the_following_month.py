@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MacGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth(str, Enum):
+class MacGfsYearlyRetentionSettingsUseMonthlyFullBackupForTheFollowingMonth(StrEnum):
     APR = "Apr"
     AUG = "Aug"
     DEC = "Dec"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -134,9 +134,9 @@ class SubscriptionPlanFileShareBackup:
         SubscriptionPlanFileShareBackupFreeFileShareRemoteArchiveUsedSpaceUnits | Unset
     ) = SubscriptionPlanFileShareBackupFreeFileShareRemoteArchiveUsedSpaceUnits.GB
     source_remote_amount_of_data_price: float | Unset = 0.0
-    source_remote_amount_of_data_units: SubscriptionPlanFileShareBackupSourceRemoteAmountOfDataUnits | Unset = (
-        SubscriptionPlanFileShareBackupSourceRemoteAmountOfDataUnits.GB
-    )
+    source_remote_amount_of_data_units: (
+        SubscriptionPlanFileShareBackupSourceRemoteAmountOfDataUnits | Unset
+    ) = SubscriptionPlanFileShareBackupSourceRemoteAmountOfDataUnits.GB
     free_source_remote_amount_of_data: int | None | Unset = UNSET
     free_source_remote_amount_of_data_units: (
         SubscriptionPlanFileShareBackupFreeSourceRemoteAmountOfDataUnits | Unset
@@ -158,9 +158,9 @@ class SubscriptionPlanFileShareBackup:
         SubscriptionPlanFileShareBackupFreeFileShareHostedArchiveUsedSpaceUnits | Unset
     ) = SubscriptionPlanFileShareBackupFreeFileShareHostedArchiveUsedSpaceUnits.GB
     source_hosted_amount_of_data_price: float | Unset = 0.0
-    source_hosted_amount_of_data_units: SubscriptionPlanFileShareBackupSourceHostedAmountOfDataUnits | Unset = (
-        SubscriptionPlanFileShareBackupSourceHostedAmountOfDataUnits.GB
-    )
+    source_hosted_amount_of_data_units: (
+        SubscriptionPlanFileShareBackupSourceHostedAmountOfDataUnits | Unset
+    ) = SubscriptionPlanFileShareBackupSourceHostedAmountOfDataUnits.GB
     free_source_hosted_amount_of_data: int | None | Unset = UNSET
     free_source_hosted_amount_of_data_units: (
         SubscriptionPlanFileShareBackupFreeSourceHostedAmountOfDataUnits | Unset
@@ -168,43 +168,61 @@ class SubscriptionPlanFileShareBackup:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        file_share_remote_backup_used_space_price = self.file_share_remote_backup_used_space_price
+        file_share_remote_backup_used_space_price = (
+            self.file_share_remote_backup_used_space_price
+        )
 
         file_share_remote_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.file_share_remote_backup_used_space_units, Unset):
-            file_share_remote_backup_used_space_units = self.file_share_remote_backup_used_space_units.value
+            file_share_remote_backup_used_space_units = (
+                self.file_share_remote_backup_used_space_units.value
+            )
 
         free_file_share_remote_backup_used_space: int | None | Unset
         if isinstance(self.free_file_share_remote_backup_used_space, Unset):
             free_file_share_remote_backup_used_space = UNSET
         else:
-            free_file_share_remote_backup_used_space = self.free_file_share_remote_backup_used_space
+            free_file_share_remote_backup_used_space = (
+                self.free_file_share_remote_backup_used_space
+            )
 
         free_file_share_remote_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_file_share_remote_backup_used_space_units, Unset):
-            free_file_share_remote_backup_used_space_units = self.free_file_share_remote_backup_used_space_units.value
+            free_file_share_remote_backup_used_space_units = (
+                self.free_file_share_remote_backup_used_space_units.value
+            )
 
-        file_share_remote_archive_used_space_price = self.file_share_remote_archive_used_space_price
+        file_share_remote_archive_used_space_price = (
+            self.file_share_remote_archive_used_space_price
+        )
 
         file_share_remote_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.file_share_remote_archive_used_space_units, Unset):
-            file_share_remote_archive_used_space_units = self.file_share_remote_archive_used_space_units.value
+            file_share_remote_archive_used_space_units = (
+                self.file_share_remote_archive_used_space_units.value
+            )
 
         free_file_share_remote_archive_used_space: int | None | Unset
         if isinstance(self.free_file_share_remote_archive_used_space, Unset):
             free_file_share_remote_archive_used_space = UNSET
         else:
-            free_file_share_remote_archive_used_space = self.free_file_share_remote_archive_used_space
+            free_file_share_remote_archive_used_space = (
+                self.free_file_share_remote_archive_used_space
+            )
 
         free_file_share_remote_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_file_share_remote_archive_used_space_units, Unset):
-            free_file_share_remote_archive_used_space_units = self.free_file_share_remote_archive_used_space_units.value
+            free_file_share_remote_archive_used_space_units = (
+                self.free_file_share_remote_archive_used_space_units.value
+            )
 
         source_remote_amount_of_data_price = self.source_remote_amount_of_data_price
 
         source_remote_amount_of_data_units: str | Unset = UNSET
         if not isinstance(self.source_remote_amount_of_data_units, Unset):
-            source_remote_amount_of_data_units = self.source_remote_amount_of_data_units.value
+            source_remote_amount_of_data_units = (
+                self.source_remote_amount_of_data_units.value
+            )
 
         free_source_remote_amount_of_data: int | None | Unset
         if isinstance(self.free_source_remote_amount_of_data, Unset):
@@ -214,45 +232,65 @@ class SubscriptionPlanFileShareBackup:
 
         free_source_remote_amount_of_data_units: str | Unset = UNSET
         if not isinstance(self.free_source_remote_amount_of_data_units, Unset):
-            free_source_remote_amount_of_data_units = self.free_source_remote_amount_of_data_units.value
+            free_source_remote_amount_of_data_units = (
+                self.free_source_remote_amount_of_data_units.value
+            )
 
-        file_share_hosted_backup_used_space_price = self.file_share_hosted_backup_used_space_price
+        file_share_hosted_backup_used_space_price = (
+            self.file_share_hosted_backup_used_space_price
+        )
 
         file_share_hosted_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.file_share_hosted_backup_used_space_units, Unset):
-            file_share_hosted_backup_used_space_units = self.file_share_hosted_backup_used_space_units.value
+            file_share_hosted_backup_used_space_units = (
+                self.file_share_hosted_backup_used_space_units.value
+            )
 
         free_file_share_hosted_backup_used_space: int | None | Unset
         if isinstance(self.free_file_share_hosted_backup_used_space, Unset):
             free_file_share_hosted_backup_used_space = UNSET
         else:
-            free_file_share_hosted_backup_used_space = self.free_file_share_hosted_backup_used_space
+            free_file_share_hosted_backup_used_space = (
+                self.free_file_share_hosted_backup_used_space
+            )
 
         free_file_share_hosted_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_file_share_hosted_backup_used_space_units, Unset):
-            free_file_share_hosted_backup_used_space_units = self.free_file_share_hosted_backup_used_space_units.value
+            free_file_share_hosted_backup_used_space_units = (
+                self.free_file_share_hosted_backup_used_space_units.value
+            )
 
-        file_share_hosted_archive_used_space_price = self.file_share_hosted_archive_used_space_price
+        file_share_hosted_archive_used_space_price = (
+            self.file_share_hosted_archive_used_space_price
+        )
 
         file_share_hosted_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.file_share_hosted_archive_used_space_units, Unset):
-            file_share_hosted_archive_used_space_units = self.file_share_hosted_archive_used_space_units.value
+            file_share_hosted_archive_used_space_units = (
+                self.file_share_hosted_archive_used_space_units.value
+            )
 
         free_file_share_hosted_archive_used_space: int | None | Unset
         if isinstance(self.free_file_share_hosted_archive_used_space, Unset):
             free_file_share_hosted_archive_used_space = UNSET
         else:
-            free_file_share_hosted_archive_used_space = self.free_file_share_hosted_archive_used_space
+            free_file_share_hosted_archive_used_space = (
+                self.free_file_share_hosted_archive_used_space
+            )
 
         free_file_share_hosted_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_file_share_hosted_archive_used_space_units, Unset):
-            free_file_share_hosted_archive_used_space_units = self.free_file_share_hosted_archive_used_space_units.value
+            free_file_share_hosted_archive_used_space_units = (
+                self.free_file_share_hosted_archive_used_space_units.value
+            )
 
         source_hosted_amount_of_data_price = self.source_hosted_amount_of_data_price
 
         source_hosted_amount_of_data_units: str | Unset = UNSET
         if not isinstance(self.source_hosted_amount_of_data_units, Unset):
-            source_hosted_amount_of_data_units = self.source_hosted_amount_of_data_units.value
+            source_hosted_amount_of_data_units = (
+                self.source_hosted_amount_of_data_units.value
+            )
 
         free_source_hosted_amount_of_data: int | None | Unset
         if isinstance(self.free_source_hosted_amount_of_data, Unset):
@@ -262,68 +300,122 @@ class SubscriptionPlanFileShareBackup:
 
         free_source_hosted_amount_of_data_units: str | Unset = UNSET
         if not isinstance(self.free_source_hosted_amount_of_data_units, Unset):
-            free_source_hosted_amount_of_data_units = self.free_source_hosted_amount_of_data_units.value
+            free_source_hosted_amount_of_data_units = (
+                self.free_source_hosted_amount_of_data_units.value
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if file_share_remote_backup_used_space_price is not UNSET:
-            field_dict["fileShareRemoteBackupUsedSpacePrice"] = file_share_remote_backup_used_space_price
+            field_dict["fileShareRemoteBackupUsedSpacePrice"] = (
+                file_share_remote_backup_used_space_price
+            )
         if file_share_remote_backup_used_space_units is not UNSET:
-            field_dict["fileShareRemoteBackupUsedSpaceUnits"] = file_share_remote_backup_used_space_units
+            field_dict["fileShareRemoteBackupUsedSpaceUnits"] = (
+                file_share_remote_backup_used_space_units
+            )
         if free_file_share_remote_backup_used_space is not UNSET:
-            field_dict["freeFileShareRemoteBackupUsedSpace"] = free_file_share_remote_backup_used_space
+            field_dict["freeFileShareRemoteBackupUsedSpace"] = (
+                free_file_share_remote_backup_used_space
+            )
         if free_file_share_remote_backup_used_space_units is not UNSET:
-            field_dict["freeFileShareRemoteBackupUsedSpaceUnits"] = free_file_share_remote_backup_used_space_units
+            field_dict["freeFileShareRemoteBackupUsedSpaceUnits"] = (
+                free_file_share_remote_backup_used_space_units
+            )
         if file_share_remote_archive_used_space_price is not UNSET:
-            field_dict["fileShareRemoteArchiveUsedSpacePrice"] = file_share_remote_archive_used_space_price
+            field_dict["fileShareRemoteArchiveUsedSpacePrice"] = (
+                file_share_remote_archive_used_space_price
+            )
         if file_share_remote_archive_used_space_units is not UNSET:
-            field_dict["fileShareRemoteArchiveUsedSpaceUnits"] = file_share_remote_archive_used_space_units
+            field_dict["fileShareRemoteArchiveUsedSpaceUnits"] = (
+                file_share_remote_archive_used_space_units
+            )
         if free_file_share_remote_archive_used_space is not UNSET:
-            field_dict["freeFileShareRemoteArchiveUsedSpace"] = free_file_share_remote_archive_used_space
+            field_dict["freeFileShareRemoteArchiveUsedSpace"] = (
+                free_file_share_remote_archive_used_space
+            )
         if free_file_share_remote_archive_used_space_units is not UNSET:
-            field_dict["freeFileShareRemoteArchiveUsedSpaceUnits"] = free_file_share_remote_archive_used_space_units
+            field_dict["freeFileShareRemoteArchiveUsedSpaceUnits"] = (
+                free_file_share_remote_archive_used_space_units
+            )
         if source_remote_amount_of_data_price is not UNSET:
-            field_dict["sourceRemoteAmountOfDataPrice"] = source_remote_amount_of_data_price
+            field_dict["sourceRemoteAmountOfDataPrice"] = (
+                source_remote_amount_of_data_price
+            )
         if source_remote_amount_of_data_units is not UNSET:
-            field_dict["sourceRemoteAmountOfDataUnits"] = source_remote_amount_of_data_units
+            field_dict["sourceRemoteAmountOfDataUnits"] = (
+                source_remote_amount_of_data_units
+            )
         if free_source_remote_amount_of_data is not UNSET:
-            field_dict["freeSourceRemoteAmountOfData"] = free_source_remote_amount_of_data
+            field_dict["freeSourceRemoteAmountOfData"] = (
+                free_source_remote_amount_of_data
+            )
         if free_source_remote_amount_of_data_units is not UNSET:
-            field_dict["freeSourceRemoteAmountOfDataUnits"] = free_source_remote_amount_of_data_units
+            field_dict["freeSourceRemoteAmountOfDataUnits"] = (
+                free_source_remote_amount_of_data_units
+            )
         if file_share_hosted_backup_used_space_price is not UNSET:
-            field_dict["fileShareHostedBackupUsedSpacePrice"] = file_share_hosted_backup_used_space_price
+            field_dict["fileShareHostedBackupUsedSpacePrice"] = (
+                file_share_hosted_backup_used_space_price
+            )
         if file_share_hosted_backup_used_space_units is not UNSET:
-            field_dict["fileShareHostedBackupUsedSpaceUnits"] = file_share_hosted_backup_used_space_units
+            field_dict["fileShareHostedBackupUsedSpaceUnits"] = (
+                file_share_hosted_backup_used_space_units
+            )
         if free_file_share_hosted_backup_used_space is not UNSET:
-            field_dict["freeFileShareHostedBackupUsedSpace"] = free_file_share_hosted_backup_used_space
+            field_dict["freeFileShareHostedBackupUsedSpace"] = (
+                free_file_share_hosted_backup_used_space
+            )
         if free_file_share_hosted_backup_used_space_units is not UNSET:
-            field_dict["freeFileShareHostedBackupUsedSpaceUnits"] = free_file_share_hosted_backup_used_space_units
+            field_dict["freeFileShareHostedBackupUsedSpaceUnits"] = (
+                free_file_share_hosted_backup_used_space_units
+            )
         if file_share_hosted_archive_used_space_price is not UNSET:
-            field_dict["fileShareHostedArchiveUsedSpacePrice"] = file_share_hosted_archive_used_space_price
+            field_dict["fileShareHostedArchiveUsedSpacePrice"] = (
+                file_share_hosted_archive_used_space_price
+            )
         if file_share_hosted_archive_used_space_units is not UNSET:
-            field_dict["fileShareHostedArchiveUsedSpaceUnits"] = file_share_hosted_archive_used_space_units
+            field_dict["fileShareHostedArchiveUsedSpaceUnits"] = (
+                file_share_hosted_archive_used_space_units
+            )
         if free_file_share_hosted_archive_used_space is not UNSET:
-            field_dict["freeFileShareHostedArchiveUsedSpace"] = free_file_share_hosted_archive_used_space
+            field_dict["freeFileShareHostedArchiveUsedSpace"] = (
+                free_file_share_hosted_archive_used_space
+            )
         if free_file_share_hosted_archive_used_space_units is not UNSET:
-            field_dict["freeFileShareHostedArchiveUsedSpaceUnits"] = free_file_share_hosted_archive_used_space_units
+            field_dict["freeFileShareHostedArchiveUsedSpaceUnits"] = (
+                free_file_share_hosted_archive_used_space_units
+            )
         if source_hosted_amount_of_data_price is not UNSET:
-            field_dict["sourceHostedAmountOfDataPrice"] = source_hosted_amount_of_data_price
+            field_dict["sourceHostedAmountOfDataPrice"] = (
+                source_hosted_amount_of_data_price
+            )
         if source_hosted_amount_of_data_units is not UNSET:
-            field_dict["sourceHostedAmountOfDataUnits"] = source_hosted_amount_of_data_units
+            field_dict["sourceHostedAmountOfDataUnits"] = (
+                source_hosted_amount_of_data_units
+            )
         if free_source_hosted_amount_of_data is not UNSET:
-            field_dict["freeSourceHostedAmountOfData"] = free_source_hosted_amount_of_data
+            field_dict["freeSourceHostedAmountOfData"] = (
+                free_source_hosted_amount_of_data
+            )
         if free_source_hosted_amount_of_data_units is not UNSET:
-            field_dict["freeSourceHostedAmountOfDataUnits"] = free_source_hosted_amount_of_data_units
+            field_dict["freeSourceHostedAmountOfDataUnits"] = (
+                free_source_hosted_amount_of_data_units
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        file_share_remote_backup_used_space_price = d.pop("fileShareRemoteBackupUsedSpacePrice", UNSET)
+        file_share_remote_backup_used_space_price = d.pop(
+            "fileShareRemoteBackupUsedSpacePrice", UNSET
+        )
 
-        _file_share_remote_backup_used_space_units = d.pop("fileShareRemoteBackupUsedSpaceUnits", UNSET)
+        _file_share_remote_backup_used_space_units = d.pop(
+            "fileShareRemoteBackupUsedSpaceUnits", UNSET
+        )
         file_share_remote_backup_used_space_units: (
             SubscriptionPlanFileShareBackupFileShareRemoteBackupUsedSpaceUnits | Unset
         )
@@ -336,20 +428,27 @@ class SubscriptionPlanFileShareBackup:
                 )
             )
 
-        def _parse_free_file_share_remote_backup_used_space(data: object) -> int | None | Unset:
+        def _parse_free_file_share_remote_backup_used_space(
+            data: object,
+        ) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        free_file_share_remote_backup_used_space = _parse_free_file_share_remote_backup_used_space(
-            d.pop("freeFileShareRemoteBackupUsedSpace", UNSET)
+        free_file_share_remote_backup_used_space = (
+            _parse_free_file_share_remote_backup_used_space(
+                d.pop("freeFileShareRemoteBackupUsedSpace", UNSET)
+            )
         )
 
-        _free_file_share_remote_backup_used_space_units = d.pop("freeFileShareRemoteBackupUsedSpaceUnits", UNSET)
+        _free_file_share_remote_backup_used_space_units = d.pop(
+            "freeFileShareRemoteBackupUsedSpaceUnits", UNSET
+        )
         free_file_share_remote_backup_used_space_units: (
-            SubscriptionPlanFileShareBackupFreeFileShareRemoteBackupUsedSpaceUnits | Unset
+            SubscriptionPlanFileShareBackupFreeFileShareRemoteBackupUsedSpaceUnits
+            | Unset
         )
         if isinstance(_free_file_share_remote_backup_used_space_units, Unset):
             free_file_share_remote_backup_used_space_units = UNSET
@@ -360,9 +459,13 @@ class SubscriptionPlanFileShareBackup:
                 )
             )
 
-        file_share_remote_archive_used_space_price = d.pop("fileShareRemoteArchiveUsedSpacePrice", UNSET)
+        file_share_remote_archive_used_space_price = d.pop(
+            "fileShareRemoteArchiveUsedSpacePrice", UNSET
+        )
 
-        _file_share_remote_archive_used_space_units = d.pop("fileShareRemoteArchiveUsedSpaceUnits", UNSET)
+        _file_share_remote_archive_used_space_units = d.pop(
+            "fileShareRemoteArchiveUsedSpaceUnits", UNSET
+        )
         file_share_remote_archive_used_space_units: (
             SubscriptionPlanFileShareBackupFileShareRemoteArchiveUsedSpaceUnits | Unset
         )
@@ -375,20 +478,27 @@ class SubscriptionPlanFileShareBackup:
                 )
             )
 
-        def _parse_free_file_share_remote_archive_used_space(data: object) -> int | None | Unset:
+        def _parse_free_file_share_remote_archive_used_space(
+            data: object,
+        ) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        free_file_share_remote_archive_used_space = _parse_free_file_share_remote_archive_used_space(
-            d.pop("freeFileShareRemoteArchiveUsedSpace", UNSET)
+        free_file_share_remote_archive_used_space = (
+            _parse_free_file_share_remote_archive_used_space(
+                d.pop("freeFileShareRemoteArchiveUsedSpace", UNSET)
+            )
         )
 
-        _free_file_share_remote_archive_used_space_units = d.pop("freeFileShareRemoteArchiveUsedSpaceUnits", UNSET)
+        _free_file_share_remote_archive_used_space_units = d.pop(
+            "freeFileShareRemoteArchiveUsedSpaceUnits", UNSET
+        )
         free_file_share_remote_archive_used_space_units: (
-            SubscriptionPlanFileShareBackupFreeFileShareRemoteArchiveUsedSpaceUnits | Unset
+            SubscriptionPlanFileShareBackupFreeFileShareRemoteArchiveUsedSpaceUnits
+            | Unset
         )
         if isinstance(_free_file_share_remote_archive_used_space_units, Unset):
             free_file_share_remote_archive_used_space_units = UNSET
@@ -399,18 +509,28 @@ class SubscriptionPlanFileShareBackup:
                 )
             )
 
-        source_remote_amount_of_data_price = d.pop("sourceRemoteAmountOfDataPrice", UNSET)
+        source_remote_amount_of_data_price = d.pop(
+            "sourceRemoteAmountOfDataPrice", UNSET
+        )
 
-        _source_remote_amount_of_data_units = d.pop("sourceRemoteAmountOfDataUnits", UNSET)
-        source_remote_amount_of_data_units: SubscriptionPlanFileShareBackupSourceRemoteAmountOfDataUnits | Unset
+        _source_remote_amount_of_data_units = d.pop(
+            "sourceRemoteAmountOfDataUnits", UNSET
+        )
+        source_remote_amount_of_data_units: (
+            SubscriptionPlanFileShareBackupSourceRemoteAmountOfDataUnits | Unset
+        )
         if isinstance(_source_remote_amount_of_data_units, Unset):
             source_remote_amount_of_data_units = UNSET
         else:
-            source_remote_amount_of_data_units = SubscriptionPlanFileShareBackupSourceRemoteAmountOfDataUnits(
-                _source_remote_amount_of_data_units
+            source_remote_amount_of_data_units = (
+                SubscriptionPlanFileShareBackupSourceRemoteAmountOfDataUnits(
+                    _source_remote_amount_of_data_units
+                )
             )
 
-        def _parse_free_source_remote_amount_of_data(data: object) -> int | None | Unset:
+        def _parse_free_source_remote_amount_of_data(
+            data: object,
+        ) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -421,20 +541,28 @@ class SubscriptionPlanFileShareBackup:
             d.pop("freeSourceRemoteAmountOfData", UNSET)
         )
 
-        _free_source_remote_amount_of_data_units = d.pop("freeSourceRemoteAmountOfDataUnits", UNSET)
+        _free_source_remote_amount_of_data_units = d.pop(
+            "freeSourceRemoteAmountOfDataUnits", UNSET
+        )
         free_source_remote_amount_of_data_units: (
             SubscriptionPlanFileShareBackupFreeSourceRemoteAmountOfDataUnits | Unset
         )
         if isinstance(_free_source_remote_amount_of_data_units, Unset):
             free_source_remote_amount_of_data_units = UNSET
         else:
-            free_source_remote_amount_of_data_units = SubscriptionPlanFileShareBackupFreeSourceRemoteAmountOfDataUnits(
-                _free_source_remote_amount_of_data_units
+            free_source_remote_amount_of_data_units = (
+                SubscriptionPlanFileShareBackupFreeSourceRemoteAmountOfDataUnits(
+                    _free_source_remote_amount_of_data_units
+                )
             )
 
-        file_share_hosted_backup_used_space_price = d.pop("fileShareHostedBackupUsedSpacePrice", UNSET)
+        file_share_hosted_backup_used_space_price = d.pop(
+            "fileShareHostedBackupUsedSpacePrice", UNSET
+        )
 
-        _file_share_hosted_backup_used_space_units = d.pop("fileShareHostedBackupUsedSpaceUnits", UNSET)
+        _file_share_hosted_backup_used_space_units = d.pop(
+            "fileShareHostedBackupUsedSpaceUnits", UNSET
+        )
         file_share_hosted_backup_used_space_units: (
             SubscriptionPlanFileShareBackupFileShareHostedBackupUsedSpaceUnits | Unset
         )
@@ -447,20 +575,27 @@ class SubscriptionPlanFileShareBackup:
                 )
             )
 
-        def _parse_free_file_share_hosted_backup_used_space(data: object) -> int | None | Unset:
+        def _parse_free_file_share_hosted_backup_used_space(
+            data: object,
+        ) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        free_file_share_hosted_backup_used_space = _parse_free_file_share_hosted_backup_used_space(
-            d.pop("freeFileShareHostedBackupUsedSpace", UNSET)
+        free_file_share_hosted_backup_used_space = (
+            _parse_free_file_share_hosted_backup_used_space(
+                d.pop("freeFileShareHostedBackupUsedSpace", UNSET)
+            )
         )
 
-        _free_file_share_hosted_backup_used_space_units = d.pop("freeFileShareHostedBackupUsedSpaceUnits", UNSET)
+        _free_file_share_hosted_backup_used_space_units = d.pop(
+            "freeFileShareHostedBackupUsedSpaceUnits", UNSET
+        )
         free_file_share_hosted_backup_used_space_units: (
-            SubscriptionPlanFileShareBackupFreeFileShareHostedBackupUsedSpaceUnits | Unset
+            SubscriptionPlanFileShareBackupFreeFileShareHostedBackupUsedSpaceUnits
+            | Unset
         )
         if isinstance(_free_file_share_hosted_backup_used_space_units, Unset):
             free_file_share_hosted_backup_used_space_units = UNSET
@@ -471,9 +606,13 @@ class SubscriptionPlanFileShareBackup:
                 )
             )
 
-        file_share_hosted_archive_used_space_price = d.pop("fileShareHostedArchiveUsedSpacePrice", UNSET)
+        file_share_hosted_archive_used_space_price = d.pop(
+            "fileShareHostedArchiveUsedSpacePrice", UNSET
+        )
 
-        _file_share_hosted_archive_used_space_units = d.pop("fileShareHostedArchiveUsedSpaceUnits", UNSET)
+        _file_share_hosted_archive_used_space_units = d.pop(
+            "fileShareHostedArchiveUsedSpaceUnits", UNSET
+        )
         file_share_hosted_archive_used_space_units: (
             SubscriptionPlanFileShareBackupFileShareHostedArchiveUsedSpaceUnits | Unset
         )
@@ -486,20 +625,27 @@ class SubscriptionPlanFileShareBackup:
                 )
             )
 
-        def _parse_free_file_share_hosted_archive_used_space(data: object) -> int | None | Unset:
+        def _parse_free_file_share_hosted_archive_used_space(
+            data: object,
+        ) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        free_file_share_hosted_archive_used_space = _parse_free_file_share_hosted_archive_used_space(
-            d.pop("freeFileShareHostedArchiveUsedSpace", UNSET)
+        free_file_share_hosted_archive_used_space = (
+            _parse_free_file_share_hosted_archive_used_space(
+                d.pop("freeFileShareHostedArchiveUsedSpace", UNSET)
+            )
         )
 
-        _free_file_share_hosted_archive_used_space_units = d.pop("freeFileShareHostedArchiveUsedSpaceUnits", UNSET)
+        _free_file_share_hosted_archive_used_space_units = d.pop(
+            "freeFileShareHostedArchiveUsedSpaceUnits", UNSET
+        )
         free_file_share_hosted_archive_used_space_units: (
-            SubscriptionPlanFileShareBackupFreeFileShareHostedArchiveUsedSpaceUnits | Unset
+            SubscriptionPlanFileShareBackupFreeFileShareHostedArchiveUsedSpaceUnits
+            | Unset
         )
         if isinstance(_free_file_share_hosted_archive_used_space_units, Unset):
             free_file_share_hosted_archive_used_space_units = UNSET
@@ -510,18 +656,28 @@ class SubscriptionPlanFileShareBackup:
                 )
             )
 
-        source_hosted_amount_of_data_price = d.pop("sourceHostedAmountOfDataPrice", UNSET)
+        source_hosted_amount_of_data_price = d.pop(
+            "sourceHostedAmountOfDataPrice", UNSET
+        )
 
-        _source_hosted_amount_of_data_units = d.pop("sourceHostedAmountOfDataUnits", UNSET)
-        source_hosted_amount_of_data_units: SubscriptionPlanFileShareBackupSourceHostedAmountOfDataUnits | Unset
+        _source_hosted_amount_of_data_units = d.pop(
+            "sourceHostedAmountOfDataUnits", UNSET
+        )
+        source_hosted_amount_of_data_units: (
+            SubscriptionPlanFileShareBackupSourceHostedAmountOfDataUnits | Unset
+        )
         if isinstance(_source_hosted_amount_of_data_units, Unset):
             source_hosted_amount_of_data_units = UNSET
         else:
-            source_hosted_amount_of_data_units = SubscriptionPlanFileShareBackupSourceHostedAmountOfDataUnits(
-                _source_hosted_amount_of_data_units
+            source_hosted_amount_of_data_units = (
+                SubscriptionPlanFileShareBackupSourceHostedAmountOfDataUnits(
+                    _source_hosted_amount_of_data_units
+                )
             )
 
-        def _parse_free_source_hosted_amount_of_data(data: object) -> int | None | Unset:
+        def _parse_free_source_hosted_amount_of_data(
+            data: object,
+        ) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -532,15 +688,19 @@ class SubscriptionPlanFileShareBackup:
             d.pop("freeSourceHostedAmountOfData", UNSET)
         )
 
-        _free_source_hosted_amount_of_data_units = d.pop("freeSourceHostedAmountOfDataUnits", UNSET)
+        _free_source_hosted_amount_of_data_units = d.pop(
+            "freeSourceHostedAmountOfDataUnits", UNSET
+        )
         free_source_hosted_amount_of_data_units: (
             SubscriptionPlanFileShareBackupFreeSourceHostedAmountOfDataUnits | Unset
         )
         if isinstance(_free_source_hosted_amount_of_data_units, Unset):
             free_source_hosted_amount_of_data_units = UNSET
         else:
-            free_source_hosted_amount_of_data_units = SubscriptionPlanFileShareBackupFreeSourceHostedAmountOfDataUnits(
-                _free_source_hosted_amount_of_data_units
+            free_source_hosted_amount_of_data_units = (
+                SubscriptionPlanFileShareBackupFreeSourceHostedAmountOfDataUnits(
+                    _free_source_hosted_amount_of_data_units
+                )
             )
 
         subscription_plan_file_share_backup = cls(

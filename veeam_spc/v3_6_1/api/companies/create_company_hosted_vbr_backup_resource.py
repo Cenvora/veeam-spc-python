@@ -1,8 +1,9 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.company_hosted_vbr_backup_resource import CompanyHostedVbrBackupResource
@@ -18,8 +19,8 @@ def _get_kwargs(
     vbr_hosted_resource_uid: UUID,
     *,
     body: CompanyHostedVbrBackupResource,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -30,7 +31,10 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/organizations/companies/{company_uid}/hostedResources/vbr/{vbr_hosted_resource_uid}/backupResources",
+        "url": "/organizations/companies/{company_uid}/hostedResources/vbr/{vbr_hosted_resource_uid}/backupResources".format(
+            company_uid=quote(str(company_uid), safe=""),
+            vbr_hosted_resource_uid=quote(str(vbr_hosted_resource_uid), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -42,10 +46,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CreateCompanyHostedVbrBackupResourceResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CreateCompanyHostedVbrBackupResourceResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateCompanyHostedVbrBackupResourceResponse200.from_dict(response.json())
+        response_200 = CreateCompanyHostedVbrBackupResourceResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -59,8 +65,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CreateCompanyHostedVbrBackupResourceResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CreateCompanyHostedVbrBackupResourceResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -73,11 +79,11 @@ def sync_detailed(
     company_uid: UUID,
     vbr_hosted_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyHostedVbrBackupResource,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateCompanyHostedVbrBackupResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateCompanyHostedVbrBackupResourceResponse200 | ErrorResponse]:
     """Create Company Hosted Repository Resource
 
      Allocates a new Veeam Backup & Replication repository resource to a company on a hosted Veeam Backup
@@ -86,16 +92,16 @@ def sync_detailed(
     Args:
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyHostedVbrBackupResource):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateCompanyHostedVbrBackupResourceResponse200, ErrorResponse]]
+        Response[Any | CreateCompanyHostedVbrBackupResourceResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -117,11 +123,11 @@ def sync(
     company_uid: UUID,
     vbr_hosted_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyHostedVbrBackupResource,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateCompanyHostedVbrBackupResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateCompanyHostedVbrBackupResourceResponse200 | ErrorResponse | None:
     """Create Company Hosted Repository Resource
 
      Allocates a new Veeam Backup & Replication repository resource to a company on a hosted Veeam Backup
@@ -130,16 +136,16 @@ def sync(
     Args:
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyHostedVbrBackupResource):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateCompanyHostedVbrBackupResourceResponse200, ErrorResponse]
+        Any | CreateCompanyHostedVbrBackupResourceResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -156,11 +162,11 @@ async def asyncio_detailed(
     company_uid: UUID,
     vbr_hosted_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyHostedVbrBackupResource,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateCompanyHostedVbrBackupResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateCompanyHostedVbrBackupResourceResponse200 | ErrorResponse]:
     """Create Company Hosted Repository Resource
 
      Allocates a new Veeam Backup & Replication repository resource to a company on a hosted Veeam Backup
@@ -169,16 +175,16 @@ async def asyncio_detailed(
     Args:
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyHostedVbrBackupResource):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateCompanyHostedVbrBackupResourceResponse200, ErrorResponse]]
+        Response[Any | CreateCompanyHostedVbrBackupResourceResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -198,11 +204,11 @@ async def asyncio(
     company_uid: UUID,
     vbr_hosted_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: CompanyHostedVbrBackupResource,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateCompanyHostedVbrBackupResourceResponse200, ErrorResponse]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateCompanyHostedVbrBackupResourceResponse200 | ErrorResponse | None:
     """Create Company Hosted Repository Resource
 
      Allocates a new Veeam Backup & Replication repository resource to a company on a hosted Veeam Backup
@@ -211,16 +217,16 @@ async def asyncio(
     Args:
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (CompanyHostedVbrBackupResource):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateCompanyHostedVbrBackupResourceResponse200, ErrorResponse]
+        Any | CreateCompanyHostedVbrBackupResourceResponse200 | ErrorResponse
     """
 
     return (

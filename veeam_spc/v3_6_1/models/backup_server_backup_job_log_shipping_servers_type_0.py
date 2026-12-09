@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,24 +19,26 @@ class BackupServerBackupJobLogShippingServersType0:
     Attributes:
         auto_selection (bool): Indicates whether Veeam Backup & Replication selects an optimal log shipping server
             automatically. Default: False.
-        shipping_server_ids (Union[None, Unset, list[UUID]]): Array of UID assigned to servers used to transport
-            transaction logs.
+        shipping_server_ids (list[UUID] | None | Unset): Array of UID assigned to servers used to transport transaction
+            logs.
     """
 
     auto_selection: bool = False
-    shipping_server_ids: Union[None, Unset, list[UUID]] = UNSET
+    shipping_server_ids: list[UUID] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         auto_selection = self.auto_selection
 
-        shipping_server_ids: Union[None, Unset, list[str]]
+        shipping_server_ids: list[str] | None | Unset
         if isinstance(self.shipping_server_ids, Unset):
             shipping_server_ids = UNSET
         elif isinstance(self.shipping_server_ids, list):
             shipping_server_ids = []
             for shipping_server_ids_type_0_item_data in self.shipping_server_ids:
-                shipping_server_ids_type_0_item = str(shipping_server_ids_type_0_item_data)
+                shipping_server_ids_type_0_item = str(
+                    shipping_server_ids_type_0_item_data
+                )
                 shipping_server_ids.append(shipping_server_ids_type_0_item)
 
         else:
@@ -53,11 +57,11 @@ class BackupServerBackupJobLogShippingServersType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         auto_selection = d.pop("autoSelection")
 
-        def _parse_shipping_server_ids(data: object) -> Union[None, Unset, list[UUID]]:
+        def _parse_shipping_server_ids(data: object) -> list[UUID] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -68,16 +72,20 @@ class BackupServerBackupJobLogShippingServersType0:
                 shipping_server_ids_type_0 = []
                 _shipping_server_ids_type_0 = data
                 for shipping_server_ids_type_0_item_data in _shipping_server_ids_type_0:
-                    shipping_server_ids_type_0_item = UUID(shipping_server_ids_type_0_item_data)
+                    shipping_server_ids_type_0_item = UUID(
+                        shipping_server_ids_type_0_item_data
+                    )
 
                     shipping_server_ids_type_0.append(shipping_server_ids_type_0_item)
 
                 return shipping_server_ids_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[UUID]], data)
+            return cast(list[UUID] | None | Unset, data)
 
-        shipping_server_ids = _parse_shipping_server_ids(d.pop("shippingServerIds", UNSET))
+        shipping_server_ids = _parse_shipping_server_ids(
+            d.pop("shippingServerIds", UNSET)
+        )
 
         backup_server_backup_job_log_shipping_servers_type_0 = cls(
             auto_selection=auto_selection,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerAgentJobObjectBackupStatus(str, Enum):
+class BackupServerAgentJobObjectBackupStatus(StrEnum):
     FAILED = "Failed"
     NONE = "None"
     RUNNING = "Running"

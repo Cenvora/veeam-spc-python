@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,8 +10,12 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_file_job_object_source import BackupServerFileJobObjectSource
-    from ..models.backup_server_job_object_last_session import BackupServerJobObjectLastSession
+    from ..models.backup_server_file_job_object_source import (
+        BackupServerFileJobObjectSource,
+    )
+    from ..models.backup_server_job_object_last_session import (
+        BackupServerJobObjectLastSession,
+    )
 
 
 T = TypeVar("T", bound="BackupServerObjectStorageBackupCopyJobObject")
@@ -82,9 +86,13 @@ class BackupServerObjectStorageBackupCopyJobObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_file_job_object_source import BackupServerFileJobObjectSource
-        from ..models.backup_server_job_object_last_session import BackupServerJobObjectLastSession
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_file_job_object_source import (
+            BackupServerFileJobObjectSource,
+        )
+        from ..models.backup_server_job_object_last_session import (
+            BackupServerJobObjectLastSession,
+        )
 
         d = dict(src_dict)
         _job_uid = d.pop("jobUid", UNSET)
@@ -115,7 +123,9 @@ class BackupServerObjectStorageBackupCopyJobObject:
         if _sources is not UNSET:
             sources = []
             for sources_item_data in _sources:
-                sources_item = BackupServerFileJobObjectSource.from_dict(sources_item_data)
+                sources_item = BackupServerFileJobObjectSource.from_dict(
+                    sources_item_data
+                )
 
                 sources.append(sources_item)
 

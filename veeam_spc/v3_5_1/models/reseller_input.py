@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,18 +25,18 @@ class ResellerInput:
         organization_input (OrganizationInput):
         quota (ResellerQuota):
         owner_credentials (OwnerCredentials):
-        description (Union[Unset, str]): Description of a reseller.
-        pro_partner_id (Union[Unset, str]): ProPartner Portal ID assigned to a reseller.
-        permissions (Union[Unset, list[ResellerPermissionsNullableItem]]): Array of the Veeam Service Provider Console
+        description (str | Unset): Description of a reseller.
+        pro_partner_id (str | Unset): ProPartner Portal ID assigned to a reseller.
+        permissions (list[ResellerPermissionsNullableItem] | Unset): Array of the Veeam Service Provider Console
             components that a reseller can access.
     """
 
-    organization_input: "OrganizationInput"
-    quota: "ResellerQuota"
-    owner_credentials: "OwnerCredentials"
-    description: Union[Unset, str] = UNSET
-    pro_partner_id: Union[Unset, str] = UNSET
-    permissions: Union[Unset, list[ResellerPermissionsNullableItem]] = UNSET
+    organization_input: OrganizationInput
+    quota: ResellerQuota
+    owner_credentials: OwnerCredentials
+    description: str | Unset = UNSET
+    pro_partner_id: str | Unset = UNSET
+    permissions: list[ResellerPermissionsNullableItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -48,10 +50,12 @@ class ResellerInput:
 
         pro_partner_id = self.pro_partner_id
 
-        permissions: Union[Unset, list[str]] = UNSET
+        permissions: list[str] | Unset = UNSET
         if not isinstance(self.permissions, Unset):
             permissions = []
-            for componentsschemas_reseller_permissions_nullable_item_data in self.permissions:
+            for (
+                componentsschemas_reseller_permissions_nullable_item_data
+            ) in self.permissions:
                 componentsschemas_reseller_permissions_nullable_item = (
                     componentsschemas_reseller_permissions_nullable_item_data.value
                 )
@@ -76,7 +80,7 @@ class ResellerInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.organization_input import OrganizationInput
         from ..models.owner_credentials import OwnerCredentials
         from ..models.reseller_quota import ResellerQuota
@@ -92,14 +96,20 @@ class ResellerInput:
 
         pro_partner_id = d.pop("proPartnerId", UNSET)
 
-        permissions = []
         _permissions = d.pop("permissions", UNSET)
-        for componentsschemas_reseller_permissions_nullable_item_data in _permissions or []:
-            componentsschemas_reseller_permissions_nullable_item = ResellerPermissionsNullableItem(
+        permissions: list[ResellerPermissionsNullableItem] | Unset = UNSET
+        if _permissions is not UNSET:
+            permissions = []
+            for (
                 componentsschemas_reseller_permissions_nullable_item_data
-            )
+            ) in _permissions:
+                componentsschemas_reseller_permissions_nullable_item = (
+                    ResellerPermissionsNullableItem(
+                        componentsschemas_reseller_permissions_nullable_item_data
+                    )
+                )
 
-            permissions.append(componentsschemas_reseller_permissions_nullable_item)
+                permissions.append(componentsschemas_reseller_permissions_nullable_item)
 
         reseller_input = cls(
             organization_input=organization_input,

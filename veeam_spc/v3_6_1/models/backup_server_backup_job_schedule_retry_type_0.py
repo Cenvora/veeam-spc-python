@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,34 +16,34 @@ class BackupServerBackupJobScheduleRetryType0:
     """Job retry settings.
 
     Attributes:
-        is_enabled (Union[None, Unset, bool]): Indicates whether job retries are enabled. Default: False.
-        retry_count (Union[None, Unset, int]): Number of retries set for the job.
+        is_enabled (bool | None | Unset): Indicates whether job retries are enabled. Default: False.
+        retry_count (int | None | Unset): Number of retries set for the job.
             >Must be greater than zero.
              Default: 3.
-        await_minutes (Union[None, Unset, int]): Time interval between job retries, in minutes.
+        await_minutes (int | None | Unset): Time interval between job retries, in minutes.
             >Must be greater than zero.
              Default: 10.
     """
 
-    is_enabled: Union[None, Unset, bool] = False
-    retry_count: Union[None, Unset, int] = 3
-    await_minutes: Union[None, Unset, int] = 10
+    is_enabled: bool | None | Unset = False
+    retry_count: int | None | Unset = 3
+    await_minutes: int | None | Unset = 10
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        is_enabled: Union[None, Unset, bool]
+        is_enabled: bool | None | Unset
         if isinstance(self.is_enabled, Unset):
             is_enabled = UNSET
         else:
             is_enabled = self.is_enabled
 
-        retry_count: Union[None, Unset, int]
+        retry_count: int | None | Unset
         if isinstance(self.retry_count, Unset):
             retry_count = UNSET
         else:
             retry_count = self.retry_count
 
-        await_minutes: Union[None, Unset, int]
+        await_minutes: int | None | Unset
         if isinstance(self.await_minutes, Unset):
             await_minutes = UNSET
         else:
@@ -60,33 +62,33 @@ class BackupServerBackupJobScheduleRetryType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_is_enabled(data: object) -> Union[None, Unset, bool]:
+        def _parse_is_enabled(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         is_enabled = _parse_is_enabled(d.pop("isEnabled", UNSET))
 
-        def _parse_retry_count(data: object) -> Union[None, Unset, int]:
+        def _parse_retry_count(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         retry_count = _parse_retry_count(d.pop("retryCount", UNSET))
 
-        def _parse_await_minutes(data: object) -> Union[None, Unset, int]:
+        def _parse_await_minutes(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         await_minutes = _parse_await_minutes(d.pop("awaitMinutes", UNSET))
 

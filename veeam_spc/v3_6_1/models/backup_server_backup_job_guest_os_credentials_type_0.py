@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -24,13 +26,15 @@ class BackupServerBackupJobGuestOsCredentialsType0:
     Attributes:
         credentials_id (UUID): UID assigned to a credentials record that is used to access Microsoft Windows VMs.
         credentials_type (BackupServerCredentialsType): Credentials type.
-        credentials_per_machine (Union[None, Unset, list['BackupServerBackupJobGuestOsCredentialsPerMachine']]): Array
-            of individual credentials for VMs.
+        credentials_per_machine (list[BackupServerBackupJobGuestOsCredentialsPerMachine] | None | Unset): Array of
+            individual credentials for VMs.
     """
 
     credentials_id: UUID
     credentials_type: BackupServerCredentialsType
-    credentials_per_machine: Union[None, Unset, list["BackupServerBackupJobGuestOsCredentialsPerMachine"]] = UNSET
+    credentials_per_machine: (
+        list[BackupServerBackupJobGuestOsCredentialsPerMachine] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,13 +42,17 @@ class BackupServerBackupJobGuestOsCredentialsType0:
 
         credentials_type = self.credentials_type.value
 
-        credentials_per_machine: Union[None, Unset, list[dict[str, Any]]]
+        credentials_per_machine: list[dict[str, Any]] | None | Unset
         if isinstance(self.credentials_per_machine, Unset):
             credentials_per_machine = UNSET
         elif isinstance(self.credentials_per_machine, list):
             credentials_per_machine = []
-            for credentials_per_machine_type_0_item_data in self.credentials_per_machine:
-                credentials_per_machine_type_0_item = credentials_per_machine_type_0_item_data.to_dict()
+            for (
+                credentials_per_machine_type_0_item_data
+            ) in self.credentials_per_machine:
+                credentials_per_machine_type_0_item = (
+                    credentials_per_machine_type_0_item_data.to_dict()
+                )
                 credentials_per_machine.append(credentials_per_machine_type_0_item)
 
         else:
@@ -64,7 +72,7 @@ class BackupServerBackupJobGuestOsCredentialsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_guest_os_credentials_per_machine import (
             BackupServerBackupJobGuestOsCredentialsPerMachine,
         )
@@ -76,7 +84,7 @@ class BackupServerBackupJobGuestOsCredentialsType0:
 
         def _parse_credentials_per_machine(
             data: object,
-        ) -> Union[None, Unset, list["BackupServerBackupJobGuestOsCredentialsPerMachine"]]:
+        ) -> list[BackupServerBackupJobGuestOsCredentialsPerMachine] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -86,19 +94,30 @@ class BackupServerBackupJobGuestOsCredentialsType0:
                     raise TypeError()
                 credentials_per_machine_type_0 = []
                 _credentials_per_machine_type_0 = data
-                for credentials_per_machine_type_0_item_data in _credentials_per_machine_type_0:
-                    credentials_per_machine_type_0_item = BackupServerBackupJobGuestOsCredentialsPerMachine.from_dict(
-                        credentials_per_machine_type_0_item_data
+                for (
+                    credentials_per_machine_type_0_item_data
+                ) in _credentials_per_machine_type_0:
+                    credentials_per_machine_type_0_item = (
+                        BackupServerBackupJobGuestOsCredentialsPerMachine.from_dict(
+                            credentials_per_machine_type_0_item_data
+                        )
                     )
 
-                    credentials_per_machine_type_0.append(credentials_per_machine_type_0_item)
+                    credentials_per_machine_type_0.append(
+                        credentials_per_machine_type_0_item
+                    )
 
                 return credentials_per_machine_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list["BackupServerBackupJobGuestOsCredentialsPerMachine"]], data)
+            return cast(
+                list[BackupServerBackupJobGuestOsCredentialsPerMachine] | None | Unset,
+                data,
+            )
 
-        credentials_per_machine = _parse_credentials_per_machine(d.pop("credentialsPerMachine", UNSET))
+        credentials_per_machine = _parse_credentials_per_machine(
+            d.pop("credentialsPerMachine", UNSET)
+        )
 
         backup_server_backup_job_guest_os_credentials_type_0 = cls(
             credentials_id=credentials_id,

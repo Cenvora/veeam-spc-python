@@ -1,4 +1,5 @@
 import pytest
+
 from veeam_spc.client import VeeamClient
 
 # These are integration tests - they require a live VSPC instance

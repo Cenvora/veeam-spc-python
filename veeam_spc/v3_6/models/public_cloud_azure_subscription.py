@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,26 +17,26 @@ T = TypeVar("T", bound="PublicCloudAzureSubscription")
 class PublicCloudAzureSubscription:
     """
     Attributes:
-        subscription_id (Union[Unset, UUID]): ID assigned to a Microsoft Azure subscription.
-        subscription_name (Union[Unset, str]): Name of a Microsoft Azure subscription.
-        environment (Union[Unset, EAzureEnvironmentIdReadonly]): Type of a Microsoft Azure cloud environment.
-        tenant_id (Union[Unset, str]): ID assigned to a tenant available to a Microsoft Azure account.
+        subscription_id (UUID | Unset): ID assigned to a Microsoft Azure subscription.
+        subscription_name (str | Unset): Name of a Microsoft Azure subscription.
+        environment (EAzureEnvironmentIdReadonly | Unset): Type of a Microsoft Azure cloud environment.
+        tenant_id (str | Unset): ID assigned to a tenant available to a Microsoft Azure account.
     """
 
-    subscription_id: Union[Unset, UUID] = UNSET
-    subscription_name: Union[Unset, str] = UNSET
-    environment: Union[Unset, EAzureEnvironmentIdReadonly] = UNSET
-    tenant_id: Union[Unset, str] = UNSET
+    subscription_id: UUID | Unset = UNSET
+    subscription_name: str | Unset = UNSET
+    environment: EAzureEnvironmentIdReadonly | Unset = UNSET
+    tenant_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        subscription_id: Union[Unset, str] = UNSET
+        subscription_id: str | Unset = UNSET
         if not isinstance(self.subscription_id, Unset):
             subscription_id = str(self.subscription_id)
 
         subscription_name = self.subscription_name
 
-        environment: Union[Unset, str] = UNSET
+        environment: str | Unset = UNSET
         if not isinstance(self.environment, Unset):
             environment = self.environment.value
 
@@ -55,10 +57,10 @@ class PublicCloudAzureSubscription:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _subscription_id = d.pop("subscriptionId", UNSET)
-        subscription_id: Union[Unset, UUID]
+        subscription_id: UUID | Unset
         if isinstance(_subscription_id, Unset):
             subscription_id = UNSET
         else:
@@ -67,7 +69,7 @@ class PublicCloudAzureSubscription:
         subscription_name = d.pop("subscriptionName", UNSET)
 
         _environment = d.pop("environment", UNSET)
-        environment: Union[Unset, EAzureEnvironmentIdReadonly]
+        environment: EAzureEnvironmentIdReadonly | Unset
         if isinstance(_environment, Unset):
             environment = UNSET
         else:

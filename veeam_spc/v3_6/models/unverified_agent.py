@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.unverified_agent_platform_type import UnverifiedAgentPlatformType
 from ..models.unverified_agent_status import UnverifiedAgentStatus
@@ -19,42 +20,42 @@ T = TypeVar("T", bound="UnverifiedAgent")
 class UnverifiedAgent:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a management agent.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization to which a management agent belongs.
-        host_name (Union[Unset, str]): Name of a computer on which a management agent is deployed.
-        registration_time (Union[Unset, datetime.datetime]): Time when a management agent was registered.
-        tag (Union[Unset, str]): Additional information.
-        reject_reason (Union[Unset, str]): Reason for management agent being unverified.
-        type_ (Union[Unset, UnverifiedAgentType]): Role of a management agent.
-        status (Union[Unset, UnverifiedAgentStatus]): Status of a management agent.
-        status_message (Union[Unset, str]): Management agent status message.
-        platform_type (Union[Unset, UnverifiedAgentPlatformType]): Platform type of an agent.
+        instance_uid (UUID | Unset): UID assigned to a management agent.
+        organization_uid (UUID | Unset): UID assigned to an organization to which a management agent belongs.
+        host_name (str | Unset): Name of a computer on which a management agent is deployed.
+        registration_time (datetime.datetime | Unset): Time when a management agent was registered.
+        tag (str | Unset): Additional information.
+        reject_reason (str | Unset): Reason for management agent being unverified.
+        type_ (UnverifiedAgentType | Unset): Role of a management agent.
+        status (UnverifiedAgentStatus | Unset): Status of a management agent.
+        status_message (str | Unset): Management agent status message.
+        platform_type (UnverifiedAgentPlatformType | Unset): Platform type of an agent.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    host_name: Union[Unset, str] = UNSET
-    registration_time: Union[Unset, datetime.datetime] = UNSET
-    tag: Union[Unset, str] = UNSET
-    reject_reason: Union[Unset, str] = UNSET
-    type_: Union[Unset, UnverifiedAgentType] = UNSET
-    status: Union[Unset, UnverifiedAgentStatus] = UNSET
-    status_message: Union[Unset, str] = UNSET
-    platform_type: Union[Unset, UnverifiedAgentPlatformType] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    host_name: str | Unset = UNSET
+    registration_time: datetime.datetime | Unset = UNSET
+    tag: str | Unset = UNSET
+    reject_reason: str | Unset = UNSET
+    type_: UnverifiedAgentType | Unset = UNSET
+    status: UnverifiedAgentStatus | Unset = UNSET
+    status_message: str | Unset = UNSET
+    platform_type: UnverifiedAgentPlatformType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
         host_name = self.host_name
 
-        registration_time: Union[Unset, str] = UNSET
+        registration_time: str | Unset = UNSET
         if not isinstance(self.registration_time, Unset):
             registration_time = self.registration_time.isoformat()
 
@@ -62,17 +63,17 @@ class UnverifiedAgent:
 
         reject_reason = self.reject_reason
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
         status_message = self.status_message
 
-        platform_type: Union[Unset, str] = UNSET
+        platform_type: str | Unset = UNSET
         if not isinstance(self.platform_type, Unset):
             platform_type = self.platform_type.value
 
@@ -103,17 +104,17 @@ class UnverifiedAgent:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -122,25 +123,25 @@ class UnverifiedAgent:
         host_name = d.pop("hostName", UNSET)
 
         _registration_time = d.pop("registrationTime", UNSET)
-        registration_time: Union[Unset, datetime.datetime]
+        registration_time: datetime.datetime | Unset
         if isinstance(_registration_time, Unset):
             registration_time = UNSET
         else:
-            registration_time = isoparse(_registration_time)
+            registration_time = datetime.datetime.fromisoformat(_registration_time)
 
         tag = d.pop("tag", UNSET)
 
         reject_reason = d.pop("rejectReason", UNSET)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, UnverifiedAgentType]
+        type_: UnverifiedAgentType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = UnverifiedAgentType(_type_)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, UnverifiedAgentStatus]
+        status: UnverifiedAgentStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -149,7 +150,7 @@ class UnverifiedAgent:
         status_message = d.pop("statusMessage", UNSET)
 
         _platform_type = d.pop("platformType", UNSET)
-        platform_type: Union[Unset, UnverifiedAgentPlatformType]
+        platform_type: UnverifiedAgentPlatformType | Unset
         if isinstance(_platform_type, Unset):
             platform_type = UNSET
         else:

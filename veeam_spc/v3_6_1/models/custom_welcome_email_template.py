@@ -1,12 +1,18 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.custom_welcome_email_template_organization_scope import CustomWelcomeEmailTemplateOrganizationScope
-from ..models.custom_welcome_email_template_organization_type import CustomWelcomeEmailTemplateOrganizationType
+from ..models.custom_welcome_email_template_organization_scope import (
+    CustomWelcomeEmailTemplateOrganizationScope,
+)
+from ..models.custom_welcome_email_template_organization_type import (
+    CustomWelcomeEmailTemplateOrganizationType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="CustomWelcomeEmailTemplate")
@@ -16,38 +22,37 @@ T = TypeVar("T", bound="CustomWelcomeEmailTemplate")
 class CustomWelcomeEmailTemplate:
     """
     Attributes:
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        organization_type (Union[Unset, CustomWelcomeEmailTemplateOrganizationType]): Type of an organization.
-        organization_scope (Union[Unset, CustomWelcomeEmailTemplateOrganizationScope]): Scope of notified organizations.
-        email_content (Union[None, Unset, str]): Content of an email message.
-        show_self_service_section (Union[Unset, bool]): Indicates whether the **Self-service** section is included in
-            the email message. Default: True.
-        is_default (Union[Unset, bool]): Indicates whether an email message template is selected by default. Default:
-            True.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        organization_type (CustomWelcomeEmailTemplateOrganizationType | Unset): Type of an organization.
+        organization_scope (CustomWelcomeEmailTemplateOrganizationScope | Unset): Scope of notified organizations.
+        email_content (None | str | Unset): Content of an email message.
+        show_self_service_section (bool | Unset): Indicates whether the **Self-service** section is included in the
+            email message. Default: True.
+        is_default (bool | Unset): Indicates whether an email message template is selected by default. Default: True.
     """
 
-    organization_uid: Union[Unset, UUID] = UNSET
-    organization_type: Union[Unset, CustomWelcomeEmailTemplateOrganizationType] = UNSET
-    organization_scope: Union[Unset, CustomWelcomeEmailTemplateOrganizationScope] = UNSET
-    email_content: Union[None, Unset, str] = UNSET
-    show_self_service_section: Union[Unset, bool] = True
-    is_default: Union[Unset, bool] = True
+    organization_uid: UUID | Unset = UNSET
+    organization_type: CustomWelcomeEmailTemplateOrganizationType | Unset = UNSET
+    organization_scope: CustomWelcomeEmailTemplateOrganizationScope | Unset = UNSET
+    email_content: None | str | Unset = UNSET
+    show_self_service_section: bool | Unset = True
+    is_default: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        organization_type: Union[Unset, str] = UNSET
+        organization_type: str | Unset = UNSET
         if not isinstance(self.organization_type, Unset):
             organization_type = self.organization_type.value
 
-        organization_scope: Union[Unset, str] = UNSET
+        organization_scope: str | Unset = UNSET
         if not isinstance(self.organization_scope, Unset):
             organization_scope = self.organization_scope.value
 
-        email_content: Union[None, Unset, str]
+        email_content: None | str | Unset
         if isinstance(self.email_content, Unset):
             email_content = UNSET
         else:
@@ -76,35 +81,39 @@ class CustomWelcomeEmailTemplate:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
         _organization_type = d.pop("organizationType", UNSET)
-        organization_type: Union[Unset, CustomWelcomeEmailTemplateOrganizationType]
+        organization_type: CustomWelcomeEmailTemplateOrganizationType | Unset
         if isinstance(_organization_type, Unset):
             organization_type = UNSET
         else:
-            organization_type = CustomWelcomeEmailTemplateOrganizationType(_organization_type)
+            organization_type = CustomWelcomeEmailTemplateOrganizationType(
+                _organization_type
+            )
 
         _organization_scope = d.pop("organizationScope", UNSET)
-        organization_scope: Union[Unset, CustomWelcomeEmailTemplateOrganizationScope]
+        organization_scope: CustomWelcomeEmailTemplateOrganizationScope | Unset
         if isinstance(_organization_scope, Unset):
             organization_scope = UNSET
         else:
-            organization_scope = CustomWelcomeEmailTemplateOrganizationScope(_organization_scope)
+            organization_scope = CustomWelcomeEmailTemplateOrganizationScope(
+                _organization_scope
+            )
 
-        def _parse_email_content(data: object) -> Union[None, Unset, str]:
+        def _parse_email_content(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         email_content = _parse_email_content(d.pop("emailContent", UNSET))
 

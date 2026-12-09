@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerRepositoryConnectionType(str, Enum):
+class BackupServerRepositoryConnectionType(StrEnum):
     DIRECT = "Direct"
     SELECTEDGATEWAY = "SelectedGateway"
     UNKNOWN = "Unknown"

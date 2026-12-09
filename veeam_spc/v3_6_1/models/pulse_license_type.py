@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PulseLicenseType(str, Enum):
+class PulseLicenseType(StrEnum):
     INTERNAL = "Internal"
     REMOVED_1 = "REMOVED_1"
     RENTAL = "Rental"

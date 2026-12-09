@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ResellerLicenseResourcePulseConfigurationStatus(str, Enum):
+class ResellerLicenseResourcePulseConfigurationStatus(StrEnum):
     CONFIGURED = "Configured"
     ERROR = "Error"
     NOTCONFIGURED = "NotConfigured"

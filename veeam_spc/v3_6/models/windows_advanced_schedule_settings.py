@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +12,9 @@ from ..models.windows_advanced_schedule_settings_synthetic_full_on_days_item imp
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.monthly_or_weekly_schedule_with_day_settings import MonthlyOrWeeklyScheduleWithDaySettings
+    from ..models.monthly_or_weekly_schedule_with_day_settings import (
+        MonthlyOrWeeklyScheduleWithDaySettings,
+    )
 
 
 T = TypeVar("T", bound="WindowsAdvancedScheduleSettings")
@@ -20,25 +24,27 @@ T = TypeVar("T", bound="WindowsAdvancedScheduleSettings")
 class WindowsAdvancedScheduleSettings:
     """
     Attributes:
-        synthetic_full_on_days (Union[Unset, list[WindowsAdvancedScheduleSettingsSyntheticFullOnDaysItem]]): Week days
-            on which creation of synthetic full backups is scheduled
+        synthetic_full_on_days (list[WindowsAdvancedScheduleSettingsSyntheticFullOnDaysItem] | Unset): Week days on
+            which creation of synthetic full backups is scheduled
             > The `null` value indicates that periodic creation of synthetic full backups is disabled.
-        active_full_settings (Union[Unset, MonthlyOrWeeklyScheduleWithDaySettings]):
+        active_full_settings (MonthlyOrWeeklyScheduleWithDaySettings | Unset):
     """
 
-    synthetic_full_on_days: Union[Unset, list[WindowsAdvancedScheduleSettingsSyntheticFullOnDaysItem]] = UNSET
-    active_full_settings: Union[Unset, "MonthlyOrWeeklyScheduleWithDaySettings"] = UNSET
+    synthetic_full_on_days: (
+        list[WindowsAdvancedScheduleSettingsSyntheticFullOnDaysItem] | Unset
+    ) = UNSET
+    active_full_settings: MonthlyOrWeeklyScheduleWithDaySettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        synthetic_full_on_days: Union[Unset, list[str]] = UNSET
+        synthetic_full_on_days: list[str] | Unset = UNSET
         if not isinstance(self.synthetic_full_on_days, Unset):
             synthetic_full_on_days = []
             for synthetic_full_on_days_item_data in self.synthetic_full_on_days:
                 synthetic_full_on_days_item = synthetic_full_on_days_item_data.value
                 synthetic_full_on_days.append(synthetic_full_on_days_item)
 
-        active_full_settings: Union[Unset, dict[str, Any]] = UNSET
+        active_full_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.active_full_settings, Unset):
             active_full_settings = self.active_full_settings.to_dict()
 
@@ -53,25 +59,35 @@ class WindowsAdvancedScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.monthly_or_weekly_schedule_with_day_settings import MonthlyOrWeeklyScheduleWithDaySettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.monthly_or_weekly_schedule_with_day_settings import (
+            MonthlyOrWeeklyScheduleWithDaySettings,
+        )
 
         d = dict(src_dict)
-        synthetic_full_on_days = []
         _synthetic_full_on_days = d.pop("syntheticFullOnDays", UNSET)
-        for synthetic_full_on_days_item_data in _synthetic_full_on_days or []:
-            synthetic_full_on_days_item = WindowsAdvancedScheduleSettingsSyntheticFullOnDaysItem(
-                synthetic_full_on_days_item_data
-            )
+        synthetic_full_on_days: (
+            list[WindowsAdvancedScheduleSettingsSyntheticFullOnDaysItem] | Unset
+        ) = UNSET
+        if _synthetic_full_on_days is not UNSET:
+            synthetic_full_on_days = []
+            for synthetic_full_on_days_item_data in _synthetic_full_on_days:
+                synthetic_full_on_days_item = (
+                    WindowsAdvancedScheduleSettingsSyntheticFullOnDaysItem(
+                        synthetic_full_on_days_item_data
+                    )
+                )
 
-            synthetic_full_on_days.append(synthetic_full_on_days_item)
+                synthetic_full_on_days.append(synthetic_full_on_days_item)
 
         _active_full_settings = d.pop("activeFullSettings", UNSET)
-        active_full_settings: Union[Unset, MonthlyOrWeeklyScheduleWithDaySettings]
+        active_full_settings: MonthlyOrWeeklyScheduleWithDaySettings | Unset
         if isinstance(_active_full_settings, Unset):
             active_full_settings = UNSET
         else:
-            active_full_settings = MonthlyOrWeeklyScheduleWithDaySettings.from_dict(_active_full_settings)
+            active_full_settings = MonthlyOrWeeklyScheduleWithDaySettings.from_dict(
+                _active_full_settings
+            )
 
         windows_advanced_schedule_settings = cls(
             synthetic_full_on_days=synthetic_full_on_days,

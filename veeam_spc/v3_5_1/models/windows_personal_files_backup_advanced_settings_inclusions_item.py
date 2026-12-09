@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem(str, Enum):
+class WindowsPersonalFilesBackupAdvancedSettingsInclusionsItem(StrEnum):
     APPLICATIONDATA = "ApplicationData"
     DESKTOP = "Desktop"
     DOCUMENTS = "Documents"

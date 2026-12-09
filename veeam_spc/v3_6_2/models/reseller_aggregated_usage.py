@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -61,7 +60,7 @@ class ResellerAggregatedUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.aggregated_usage import AggregatedUsage
 
         d = dict(src_dict)
@@ -77,7 +76,7 @@ class ResellerAggregatedUsage:
         if isinstance(_date, Unset):
             date = UNSET
         else:
-            date = isoparse(_date).date()
+            date = datetime.date.fromisoformat(_date)
 
         _counters = d.pop("counters", UNSET)
         counters: list[AggregatedUsage] | Unset = UNSET

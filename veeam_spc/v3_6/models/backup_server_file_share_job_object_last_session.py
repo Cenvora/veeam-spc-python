@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,30 +18,30 @@ T = TypeVar("T", bound="BackupServerFileShareJobObjectLastSession")
 class BackupServerFileShareJobObjectLastSession:
     """
     Attributes:
-        backup_status (Union[Unset, BackupServerFileShareJobObjectLastSessionBackupStatus]): Status of a job.
-        source_files_count (Union[Unset, int]): Total number of files in all sources.
-        changed_files_count (Union[Unset, int]): Number of processed files.
-        skipped_files_count (Union[Unset, int]): Number of skipped files.
-        backed_up_files_count (Union[Unset, int]): Number of backed up files.
-        transferred_size (Union[Unset, int]): Total size of backed up file share data, in bytes.
-        source_size (Union[Unset, int]): Total size of all source files, in bytes.
-        duration (Union[Unset, int]): Time taken to complete the latest job session, in seconds.
-        messages (Union[Unset, list[str]]): Message that is displayed after a job session finishes.
+        backup_status (BackupServerFileShareJobObjectLastSessionBackupStatus | Unset): Status of a job.
+        source_files_count (int | Unset): Total number of files in all sources.
+        changed_files_count (int | Unset): Number of processed files.
+        skipped_files_count (int | Unset): Number of skipped files.
+        backed_up_files_count (int | Unset): Number of backed up files.
+        transferred_size (int | Unset): Total size of backed up file share data, in bytes.
+        source_size (int | Unset): Total size of all source files, in bytes.
+        duration (int | Unset): Time taken to complete the latest job session, in seconds.
+        messages (list[str] | Unset): Message that is displayed after a job session finishes.
     """
 
-    backup_status: Union[Unset, BackupServerFileShareJobObjectLastSessionBackupStatus] = UNSET
-    source_files_count: Union[Unset, int] = UNSET
-    changed_files_count: Union[Unset, int] = UNSET
-    skipped_files_count: Union[Unset, int] = UNSET
-    backed_up_files_count: Union[Unset, int] = UNSET
-    transferred_size: Union[Unset, int] = UNSET
-    source_size: Union[Unset, int] = UNSET
-    duration: Union[Unset, int] = UNSET
-    messages: Union[Unset, list[str]] = UNSET
+    backup_status: BackupServerFileShareJobObjectLastSessionBackupStatus | Unset = UNSET
+    source_files_count: int | Unset = UNSET
+    changed_files_count: int | Unset = UNSET
+    skipped_files_count: int | Unset = UNSET
+    backed_up_files_count: int | Unset = UNSET
+    transferred_size: int | Unset = UNSET
+    source_size: int | Unset = UNSET
+    duration: int | Unset = UNSET
+    messages: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_status: Union[Unset, str] = UNSET
+        backup_status: str | Unset = UNSET
         if not isinstance(self.backup_status, Unset):
             backup_status = self.backup_status.value
 
@@ -57,7 +59,7 @@ class BackupServerFileShareJobObjectLastSession:
 
         duration = self.duration
 
-        messages: Union[Unset, list[str]] = UNSET
+        messages: list[str] | Unset = UNSET
         if not isinstance(self.messages, Unset):
             messages = self.messages
 
@@ -86,14 +88,16 @@ class BackupServerFileShareJobObjectLastSession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _backup_status = d.pop("backupStatus", UNSET)
-        backup_status: Union[Unset, BackupServerFileShareJobObjectLastSessionBackupStatus]
+        backup_status: BackupServerFileShareJobObjectLastSessionBackupStatus | Unset
         if isinstance(_backup_status, Unset):
             backup_status = UNSET
         else:
-            backup_status = BackupServerFileShareJobObjectLastSessionBackupStatus(_backup_status)
+            backup_status = BackupServerFileShareJobObjectLastSessionBackupStatus(
+                _backup_status
+            )
 
         source_files_count = d.pop("sourceFilesCount", UNSET)
 

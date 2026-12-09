@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SortExpressionDirection(str, Enum):
+class SortExpressionDirection(StrEnum):
     ASCENDING = "ascending"
     DESCENDING = "descending"
 

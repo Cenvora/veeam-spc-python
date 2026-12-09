@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType(str, Enum):
+class LinuxPostgreSqlApplicationAwareProcessingSettingsProcessingType(StrEnum):
     DISABLEPROCESS = "DisableProcess"
     REQUIRESUCCESS = "RequireSuccess"
     TRYPROCESS = "TryProcess"

@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_job_schedule_options_daily_kind import BackupServerJobScheduleOptionsDailyKind
+from ..models.backup_server_job_schedule_options_daily_kind import (
+    BackupServerJobScheduleOptionsDailyKind,
+)
 from ..models.days_of_week import DaysOfWeek
 from ..types import UNSET, Unset
 
@@ -73,7 +75,7 @@ class BackupServerJobScheduleOptionsDaily:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _kind = d.pop("kind", UNSET)
         kind: BackupServerJobScheduleOptionsDailyKind | Unset

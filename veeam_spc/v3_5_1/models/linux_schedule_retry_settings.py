@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,15 +15,15 @@ T = TypeVar("T", bound="LinuxScheduleRetrySettings")
 class LinuxScheduleRetrySettings:
     """
     Attributes:
-        enabled (Union[Unset, bool]): Indicates whether Veeam Agent for Linux must attempt to run the backup job again
-            if the job fails. Default: True.
-        retry_times (Union[Unset, int]): Number of attempts to run a job. Default: 3.
-        wait_timeout_minutes (Union[Unset, int]): Time interval between attempts to run a job. Default: 10.
+        enabled (bool | Unset): Indicates whether Veeam Agent for Linux must attempt to run the backup job again if the
+            job fails. Default: True.
+        retry_times (int | Unset): Number of attempts to run a job. Default: 3.
+        wait_timeout_minutes (int | Unset): Time interval between attempts to run a job. Default: 10.
     """
 
-    enabled: Union[Unset, bool] = True
-    retry_times: Union[Unset, int] = 3
-    wait_timeout_minutes: Union[Unset, int] = 10
+    enabled: bool | Unset = True
+    retry_times: int | Unset = 3
+    wait_timeout_minutes: int | Unset = 10
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,7 +46,7 @@ class LinuxScheduleRetrySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         enabled = d.pop("enabled", UNSET)
 

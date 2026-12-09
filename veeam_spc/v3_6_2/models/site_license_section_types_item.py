@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SiteLicenseSectionTypesItem(str, Enum):
+class SiteLicenseSectionTypesItem(StrEnum):
     ALL = "All"
     INSTANCE = "Instance"
     SOCKET = "Socket"

@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_failover_plan_restore_session_backup_status import BackupFailoverPlanRestoreSessionBackupStatus
+from ..models.backup_failover_plan_restore_session_backup_status import (
+    BackupFailoverPlanRestoreSessionBackupStatus,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupFailoverPlanRestoreSession")
@@ -92,7 +93,7 @@ class BackupFailoverPlanRestoreSession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -125,7 +126,9 @@ class BackupFailoverPlanRestoreSession:
 
         restore_point_uid = _parse_restore_point_uid(d.pop("restorePointUid", UNSET))
 
-        def _parse_restore_point_date_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_restore_point_date_time(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -133,21 +136,23 @@ class BackupFailoverPlanRestoreSession:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                restore_point_date_time_type_0 = isoparse(data)
+                restore_point_date_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return restore_point_date_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        restore_point_date_time = _parse_restore_point_date_time(d.pop("restorePointDateTime", UNSET))
+        restore_point_date_time = _parse_restore_point_date_time(
+            d.pop("restorePointDateTime", UNSET)
+        )
 
         _start_date_time = d.pop("startDateTime", UNSET)
         start_date_time: datetime.datetime | Unset
         if isinstance(_start_date_time, Unset):
             start_date_time = UNSET
         else:
-            start_date_time = isoparse(_start_date_time)
+            start_date_time = datetime.datetime.fromisoformat(_start_date_time)
 
         def _parse_end_date_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -157,7 +162,7 @@ class BackupFailoverPlanRestoreSession:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                end_date_time_type_0 = isoparse(data)
+                end_date_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return end_date_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

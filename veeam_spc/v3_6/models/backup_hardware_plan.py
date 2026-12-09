@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,41 +20,41 @@ class BackupHardwarePlan:
             'DF997BD3-4AE9-4841-8152-8FF5CC703EAB', 'CpuQuota': 7770, 'MemoryQuota': 7368000, 'NetworkQuota': 3}
 
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a hardware plan.
-        name (Union[Unset, str]): Name of a hardware plan.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server on which a hardware
-            plan is configured.
-        cpu_quota (Union[Unset, int]): Maximum CPU resources that VM replicas can utilize, in MHz.
-        is_cpu_quota_unlimited (Union[Unset, bool]): Indicates whether CPU resources that VM replicas can utilize are
+        instance_uid (UUID | Unset): UID assigned to a hardware plan.
+        name (str | Unset): Name of a hardware plan.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server on which a hardware plan
+            is configured.
+        cpu_quota (int | Unset): Maximum CPU resources that VM replicas can utilize, in MHz.
+        is_cpu_quota_unlimited (bool | Unset): Indicates whether CPU resources that VM replicas can utilize are
             unlimited.
-        memory_quota (Union[Unset, int]): Maximum RAM resources that VM replicas can utilize, in bytes.
-        is_memory_quota_unlimited (Union[Unset, bool]): Indicates whether RAM resources that VM replicas can utilize are
+        memory_quota (int | Unset): Maximum RAM resources that VM replicas can utilize, in bytes.
+        is_memory_quota_unlimited (bool | Unset): Indicates whether RAM resources that VM replicas can utilize are
             unlimited.
-        network_with_internet_quota (Union[Unset, int]): Number of IP networks with internet access that are available
+        network_with_internet_quota (int | Unset): Number of IP networks with internet access that are available to
+            tenant VM replicas.
+        network_without_internet_quota (int | Unset): Number of IP networks without internet access that are available
             to tenant VM replicas.
-        network_without_internet_quota (Union[Unset, int]): Number of IP networks without internet access that are
-            available to tenant VM replicas.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    cpu_quota: Union[Unset, int] = UNSET
-    is_cpu_quota_unlimited: Union[Unset, bool] = UNSET
-    memory_quota: Union[Unset, int] = UNSET
-    is_memory_quota_unlimited: Union[Unset, bool] = UNSET
-    network_with_internet_quota: Union[Unset, int] = UNSET
-    network_without_internet_quota: Union[Unset, int] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    cpu_quota: int | Unset = UNSET
+    is_cpu_quota_unlimited: bool | Unset = UNSET
+    memory_quota: int | Unset = UNSET
+    is_memory_quota_unlimited: bool | Unset = UNSET
+    network_with_internet_quota: int | Unset = UNSET
+    network_without_internet_quota: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
@@ -93,10 +95,10 @@ class BackupHardwarePlan:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -105,7 +107,7 @@ class BackupHardwarePlan:
         name = d.pop("name", UNSET)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:

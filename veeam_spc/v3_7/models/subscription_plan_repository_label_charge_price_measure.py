@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionPlanRepositoryLabelChargePriceMeasure(str, Enum):
+class SubscriptionPlanRepositoryLabelChargePriceMeasure(StrEnum):
     GB = "GB"
     TB = "TB"
 

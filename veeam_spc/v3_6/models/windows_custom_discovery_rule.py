@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -8,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_windows_discovery_rule_children import EmbeddedForWindowsDiscoveryRuleChildren
+    from ..models.embedded_for_windows_discovery_rule_children import (
+        EmbeddedForWindowsDiscoveryRuleChildren,
+    )
 
 
 T = TypeVar("T", bound="WindowsCustomDiscoveryRule")
@@ -19,24 +23,24 @@ class WindowsCustomDiscoveryRule:
     """
     Attributes:
         hosts (list[str]): Array of IP addresses or DNS names of computers on which Veeam backup agent is deployed.
-        instance_uid (Union[Unset, UUID]): UID assigned to a custom discovery rule.
-        field_embedded (Union[Unset, EmbeddedForWindowsDiscoveryRuleChildren]): Resource representation of the related
-            Windows discovery rule entity.
+        instance_uid (UUID | Unset): UID assigned to a custom discovery rule.
+        field_embedded (EmbeddedForWindowsDiscoveryRuleChildren | Unset): Resource representation of the related Windows
+            discovery rule entity.
     """
 
     hosts: list[str]
-    instance_uid: Union[Unset, UUID] = UNSET
-    field_embedded: Union[Unset, "EmbeddedForWindowsDiscoveryRuleChildren"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    field_embedded: EmbeddedForWindowsDiscoveryRuleChildren | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         hosts = self.hosts
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -55,25 +59,29 @@ class WindowsCustomDiscoveryRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_windows_discovery_rule_children import EmbeddedForWindowsDiscoveryRuleChildren
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_windows_discovery_rule_children import (
+            EmbeddedForWindowsDiscoveryRuleChildren,
+        )
 
         d = dict(src_dict)
         hosts = cast(list[str], d.pop("hosts"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, EmbeddedForWindowsDiscoveryRuleChildren]
+        field_embedded: EmbeddedForWindowsDiscoveryRuleChildren | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:
-            field_embedded = EmbeddedForWindowsDiscoveryRuleChildren.from_dict(_field_embedded)
+            field_embedded = EmbeddedForWindowsDiscoveryRuleChildren.from_dict(
+                _field_embedded
+            )
 
         windows_custom_discovery_rule = cls(
             hosts=hosts,

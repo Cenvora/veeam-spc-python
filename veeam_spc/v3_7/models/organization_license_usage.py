@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.organization_license_usage_organization_type import OrganizationLicenseUsageOrganizationType
+from ..models.organization_license_usage_organization_type import (
+    OrganizationLicenseUsageOrganizationType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="OrganizationLicenseUsage")
@@ -57,14 +59,16 @@ class OrganizationLicenseUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _organization_type = d.pop("organizationType", UNSET)
         organization_type: OrganizationLicenseUsageOrganizationType | Unset
         if isinstance(_organization_type, Unset):
             organization_type = UNSET
         else:
-            organization_type = OrganizationLicenseUsageOrganizationType(_organization_type)
+            organization_type = OrganizationLicenseUsageOrganizationType(
+                _organization_type
+            )
 
         organization_name = d.pop("organizationName", UNSET)
 

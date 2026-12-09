@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EPublicCloudObjectCreatingState(str, Enum):
+class EPublicCloudObjectCreatingState(StrEnum):
     CREATING = "Creating"
     FAILED = "Failed"
     NONE = "None"

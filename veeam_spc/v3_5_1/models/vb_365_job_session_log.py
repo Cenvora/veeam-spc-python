@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,18 +16,18 @@ T = TypeVar("T", bound="Vb365JobSessionLog")
 class Vb365JobSessionLog:
     """
     Attributes:
-        message (Union[Unset, str]): The job session log details
-        log_type (Union[Unset, Vb365JobSessionLogLogType]): The job session log type
+        message (str | Unset): The job session log details
+        log_type (Vb365JobSessionLogLogType | Unset): The job session log type
     """
 
-    message: Union[Unset, str] = UNSET
-    log_type: Union[Unset, Vb365JobSessionLogLogType] = UNSET
+    message: str | Unset = UNSET
+    log_type: Vb365JobSessionLogLogType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         message = self.message
 
-        log_type: Union[Unset, str] = UNSET
+        log_type: str | Unset = UNSET
         if not isinstance(self.log_type, Unset):
             log_type = self.log_type.value
 
@@ -40,12 +42,12 @@ class Vb365JobSessionLog:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         message = d.pop("message", UNSET)
 
         _log_type = d.pop("logType", UNSET)
-        log_type: Union[Unset, Vb365JobSessionLogLogType]
+        log_type: Vb365JobSessionLogLogType | Unset
         if isinstance(_log_type, Unset):
             log_type = UNSET
         else:

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,8 +9,12 @@ from attrs import field as _attrs_field
 from ..models.saml_2_service_certificate_configuration_metadata_publish_override import (
     Saml2ServiceCertificateConfigurationMetadataPublishOverride,
 )
-from ..models.saml_2_service_certificate_configuration_status import Saml2ServiceCertificateConfigurationStatus
-from ..models.saml_2_service_certificate_configuration_use import Saml2ServiceCertificateConfigurationUse
+from ..models.saml_2_service_certificate_configuration_status import (
+    Saml2ServiceCertificateConfigurationStatus,
+)
+from ..models.saml_2_service_certificate_configuration_use import (
+    Saml2ServiceCertificateConfigurationUse,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Saml2ServiceCertificateConfiguration")
@@ -19,41 +25,45 @@ class Saml2ServiceCertificateConfiguration:
     """Settings for certificate signing and encryption.
 
     Attributes:
-        use (Union[Unset, Saml2ServiceCertificateConfigurationUse]): Type of certificate purpose. Default:
+        use (Saml2ServiceCertificateConfigurationUse | Unset): Type of certificate purpose. Default:
             Saml2ServiceCertificateConfigurationUse.BOTH.
-        status (Union[Unset, Saml2ServiceCertificateConfigurationStatus]): Indicates whether certificate is currently in
-            use or will be used in the future. Default: Saml2ServiceCertificateConfigurationStatus.CURRENT.
-        private_key_content (Union[Unset, str]): Private key content in base64 format.
+        status (Saml2ServiceCertificateConfigurationStatus | Unset): Indicates whether certificate is currently in use
+            or will be used in the future. Default: Saml2ServiceCertificateConfigurationStatus.CURRENT.
+        private_key_content (str | Unset): Private key content in base64 format.
             > You can use the `GenerateNewPkcs12KeyPair` operation to generate a key.
             > For identity provider configuration, this property is required.
-        certificate_thumbprint (Union[Unset, str]): Thumbprint of a currently used certificate.
-        store_name (Union[Unset, str]): Name of a certificate store.
-        store_location (Union[Unset, str]): Location of a certificate store.
-        x_509_find_type (Union[Unset, str]): Type of an expression used to serch for a certificate according to
-        metadata_publish_override (Union[Unset, Saml2ServiceCertificateConfigurationMetadataPublishOverride]): Type of
+        certificate_thumbprint (str | Unset): Thumbprint of a currently used certificate.
+        store_name (str | Unset): Name of a certificate store.
+        store_location (str | Unset): Location of a certificate store.
+        x_509_find_type (str | Unset): Type of an expression used to serch for a certificate according to
+        metadata_publish_override (Saml2ServiceCertificateConfigurationMetadataPublishOverride | Unset): Type of
             certificate usage rule that overrides the default certificate usage rule.
             > For datails on certificate usage rules, see the [Sustainsys.Saml2
             documentation](https://saml2.sustainsys.com/en/v2/config-elements/service-certificates.html).
     """
 
-    use: Union[Unset, Saml2ServiceCertificateConfigurationUse] = Saml2ServiceCertificateConfigurationUse.BOTH
-    status: Union[Unset, Saml2ServiceCertificateConfigurationStatus] = (
+    use: Saml2ServiceCertificateConfigurationUse | Unset = (
+        Saml2ServiceCertificateConfigurationUse.BOTH
+    )
+    status: Saml2ServiceCertificateConfigurationStatus | Unset = (
         Saml2ServiceCertificateConfigurationStatus.CURRENT
     )
-    private_key_content: Union[Unset, str] = UNSET
-    certificate_thumbprint: Union[Unset, str] = UNSET
-    store_name: Union[Unset, str] = UNSET
-    store_location: Union[Unset, str] = UNSET
-    x_509_find_type: Union[Unset, str] = UNSET
-    metadata_publish_override: Union[Unset, Saml2ServiceCertificateConfigurationMetadataPublishOverride] = UNSET
+    private_key_content: str | Unset = UNSET
+    certificate_thumbprint: str | Unset = UNSET
+    store_name: str | Unset = UNSET
+    store_location: str | Unset = UNSET
+    x_509_find_type: str | Unset = UNSET
+    metadata_publish_override: (
+        Saml2ServiceCertificateConfigurationMetadataPublishOverride | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        use: Union[Unset, str] = UNSET
+        use: str | Unset = UNSET
         if not isinstance(self.use, Unset):
             use = self.use.value
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -67,7 +77,7 @@ class Saml2ServiceCertificateConfiguration:
 
         x_509_find_type = self.x_509_find_type
 
-        metadata_publish_override: Union[Unset, str] = UNSET
+        metadata_publish_override: str | Unset = UNSET
         if not isinstance(self.metadata_publish_override, Unset):
             metadata_publish_override = self.metadata_publish_override.value
 
@@ -94,17 +104,17 @@ class Saml2ServiceCertificateConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _use = d.pop("use", UNSET)
-        use: Union[Unset, Saml2ServiceCertificateConfigurationUse]
+        use: Saml2ServiceCertificateConfigurationUse | Unset
         if isinstance(_use, Unset):
             use = UNSET
         else:
             use = Saml2ServiceCertificateConfigurationUse(_use)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, Saml2ServiceCertificateConfigurationStatus]
+        status: Saml2ServiceCertificateConfigurationStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
@@ -121,12 +131,16 @@ class Saml2ServiceCertificateConfiguration:
         x_509_find_type = d.pop("x509FindType", UNSET)
 
         _metadata_publish_override = d.pop("metadataPublishOverride", UNSET)
-        metadata_publish_override: Union[Unset, Saml2ServiceCertificateConfigurationMetadataPublishOverride]
+        metadata_publish_override: (
+            Saml2ServiceCertificateConfigurationMetadataPublishOverride | Unset
+        )
         if isinstance(_metadata_publish_override, Unset):
             metadata_publish_override = UNSET
         else:
-            metadata_publish_override = Saml2ServiceCertificateConfigurationMetadataPublishOverride(
-                _metadata_publish_override
+            metadata_publish_override = (
+                Saml2ServiceCertificateConfigurationMetadataPublishOverride(
+                    _metadata_publish_override
+                )
             )
 
         saml_2_service_certificate_configuration = cls(

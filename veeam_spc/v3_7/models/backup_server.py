@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_server_role_type import BackupServerBackupServerRoleType
+from ..models.backup_server_backup_server_role_type import (
+    BackupServerBackupServerRoleType,
+)
 from ..models.backup_server_status import BackupServerStatus
 from ..types import UNSET, Unset
 
@@ -126,7 +128,7 @@ class BackupServer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -169,7 +171,9 @@ class BackupServer:
         if isinstance(_backup_server_role_type, Unset):
             backup_server_role_type = UNSET
         else:
-            backup_server_role_type = BackupServerBackupServerRoleType(_backup_server_role_type)
+            backup_server_role_type = BackupServerBackupServerRoleType(
+                _backup_server_role_type
+            )
 
         _status = d.pop("status", UNSET)
         status: BackupServerStatus | Unset

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,13 +17,13 @@ class CreateResetPasswordRequestBody:
     Attributes:
         email (str): User email address.
         user_name (str): User name.
-        return_url (Union[None, Unset, str]): Relative URL that contains the password reset code in query parameters.
-            The URL is send to the user email address provided in the `email` property.
+        return_url (None | str | Unset): Relative URL that contains the password reset code in query parameters. The URL
+            is send to the user email address provided in the `email` property.
     """
 
     email: str
     user_name: str
-    return_url: Union[None, Unset, str] = UNSET
+    return_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -29,7 +31,7 @@ class CreateResetPasswordRequestBody:
 
         user_name = self.user_name
 
-        return_url: Union[None, Unset, str]
+        return_url: None | str | Unset
         if isinstance(self.return_url, Unset):
             return_url = UNSET
         else:
@@ -49,18 +51,18 @@ class CreateResetPasswordRequestBody:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         email = d.pop("email")
 
         user_name = d.pop("userName")
 
-        def _parse_return_url(data: object) -> Union[None, Unset, str]:
+        def _parse_return_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         return_url = _parse_return_url(d.pop("returnUrl", UNSET))
 

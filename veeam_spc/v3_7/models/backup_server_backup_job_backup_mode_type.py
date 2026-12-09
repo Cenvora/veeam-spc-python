@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupJobBackupModeType(str, Enum):
+class BackupServerBackupJobBackupModeType(StrEnum):
     FULL = "Full"
     INCREMENTAL = "Incremental"
     REVERSEINCREMENTAL = "ReverseIncremental"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupPolicyAssignStatus(str, Enum):
+class BackupPolicyAssignStatus(StrEnum):
     APPLYING = "Applying"
     ASSIGNED = "Assigned"
     CUSTOM = "Custom"

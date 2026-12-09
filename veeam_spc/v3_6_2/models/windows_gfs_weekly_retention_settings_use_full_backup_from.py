@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom(str, Enum):
+class WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

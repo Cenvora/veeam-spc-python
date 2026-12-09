@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class InvoiceChargeCategory(str, Enum):
+class InvoiceChargeCategory(StrEnum):
     CLOUDARCHIVETIERCONSUMEDSPACE = "CloudArchiveTierConsumedSpace"
     CLOUDBACKUPDATATRANSFEROUT = "CloudBackupDataTransferOut"
     CLOUDCAPACITYTIERCONSUMEDSPACE = "CloudCapacityTierConsumedSpace"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedVirtualMachineBackupRestorePointGfsTypeItem(str, Enum):
+class ProtectedVirtualMachineBackupRestorePointGfsTypeItem(StrEnum):
     MONTHLY = "Monthly,"
     QUARTERLY = "Quarterly,"
     WEEKLY = "Weekly,"

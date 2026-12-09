@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.reseller_cloud_connect_quota_type_0_throttling_unit import ResellerCloudConnectQuotaType0ThrottlingUnit
+from ..models.reseller_cloud_connect_quota_type_0_throttling_unit import (
+    ResellerCloudConnectQuotaType0ThrottlingUnit,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ResellerCloudConnectQuotaType0")
@@ -17,62 +21,61 @@ class ResellerCloudConnectQuotaType0:
     it to `null`.
 
         Attributes:
-            data_transfer_out_quota (Union[None, Unset, int]): Maximum amount of data transfer out traffic available to a
+            data_transfer_out_quota (int | None | Unset): Maximum amount of data transfer out traffic available to a
                 reseller, in bytes.
                 > If quota is unlimited, the property value is `null`.
-            insider_protection_quota (Union[None, Unset, int]): Number of days during which deleted backup files of reseller
+            insider_protection_quota (int | None | Unset): Number of days during which deleted backup files of reseller
                 clients must be kept in the recycle bin by the service provider.
                 > If quota is unlimited, the property value is `null`.
                  Default: 1.
-            throttling_value (Union[None, Unset, int]): Maximum amount of incoming network traffic accepted from reseller
+            throttling_value (int | None | Unset): Maximum amount of incoming network traffic accepted from reseller
                 clients.
                 > If throttling is disabled, the property value is `null`.
                  Default: 1.
-            throttling_unit (Union[Unset, ResellerCloudConnectQuotaType0ThrottlingUnit]): Measurement units of the amount of
+            throttling_unit (ResellerCloudConnectQuotaType0ThrottlingUnit | Unset): Measurement units of the amount of
                 incoming network traffic accepted from reseller clients. Default:
                 ResellerCloudConnectQuotaType0ThrottlingUnit.MBYTEPERSEC.
-            max_concurrent_task (Union[None, Unset, int]): Maximum number of concurrent tasks that reseller clients can
-                perform.
+            max_concurrent_task (int | None | Unset): Maximum number of concurrent tasks that reseller clients can perform.
                 > If concurrent tasks count is unlimited, the property value is `null`.
                  Default: 1.
-            is_wan_acceleration_enabled (Union[Unset, bool]): Indicates whether WAN acceleration is enabled for replication
-                jobs of reseller clients. Default: False.
+            is_wan_acceleration_enabled (bool | Unset): Indicates whether WAN acceleration is enabled for replication jobs
+                of reseller clients. Default: False.
     """
 
-    data_transfer_out_quota: Union[None, Unset, int] = UNSET
-    insider_protection_quota: Union[None, Unset, int] = 1
-    throttling_value: Union[None, Unset, int] = 1
-    throttling_unit: Union[Unset, ResellerCloudConnectQuotaType0ThrottlingUnit] = (
+    data_transfer_out_quota: int | None | Unset = UNSET
+    insider_protection_quota: int | None | Unset = 1
+    throttling_value: int | None | Unset = 1
+    throttling_unit: ResellerCloudConnectQuotaType0ThrottlingUnit | Unset = (
         ResellerCloudConnectQuotaType0ThrottlingUnit.MBYTEPERSEC
     )
-    max_concurrent_task: Union[None, Unset, int] = 1
-    is_wan_acceleration_enabled: Union[Unset, bool] = False
+    max_concurrent_task: int | None | Unset = 1
+    is_wan_acceleration_enabled: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        data_transfer_out_quota: Union[None, Unset, int]
+        data_transfer_out_quota: int | None | Unset
         if isinstance(self.data_transfer_out_quota, Unset):
             data_transfer_out_quota = UNSET
         else:
             data_transfer_out_quota = self.data_transfer_out_quota
 
-        insider_protection_quota: Union[None, Unset, int]
+        insider_protection_quota: int | None | Unset
         if isinstance(self.insider_protection_quota, Unset):
             insider_protection_quota = UNSET
         else:
             insider_protection_quota = self.insider_protection_quota
 
-        throttling_value: Union[None, Unset, int]
+        throttling_value: int | None | Unset
         if isinstance(self.throttling_value, Unset):
             throttling_value = UNSET
         else:
             throttling_value = self.throttling_value
 
-        throttling_unit: Union[Unset, str] = UNSET
+        throttling_unit: str | Unset = UNSET
         if not isinstance(self.throttling_unit, Unset):
             throttling_unit = self.throttling_unit.value
 
-        max_concurrent_task: Union[None, Unset, int]
+        max_concurrent_task: int | None | Unset
         if isinstance(self.max_concurrent_task, Unset):
             max_concurrent_task = UNSET
         else:
@@ -99,51 +102,59 @@ class ResellerCloudConnectQuotaType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_data_transfer_out_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_data_transfer_out_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        data_transfer_out_quota = _parse_data_transfer_out_quota(d.pop("dataTransferOutQuota", UNSET))
+        data_transfer_out_quota = _parse_data_transfer_out_quota(
+            d.pop("dataTransferOutQuota", UNSET)
+        )
 
-        def _parse_insider_protection_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_insider_protection_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        insider_protection_quota = _parse_insider_protection_quota(d.pop("insiderProtectionQuota", UNSET))
+        insider_protection_quota = _parse_insider_protection_quota(
+            d.pop("insiderProtectionQuota", UNSET)
+        )
 
-        def _parse_throttling_value(data: object) -> Union[None, Unset, int]:
+        def _parse_throttling_value(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         throttling_value = _parse_throttling_value(d.pop("throttlingValue", UNSET))
 
         _throttling_unit = d.pop("throttlingUnit", UNSET)
-        throttling_unit: Union[Unset, ResellerCloudConnectQuotaType0ThrottlingUnit]
+        throttling_unit: ResellerCloudConnectQuotaType0ThrottlingUnit | Unset
         if isinstance(_throttling_unit, Unset):
             throttling_unit = UNSET
         else:
-            throttling_unit = ResellerCloudConnectQuotaType0ThrottlingUnit(_throttling_unit)
+            throttling_unit = ResellerCloudConnectQuotaType0ThrottlingUnit(
+                _throttling_unit
+            )
 
-        def _parse_max_concurrent_task(data: object) -> Union[None, Unset, int]:
+        def _parse_max_concurrent_task(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        max_concurrent_task = _parse_max_concurrent_task(d.pop("maxConcurrentTask", UNSET))
+        max_concurrent_task = _parse_max_concurrent_task(
+            d.pop("maxConcurrentTask", UNSET)
+        )
 
         is_wan_acceleration_enabled = d.pop("isWanAccelerationEnabled", UNSET)
 

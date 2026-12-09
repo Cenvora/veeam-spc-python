@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class IdentityProviderType(str, Enum):
+class IdentityProviderType(StrEnum):
     SAML2 = "SAML2"
     UNKNOWN = "Unknown"
 

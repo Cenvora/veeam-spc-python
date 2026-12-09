@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobObjectLastSessionBackupStatus(str, Enum):
+class BackupServerJobObjectLastSessionBackupStatus(StrEnum):
     FAILED = "Failed"
     RUNNING = "Running"
     SUCCESS = "Success"

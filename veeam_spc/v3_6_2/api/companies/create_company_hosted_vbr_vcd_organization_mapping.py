@@ -3,7 +3,7 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.create_company_hosted_vbr_vcd_organization_mapping_response_200 import (
@@ -49,10 +49,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateCompanyHostedVbrVcdOrganizationMappingResponse200.from_dict(response.json())
+        response_200 = (
+            CreateCompanyHostedVbrVcdOrganizationMappingResponse200.from_dict(
+                response.json()
+            )
+        )
 
         return response_200
 
@@ -66,8 +70,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,7 +90,9 @@ def sync_detailed(
     vcd_organization_uid: UUID,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse]:
+) -> Response[
+    Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse
+]:
     """Create Mapping of VMware Cloud Director Organization to Company with Assigned Hosted Resource
 
      Maps a VMware Cloud Director organization to a company with an assigned hosted resource with the
@@ -99,7 +107,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse]
@@ -128,7 +136,9 @@ def sync(
     vcd_organization_uid: UUID,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse | None:
+) -> (
+    Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse | None
+):
     """Create Mapping of VMware Cloud Director Organization to Company with Assigned Hosted Resource
 
      Maps a VMware Cloud Director organization to a company with an assigned hosted resource with the
@@ -143,7 +153,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse
@@ -167,7 +177,9 @@ async def asyncio_detailed(
     vcd_organization_uid: UUID,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse]:
+) -> Response[
+    Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse
+]:
     """Create Mapping of VMware Cloud Director Organization to Company with Assigned Hosted Resource
 
      Maps a VMware Cloud Director organization to a company with an assigned hosted resource with the
@@ -182,7 +194,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse]
@@ -209,7 +221,9 @@ async def asyncio(
     vcd_organization_uid: UUID,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse | None:
+) -> (
+    Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse | None
+):
     """Create Mapping of VMware Cloud Director Organization to Company with Assigned Hosted Resource
 
      Maps a VMware Cloud Director organization to a company with an assigned hosted resource with the
@@ -224,7 +238,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateCompanyHostedVbrVcdOrganizationMappingResponse200 | ErrorResponse

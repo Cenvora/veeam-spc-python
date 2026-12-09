@@ -1,8 +1,9 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
@@ -14,9 +15,9 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     win_principal_id: UUID,
     *,
-    body: list["JsonPatch"],
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    body: list[JsonPatch],
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -27,12 +28,16 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "patch",
-        "url": f"/users/serviceProvider/localUserRule/{win_principal_id}",
+        "url": "/users/serviceProvider/localUserRule/{win_principal_id}".format(
+            win_principal_id=quote(str(win_principal_id), safe=""),
+        ),
     }
 
     _kwargs["json"] = []
     for componentsschemas_json_patches_item_data in body:
-        componentsschemas_json_patches_item = componentsschemas_json_patches_item_data.to_dict()
+        componentsschemas_json_patches_item = (
+            componentsschemas_json_patches_item_data.to_dict()
+        )
         _kwargs["json"].append(componentsschemas_json_patches_item)
 
     headers["Content-Type"] = "application/json"
@@ -42,8 +47,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, PatchLocalUserRuleResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | PatchLocalUserRuleResponse200:
     if response.status_code == 200:
         response_200 = PatchLocalUserRuleResponse200.from_dict(response.json())
 
@@ -59,8 +64,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, PatchLocalUserRuleResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | PatchLocalUserRuleResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,27 +77,27 @@ def _build_response(
 def sync_detailed(
     win_principal_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: list["JsonPatch"],
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, PatchLocalUserRuleResponse200]]:
+    client: AuthenticatedClient | Client,
+    body: list[JsonPatch],
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | PatchLocalUserRuleResponse200]:
     """Modify Administrator Portal User or Group
 
      Modifies an Administrator Portal user or group with the specified UID.
 
     Args:
         win_principal_id (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
-        body (list['JsonPatch']):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
+        body (list[JsonPatch]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, PatchLocalUserRuleResponse200]]
+        Response[Any | ErrorResponse | PatchLocalUserRuleResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -112,27 +117,27 @@ def sync_detailed(
 def sync(
     win_principal_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: list["JsonPatch"],
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, PatchLocalUserRuleResponse200]]:
+    client: AuthenticatedClient | Client,
+    body: list[JsonPatch],
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | PatchLocalUserRuleResponse200 | None:
     """Modify Administrator Portal User or Group
 
      Modifies an Administrator Portal user or group with the specified UID.
 
     Args:
         win_principal_id (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
-        body (list['JsonPatch']):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
+        body (list[JsonPatch]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, PatchLocalUserRuleResponse200]
+        Any | ErrorResponse | PatchLocalUserRuleResponse200
     """
 
     return sync_detailed(
@@ -147,27 +152,27 @@ def sync(
 async def asyncio_detailed(
     win_principal_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: list["JsonPatch"],
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, PatchLocalUserRuleResponse200]]:
+    client: AuthenticatedClient | Client,
+    body: list[JsonPatch],
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | PatchLocalUserRuleResponse200]:
     """Modify Administrator Portal User or Group
 
      Modifies an Administrator Portal user or group with the specified UID.
 
     Args:
         win_principal_id (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
-        body (list['JsonPatch']):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
+        body (list[JsonPatch]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, PatchLocalUserRuleResponse200]]
+        Response[Any | ErrorResponse | PatchLocalUserRuleResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -185,27 +190,27 @@ async def asyncio_detailed(
 async def asyncio(
     win_principal_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: list["JsonPatch"],
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, PatchLocalUserRuleResponse200]]:
+    client: AuthenticatedClient | Client,
+    body: list[JsonPatch],
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | PatchLocalUserRuleResponse200 | None:
     """Modify Administrator Portal User or Group
 
      Modifies an Administrator Portal user or group with the specified UID.
 
     Args:
         win_principal_id (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
-        body (list['JsonPatch']):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
+        body (list[JsonPatch]):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, PatchLocalUserRuleResponse200]
+        Any | ErrorResponse | PatchLocalUserRuleResponse200
     """
 
     return (

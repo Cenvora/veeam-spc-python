@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +15,14 @@ T = TypeVar("T", bound="PublicCloudAwsAddExistingApplianceInputNetworkType0")
 class PublicCloudAwsAddExistingApplianceInputNetworkType0:
     """
     Attributes:
-        private_network_address (Union[None, Unset, str]): Private IP address or DNS name of a network.
+        private_network_address (None | str | Unset): Private IP address or DNS name of a network.
     """
 
-    private_network_address: Union[None, Unset, str] = UNSET
+    private_network_address: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        private_network_address: Union[None, Unset, str]
+        private_network_address: None | str | Unset
         if isinstance(self.private_network_address, Unset):
             private_network_address = UNSET
         else:
@@ -35,17 +37,19 @@ class PublicCloudAwsAddExistingApplianceInputNetworkType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_private_network_address(data: object) -> Union[None, Unset, str]:
+        def _parse_private_network_address(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        private_network_address = _parse_private_network_address(d.pop("privateNetworkAddress", UNSET))
+        private_network_address = _parse_private_network_address(
+            d.pop("privateNetworkAddress", UNSET)
+        )
 
         public_cloud_aws_add_existing_appliance_input_network_type_0 = cls(
             private_network_address=private_network_address,

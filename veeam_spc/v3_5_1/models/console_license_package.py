@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ConsoleLicensePackage(str, Enum):
+class ConsoleLicensePackage(StrEnum):
     BACKUP = "Backup"
     ESSENTIALS = "Essentials"
     NONE = "None"

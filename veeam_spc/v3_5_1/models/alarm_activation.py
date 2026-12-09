@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.alarm_activation_status import AlarmActivationStatus
 from ..types import UNSET, Unset
@@ -15,34 +16,34 @@ T = TypeVar("T", bound="AlarmActivation")
 
 @_attrs_define
 class AlarmActivation:
-    r"""
+    """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to an alarm trigger.
-        time (Union[Unset, datetime.datetime]): Date and time of an alarm trigger.
-        status (Union[Unset, AlarmActivationStatus]): Alarm status.
-        message (Union[Unset, str]): Cause of an alarm trigger.
-            > Every line break is represented by the `\r\n` control characters.
-        remark (Union[Unset, str]): Comment to the resolved alarm.
-            > Every line break is represented by the `\r\n` control characters.
+        instance_uid (UUID | Unset): UID assigned to an alarm trigger.
+        time (datetime.datetime | Unset): Date and time of an alarm trigger.
+        status (AlarmActivationStatus | Unset): Alarm status.
+        message (str | Unset): Cause of an alarm trigger.
+            > Every line break is represented by the `\\r\\n` control characters.
+        remark (str | Unset): Comment to the resolved alarm.
+            > Every line break is represented by the `\\r\\n` control characters.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    time: Union[Unset, datetime.datetime] = UNSET
-    status: Union[Unset, AlarmActivationStatus] = UNSET
-    message: Union[Unset, str] = UNSET
-    remark: Union[Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    time: datetime.datetime | Unset = UNSET
+    status: AlarmActivationStatus | Unset = UNSET
+    message: str | Unset = UNSET
+    remark: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        time: Union[Unset, str] = UNSET
+        time: str | Unset = UNSET
         if not isinstance(self.time, Unset):
             time = self.time.isoformat()
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -67,24 +68,24 @@ class AlarmActivation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _time = d.pop("time", UNSET)
-        time: Union[Unset, datetime.datetime]
+        time: datetime.datetime | Unset
         if isinstance(_time, Unset):
             time = UNSET
         else:
-            time = isoparse(_time)
+            time = datetime.datetime.fromisoformat(_time)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, AlarmActivationStatus]
+        status: AlarmActivationStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:

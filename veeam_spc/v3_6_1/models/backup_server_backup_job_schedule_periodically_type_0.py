@@ -1,14 +1,20 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_periodically_kinds_nullable import BackupServerBackupJobPeriodicallyKindsNullable
+from ..models.backup_server_backup_job_periodically_kinds_nullable import (
+    BackupServerBackupJobPeriodicallyKindsNullable,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_window_setting_type_0 import BackupServerBackupJobWindowSettingType0
+    from ..models.backup_server_backup_job_window_setting_type_0 import (
+        BackupServerBackupJobWindowSettingType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobSchedulePeriodicallyType0")
@@ -20,37 +26,39 @@ class BackupServerBackupJobSchedulePeriodicallyType0:
 
     Attributes:
         is_enabled (bool): Indicates whether periodic job schedule is enabled. Default: False.
-        periodically_kind (Union[Unset, BackupServerBackupJobPeriodicallyKindsNullable]): Time unit for periodic job
+        periodically_kind (BackupServerBackupJobPeriodicallyKindsNullable | Unset): Time unit for periodic job
             scheduling.
-        frequency (Union[None, Unset, int]): Number of time units that define schedule periods.
-        backup_window (Union['BackupServerBackupJobWindowSettingType0', None, Unset]): Array of daily schemes that
-            define backup window.
-        start_time_within_an_hour (Union[None, Unset, int]): Start time within an hour, in minutes.
+        frequency (int | None | Unset): Number of time units that define schedule periods.
+        backup_window (BackupServerBackupJobWindowSettingType0 | None | Unset): Array of daily schemes that define
+            backup window.
+        start_time_within_an_hour (int | None | Unset): Start time within an hour, in minutes.
     """
 
     is_enabled: bool = False
-    periodically_kind: Union[Unset, BackupServerBackupJobPeriodicallyKindsNullable] = UNSET
-    frequency: Union[None, Unset, int] = UNSET
-    backup_window: Union["BackupServerBackupJobWindowSettingType0", None, Unset] = UNSET
-    start_time_within_an_hour: Union[None, Unset, int] = UNSET
+    periodically_kind: BackupServerBackupJobPeriodicallyKindsNullable | Unset = UNSET
+    frequency: int | None | Unset = UNSET
+    backup_window: BackupServerBackupJobWindowSettingType0 | None | Unset = UNSET
+    start_time_within_an_hour: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.backup_server_backup_job_window_setting_type_0 import BackupServerBackupJobWindowSettingType0
+        from ..models.backup_server_backup_job_window_setting_type_0 import (
+            BackupServerBackupJobWindowSettingType0,
+        )
 
         is_enabled = self.is_enabled
 
-        periodically_kind: Union[Unset, str] = UNSET
+        periodically_kind: str | Unset = UNSET
         if not isinstance(self.periodically_kind, Unset):
             periodically_kind = self.periodically_kind.value
 
-        frequency: Union[None, Unset, int]
+        frequency: int | None | Unset
         if isinstance(self.frequency, Unset):
             frequency = UNSET
         else:
             frequency = self.frequency
 
-        backup_window: Union[None, Unset, dict[str, Any]]
+        backup_window: dict[str, Any] | None | Unset
         if isinstance(self.backup_window, Unset):
             backup_window = UNSET
         elif isinstance(self.backup_window, BackupServerBackupJobWindowSettingType0):
@@ -58,7 +66,7 @@ class BackupServerBackupJobSchedulePeriodicallyType0:
         else:
             backup_window = self.backup_window
 
-        start_time_within_an_hour: Union[None, Unset, int]
+        start_time_within_an_hour: int | None | Unset
         if isinstance(self.start_time_within_an_hour, Unset):
             start_time_within_an_hour = UNSET
         else:
@@ -83,29 +91,35 @@ class BackupServerBackupJobSchedulePeriodicallyType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_window_setting_type_0 import BackupServerBackupJobWindowSettingType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_window_setting_type_0 import (
+            BackupServerBackupJobWindowSettingType0,
+        )
 
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
         _periodically_kind = d.pop("periodicallyKind", UNSET)
-        periodically_kind: Union[Unset, BackupServerBackupJobPeriodicallyKindsNullable]
+        periodically_kind: BackupServerBackupJobPeriodicallyKindsNullable | Unset
         if isinstance(_periodically_kind, Unset):
             periodically_kind = UNSET
         else:
-            periodically_kind = BackupServerBackupJobPeriodicallyKindsNullable(_periodically_kind)
+            periodically_kind = BackupServerBackupJobPeriodicallyKindsNullable(
+                _periodically_kind
+            )
 
-        def _parse_frequency(data: object) -> Union[None, Unset, int]:
+        def _parse_frequency(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         frequency = _parse_frequency(d.pop("frequency", UNSET))
 
-        def _parse_backup_window(data: object) -> Union["BackupServerBackupJobWindowSettingType0", None, Unset]:
+        def _parse_backup_window(
+            data: object,
+        ) -> BackupServerBackupJobWindowSettingType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -118,20 +132,22 @@ class BackupServerBackupJobSchedulePeriodicallyType0:
                 )
 
                 return componentsschemas_backup_server_backup_job_window_setting_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobWindowSettingType0", None, Unset], data)
+            return cast(BackupServerBackupJobWindowSettingType0 | None | Unset, data)
 
         backup_window = _parse_backup_window(d.pop("backupWindow", UNSET))
 
-        def _parse_start_time_within_an_hour(data: object) -> Union[None, Unset, int]:
+        def _parse_start_time_within_an_hour(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        start_time_within_an_hour = _parse_start_time_within_an_hour(d.pop("startTimeWithinAnHour", UNSET))
+        start_time_within_an_hour = _parse_start_time_within_an_hour(
+            d.pop("startTimeWithinAnHour", UNSET)
+        )
 
         backup_server_backup_job_schedule_periodically_type_0 = cls(
             is_enabled=is_enabled,

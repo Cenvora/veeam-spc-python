@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_agent_agent_platform import BackupAgentAgentPlatform
 from ..models.backup_agent_gui_mode import BackupAgentGuiMode
@@ -206,7 +205,7 @@ class BackupAgent:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         gui_mode = BackupAgentGuiMode(d.pop("guiMode"))
 
@@ -302,7 +301,7 @@ class BackupAgent:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                activation_time_type_0 = isoparse(data)
+                activation_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return activation_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

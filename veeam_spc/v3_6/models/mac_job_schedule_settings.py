@@ -1,18 +1,26 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.mac_job_schedule_settings_schedule_type import MacJobScheduleSettingsScheduleType
+from ..models.mac_job_schedule_settings_schedule_type import (
+    MacJobScheduleSettingsScheduleType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.mac_active_full_settings import MacActiveFullSettings
-    from ..models.mac_backup_health_check_schedule_settings import MacBackupHealthCheckScheduleSettings
+    from ..models.mac_backup_health_check_schedule_settings import (
+        MacBackupHealthCheckScheduleSettings,
+    )
     from ..models.mac_daily_schedule_settings import MacDailyScheduleSettings
     from ..models.mac_monthly_schedule_settings import MacMonthlyScheduleSettings
-    from ..models.mac_periodically_schedule_settings import MacPeriodicallyScheduleSettings
+    from ..models.mac_periodically_schedule_settings import (
+        MacPeriodicallyScheduleSettings,
+    )
     from ..models.mac_schedule_retry_settings import MacScheduleRetrySettings
 
 
@@ -23,53 +31,61 @@ T = TypeVar("T", bound="MacJobScheduleSettings")
 class MacJobScheduleSettings:
     """
     Attributes:
-        schedule_type (Union[Unset, MacJobScheduleSettingsScheduleType]): Type of job periodicity. Default:
+        schedule_type (MacJobScheduleSettingsScheduleType | Unset): Type of job periodicity. Default:
             MacJobScheduleSettingsScheduleType.NOTSCHEDULED.
-        daily_schedule_settings (Union[Unset, MacDailyScheduleSettings]):
-        monthly_schedule_settings (Union[Unset, MacMonthlyScheduleSettings]):
-        periodically_schedule_settings (Union[Unset, MacPeriodicallyScheduleSettings]):
-        active_full_settings (Union[Unset, MacActiveFullSettings]):
-        retry_settings (Union[Unset, MacScheduleRetrySettings]):
-        backup_health_check_schedule_settings (Union[Unset, MacBackupHealthCheckScheduleSettings]):
+        daily_schedule_settings (MacDailyScheduleSettings | Unset):
+        monthly_schedule_settings (MacMonthlyScheduleSettings | Unset):
+        periodically_schedule_settings (MacPeriodicallyScheduleSettings | Unset):
+        active_full_settings (MacActiveFullSettings | Unset):
+        retry_settings (MacScheduleRetrySettings | Unset):
+        backup_health_check_schedule_settings (MacBackupHealthCheckScheduleSettings | Unset):
     """
 
-    schedule_type: Union[Unset, MacJobScheduleSettingsScheduleType] = MacJobScheduleSettingsScheduleType.NOTSCHEDULED
-    daily_schedule_settings: Union[Unset, "MacDailyScheduleSettings"] = UNSET
-    monthly_schedule_settings: Union[Unset, "MacMonthlyScheduleSettings"] = UNSET
-    periodically_schedule_settings: Union[Unset, "MacPeriodicallyScheduleSettings"] = UNSET
-    active_full_settings: Union[Unset, "MacActiveFullSettings"] = UNSET
-    retry_settings: Union[Unset, "MacScheduleRetrySettings"] = UNSET
-    backup_health_check_schedule_settings: Union[Unset, "MacBackupHealthCheckScheduleSettings"] = UNSET
+    schedule_type: MacJobScheduleSettingsScheduleType | Unset = (
+        MacJobScheduleSettingsScheduleType.NOTSCHEDULED
+    )
+    daily_schedule_settings: MacDailyScheduleSettings | Unset = UNSET
+    monthly_schedule_settings: MacMonthlyScheduleSettings | Unset = UNSET
+    periodically_schedule_settings: MacPeriodicallyScheduleSettings | Unset = UNSET
+    active_full_settings: MacActiveFullSettings | Unset = UNSET
+    retry_settings: MacScheduleRetrySettings | Unset = UNSET
+    backup_health_check_schedule_settings: (
+        MacBackupHealthCheckScheduleSettings | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        schedule_type: Union[Unset, str] = UNSET
+        schedule_type: str | Unset = UNSET
         if not isinstance(self.schedule_type, Unset):
             schedule_type = self.schedule_type.value
 
-        daily_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
+        daily_schedule_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.daily_schedule_settings, Unset):
             daily_schedule_settings = self.daily_schedule_settings.to_dict()
 
-        monthly_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
+        monthly_schedule_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.monthly_schedule_settings, Unset):
             monthly_schedule_settings = self.monthly_schedule_settings.to_dict()
 
-        periodically_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
+        periodically_schedule_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.periodically_schedule_settings, Unset):
-            periodically_schedule_settings = self.periodically_schedule_settings.to_dict()
+            periodically_schedule_settings = (
+                self.periodically_schedule_settings.to_dict()
+            )
 
-        active_full_settings: Union[Unset, dict[str, Any]] = UNSET
+        active_full_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.active_full_settings, Unset):
             active_full_settings = self.active_full_settings.to_dict()
 
-        retry_settings: Union[Unset, dict[str, Any]] = UNSET
+        retry_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.retry_settings, Unset):
             retry_settings = self.retry_settings.to_dict()
 
-        backup_health_check_schedule_settings: Union[Unset, dict[str, Any]] = UNSET
+        backup_health_check_schedule_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_health_check_schedule_settings, Unset):
-            backup_health_check_schedule_settings = self.backup_health_check_schedule_settings.to_dict()
+            backup_health_check_schedule_settings = (
+                self.backup_health_check_schedule_settings.to_dict()
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -87,69 +103,89 @@ class MacJobScheduleSettings:
         if retry_settings is not UNSET:
             field_dict["retrySettings"] = retry_settings
         if backup_health_check_schedule_settings is not UNSET:
-            field_dict["backupHealthCheckScheduleSettings"] = backup_health_check_schedule_settings
+            field_dict["backupHealthCheckScheduleSettings"] = (
+                backup_health_check_schedule_settings
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mac_active_full_settings import MacActiveFullSettings
-        from ..models.mac_backup_health_check_schedule_settings import MacBackupHealthCheckScheduleSettings
+        from ..models.mac_backup_health_check_schedule_settings import (
+            MacBackupHealthCheckScheduleSettings,
+        )
         from ..models.mac_daily_schedule_settings import MacDailyScheduleSettings
         from ..models.mac_monthly_schedule_settings import MacMonthlyScheduleSettings
-        from ..models.mac_periodically_schedule_settings import MacPeriodicallyScheduleSettings
+        from ..models.mac_periodically_schedule_settings import (
+            MacPeriodicallyScheduleSettings,
+        )
         from ..models.mac_schedule_retry_settings import MacScheduleRetrySettings
 
         d = dict(src_dict)
         _schedule_type = d.pop("scheduleType", UNSET)
-        schedule_type: Union[Unset, MacJobScheduleSettingsScheduleType]
+        schedule_type: MacJobScheduleSettingsScheduleType | Unset
         if isinstance(_schedule_type, Unset):
             schedule_type = UNSET
         else:
             schedule_type = MacJobScheduleSettingsScheduleType(_schedule_type)
 
         _daily_schedule_settings = d.pop("dailyScheduleSettings", UNSET)
-        daily_schedule_settings: Union[Unset, MacDailyScheduleSettings]
+        daily_schedule_settings: MacDailyScheduleSettings | Unset
         if isinstance(_daily_schedule_settings, Unset):
             daily_schedule_settings = UNSET
         else:
-            daily_schedule_settings = MacDailyScheduleSettings.from_dict(_daily_schedule_settings)
+            daily_schedule_settings = MacDailyScheduleSettings.from_dict(
+                _daily_schedule_settings
+            )
 
         _monthly_schedule_settings = d.pop("monthlyScheduleSettings", UNSET)
-        monthly_schedule_settings: Union[Unset, MacMonthlyScheduleSettings]
+        monthly_schedule_settings: MacMonthlyScheduleSettings | Unset
         if isinstance(_monthly_schedule_settings, Unset):
             monthly_schedule_settings = UNSET
         else:
-            monthly_schedule_settings = MacMonthlyScheduleSettings.from_dict(_monthly_schedule_settings)
+            monthly_schedule_settings = MacMonthlyScheduleSettings.from_dict(
+                _monthly_schedule_settings
+            )
 
         _periodically_schedule_settings = d.pop("periodicallyScheduleSettings", UNSET)
-        periodically_schedule_settings: Union[Unset, MacPeriodicallyScheduleSettings]
+        periodically_schedule_settings: MacPeriodicallyScheduleSettings | Unset
         if isinstance(_periodically_schedule_settings, Unset):
             periodically_schedule_settings = UNSET
         else:
-            periodically_schedule_settings = MacPeriodicallyScheduleSettings.from_dict(_periodically_schedule_settings)
+            periodically_schedule_settings = MacPeriodicallyScheduleSettings.from_dict(
+                _periodically_schedule_settings
+            )
 
         _active_full_settings = d.pop("activeFullSettings", UNSET)
-        active_full_settings: Union[Unset, MacActiveFullSettings]
+        active_full_settings: MacActiveFullSettings | Unset
         if isinstance(_active_full_settings, Unset):
             active_full_settings = UNSET
         else:
-            active_full_settings = MacActiveFullSettings.from_dict(_active_full_settings)
+            active_full_settings = MacActiveFullSettings.from_dict(
+                _active_full_settings
+            )
 
         _retry_settings = d.pop("retrySettings", UNSET)
-        retry_settings: Union[Unset, MacScheduleRetrySettings]
+        retry_settings: MacScheduleRetrySettings | Unset
         if isinstance(_retry_settings, Unset):
             retry_settings = UNSET
         else:
             retry_settings = MacScheduleRetrySettings.from_dict(_retry_settings)
 
-        _backup_health_check_schedule_settings = d.pop("backupHealthCheckScheduleSettings", UNSET)
-        backup_health_check_schedule_settings: Union[Unset, MacBackupHealthCheckScheduleSettings]
+        _backup_health_check_schedule_settings = d.pop(
+            "backupHealthCheckScheduleSettings", UNSET
+        )
+        backup_health_check_schedule_settings: (
+            MacBackupHealthCheckScheduleSettings | Unset
+        )
         if isinstance(_backup_health_check_schedule_settings, Unset):
             backup_health_check_schedule_settings = UNSET
         else:
-            backup_health_check_schedule_settings = MacBackupHealthCheckScheduleSettings.from_dict(
-                _backup_health_check_schedule_settings
+            backup_health_check_schedule_settings = (
+                MacBackupHealthCheckScheduleSettings.from_dict(
+                    _backup_health_check_schedule_settings
+                )
             )
 
         mac_job_schedule_settings = cls(

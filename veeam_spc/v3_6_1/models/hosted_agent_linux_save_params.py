@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,14 +16,14 @@ T = TypeVar("T", bound="HostedAgentLinuxSaveParams")
 class HostedAgentLinuxSaveParams:
     """
     Attributes:
-        management_agent_uid (Union[None, UUID, Unset]): UID assigned to a hosted management agent.
+        management_agent_uid (None | Unset | UUID): UID assigned to a hosted management agent.
     """
 
-    management_agent_uid: Union[None, UUID, Unset] = UNSET
+    management_agent_uid: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        management_agent_uid: Union[None, Unset, str]
+        management_agent_uid: None | str | Unset
         if isinstance(self.management_agent_uid, Unset):
             management_agent_uid = UNSET
         elif isinstance(self.management_agent_uid, UUID):
@@ -38,10 +40,10 @@ class HostedAgentLinuxSaveParams:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_management_agent_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_management_agent_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -52,11 +54,13 @@ class HostedAgentLinuxSaveParams:
                 management_agent_uid_type_0 = UUID(data)
 
                 return management_agent_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        management_agent_uid = _parse_management_agent_uid(d.pop("managementAgentUid", UNSET))
+        management_agent_uid = _parse_management_agent_uid(
+            d.pop("managementAgentUid", UNSET)
+        )
 
         hosted_agent_linux_save_params = cls(
             management_agent_uid=management_agent_uid,

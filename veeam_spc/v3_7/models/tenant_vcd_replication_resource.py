@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.tenant_vcd_replication_resource_data_center import TenantVcdReplicationResourceDataCenter
+    from ..models.tenant_vcd_replication_resource_data_center import (
+        TenantVcdReplicationResourceDataCenter,
+    )
 
 
 T = TypeVar("T", bound="TenantVcdReplicationResource")
@@ -81,13 +83,17 @@ class TenantVcdReplicationResource:
         if data_centers is not UNSET:
             field_dict["dataCenters"] = data_centers
         if is_failover_capabilities_enabled is not UNSET:
-            field_dict["isFailoverCapabilitiesEnabled"] = is_failover_capabilities_enabled
+            field_dict["isFailoverCapabilitiesEnabled"] = (
+                is_failover_capabilities_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.tenant_vcd_replication_resource_data_center import TenantVcdReplicationResourceDataCenter
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.tenant_vcd_replication_resource_data_center import (
+            TenantVcdReplicationResourceDataCenter,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
@@ -133,7 +139,9 @@ class TenantVcdReplicationResource:
         if _data_centers is not UNSET:
             data_centers = []
             for data_centers_item_data in _data_centers:
-                data_centers_item = TenantVcdReplicationResourceDataCenter.from_dict(data_centers_item_data)
+                data_centers_item = TenantVcdReplicationResourceDataCenter.from_dict(
+                    data_centers_item_data
+                )
 
                 data_centers.append(data_centers_item)
 

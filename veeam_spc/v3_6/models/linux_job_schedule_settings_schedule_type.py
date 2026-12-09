@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxJobScheduleSettingsScheduleType(str, Enum):
+class LinuxJobScheduleSettingsScheduleType(StrEnum):
     DAILY = "Daily"
     MONTHLY = "Monthly"
     NOTSCHEDULED = "NotScheduled"

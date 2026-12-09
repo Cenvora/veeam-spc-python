@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ConsoleLicenseLastUpdateStatus(str, Enum):
+class ConsoleLicenseLastUpdateStatus(StrEnum):
     ERROR = "Error"
     SUCCESS = "Success"
     UNKNOWN = "Unknown"

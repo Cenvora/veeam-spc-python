@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,16 +15,16 @@ T = TypeVar("T", bound="ResellerBackupAgentsManagement")
 class ResellerBackupAgentsManagement:
     """
     Attributes:
-        workstation_agents_quota (Union[Unset, int]): Maximum number of Veeam backup agents in the Workstation mode that
-            a reseller is allowed to manage.
-            > The `null` value indicates that the number is unlimited.
-        server_agents_quota (Union[Unset, int]): Maximum number of Veeam backup agents in the Server mode that a
+        workstation_agents_quota (int | Unset): Maximum number of Veeam backup agents in the Workstation mode that a
             reseller is allowed to manage.
+            > The `null` value indicates that the number is unlimited.
+        server_agents_quota (int | Unset): Maximum number of Veeam backup agents in the Server mode that a reseller is
+            allowed to manage.
             > The `null` value indicates that the number is unlimited.
     """
 
-    workstation_agents_quota: Union[Unset, int] = UNSET
-    server_agents_quota: Union[Unset, int] = UNSET
+    workstation_agents_quota: int | Unset = UNSET
+    server_agents_quota: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,7 +43,7 @@ class ResellerBackupAgentsManagement:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         workstation_agents_quota = d.pop("workstationAgentsQuota", UNSET)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DeploymentTaskStatus(str, Enum):
+class DeploymentTaskStatus(StrEnum):
     CANCELED = "Canceled"
     CANCELLATIONREQUESTED = "CancellationRequested"
     CANCELLATIONREQUESTFAILED = "CancellationRequestFailed"

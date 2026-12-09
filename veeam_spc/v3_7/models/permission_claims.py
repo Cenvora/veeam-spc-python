@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PermissionClaims(str, Enum):
+class PermissionClaims(StrEnum):
     HOSTEDPUBLICCLOUDJOBCREATE = "HostedPublicCloudJobCreate"
     HOSTEDPUBLICCLOUDJOBDELETE = "HostedPublicCloudJobDelete"
     HOSTEDPUBLICCLOUDJOBEDIT = "HostedPublicCloudJobEdit"

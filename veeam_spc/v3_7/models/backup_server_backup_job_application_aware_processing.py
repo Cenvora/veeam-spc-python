@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_application_settings import BackupServerBackupJobApplicationSettings
+    from ..models.backup_server_backup_job_application_settings import (
+        BackupServerBackupJobApplicationSettings,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobApplicationAwareProcessing")
@@ -55,13 +57,17 @@ class BackupServerBackupJobApplicationAwareProcessing:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_application_settings import BackupServerBackupJobApplicationSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_application_settings import (
+            BackupServerBackupJobApplicationSettings,
+        )
 
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled", UNSET)
 
-        def _parse_app_settings(data: object) -> list[BackupServerBackupJobApplicationSettings] | None | Unset:
+        def _parse_app_settings(
+            data: object,
+        ) -> list[BackupServerBackupJobApplicationSettings] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -72,8 +78,10 @@ class BackupServerBackupJobApplicationAwareProcessing:
                 app_settings_type_0 = []
                 _app_settings_type_0 = data
                 for app_settings_type_0_item_data in _app_settings_type_0:
-                    app_settings_type_0_item = BackupServerBackupJobApplicationSettings.from_dict(
-                        app_settings_type_0_item_data
+                    app_settings_type_0_item = (
+                        BackupServerBackupJobApplicationSettings.from_dict(
+                            app_settings_type_0_item_data
+                        )
                     )
 
                     app_settings_type_0.append(app_settings_type_0_item)
@@ -81,7 +89,9 @@ class BackupServerBackupJobApplicationAwareProcessing:
                 return app_settings_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[BackupServerBackupJobApplicationSettings] | None | Unset, data)
+            return cast(
+                list[BackupServerBackupJobApplicationSettings] | None | Unset, data
+            )
 
         app_settings = _parse_app_settings(d.pop("appSettings", UNSET))
 

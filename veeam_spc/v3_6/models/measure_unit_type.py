@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MeasureUnitType(str, Enum):
+class MeasureUnitType(StrEnum):
     BYTES = "Bytes"
     DAYS = "Days"
     GB = "GB"

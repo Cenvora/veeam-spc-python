@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.public_cloud_file_share_type import PublicCloudFileShareType
 from ..types import UNSET, Unset
@@ -151,7 +150,7 @@ class ProtectedCloudFileShareBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _file_share_uid = d.pop("fileShareUid", UNSET)
         file_share_uid: UUID | Unset
@@ -217,7 +216,9 @@ class ProtectedCloudFileShareBackup:
 
         replica_snapshots_count = d.pop("replicaSnapshotsCount", UNSET)
 
-        def _parse_latest_snapshot_date(data: object) -> datetime.datetime | None | Unset:
+        def _parse_latest_snapshot_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -225,16 +226,20 @@ class ProtectedCloudFileShareBackup:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                latest_snapshot_date_type_0 = isoparse(data)
+                latest_snapshot_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return latest_snapshot_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        latest_snapshot_date = _parse_latest_snapshot_date(d.pop("latestSnapshotDate", UNSET))
+        latest_snapshot_date = _parse_latest_snapshot_date(
+            d.pop("latestSnapshotDate", UNSET)
+        )
 
-        def _parse_latest_replica_snapshot_date(data: object) -> datetime.datetime | None | Unset:
+        def _parse_latest_replica_snapshot_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -242,14 +247,18 @@ class ProtectedCloudFileShareBackup:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                latest_replica_snapshot_date_type_0 = isoparse(data)
+                latest_replica_snapshot_date_type_0 = datetime.datetime.fromisoformat(
+                    data
+                )
 
                 return latest_replica_snapshot_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        latest_replica_snapshot_date = _parse_latest_replica_snapshot_date(d.pop("latestReplicaSnapshotDate", UNSET))
+        latest_replica_snapshot_date = _parse_latest_replica_snapshot_date(
+            d.pop("latestReplicaSnapshotDate", UNSET)
+        )
 
         def _parse_total_size(data: object) -> int | None | Unset:
             if data is None:

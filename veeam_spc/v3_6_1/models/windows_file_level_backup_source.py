@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.windows_personal_files_backup_advanced_settings import WindowsPersonalFilesBackupAdvancedSettings
+    from ..models.windows_personal_files_backup_advanced_settings import (
+        WindowsPersonalFilesBackupAdvancedSettings,
+    )
 
 
 T = TypeVar("T", bound="WindowsFileLevelBackupSource")
@@ -17,40 +21,47 @@ T = TypeVar("T", bound="WindowsFileLevelBackupSource")
 class WindowsFileLevelBackupSource:
     """
     Attributes:
-        include_directories (Union[None, Unset, list[str]]): Array of paths to folders containing the files that must be
+        include_directories (list[str] | None | Unset): Array of paths to folders containing the files that must be
             protected.
             > Can be skipped, if the `osfilesIncluded` or `personalFilesIncluded` property has the `true` value.'
-        exclude_directories (Union[None, Unset, list[str]]): Array of paths to folders containing the files that must
-            not be protected.
-            > Can be skipped, if the `osfilesIncluded` or `personalFilesIncluded` property has the `true` value.'
-        inclusion_masks (Union[None, Unset, list[str]]): Array of file names and/or masks for file types that must be
+        exclude_directories (list[str] | None | Unset): Array of paths to folders containing the files that must not be
             protected.
-        exclusion_masks (Union[None, Unset, list[str]]): Array of file names and/or masks for file types that must not
-            be protected.
-        osfiles_included (Union[Unset, bool]): Indicates whether the job must protect the OS data.
+            > Can be skipped, if the `osfilesIncluded` or `personalFilesIncluded` property has the `true` value.'
+        inclusion_masks (list[str] | None | Unset): Array of file names and/or masks for file types that must be
+            protected.
+        exclusion_masks (list[str] | None | Unset): Array of file names and/or masks for file types that must not be
+            protected.
+        osfiles_included (bool | Unset): Indicates whether the job must protect the OS data.
             > The `true` value automatically applies the `true` value to the `personalFilesIncluded` property.
              Default: False.
-        exclude_one_drive_folders (Union[Unset, bool]): Indicates whether the OneDrive folders must be excluded from the
+        exclude_one_drive_folders (bool | Unset): Indicates whether the OneDrive folders must be excluded from the
             backup scope. Default: False.
-        personal_files_included (Union[Unset, bool]): Indicates whether the job must protect the user profile folder
-            including all user settings and data.
+        personal_files_included (bool | Unset): Indicates whether the job must protect the user profile folder including
+            all user settings and data.
             > Has the `true` value if the `osfilesIncluded` property has the `true` value.'
              Default: False.
-        personal_files_advanced_settings (Union[Unset, WindowsPersonalFilesBackupAdvancedSettings]):
+        personal_files_advanced_settings (None | Unset | WindowsPersonalFilesBackupAdvancedSettings): Advanced settings
+            for personal files included in the backup scope.
     """
 
-    include_directories: Union[None, Unset, list[str]] = UNSET
-    exclude_directories: Union[None, Unset, list[str]] = UNSET
-    inclusion_masks: Union[None, Unset, list[str]] = UNSET
-    exclusion_masks: Union[None, Unset, list[str]] = UNSET
-    osfiles_included: Union[Unset, bool] = False
-    exclude_one_drive_folders: Union[Unset, bool] = False
-    personal_files_included: Union[Unset, bool] = False
-    personal_files_advanced_settings: Union[Unset, "WindowsPersonalFilesBackupAdvancedSettings"] = UNSET
+    include_directories: list[str] | None | Unset = UNSET
+    exclude_directories: list[str] | None | Unset = UNSET
+    inclusion_masks: list[str] | None | Unset = UNSET
+    exclusion_masks: list[str] | None | Unset = UNSET
+    osfiles_included: bool | Unset = False
+    exclude_one_drive_folders: bool | Unset = False
+    personal_files_included: bool | Unset = False
+    personal_files_advanced_settings: (
+        None | Unset | WindowsPersonalFilesBackupAdvancedSettings
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        include_directories: Union[None, Unset, list[str]]
+        from ..models.windows_personal_files_backup_advanced_settings import (
+            WindowsPersonalFilesBackupAdvancedSettings,
+        )
+
+        include_directories: list[str] | None | Unset
         if isinstance(self.include_directories, Unset):
             include_directories = UNSET
         elif isinstance(self.include_directories, list):
@@ -59,7 +70,7 @@ class WindowsFileLevelBackupSource:
         else:
             include_directories = self.include_directories
 
-        exclude_directories: Union[None, Unset, list[str]]
+        exclude_directories: list[str] | None | Unset
         if isinstance(self.exclude_directories, Unset):
             exclude_directories = UNSET
         elif isinstance(self.exclude_directories, list):
@@ -68,7 +79,7 @@ class WindowsFileLevelBackupSource:
         else:
             exclude_directories = self.exclude_directories
 
-        inclusion_masks: Union[None, Unset, list[str]]
+        inclusion_masks: list[str] | None | Unset
         if isinstance(self.inclusion_masks, Unset):
             inclusion_masks = UNSET
         elif isinstance(self.inclusion_masks, list):
@@ -77,7 +88,7 @@ class WindowsFileLevelBackupSource:
         else:
             inclusion_masks = self.inclusion_masks
 
-        exclusion_masks: Union[None, Unset, list[str]]
+        exclusion_masks: list[str] | None | Unset
         if isinstance(self.exclusion_masks, Unset):
             exclusion_masks = UNSET
         elif isinstance(self.exclusion_masks, list):
@@ -92,9 +103,18 @@ class WindowsFileLevelBackupSource:
 
         personal_files_included = self.personal_files_included
 
-        personal_files_advanced_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.personal_files_advanced_settings, Unset):
-            personal_files_advanced_settings = self.personal_files_advanced_settings.to_dict()
+        personal_files_advanced_settings: dict[str, Any] | None | Unset
+        if isinstance(self.personal_files_advanced_settings, Unset):
+            personal_files_advanced_settings = UNSET
+        elif isinstance(
+            self.personal_files_advanced_settings,
+            WindowsPersonalFilesBackupAdvancedSettings,
+        ):
+            personal_files_advanced_settings = (
+                self.personal_files_advanced_settings.to_dict()
+            )
+        else:
+            personal_files_advanced_settings = self.personal_files_advanced_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -114,17 +134,21 @@ class WindowsFileLevelBackupSource:
         if personal_files_included is not UNSET:
             field_dict["personalFilesIncluded"] = personal_files_included
         if personal_files_advanced_settings is not UNSET:
-            field_dict["personalFilesAdvancedSettings"] = personal_files_advanced_settings
+            field_dict["personalFilesAdvancedSettings"] = (
+                personal_files_advanced_settings
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_personal_files_backup_advanced_settings import WindowsPersonalFilesBackupAdvancedSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_personal_files_backup_advanced_settings import (
+            WindowsPersonalFilesBackupAdvancedSettings,
+        )
 
         d = dict(src_dict)
 
-        def _parse_include_directories(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_include_directories(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -135,13 +159,15 @@ class WindowsFileLevelBackupSource:
                 include_directories_type_0 = cast(list[str], data)
 
                 return include_directories_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
-        include_directories = _parse_include_directories(d.pop("includeDirectories", UNSET))
+        include_directories = _parse_include_directories(
+            d.pop("includeDirectories", UNSET)
+        )
 
-        def _parse_exclude_directories(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_exclude_directories(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -152,13 +178,15 @@ class WindowsFileLevelBackupSource:
                 exclude_directories_type_0 = cast(list[str], data)
 
                 return exclude_directories_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
-        exclude_directories = _parse_exclude_directories(d.pop("excludeDirectories", UNSET))
+        exclude_directories = _parse_exclude_directories(
+            d.pop("excludeDirectories", UNSET)
+        )
 
-        def _parse_inclusion_masks(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_inclusion_masks(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -169,13 +197,13 @@ class WindowsFileLevelBackupSource:
                 inclusion_masks_type_0 = cast(list[str], data)
 
                 return inclusion_masks_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
         inclusion_masks = _parse_inclusion_masks(d.pop("inclusionMasks", UNSET))
 
-        def _parse_exclusion_masks(data: object) -> Union[None, Unset, list[str]]:
+        def _parse_exclusion_masks(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -186,9 +214,9 @@ class WindowsFileLevelBackupSource:
                 exclusion_masks_type_0 = cast(list[str], data)
 
                 return exclusion_masks_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[str]], data)
+            return cast(list[str] | None | Unset, data)
 
         exclusion_masks = _parse_exclusion_masks(d.pop("exclusionMasks", UNSET))
 
@@ -198,14 +226,28 @@ class WindowsFileLevelBackupSource:
 
         personal_files_included = d.pop("personalFilesIncluded", UNSET)
 
-        _personal_files_advanced_settings = d.pop("personalFilesAdvancedSettings", UNSET)
-        personal_files_advanced_settings: Union[Unset, WindowsPersonalFilesBackupAdvancedSettings]
-        if isinstance(_personal_files_advanced_settings, Unset):
-            personal_files_advanced_settings = UNSET
-        else:
-            personal_files_advanced_settings = WindowsPersonalFilesBackupAdvancedSettings.from_dict(
-                _personal_files_advanced_settings
-            )
+        def _parse_personal_files_advanced_settings(
+            data: object,
+        ) -> None | Unset | WindowsPersonalFilesBackupAdvancedSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                personal_files_advanced_settings_type_0 = (
+                    WindowsPersonalFilesBackupAdvancedSettings.from_dict(data)
+                )
+
+                return personal_files_advanced_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsPersonalFilesBackupAdvancedSettings, data)
+
+        personal_files_advanced_settings = _parse_personal_files_advanced_settings(
+            d.pop("personalFilesAdvancedSettings", UNSET)
+        )
 
         windows_file_level_backup_source = cls(
             include_directories=include_directories,

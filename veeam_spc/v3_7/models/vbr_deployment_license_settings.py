@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.vbr_deployment_license_settings_license_source import VbrDeploymentLicenseSettingsLicenseSource
+from ..models.vbr_deployment_license_settings_license_source import (
+    VbrDeploymentLicenseSettingsLicenseSource,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="VbrDeploymentLicenseSettings")
@@ -59,9 +61,11 @@ class VbrDeploymentLicenseSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        license_source = VbrDeploymentLicenseSettingsLicenseSource(d.pop("licenseSource"))
+        license_source = VbrDeploymentLicenseSettingsLicenseSource(
+            d.pop("licenseSource")
+        )
 
         def _parse_license_file_content(data: object) -> None | str | Unset:
             if data is None:
@@ -70,7 +74,9 @@ class VbrDeploymentLicenseSettings:
                 return data
             return cast(None | str | Unset, data)
 
-        license_file_content = _parse_license_file_content(d.pop("licenseFileContent", UNSET))
+        license_file_content = _parse_license_file_content(
+            d.pop("licenseFileContent", UNSET)
+        )
 
         def _parse_license_uid(data: object) -> None | Unset | UUID:
             if data is None:

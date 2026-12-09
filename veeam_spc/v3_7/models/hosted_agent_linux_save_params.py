@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -63,7 +63,7 @@ class HostedAgentLinuxSaveParams:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_description(data: object) -> None | str:
@@ -88,7 +88,9 @@ class HostedAgentLinuxSaveParams:
                 pass
             return cast(None | Unset | UUID, data)
 
-        clustered_agent_uid = _parse_clustered_agent_uid(d.pop("clusteredAgentUid", UNSET))
+        clustered_agent_uid = _parse_clustered_agent_uid(
+            d.pop("clusteredAgentUid", UNSET)
+        )
 
         def _parse_management_agent_uid(data: object) -> None | Unset | UUID:
             if data is None:
@@ -105,7 +107,9 @@ class HostedAgentLinuxSaveParams:
                 pass
             return cast(None | Unset | UUID, data)
 
-        management_agent_uid = _parse_management_agent_uid(d.pop("managementAgentUid", UNSET))
+        management_agent_uid = _parse_management_agent_uid(
+            d.pop("managementAgentUid", UNSET)
+        )
 
         hosted_agent_linux_save_params = cls(
             description=description,

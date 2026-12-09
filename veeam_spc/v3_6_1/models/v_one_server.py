@@ -1,12 +1,16 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.management_agent_status import ManagementAgentStatus
-from ..models.v_one_server_alarms_synchronization_status import VOneServerAlarmsSynchronizationStatus
+from ..models.v_one_server_alarms_synchronization_status import (
+    VOneServerAlarmsSynchronizationStatus,
+)
 from ..models.v_one_server_status import VOneServerStatus
 from ..types import UNSET, Unset
 
@@ -17,49 +21,49 @@ T = TypeVar("T", bound="VOneServer")
 class VOneServer:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam ONE server.
-        location_uid (Union[Unset, UUID]): UID assigned to a Veeam ONE server location.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent installed on a Veeam ONE server.
-        installation_uid (Union[Unset, UUID]): UID assigned to a Veeam ONE installation.
-        name (Union[Unset, str]): Host name of a Veeam ONE server.
-        version (Union[Unset, str]): Veeam ONE version installed on a server.
-        status (Union[Unset, VOneServerStatus]): Veeam ONE server status.
-        management_agent_status (Union[Unset, ManagementAgentStatus]): Status of a management agent.
-        alarms_synchronization_status (Union[Unset, VOneServerAlarmsSynchronizationStatus]): Veeam ONE server alarm
+        instance_uid (UUID | Unset): UID assigned to a Veeam ONE server.
+        location_uid (UUID | Unset): UID assigned to a Veeam ONE server location.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent installed on a Veeam ONE server.
+        installation_uid (UUID | Unset): UID assigned to a Veeam ONE installation.
+        name (str | Unset): Host name of a Veeam ONE server.
+        version (str | Unset): Veeam ONE version installed on a server.
+        status (VOneServerStatus | Unset): Veeam ONE server status.
+        management_agent_status (ManagementAgentStatus | Unset): Status of a management agent.
+        alarms_synchronization_status (VOneServerAlarmsSynchronizationStatus | Unset): Veeam ONE server alarm
             synchronization status.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    installation_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    version: Union[Unset, str] = UNSET
-    status: Union[Unset, VOneServerStatus] = UNSET
-    management_agent_status: Union[Unset, ManagementAgentStatus] = UNSET
-    alarms_synchronization_status: Union[Unset, VOneServerAlarmsSynchronizationStatus] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    location_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    installation_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    version: str | Unset = UNSET
+    status: VOneServerStatus | Unset = UNSET
+    management_agent_status: ManagementAgentStatus | Unset = UNSET
+    alarms_synchronization_status: VOneServerAlarmsSynchronizationStatus | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
-        installation_uid: Union[Unset, str] = UNSET
+        installation_uid: str | Unset = UNSET
         if not isinstance(self.installation_uid, Unset):
             installation_uid = str(self.installation_uid)
 
@@ -67,15 +71,15 @@ class VOneServer:
 
         version = self.version
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        management_agent_status: Union[Unset, str] = UNSET
+        management_agent_status: str | Unset = UNSET
         if not isinstance(self.management_agent_status, Unset):
             management_agent_status = self.management_agent_status.value
 
-        alarms_synchronization_status: Union[Unset, str] = UNSET
+        alarms_synchronization_status: str | Unset = UNSET
         if not isinstance(self.alarms_synchronization_status, Unset):
             alarms_synchronization_status = self.alarms_synchronization_status.value
 
@@ -106,38 +110,38 @@ class VOneServer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:
             location_uid = UUID(_location_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
             management_agent_uid = UUID(_management_agent_uid)
 
         _installation_uid = d.pop("installationUid", UNSET)
-        installation_uid: Union[Unset, UUID]
+        installation_uid: UUID | Unset
         if isinstance(_installation_uid, Unset):
             installation_uid = UNSET
         else:
@@ -148,25 +152,27 @@ class VOneServer:
         version = d.pop("version", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, VOneServerStatus]
+        status: VOneServerStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = VOneServerStatus(_status)
 
         _management_agent_status = d.pop("managementAgentStatus", UNSET)
-        management_agent_status: Union[Unset, ManagementAgentStatus]
+        management_agent_status: ManagementAgentStatus | Unset
         if isinstance(_management_agent_status, Unset):
             management_agent_status = UNSET
         else:
             management_agent_status = ManagementAgentStatus(_management_agent_status)
 
         _alarms_synchronization_status = d.pop("alarmsSynchronizationStatus", UNSET)
-        alarms_synchronization_status: Union[Unset, VOneServerAlarmsSynchronizationStatus]
+        alarms_synchronization_status: VOneServerAlarmsSynchronizationStatus | Unset
         if isinstance(_alarms_synchronization_status, Unset):
             alarms_synchronization_status = UNSET
         else:
-            alarms_synchronization_status = VOneServerAlarmsSynchronizationStatus(_alarms_synchronization_status)
+            alarms_synchronization_status = VOneServerAlarmsSynchronizationStatus(
+                _alarms_synchronization_status
+            )
 
         v_one_server = cls(
             instance_uid=instance_uid,

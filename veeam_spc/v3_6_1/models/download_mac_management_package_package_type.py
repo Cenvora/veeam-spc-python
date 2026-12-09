@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DownloadMacManagementPackagePackageType(str, Enum):
+class DownloadMacManagementPackagePackageType(StrEnum):
     SH = "sh"
     ZIP = "zip"
 

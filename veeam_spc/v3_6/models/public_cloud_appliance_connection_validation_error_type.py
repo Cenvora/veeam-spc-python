@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudApplianceConnectionValidationErrorType(str, Enum):
+class PublicCloudApplianceConnectionValidationErrorType(StrEnum):
     CERTIFICATE = "Certificate"
     NONE = "None"
     OTHER = "Other"

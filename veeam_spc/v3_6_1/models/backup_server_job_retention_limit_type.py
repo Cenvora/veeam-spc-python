@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobRetentionLimitType(str, Enum):
+class BackupServerJobRetentionLimitType(StrEnum):
     DAYS = "Days"
     NONE = "None"
     RESTOREPOINTS = "RestorePoints"

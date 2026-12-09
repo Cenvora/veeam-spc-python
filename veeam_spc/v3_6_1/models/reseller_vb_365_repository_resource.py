@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,41 +17,41 @@ class ResellerVb365RepositoryResource:
     """
     Attributes:
         instance_uid (UUID): UID assigned to a Veeam Backup for Microsoft 365 backup repository.
-        reseller_uid (Union[Unset, UUID]): UID assigned to a reseller.
-        vb_365_resource_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 resource.
-        repository_uid (Union[Unset, UUID]): UID assigned to a backup repository.
-        proxy_uid (Union[None, UUID, Unset]): UID assigned to a backup proxy.
-        proxy_pool_uid (Union[None, UUID, Unset]): UID assigned to a backup proxy pool.
-        storage_quota (Union[None, Unset, int]): Amount of allocated storage space, in bytes.
-        is_storage_quota_unlimited (Union[Unset, bool]): Indicates whether a storage quota is unlimited. Default: False.
+        reseller_uid (UUID | Unset): UID assigned to a reseller.
+        vb_365_resource_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 resource.
+        repository_uid (UUID | Unset): UID assigned to a backup repository.
+        proxy_uid (None | Unset | UUID): UID assigned to a backup proxy.
+        proxy_pool_uid (None | Unset | UUID): UID assigned to a backup proxy pool.
+        storage_quota (int | None | Unset): Amount of allocated storage space, in bytes.
+        is_storage_quota_unlimited (bool | Unset): Indicates whether a storage quota is unlimited. Default: False.
     """
 
     instance_uid: UUID
-    reseller_uid: Union[Unset, UUID] = UNSET
-    vb_365_resource_uid: Union[Unset, UUID] = UNSET
-    repository_uid: Union[Unset, UUID] = UNSET
-    proxy_uid: Union[None, UUID, Unset] = UNSET
-    proxy_pool_uid: Union[None, UUID, Unset] = UNSET
-    storage_quota: Union[None, Unset, int] = UNSET
-    is_storage_quota_unlimited: Union[Unset, bool] = False
+    reseller_uid: UUID | Unset = UNSET
+    vb_365_resource_uid: UUID | Unset = UNSET
+    repository_uid: UUID | Unset = UNSET
+    proxy_uid: None | Unset | UUID = UNSET
+    proxy_pool_uid: None | Unset | UUID = UNSET
+    storage_quota: int | None | Unset = UNSET
+    is_storage_quota_unlimited: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         instance_uid = str(self.instance_uid)
 
-        reseller_uid: Union[Unset, str] = UNSET
+        reseller_uid: str | Unset = UNSET
         if not isinstance(self.reseller_uid, Unset):
             reseller_uid = str(self.reseller_uid)
 
-        vb_365_resource_uid: Union[Unset, str] = UNSET
+        vb_365_resource_uid: str | Unset = UNSET
         if not isinstance(self.vb_365_resource_uid, Unset):
             vb_365_resource_uid = str(self.vb_365_resource_uid)
 
-        repository_uid: Union[Unset, str] = UNSET
+        repository_uid: str | Unset = UNSET
         if not isinstance(self.repository_uid, Unset):
             repository_uid = str(self.repository_uid)
 
-        proxy_uid: Union[None, Unset, str]
+        proxy_uid: None | str | Unset
         if isinstance(self.proxy_uid, Unset):
             proxy_uid = UNSET
         elif isinstance(self.proxy_uid, UUID):
@@ -57,7 +59,7 @@ class ResellerVb365RepositoryResource:
         else:
             proxy_uid = self.proxy_uid
 
-        proxy_pool_uid: Union[None, Unset, str]
+        proxy_pool_uid: None | str | Unset
         if isinstance(self.proxy_pool_uid, Unset):
             proxy_pool_uid = UNSET
         elif isinstance(self.proxy_pool_uid, UUID):
@@ -65,7 +67,7 @@ class ResellerVb365RepositoryResource:
         else:
             proxy_pool_uid = self.proxy_pool_uid
 
-        storage_quota: Union[None, Unset, int]
+        storage_quota: int | None | Unset
         if isinstance(self.storage_quota, Unset):
             storage_quota = UNSET
         else:
@@ -98,32 +100,32 @@ class ResellerVb365RepositoryResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         instance_uid = UUID(d.pop("instanceUid"))
 
         _reseller_uid = d.pop("resellerUid", UNSET)
-        reseller_uid: Union[Unset, UUID]
+        reseller_uid: UUID | Unset
         if isinstance(_reseller_uid, Unset):
             reseller_uid = UNSET
         else:
             reseller_uid = UUID(_reseller_uid)
 
         _vb_365_resource_uid = d.pop("vb365ResourceUid", UNSET)
-        vb_365_resource_uid: Union[Unset, UUID]
+        vb_365_resource_uid: UUID | Unset
         if isinstance(_vb_365_resource_uid, Unset):
             vb_365_resource_uid = UNSET
         else:
             vb_365_resource_uid = UUID(_vb_365_resource_uid)
 
         _repository_uid = d.pop("repositoryUid", UNSET)
-        repository_uid: Union[Unset, UUID]
+        repository_uid: UUID | Unset
         if isinstance(_repository_uid, Unset):
             repository_uid = UNSET
         else:
             repository_uid = UUID(_repository_uid)
 
-        def _parse_proxy_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_proxy_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -134,13 +136,13 @@ class ResellerVb365RepositoryResource:
                 proxy_uid_type_0 = UUID(data)
 
                 return proxy_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         proxy_uid = _parse_proxy_uid(d.pop("proxyUid", UNSET))
 
-        def _parse_proxy_pool_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_proxy_pool_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -151,18 +153,18 @@ class ResellerVb365RepositoryResource:
                 proxy_pool_uid_type_0 = UUID(data)
 
                 return proxy_pool_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         proxy_pool_uid = _parse_proxy_pool_uid(d.pop("proxyPoolUid", UNSET))
 
-        def _parse_storage_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_storage_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         storage_quota = _parse_storage_quota(d.pop("storageQuota", UNSET))
 

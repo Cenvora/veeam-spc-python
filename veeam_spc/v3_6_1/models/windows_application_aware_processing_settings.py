@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,7 +14,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.share_point_account_settings import SharePointAccountSettings
     from ..models.windows_job_script_settings import WindowsJobScriptSettings
-    from ..models.windows_oracle_transaction_log_handling_settings import WindowsOracleTransactionLogHandlingSettings
+    from ..models.windows_oracle_transaction_log_handling_settings import (
+        WindowsOracleTransactionLogHandlingSettings,
+    )
     from ..models.windows_sql_server_transaction_log_handling_settings import (
         WindowsSqlServerTransactionLogHandlingSettings,
     )
@@ -25,48 +29,94 @@ T = TypeVar("T", bound="WindowsApplicationAwareProcessingSettings")
 class WindowsApplicationAwareProcessingSettings:
     """
     Attributes:
-        enabled (Union[Unset, bool]): Indicates whether the application-aware processing is enabled. Default: False.
-        transaction_log_processing_mode (Union[Unset,
-            WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode]): Application-aware processing type.
-            Default: WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode.PROCESSTRANSACTIONLOGSWITHJOB.
-        sql_server_transaction_log_handling_settings (Union[Unset, WindowsSqlServerTransactionLogHandlingSettings]):
-        oracle_transaction_log_handling_settings (Union[Unset, WindowsOracleTransactionLogHandlingSettings]):
-        share_point_account_settings (Union[Unset, SharePointAccountSettings]):
-        script_settings (Union[Unset, WindowsJobScriptSettings]):
+        enabled (bool | Unset): Indicates whether the application-aware processing is enabled. Default: False.
+        transaction_log_processing_mode (WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode | Unset):
+            Application-aware processing type. Default:
+            WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode.PROCESSTRANSACTIONLOGSWITHJOB.
+        sql_server_transaction_log_handling_settings (None | Unset | WindowsSqlServerTransactionLogHandlingSettings):
+            Transaction log handling settings for Microsoft SQL Server.
+        oracle_transaction_log_handling_settings (None | Unset | WindowsOracleTransactionLogHandlingSettings): Archived
+            log handling settings for Oracle database.
+        share_point_account_settings (None | SharePointAccountSettings | Unset): Microsoft SharePoint account settings.
+        script_settings (None | Unset | WindowsJobScriptSettings): Execution settings for pre-freeze and post-thaw
+            scripts.
     """
 
-    enabled: Union[Unset, bool] = False
-    transaction_log_processing_mode: Union[
-        Unset, WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode
-    ] = WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode.PROCESSTRANSACTIONLOGSWITHJOB
-    sql_server_transaction_log_handling_settings: Union[Unset, "WindowsSqlServerTransactionLogHandlingSettings"] = UNSET
-    oracle_transaction_log_handling_settings: Union[Unset, "WindowsOracleTransactionLogHandlingSettings"] = UNSET
-    share_point_account_settings: Union[Unset, "SharePointAccountSettings"] = UNSET
-    script_settings: Union[Unset, "WindowsJobScriptSettings"] = UNSET
+    enabled: bool | Unset = False
+    transaction_log_processing_mode: (
+        WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode | Unset
+    ) = WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode.PROCESSTRANSACTIONLOGSWITHJOB
+    sql_server_transaction_log_handling_settings: (
+        None | Unset | WindowsSqlServerTransactionLogHandlingSettings
+    ) = UNSET
+    oracle_transaction_log_handling_settings: (
+        None | Unset | WindowsOracleTransactionLogHandlingSettings
+    ) = UNSET
+    share_point_account_settings: None | SharePointAccountSettings | Unset = UNSET
+    script_settings: None | Unset | WindowsJobScriptSettings = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.share_point_account_settings import SharePointAccountSettings
+        from ..models.windows_job_script_settings import WindowsJobScriptSettings
+        from ..models.windows_oracle_transaction_log_handling_settings import (
+            WindowsOracleTransactionLogHandlingSettings,
+        )
+        from ..models.windows_sql_server_transaction_log_handling_settings import (
+            WindowsSqlServerTransactionLogHandlingSettings,
+        )
+
         enabled = self.enabled
 
-        transaction_log_processing_mode: Union[Unset, str] = UNSET
+        transaction_log_processing_mode: str | Unset = UNSET
         if not isinstance(self.transaction_log_processing_mode, Unset):
             transaction_log_processing_mode = self.transaction_log_processing_mode.value
 
-        sql_server_transaction_log_handling_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.sql_server_transaction_log_handling_settings, Unset):
-            sql_server_transaction_log_handling_settings = self.sql_server_transaction_log_handling_settings.to_dict()
+        sql_server_transaction_log_handling_settings: dict[str, Any] | None | Unset
+        if isinstance(self.sql_server_transaction_log_handling_settings, Unset):
+            sql_server_transaction_log_handling_settings = UNSET
+        elif isinstance(
+            self.sql_server_transaction_log_handling_settings,
+            WindowsSqlServerTransactionLogHandlingSettings,
+        ):
+            sql_server_transaction_log_handling_settings = (
+                self.sql_server_transaction_log_handling_settings.to_dict()
+            )
+        else:
+            sql_server_transaction_log_handling_settings = (
+                self.sql_server_transaction_log_handling_settings
+            )
 
-        oracle_transaction_log_handling_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.oracle_transaction_log_handling_settings, Unset):
-            oracle_transaction_log_handling_settings = self.oracle_transaction_log_handling_settings.to_dict()
+        oracle_transaction_log_handling_settings: dict[str, Any] | None | Unset
+        if isinstance(self.oracle_transaction_log_handling_settings, Unset):
+            oracle_transaction_log_handling_settings = UNSET
+        elif isinstance(
+            self.oracle_transaction_log_handling_settings,
+            WindowsOracleTransactionLogHandlingSettings,
+        ):
+            oracle_transaction_log_handling_settings = (
+                self.oracle_transaction_log_handling_settings.to_dict()
+            )
+        else:
+            oracle_transaction_log_handling_settings = (
+                self.oracle_transaction_log_handling_settings
+            )
 
-        share_point_account_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.share_point_account_settings, Unset):
+        share_point_account_settings: dict[str, Any] | None | Unset
+        if isinstance(self.share_point_account_settings, Unset):
+            share_point_account_settings = UNSET
+        elif isinstance(self.share_point_account_settings, SharePointAccountSettings):
             share_point_account_settings = self.share_point_account_settings.to_dict()
+        else:
+            share_point_account_settings = self.share_point_account_settings
 
-        script_settings: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.script_settings, Unset):
+        script_settings: dict[str, Any] | None | Unset
+        if isinstance(self.script_settings, Unset):
+            script_settings = UNSET
+        elif isinstance(self.script_settings, WindowsJobScriptSettings):
             script_settings = self.script_settings.to_dict()
+        else:
+            script_settings = self.script_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -76,9 +126,13 @@ class WindowsApplicationAwareProcessingSettings:
         if transaction_log_processing_mode is not UNSET:
             field_dict["transactionLogProcessingMode"] = transaction_log_processing_mode
         if sql_server_transaction_log_handling_settings is not UNSET:
-            field_dict["sqlServerTransactionLogHandlingSettings"] = sql_server_transaction_log_handling_settings
+            field_dict["sqlServerTransactionLogHandlingSettings"] = (
+                sql_server_transaction_log_handling_settings
+            )
         if oracle_transaction_log_handling_settings is not UNSET:
-            field_dict["oracleTransactionLogHandlingSettings"] = oracle_transaction_log_handling_settings
+            field_dict["oracleTransactionLogHandlingSettings"] = (
+                oracle_transaction_log_handling_settings
+            )
         if share_point_account_settings is not UNSET:
             field_dict["sharePointAccountSettings"] = share_point_account_settings
         if script_settings is not UNSET:
@@ -87,7 +141,7 @@ class WindowsApplicationAwareProcessingSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.share_point_account_settings import SharePointAccountSettings
         from ..models.windows_job_script_settings import WindowsJobScriptSettings
         from ..models.windows_oracle_transaction_log_handling_settings import (
@@ -101,47 +155,114 @@ class WindowsApplicationAwareProcessingSettings:
         enabled = d.pop("enabled", UNSET)
 
         _transaction_log_processing_mode = d.pop("transactionLogProcessingMode", UNSET)
-        transaction_log_processing_mode: Union[
-            Unset, WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode
-        ]
+        transaction_log_processing_mode: (
+            WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode
+            | Unset
+        )
         if isinstance(_transaction_log_processing_mode, Unset):
             transaction_log_processing_mode = UNSET
         else:
-            transaction_log_processing_mode = WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode(
-                _transaction_log_processing_mode
+            transaction_log_processing_mode = (
+                WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode(
+                    _transaction_log_processing_mode
+                )
             )
 
-        _sql_server_transaction_log_handling_settings = d.pop("sqlServerTransactionLogHandlingSettings", UNSET)
-        sql_server_transaction_log_handling_settings: Union[Unset, WindowsSqlServerTransactionLogHandlingSettings]
-        if isinstance(_sql_server_transaction_log_handling_settings, Unset):
-            sql_server_transaction_log_handling_settings = UNSET
-        else:
-            sql_server_transaction_log_handling_settings = WindowsSqlServerTransactionLogHandlingSettings.from_dict(
-                _sql_server_transaction_log_handling_settings
+        def _parse_sql_server_transaction_log_handling_settings(
+            data: object,
+        ) -> None | Unset | WindowsSqlServerTransactionLogHandlingSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                sql_server_transaction_log_handling_settings_type_0 = (
+                    WindowsSqlServerTransactionLogHandlingSettings.from_dict(data)
+                )
+
+                return sql_server_transaction_log_handling_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None | Unset | WindowsSqlServerTransactionLogHandlingSettings, data
             )
 
-        _oracle_transaction_log_handling_settings = d.pop("oracleTransactionLogHandlingSettings", UNSET)
-        oracle_transaction_log_handling_settings: Union[Unset, WindowsOracleTransactionLogHandlingSettings]
-        if isinstance(_oracle_transaction_log_handling_settings, Unset):
-            oracle_transaction_log_handling_settings = UNSET
-        else:
-            oracle_transaction_log_handling_settings = WindowsOracleTransactionLogHandlingSettings.from_dict(
-                _oracle_transaction_log_handling_settings
+        sql_server_transaction_log_handling_settings = (
+            _parse_sql_server_transaction_log_handling_settings(
+                d.pop("sqlServerTransactionLogHandlingSettings", UNSET)
+            )
+        )
+
+        def _parse_oracle_transaction_log_handling_settings(
+            data: object,
+        ) -> None | Unset | WindowsOracleTransactionLogHandlingSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                oracle_transaction_log_handling_settings_type_0 = (
+                    WindowsOracleTransactionLogHandlingSettings.from_dict(data)
+                )
+
+                return oracle_transaction_log_handling_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None | Unset | WindowsOracleTransactionLogHandlingSettings, data
             )
 
-        _share_point_account_settings = d.pop("sharePointAccountSettings", UNSET)
-        share_point_account_settings: Union[Unset, SharePointAccountSettings]
-        if isinstance(_share_point_account_settings, Unset):
-            share_point_account_settings = UNSET
-        else:
-            share_point_account_settings = SharePointAccountSettings.from_dict(_share_point_account_settings)
+        oracle_transaction_log_handling_settings = (
+            _parse_oracle_transaction_log_handling_settings(
+                d.pop("oracleTransactionLogHandlingSettings", UNSET)
+            )
+        )
 
-        _script_settings = d.pop("scriptSettings", UNSET)
-        script_settings: Union[Unset, WindowsJobScriptSettings]
-        if isinstance(_script_settings, Unset):
-            script_settings = UNSET
-        else:
-            script_settings = WindowsJobScriptSettings.from_dict(_script_settings)
+        def _parse_share_point_account_settings(
+            data: object,
+        ) -> None | SharePointAccountSettings | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                share_point_account_settings_type_0 = (
+                    SharePointAccountSettings.from_dict(data)
+                )
+
+                return share_point_account_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SharePointAccountSettings | Unset, data)
+
+        share_point_account_settings = _parse_share_point_account_settings(
+            d.pop("sharePointAccountSettings", UNSET)
+        )
+
+        def _parse_script_settings(
+            data: object,
+        ) -> None | Unset | WindowsJobScriptSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                script_settings_type_0 = WindowsJobScriptSettings.from_dict(data)
+
+                return script_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsJobScriptSettings, data)
+
+        script_settings = _parse_script_settings(d.pop("scriptSettings", UNSET))
 
         windows_application_aware_processing_settings = cls(
             enabled=enabled,

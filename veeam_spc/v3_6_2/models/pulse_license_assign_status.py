@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PulseLicenseAssignStatus(str, Enum):
+class PulseLicenseAssignStatus(StrEnum):
     ASSIGNED = "Assigned"
     ASSIGNING = "Assigning"
     EDITING = "Editing"

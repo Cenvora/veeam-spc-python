@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,16 +16,16 @@ T = TypeVar("T", bound="BackupServerJobScheduleOptionsChaining")
 class BackupServerJobScheduleOptionsChaining:
     """
     Attributes:
-        previous_job_id (Union[None, UUID, Unset]): UID assigned to the previous job in a chain.
-        previous_job_name (Union[None, Unset, str]): Name of the previous job in a chain.
+        previous_job_id (None | Unset | UUID): UID assigned to the previous job in a chain.
+        previous_job_name (None | str | Unset): Name of the previous job in a chain.
     """
 
-    previous_job_id: Union[None, UUID, Unset] = UNSET
-    previous_job_name: Union[None, Unset, str] = UNSET
+    previous_job_id: None | Unset | UUID = UNSET
+    previous_job_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        previous_job_id: Union[None, Unset, str]
+        previous_job_id: None | str | Unset
         if isinstance(self.previous_job_id, Unset):
             previous_job_id = UNSET
         elif isinstance(self.previous_job_id, UUID):
@@ -31,7 +33,7 @@ class BackupServerJobScheduleOptionsChaining:
         else:
             previous_job_id = self.previous_job_id
 
-        previous_job_name: Union[None, Unset, str]
+        previous_job_name: None | str | Unset
         if isinstance(self.previous_job_name, Unset):
             previous_job_name = UNSET
         else:
@@ -48,10 +50,10 @@ class BackupServerJobScheduleOptionsChaining:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_previous_job_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_previous_job_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -62,18 +64,18 @@ class BackupServerJobScheduleOptionsChaining:
                 previous_job_id_type_0 = UUID(data)
 
                 return previous_job_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         previous_job_id = _parse_previous_job_id(d.pop("previousJobId", UNSET))
 
-        def _parse_previous_job_name(data: object) -> Union[None, Unset, str]:
+        def _parse_previous_job_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         previous_job_name = _parse_previous_job_name(d.pop("previousJobName", UNSET))
 

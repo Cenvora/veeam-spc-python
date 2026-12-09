@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,7 +13,10 @@ if TYPE_CHECKING:
     from ..models.response_metadata_type_0 import ResponseMetadataType0
 
 
-T = TypeVar("T", bound="CheckVb365Microsoft365OrganizationCertificateExistenceInTheStorageResponse200")
+T = TypeVar(
+    "T",
+    bound="CheckVb365Microsoft365OrganizationCertificateExistenceInTheStorageResponse200",
+)
 
 
 @_attrs_define
@@ -70,7 +73,7 @@ class CheckVb365Microsoft365OrganizationCertificateExistenceInTheStorageResponse
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
         from ..models.response_metadata_type_0 import ResponseMetadataType0
 
@@ -85,7 +88,9 @@ class CheckVb365Microsoft365OrganizationCertificateExistenceInTheStorageResponse
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_response_metadata_type_0 = ResponseMetadataType0.from_dict(data)
+                componentsschemas_response_metadata_type_0 = (
+                    ResponseMetadataType0.from_dict(data)
+                )
 
                 return componentsschemas_response_metadata_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -105,7 +110,9 @@ class CheckVb365Microsoft365OrganizationCertificateExistenceInTheStorageResponse
                 errors_type_0 = []
                 _errors_type_0 = data
                 for errors_type_0_item_data in _errors_type_0:
-                    errors_type_0_item = ResponseError.from_dict(errors_type_0_item_data)
+                    errors_type_0_item = ResponseError.from_dict(
+                        errors_type_0_item_data
+                    )
 
                     errors_type_0.append(errors_type_0_item)
 

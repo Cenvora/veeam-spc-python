@@ -2,14 +2,16 @@ from http import HTTPStatus
 from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.create_windows_network_based_discovery_rule_response_200 import (
     CreateWindowsNetworkBasedDiscoveryRuleResponse200,
 )
 from ...models.error_response import ErrorResponse
-from ...models.windows_network_based_discovery_rule_input import WindowsNetworkBasedDiscoveryRuleInput
+from ...models.windows_network_based_discovery_rule_input import (
+    WindowsNetworkBasedDiscoveryRuleInput,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -48,10 +50,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateWindowsNetworkBasedDiscoveryRuleResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateWindowsNetworkBasedDiscoveryRuleResponse200.from_dict(response.json())
+        response_200 = CreateWindowsNetworkBasedDiscoveryRuleResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -65,7 +69,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | CreateWindowsNetworkBasedDiscoveryRuleResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -83,7 +87,7 @@ def sync_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateWindowsNetworkBasedDiscoveryRuleResponse200 | ErrorResponse]:
-    r"""Create Network-Based Discovery Rule for Windows
+    """Create Network-Based Discovery Rule for Windows
 
      Creates a Windows network-based discovery rule.
 
@@ -95,7 +99,7 @@ def sync_detailed(
             'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5', 'networks': [{'networkName':
             'Production', 'firstIp': '172.28.53.1', 'lastIp': '172.28.53.2', 'trustOptions': None}],
             'useMasterManagementAgentCredentials': True, 'accessAccount': {'userName':
-            '.\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
+            '.\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
             'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer'], 'applications':
             ['MicrosoftExchangeServer'], 'customApplication': None, 'platforms':
             ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings': {'isEnabled': True,
@@ -113,7 +117,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateWindowsNetworkBasedDiscoveryRuleResponse200 | ErrorResponse]
@@ -141,7 +145,7 @@ def sync(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateWindowsNetworkBasedDiscoveryRuleResponse200 | ErrorResponse | None:
-    r"""Create Network-Based Discovery Rule for Windows
+    """Create Network-Based Discovery Rule for Windows
 
      Creates a Windows network-based discovery rule.
 
@@ -153,7 +157,7 @@ def sync(
             'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5', 'networks': [{'networkName':
             'Production', 'firstIp': '172.28.53.1', 'lastIp': '172.28.53.2', 'trustOptions': None}],
             'useMasterManagementAgentCredentials': True, 'accessAccount': {'userName':
-            '.\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
+            '.\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
             'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer'], 'applications':
             ['MicrosoftExchangeServer'], 'customApplication': None, 'platforms':
             ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings': {'isEnabled': True,
@@ -171,7 +175,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateWindowsNetworkBasedDiscoveryRuleResponse200 | ErrorResponse
@@ -194,7 +198,7 @@ async def asyncio_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateWindowsNetworkBasedDiscoveryRuleResponse200 | ErrorResponse]:
-    r"""Create Network-Based Discovery Rule for Windows
+    """Create Network-Based Discovery Rule for Windows
 
      Creates a Windows network-based discovery rule.
 
@@ -206,7 +210,7 @@ async def asyncio_detailed(
             'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5', 'networks': [{'networkName':
             'Production', 'firstIp': '172.28.53.1', 'lastIp': '172.28.53.2', 'trustOptions': None}],
             'useMasterManagementAgentCredentials': True, 'accessAccount': {'userName':
-            '.\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
+            '.\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
             'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer'], 'applications':
             ['MicrosoftExchangeServer'], 'customApplication': None, 'platforms':
             ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings': {'isEnabled': True,
@@ -224,7 +228,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateWindowsNetworkBasedDiscoveryRuleResponse200 | ErrorResponse]
@@ -250,7 +254,7 @@ async def asyncio(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateWindowsNetworkBasedDiscoveryRuleResponse200 | ErrorResponse | None:
-    r"""Create Network-Based Discovery Rule for Windows
+    """Create Network-Based Discovery Rule for Windows
 
      Creates a Windows network-based discovery rule.
 
@@ -262,7 +266,7 @@ async def asyncio(
             'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5', 'networks': [{'networkName':
             'Production', 'firstIp': '172.28.53.1', 'lastIp': '172.28.53.2', 'trustOptions': None}],
             'useMasterManagementAgentCredentials': True, 'accessAccount': {'userName':
-            '.\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
+            '.\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
             'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer'], 'applications':
             ['MicrosoftExchangeServer'], 'customApplication': None, 'platforms':
             ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings': {'isEnabled': True,
@@ -280,7 +284,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateWindowsNetworkBasedDiscoveryRuleResponse200 | ErrorResponse

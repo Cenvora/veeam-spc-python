@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentAssignedBackupPolicyStatus(str, Enum):
+class BackupAgentAssignedBackupPolicyStatus(StrEnum):
     APPLIED = "Applied"
     APPLYING = "Applying"
     FAILED = "Failed"

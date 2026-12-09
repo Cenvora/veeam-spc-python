@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,7 +14,9 @@ if TYPE_CHECKING:
     from ..models.linux_backup_target import LinuxBackupTarget
     from ..models.linux_gfs_retention_settings import LinuxGfsRetentionSettings
     from ..models.linux_indexing_settings import LinuxIndexingSettings
-    from ..models.linux_job_application_aware_processing_settings import LinuxJobApplicationAwareProcessingSettings
+    from ..models.linux_job_application_aware_processing_settings import (
+        LinuxJobApplicationAwareProcessingSettings,
+    )
     from ..models.linux_job_retention_settings import LinuxJobRetentionSettings
     from ..models.linux_job_schedule_settings import LinuxJobScheduleSettings
     from ..models.linux_job_script_settings import LinuxJobScriptSettings
@@ -30,26 +32,39 @@ class LinuxBackupJobConfiguration:
         backup_source (LinuxBackupSource):
         backup_target (LinuxBackupTarget):
         backup_storage (LinuxBackupStorage | Unset):
-        indexing_settings (LinuxIndexingSettings | Unset):
-        script_settings (LinuxJobScriptSettings | Unset):
+        indexing_settings (LinuxIndexingSettings | None | Unset): Guest OS indexing settings.
+        script_settings (LinuxJobScriptSettings | None | Unset): Execution settings for job and snapshot scripts.
         retention_settings (LinuxJobRetentionSettings | Unset):
         schedule_settings (LinuxJobScheduleSettings | Unset):
-        application_aware_processing_settings (LinuxJobApplicationAwareProcessingSettings | Unset):
-        gfs_retention_settings (LinuxGfsRetentionSettings | Unset):
+        application_aware_processing_settings (LinuxJobApplicationAwareProcessingSettings | None | Unset): Application-
+            aware processing settings.
+        gfs_retention_settings (LinuxGfsRetentionSettings | None | Unset): GFS retention policy settings for the backup
+            job.
+            > The null value indicates that GFS retention is disabled. <br>
+            > Available only to Veeam Agent for Linux starting from version 6.0.'
     """
 
     backup_source: LinuxBackupSource
     backup_target: LinuxBackupTarget
     backup_storage: LinuxBackupStorage | Unset = UNSET
-    indexing_settings: LinuxIndexingSettings | Unset = UNSET
-    script_settings: LinuxJobScriptSettings | Unset = UNSET
+    indexing_settings: LinuxIndexingSettings | None | Unset = UNSET
+    script_settings: LinuxJobScriptSettings | None | Unset = UNSET
     retention_settings: LinuxJobRetentionSettings | Unset = UNSET
     schedule_settings: LinuxJobScheduleSettings | Unset = UNSET
-    application_aware_processing_settings: LinuxJobApplicationAwareProcessingSettings | Unset = UNSET
-    gfs_retention_settings: LinuxGfsRetentionSettings | Unset = UNSET
+    application_aware_processing_settings: (
+        LinuxJobApplicationAwareProcessingSettings | None | Unset
+    ) = UNSET
+    gfs_retention_settings: LinuxGfsRetentionSettings | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.linux_gfs_retention_settings import LinuxGfsRetentionSettings
+        from ..models.linux_indexing_settings import LinuxIndexingSettings
+        from ..models.linux_job_application_aware_processing_settings import (
+            LinuxJobApplicationAwareProcessingSettings,
+        )
+        from ..models.linux_job_script_settings import LinuxJobScriptSettings
+
         backup_source = self.backup_source.to_dict()
 
         backup_target = self.backup_target.to_dict()
@@ -58,13 +73,21 @@ class LinuxBackupJobConfiguration:
         if not isinstance(self.backup_storage, Unset):
             backup_storage = self.backup_storage.to_dict()
 
-        indexing_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.indexing_settings, Unset):
+        indexing_settings: dict[str, Any] | None | Unset
+        if isinstance(self.indexing_settings, Unset):
+            indexing_settings = UNSET
+        elif isinstance(self.indexing_settings, LinuxIndexingSettings):
             indexing_settings = self.indexing_settings.to_dict()
+        else:
+            indexing_settings = self.indexing_settings
 
-        script_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.script_settings, Unset):
+        script_settings: dict[str, Any] | None | Unset
+        if isinstance(self.script_settings, Unset):
+            script_settings = UNSET
+        elif isinstance(self.script_settings, LinuxJobScriptSettings):
             script_settings = self.script_settings.to_dict()
+        else:
+            script_settings = self.script_settings
 
         retention_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.retention_settings, Unset):
@@ -74,13 +97,28 @@ class LinuxBackupJobConfiguration:
         if not isinstance(self.schedule_settings, Unset):
             schedule_settings = self.schedule_settings.to_dict()
 
-        application_aware_processing_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.application_aware_processing_settings, Unset):
-            application_aware_processing_settings = self.application_aware_processing_settings.to_dict()
+        application_aware_processing_settings: dict[str, Any] | None | Unset
+        if isinstance(self.application_aware_processing_settings, Unset):
+            application_aware_processing_settings = UNSET
+        elif isinstance(
+            self.application_aware_processing_settings,
+            LinuxJobApplicationAwareProcessingSettings,
+        ):
+            application_aware_processing_settings = (
+                self.application_aware_processing_settings.to_dict()
+            )
+        else:
+            application_aware_processing_settings = (
+                self.application_aware_processing_settings
+            )
 
-        gfs_retention_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.gfs_retention_settings, Unset):
+        gfs_retention_settings: dict[str, Any] | None | Unset
+        if isinstance(self.gfs_retention_settings, Unset):
+            gfs_retention_settings = UNSET
+        elif isinstance(self.gfs_retention_settings, LinuxGfsRetentionSettings):
             gfs_retention_settings = self.gfs_retention_settings.to_dict()
+        else:
+            gfs_retention_settings = self.gfs_retention_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -101,20 +139,24 @@ class LinuxBackupJobConfiguration:
         if schedule_settings is not UNSET:
             field_dict["scheduleSettings"] = schedule_settings
         if application_aware_processing_settings is not UNSET:
-            field_dict["applicationAwareProcessingSettings"] = application_aware_processing_settings
+            field_dict["applicationAwareProcessingSettings"] = (
+                application_aware_processing_settings
+            )
         if gfs_retention_settings is not UNSET:
             field_dict["gfsRetentionSettings"] = gfs_retention_settings
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_backup_source import LinuxBackupSource
         from ..models.linux_backup_storage import LinuxBackupStorage
         from ..models.linux_backup_target import LinuxBackupTarget
         from ..models.linux_gfs_retention_settings import LinuxGfsRetentionSettings
         from ..models.linux_indexing_settings import LinuxIndexingSettings
-        from ..models.linux_job_application_aware_processing_settings import LinuxJobApplicationAwareProcessingSettings
+        from ..models.linux_job_application_aware_processing_settings import (
+            LinuxJobApplicationAwareProcessingSettings,
+        )
         from ..models.linux_job_retention_settings import LinuxJobRetentionSettings
         from ..models.linux_job_schedule_settings import LinuxJobScheduleSettings
         from ..models.linux_job_script_settings import LinuxJobScriptSettings
@@ -131,26 +173,52 @@ class LinuxBackupJobConfiguration:
         else:
             backup_storage = LinuxBackupStorage.from_dict(_backup_storage)
 
-        _indexing_settings = d.pop("indexingSettings", UNSET)
-        indexing_settings: LinuxIndexingSettings | Unset
-        if isinstance(_indexing_settings, Unset):
-            indexing_settings = UNSET
-        else:
-            indexing_settings = LinuxIndexingSettings.from_dict(_indexing_settings)
+        def _parse_indexing_settings(
+            data: object,
+        ) -> LinuxIndexingSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                indexing_settings_type_0 = LinuxIndexingSettings.from_dict(data)
 
-        _script_settings = d.pop("scriptSettings", UNSET)
-        script_settings: LinuxJobScriptSettings | Unset
-        if isinstance(_script_settings, Unset):
-            script_settings = UNSET
-        else:
-            script_settings = LinuxJobScriptSettings.from_dict(_script_settings)
+                return indexing_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(LinuxIndexingSettings | None | Unset, data)
+
+        indexing_settings = _parse_indexing_settings(d.pop("indexingSettings", UNSET))
+
+        def _parse_script_settings(
+            data: object,
+        ) -> LinuxJobScriptSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                script_settings_type_0 = LinuxJobScriptSettings.from_dict(data)
+
+                return script_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(LinuxJobScriptSettings | None | Unset, data)
+
+        script_settings = _parse_script_settings(d.pop("scriptSettings", UNSET))
 
         _retention_settings = d.pop("retentionSettings", UNSET)
         retention_settings: LinuxJobRetentionSettings | Unset
         if isinstance(_retention_settings, Unset):
             retention_settings = UNSET
         else:
-            retention_settings = LinuxJobRetentionSettings.from_dict(_retention_settings)
+            retention_settings = LinuxJobRetentionSettings.from_dict(
+                _retention_settings
+            )
 
         _schedule_settings = d.pop("scheduleSettings", UNSET)
         schedule_settings: LinuxJobScheduleSettings | Unset
@@ -159,21 +227,53 @@ class LinuxBackupJobConfiguration:
         else:
             schedule_settings = LinuxJobScheduleSettings.from_dict(_schedule_settings)
 
-        _application_aware_processing_settings = d.pop("applicationAwareProcessingSettings", UNSET)
-        application_aware_processing_settings: LinuxJobApplicationAwareProcessingSettings | Unset
-        if isinstance(_application_aware_processing_settings, Unset):
-            application_aware_processing_settings = UNSET
-        else:
-            application_aware_processing_settings = LinuxJobApplicationAwareProcessingSettings.from_dict(
-                _application_aware_processing_settings
-            )
+        def _parse_application_aware_processing_settings(
+            data: object,
+        ) -> LinuxJobApplicationAwareProcessingSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                application_aware_processing_settings_type_0 = (
+                    LinuxJobApplicationAwareProcessingSettings.from_dict(data)
+                )
 
-        _gfs_retention_settings = d.pop("gfsRetentionSettings", UNSET)
-        gfs_retention_settings: LinuxGfsRetentionSettings | Unset
-        if isinstance(_gfs_retention_settings, Unset):
-            gfs_retention_settings = UNSET
-        else:
-            gfs_retention_settings = LinuxGfsRetentionSettings.from_dict(_gfs_retention_settings)
+                return application_aware_processing_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(LinuxJobApplicationAwareProcessingSettings | None | Unset, data)
+
+        application_aware_processing_settings = (
+            _parse_application_aware_processing_settings(
+                d.pop("applicationAwareProcessingSettings", UNSET)
+            )
+        )
+
+        def _parse_gfs_retention_settings(
+            data: object,
+        ) -> LinuxGfsRetentionSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                gfs_retention_settings_type_0 = LinuxGfsRetentionSettings.from_dict(
+                    data
+                )
+
+                return gfs_retention_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(LinuxGfsRetentionSettings | None | Unset, data)
+
+        gfs_retention_settings = _parse_gfs_retention_settings(
+            d.pop("gfsRetentionSettings", UNSET)
+        )
 
         linux_backup_job_configuration = cls(
             backup_source=backup_source,

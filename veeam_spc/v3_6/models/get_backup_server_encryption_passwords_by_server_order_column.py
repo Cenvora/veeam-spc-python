@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetBackupServerEncryptionPasswordsByServerOrderColumn(str, Enum):
+class GetBackupServerEncryptionPasswordsByServerOrderColumn(StrEnum):
     HINT = "Hint"
     MODIFICATIONTIME = "ModificationTime"
 

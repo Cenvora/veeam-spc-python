@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,14 +18,14 @@ class BackupServerCredentialsStandardInputType0:
     Attributes:
         username (str): User name.
         password (str): Password.
-        description (Union[None, Unset, str]): Credentials description.
-        mapped_organization_uid (Union[None, UUID, Unset]): UID of a company to whom credentials are assigned.
+        description (None | str | Unset): Credentials description.
+        mapped_organization_uid (None | Unset | UUID): UID of a company to whom credentials are assigned.
     """
 
     username: str
     password: str
-    description: Union[None, Unset, str] = UNSET
-    mapped_organization_uid: Union[None, UUID, Unset] = UNSET
+    description: None | str | Unset = UNSET
+    mapped_organization_uid: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,13 +33,13 @@ class BackupServerCredentialsStandardInputType0:
 
         password = self.password
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        mapped_organization_uid: Union[None, Unset, str]
+        mapped_organization_uid: None | str | Unset
         if isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         elif isinstance(self.mapped_organization_uid, UUID):
@@ -61,22 +63,22 @@ class BackupServerCredentialsStandardInputType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         username = d.pop("username")
 
         password = d.pop("password")
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_mapped_organization_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_mapped_organization_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -87,11 +89,13 @@ class BackupServerCredentialsStandardInputType0:
                 mapped_organization_uid_type_0 = UUID(data)
 
                 return mapped_organization_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
         backup_server_credentials_standard_input_type_0 = cls(
             username=username,

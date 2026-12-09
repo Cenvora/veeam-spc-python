@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class JobSessionHeatmapPlatformType(str, Enum):
+class JobSessionHeatmapPlatformType(StrEnum):
     AHV = "AHV"
     AWS = "Aws"
     AZURE = "Azure"

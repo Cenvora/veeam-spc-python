@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,12 +9,16 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_job_linked_job_object import BackupServerJobLinkedJobObject
+    from ..models.backup_server_job_linked_job_object import (
+        BackupServerJobLinkedJobObject,
+    )
     from ..models.response_error import ResponseError
     from ..models.response_metadata_type_0 import ResponseMetadataType0
 
 
-T = TypeVar("T", bound="GetBackupServerBackupTapeJobsLinkedJobObjectsByServerResponse200")
+T = TypeVar(
+    "T", bound="GetBackupServerBackupTapeJobsLinkedJobObjectsByServerResponse200"
+)
 
 
 @_attrs_define
@@ -74,8 +78,10 @@ class GetBackupServerBackupTapeJobsLinkedJobObjectsByServerResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_job_linked_job_object import BackupServerJobLinkedJobObject
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_job_linked_job_object import (
+            BackupServerJobLinkedJobObject,
+        )
         from ..models.response_error import ResponseError
         from ..models.response_metadata_type_0 import ResponseMetadataType0
 
@@ -95,7 +101,9 @@ class GetBackupServerBackupTapeJobsLinkedJobObjectsByServerResponse200:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_response_metadata_type_0 = ResponseMetadataType0.from_dict(data)
+                componentsschemas_response_metadata_type_0 = (
+                    ResponseMetadataType0.from_dict(data)
+                )
 
                 return componentsschemas_response_metadata_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -115,7 +123,9 @@ class GetBackupServerBackupTapeJobsLinkedJobObjectsByServerResponse200:
                 errors_type_0 = []
                 _errors_type_0 = data
                 for errors_type_0_item_data in _errors_type_0:
-                    errors_type_0_item = ResponseError.from_dict(errors_type_0_item_data)
+                    errors_type_0_item = ResponseError.from_dict(
+                        errors_type_0_item_data
+                    )
 
                     errors_type_0.append(errors_type_0_item)
 
@@ -126,14 +136,18 @@ class GetBackupServerBackupTapeJobsLinkedJobObjectsByServerResponse200:
 
         errors = _parse_errors(d.pop("errors", UNSET))
 
-        get_backup_server_backup_tape_jobs_linked_job_objects_by_server_response_200 = cls(
-            data=data,
-            meta=meta,
-            errors=errors,
+        get_backup_server_backup_tape_jobs_linked_job_objects_by_server_response_200 = (
+            cls(
+                data=data,
+                meta=meta,
+                errors=errors,
+            )
         )
 
         get_backup_server_backup_tape_jobs_linked_job_objects_by_server_response_200.additional_properties = d
-        return get_backup_server_backup_tape_jobs_linked_job_objects_by_server_response_200
+        return (
+            get_backup_server_backup_tape_jobs_linked_job_objects_by_server_response_200
+        )
 
     @property
     def additional_keys(self) -> list[str]:

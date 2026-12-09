@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -46,7 +46,7 @@ class PublicCloudAzureNewApplianceInputIpAddress:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.public_cloud_azure_new_appliance_input_ip_address_appliance_ip import (
             PublicCloudAzureNewApplianceInputIpAddressApplianceIp,
         )
@@ -54,7 +54,9 @@ class PublicCloudAzureNewApplianceInputIpAddress:
         d = dict(src_dict)
         backup_server_ip_addresses = d.pop("backupServerIpAddresses")
 
-        appliance_ip = PublicCloudAzureNewApplianceInputIpAddressApplianceIp.from_dict(d.pop("applianceIp"))
+        appliance_ip = PublicCloudAzureNewApplianceInputIpAddressApplianceIp.from_dict(
+            d.pop("applianceIp")
+        )
 
         public_cloud_azure_new_appliance_input_ip_address = cls(
             backup_server_ip_addresses=backup_server_ip_addresses,

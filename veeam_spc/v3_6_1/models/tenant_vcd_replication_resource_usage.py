@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,31 +16,30 @@ T = TypeVar("T", bound="TenantVcdReplicationResourceUsage")
 class TenantVcdReplicationResourceUsage:
     """
     Attributes:
-        data_center_uid (Union[Unset, UUID]): UID assigned to a VMware Cloud Director replication resource.
-        company_uid (Union[None, UUID, Unset]): UID assigned to a company.
-        tenant_uid (Union[Unset, UUID]): UID assigned to a tenant.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect server on which a management agent is
-            installed.
-        cpu_count_consumed (Union[Unset, int]): Number of replicated VMs CPUs.
-        memory_usage (Union[Unset, int]): Amount of RAM consumed by company replicas, in bytes.
-        storage_usage (Union[Unset, int]): Amount of space consumed by company replicas, in bytes.
+        data_center_uid (UUID | Unset): UID assigned to a VMware Cloud Director replication resource.
+        company_uid (None | Unset | UUID): UID assigned to a company.
+        tenant_uid (UUID | Unset): UID assigned to a tenant.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect server on which a management agent is installed.
+        cpu_count_consumed (int | Unset): Number of replicated VMs CPUs.
+        memory_usage (int | Unset): Amount of RAM consumed by company replicas, in bytes.
+        storage_usage (int | Unset): Amount of space consumed by company replicas, in bytes.
     """
 
-    data_center_uid: Union[Unset, UUID] = UNSET
-    company_uid: Union[None, UUID, Unset] = UNSET
-    tenant_uid: Union[Unset, UUID] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    cpu_count_consumed: Union[Unset, int] = UNSET
-    memory_usage: Union[Unset, int] = UNSET
-    storage_usage: Union[Unset, int] = UNSET
+    data_center_uid: UUID | Unset = UNSET
+    company_uid: None | Unset | UUID = UNSET
+    tenant_uid: UUID | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    cpu_count_consumed: int | Unset = UNSET
+    memory_usage: int | Unset = UNSET
+    storage_usage: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        data_center_uid: Union[Unset, str] = UNSET
+        data_center_uid: str | Unset = UNSET
         if not isinstance(self.data_center_uid, Unset):
             data_center_uid = str(self.data_center_uid)
 
-        company_uid: Union[None, Unset, str]
+        company_uid: None | str | Unset
         if isinstance(self.company_uid, Unset):
             company_uid = UNSET
         elif isinstance(self.company_uid, UUID):
@@ -46,11 +47,11 @@ class TenantVcdReplicationResourceUsage:
         else:
             company_uid = self.company_uid
 
-        tenant_uid: Union[Unset, str] = UNSET
+        tenant_uid: str | Unset = UNSET
         if not isinstance(self.tenant_uid, Unset):
             tenant_uid = str(self.tenant_uid)
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
@@ -81,16 +82,16 @@ class TenantVcdReplicationResourceUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _data_center_uid = d.pop("dataCenterUid", UNSET)
-        data_center_uid: Union[Unset, UUID]
+        data_center_uid: UUID | Unset
         if isinstance(_data_center_uid, Unset):
             data_center_uid = UNSET
         else:
             data_center_uid = UUID(_data_center_uid)
 
-        def _parse_company_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_company_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -101,21 +102,21 @@ class TenantVcdReplicationResourceUsage:
                 company_uid_type_0 = UUID(data)
 
                 return company_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         company_uid = _parse_company_uid(d.pop("companyUid", UNSET))
 
         _tenant_uid = d.pop("tenantUid", UNSET)
-        tenant_uid: Union[Unset, UUID]
+        tenant_uid: UUID | Unset
         if isinstance(_tenant_uid, Unset):
             tenant_uid = UNSET
         else:
             tenant_uid = UUID(_tenant_uid)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:

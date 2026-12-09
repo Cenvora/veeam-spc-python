@@ -1,14 +1,19 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.vb_365_organization_base_cloud_authenticated_method import Vb365OrganizationBaseCloudAuthenticatedMethod
-from ..models.vb_365_organization_base_protected_services_item import Vb365OrganizationBaseProtectedServicesItem
+from ..models.vb_365_organization_base_cloud_authenticated_method import (
+    Vb365OrganizationBaseCloudAuthenticatedMethod,
+)
+from ..models.vb_365_organization_base_protected_services_item import (
+    Vb365OrganizationBaseProtectedServicesItem,
+)
 from ..models.vb_365_organization_base_region import Vb365OrganizationBaseRegion
 from ..models.vb_365_organization_base_type import Vb365OrganizationBaseType
 from ..types import UNSET, Unset
@@ -27,64 +32,65 @@ class Vb365OrganizationBase:
         name (str): Name of a Microsoft organization.
         type_ (Vb365OrganizationBaseType): Type of a Microsoft organization.
         is_backed_up (bool): Indicates whether the Microsoft organization files have been processed by a backup job.
-        instance_uid (Union[Unset, UUID]): UID assigned to a Microsoft organization.
-        region (Union[Unset, Vb365OrganizationBaseRegion]): Region where a Microsoft organization is located.
+        instance_uid (UUID | Unset): UID assigned to a Microsoft organization.
+        region (Vb365OrganizationBaseRegion | Unset): Region where a Microsoft organization is located.
             > Available only for Microsoft 365 and hybrid organizations.
-        cloud_authenticated_method (Union[Unset, Vb365OrganizationBaseCloudAuthenticatedMethod]): Authentication type of
-            a Microsoft organization.
+        cloud_authenticated_method (Vb365OrganizationBaseCloudAuthenticatedMethod | Unset): Authentication type of a
+            Microsoft organization.
             Available only for Microsoft 365 and hybrid organization.
-        protected_services (Union[Unset, list[Vb365OrganizationBaseProtectedServicesItem]]): Array of protected
-            Microsoft organization services.
-        vb_365_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 server.
-        vb_365_server_name (Union[Unset, str]): Name of a Veeam Backup for Microsoft 365 server.
-        location_uid (Union[Unset, UUID]): UID assigned to a location of a management agent installed on a Veeam Backup
-            for Microsoft 365 server.
-            > If a Veeam Backup for Microsoft 365 server is not managed by Veeam Service Provider Console, the property
-            value is `null`.
-        location_name (Union[Unset, str]): Name of a location of a management agent installed on a Veeam Backup for
+        protected_services (list[Vb365OrganizationBaseProtectedServicesItem] | Unset): Array of protected Microsoft
+            organization services.
+        vb_365_server_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 server.
+        vb_365_server_name (str | Unset): Name of a Veeam Backup for Microsoft 365 server.
+        location_uid (UUID | Unset): UID assigned to a location of a management agent installed on a Veeam Backup for
             Microsoft 365 server.
             > If a Veeam Backup for Microsoft 365 server is not managed by Veeam Service Provider Console, the property
             value is `null`.
-        first_backup_time (Union[Unset, datetime.datetime]): Date and time when Microsoft organization were processed by
-            a backup job for the first time.
-        last_backup_time (Union[Unset, datetime.datetime]): Date and time when Microsoft organization files were
-            processed by a backup job for the last time.
-        registered_by (Union[Unset, str]): Name of a Veeam Service Provider Console organization that registered a
-            Microsoft organization.
+        location_name (str | Unset): Name of a location of a management agent installed on a Veeam Backup for Microsoft
+            365 server.
+            > If a Veeam Backup for Microsoft 365 server is not managed by Veeam Service Provider Console, the property
+            value is `null`.
+        first_backup_time (datetime.datetime | Unset): Date and time when Microsoft organization were processed by a
+            backup job for the first time.
+        last_backup_time (datetime.datetime | Unset): Date and time when Microsoft organization files were processed by
+            a backup job for the last time.
+        registered_by (str | Unset): Name of a Veeam Service Provider Console organization that registered a Microsoft
+            organization.
             If a Microsoft organization was not created in Veeam Service Provider Console or was deleted, the property value
             is `null`.
-        registration_date (Union[Unset, datetime.datetime]): Date and time when a Microsoft organization was registered.
+        registration_date (datetime.datetime | Unset): Date and time when a Microsoft organization was registered.
             If a Microsoft organization was not created in Veeam Service Provider Console, the property value is `null`.
-        is_removing (Union[Unset, bool]): Indicates whether a Microsoft organization is currently being removed.
-        is_job_scheduling_enabled (Union[Unset, bool]): Indicates whether the current user can apply changes to a
-            Microsoft organization job schedule.
-        mapped_organization_uid (Union[Unset, UUID]): UID assigned to an organization that is mapped to a Microsoft
+        is_removing (bool | Unset): Indicates whether a Microsoft organization is currently being removed.
+        is_job_scheduling_enabled (bool | Unset): Indicates whether the current user can apply changes to a Microsoft
+            organization job schedule.
+        mapped_organization_uid (UUID | Unset): UID assigned to an organization that is mapped to a Microsoft
             organization.
-        mapped_organization_name (Union[Unset, str]): Name of an organization that is mapped to a Microsoft
-            organization.
-        field_embedded (Union[Unset, Vb365OrganizationBaseEmbedded]):
+        mapped_organization_name (str | Unset): Name of an organization that is mapped to a Microsoft organization.
+        field_embedded (Vb365OrganizationBaseEmbedded | Unset):
     """
 
     name: str
     type_: Vb365OrganizationBaseType
     is_backed_up: bool
-    instance_uid: Union[Unset, UUID] = UNSET
-    region: Union[Unset, Vb365OrganizationBaseRegion] = UNSET
-    cloud_authenticated_method: Union[Unset, Vb365OrganizationBaseCloudAuthenticatedMethod] = UNSET
-    protected_services: Union[Unset, list[Vb365OrganizationBaseProtectedServicesItem]] = UNSET
-    vb_365_server_uid: Union[Unset, UUID] = UNSET
-    vb_365_server_name: Union[Unset, str] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    location_name: Union[Unset, str] = UNSET
-    first_backup_time: Union[Unset, datetime.datetime] = UNSET
-    last_backup_time: Union[Unset, datetime.datetime] = UNSET
-    registered_by: Union[Unset, str] = UNSET
-    registration_date: Union[Unset, datetime.datetime] = UNSET
-    is_removing: Union[Unset, bool] = UNSET
-    is_job_scheduling_enabled: Union[Unset, bool] = UNSET
-    mapped_organization_uid: Union[Unset, UUID] = UNSET
-    mapped_organization_name: Union[Unset, str] = UNSET
-    field_embedded: Union[Unset, "Vb365OrganizationBaseEmbedded"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    region: Vb365OrganizationBaseRegion | Unset = UNSET
+    cloud_authenticated_method: (
+        Vb365OrganizationBaseCloudAuthenticatedMethod | Unset
+    ) = UNSET
+    protected_services: list[Vb365OrganizationBaseProtectedServicesItem] | Unset = UNSET
+    vb_365_server_uid: UUID | Unset = UNSET
+    vb_365_server_name: str | Unset = UNSET
+    location_uid: UUID | Unset = UNSET
+    location_name: str | Unset = UNSET
+    first_backup_time: datetime.datetime | Unset = UNSET
+    last_backup_time: datetime.datetime | Unset = UNSET
+    registered_by: str | Unset = UNSET
+    registration_date: datetime.datetime | Unset = UNSET
+    is_removing: bool | Unset = UNSET
+    is_job_scheduling_enabled: bool | Unset = UNSET
+    mapped_organization_uid: UUID | Unset = UNSET
+    mapped_organization_name: str | Unset = UNSET
+    field_embedded: Vb365OrganizationBaseEmbedded | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -94,48 +100,48 @@ class Vb365OrganizationBase:
 
         is_backed_up = self.is_backed_up
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        region: Union[Unset, str] = UNSET
+        region: str | Unset = UNSET
         if not isinstance(self.region, Unset):
             region = self.region.value
 
-        cloud_authenticated_method: Union[Unset, str] = UNSET
+        cloud_authenticated_method: str | Unset = UNSET
         if not isinstance(self.cloud_authenticated_method, Unset):
             cloud_authenticated_method = self.cloud_authenticated_method.value
 
-        protected_services: Union[Unset, list[str]] = UNSET
+        protected_services: list[str] | Unset = UNSET
         if not isinstance(self.protected_services, Unset):
             protected_services = []
             for protected_services_item_data in self.protected_services:
                 protected_services_item = protected_services_item_data.value
                 protected_services.append(protected_services_item)
 
-        vb_365_server_uid: Union[Unset, str] = UNSET
+        vb_365_server_uid: str | Unset = UNSET
         if not isinstance(self.vb_365_server_uid, Unset):
             vb_365_server_uid = str(self.vb_365_server_uid)
 
         vb_365_server_name = self.vb_365_server_name
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
         location_name = self.location_name
 
-        first_backup_time: Union[Unset, str] = UNSET
+        first_backup_time: str | Unset = UNSET
         if not isinstance(self.first_backup_time, Unset):
             first_backup_time = self.first_backup_time.isoformat()
 
-        last_backup_time: Union[Unset, str] = UNSET
+        last_backup_time: str | Unset = UNSET
         if not isinstance(self.last_backup_time, Unset):
             last_backup_time = self.last_backup_time.isoformat()
 
         registered_by = self.registered_by
 
-        registration_date: Union[Unset, str] = UNSET
+        registration_date: str | Unset = UNSET
         if not isinstance(self.registration_date, Unset):
             registration_date = self.registration_date.isoformat()
 
@@ -143,13 +149,13 @@ class Vb365OrganizationBase:
 
         is_job_scheduling_enabled = self.is_job_scheduling_enabled
 
-        mapped_organization_uid: Union[Unset, str] = UNSET
+        mapped_organization_uid: str | Unset = UNSET
         if not isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = str(self.mapped_organization_uid)
 
         mapped_organization_name = self.mapped_organization_name
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -200,8 +206,10 @@ class Vb365OrganizationBase:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.vb_365_organization_base_embedded import Vb365OrganizationBaseEmbedded
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.vb_365_organization_base_embedded import (
+            Vb365OrganizationBaseEmbedded,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -211,35 +219,45 @@ class Vb365OrganizationBase:
         is_backed_up = d.pop("isBackedUp")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _region = d.pop("region", UNSET)
-        region: Union[Unset, Vb365OrganizationBaseRegion]
+        region: Vb365OrganizationBaseRegion | Unset
         if isinstance(_region, Unset):
             region = UNSET
         else:
             region = Vb365OrganizationBaseRegion(_region)
 
         _cloud_authenticated_method = d.pop("cloudAuthenticatedMethod", UNSET)
-        cloud_authenticated_method: Union[Unset, Vb365OrganizationBaseCloudAuthenticatedMethod]
+        cloud_authenticated_method: (
+            Vb365OrganizationBaseCloudAuthenticatedMethod | Unset
+        )
         if isinstance(_cloud_authenticated_method, Unset):
             cloud_authenticated_method = UNSET
         else:
-            cloud_authenticated_method = Vb365OrganizationBaseCloudAuthenticatedMethod(_cloud_authenticated_method)
+            cloud_authenticated_method = Vb365OrganizationBaseCloudAuthenticatedMethod(
+                _cloud_authenticated_method
+            )
 
-        protected_services = []
         _protected_services = d.pop("protectedServices", UNSET)
-        for protected_services_item_data in _protected_services or []:
-            protected_services_item = Vb365OrganizationBaseProtectedServicesItem(protected_services_item_data)
+        protected_services: list[Vb365OrganizationBaseProtectedServicesItem] | Unset = (
+            UNSET
+        )
+        if _protected_services is not UNSET:
+            protected_services = []
+            for protected_services_item_data in _protected_services:
+                protected_services_item = Vb365OrganizationBaseProtectedServicesItem(
+                    protected_services_item_data
+                )
 
-            protected_services.append(protected_services_item)
+                protected_services.append(protected_services_item)
 
         _vb_365_server_uid = d.pop("vb365ServerUid", UNSET)
-        vb_365_server_uid: Union[Unset, UUID]
+        vb_365_server_uid: UUID | Unset
         if isinstance(_vb_365_server_uid, Unset):
             vb_365_server_uid = UNSET
         else:
@@ -248,7 +266,7 @@ class Vb365OrganizationBase:
         vb_365_server_name = d.pop("vb365ServerName", UNSET)
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:
@@ -257,34 +275,34 @@ class Vb365OrganizationBase:
         location_name = d.pop("locationName", UNSET)
 
         _first_backup_time = d.pop("firstBackupTime", UNSET)
-        first_backup_time: Union[Unset, datetime.datetime]
+        first_backup_time: datetime.datetime | Unset
         if isinstance(_first_backup_time, Unset):
             first_backup_time = UNSET
         else:
-            first_backup_time = isoparse(_first_backup_time)
+            first_backup_time = datetime.datetime.fromisoformat(_first_backup_time)
 
         _last_backup_time = d.pop("lastBackupTime", UNSET)
-        last_backup_time: Union[Unset, datetime.datetime]
+        last_backup_time: datetime.datetime | Unset
         if isinstance(_last_backup_time, Unset):
             last_backup_time = UNSET
         else:
-            last_backup_time = isoparse(_last_backup_time)
+            last_backup_time = datetime.datetime.fromisoformat(_last_backup_time)
 
         registered_by = d.pop("registeredBy", UNSET)
 
         _registration_date = d.pop("registrationDate", UNSET)
-        registration_date: Union[Unset, datetime.datetime]
+        registration_date: datetime.datetime | Unset
         if isinstance(_registration_date, Unset):
             registration_date = UNSET
         else:
-            registration_date = isoparse(_registration_date)
+            registration_date = datetime.datetime.fromisoformat(_registration_date)
 
         is_removing = d.pop("isRemoving", UNSET)
 
         is_job_scheduling_enabled = d.pop("isJobSchedulingEnabled", UNSET)
 
         _mapped_organization_uid = d.pop("mappedOrganizationUid", UNSET)
-        mapped_organization_uid: Union[Unset, UUID]
+        mapped_organization_uid: UUID | Unset
         if isinstance(_mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         else:
@@ -293,7 +311,7 @@ class Vb365OrganizationBase:
         mapped_organization_name = d.pop("mappedOrganizationName", UNSET)
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, Vb365OrganizationBaseEmbedded]
+        field_embedded: Vb365OrganizationBaseEmbedded | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:

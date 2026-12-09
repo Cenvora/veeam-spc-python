@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.vb_365_protected_object_type import Vb365ProtectedObjectType
 from ..types import UNSET, Unset
@@ -17,65 +18,64 @@ T = TypeVar("T", bound="Vb365ProtectedObject")
 class Vb365ProtectedObject:
     """
     Attributes:
-        id (Union[Unset, str]): ID assigned to an object protected by Veeam Backup for Microsoft 365.
-        name (Union[Unset, str]): Name of an object protected by Veeam Backup for Microsoft 365.
-        repository_uid (Union[Unset, UUID]): UID assigned to a backup repository.
-        repository_name (Union[Unset, str]): Name Of a backup repository.
-        archive_repository_uid (Union[Unset, UUID]): UID assigned to an archive repository.
-        archive_repository_name (Union[Unset, str]): Name an archive repository.
-        protected_data_type (Union[Unset, Vb365ProtectedObjectType]): Type of a protected object.
-        restore_points_count (Union[Unset, int]): Number of restore points created for an object protected by Veeam
-            Backup for Microsoft 365.
-        archive_restore_points_count (Union[Unset, int]): Number of archive restore points created for an object
-            protected by Veeam Backup for Microsoft 365.
-        latest_restore_point_date (Union[Unset, datetime.datetime]): Date and time when the latest restore point was
-            created for an object protected by Veeam Backup for Microsoft 365.
-        vb_365_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Microsoft 365 server.
-        vb_365_server_name (Union[Unset, str]): Name of a Veeam Backup for Microsoft 365 server.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization to which a Veeam Backup for Microsoft 365
+        id (str | Unset): ID assigned to an object protected by Veeam Backup for Microsoft 365.
+        name (str | Unset): Name of an object protected by Veeam Backup for Microsoft 365.
+        repository_uid (UUID | Unset): UID assigned to a backup repository.
+        repository_name (str | Unset): Name Of a backup repository.
+        archive_repository_uid (UUID | Unset): UID assigned to an archive repository.
+        archive_repository_name (str | Unset): Name an archive repository.
+        protected_data_type (Vb365ProtectedObjectType | Unset): Type of a protected object.
+        restore_points_count (int | Unset): Number of restore points created for an object protected by Veeam Backup for
+            Microsoft 365.
+        archive_restore_points_count (int | Unset): Number of archive restore points created for an object protected by
+            Veeam Backup for Microsoft 365.
+        latest_restore_point_date (datetime.datetime | Unset): Date and time when the latest restore point was created
+            for an object protected by Veeam Backup for Microsoft 365.
+        vb_365_server_uid (UUID | Unset): UID assigned to a Veeam Backup for Microsoft 365 server.
+        vb_365_server_name (str | Unset): Name of a Veeam Backup for Microsoft 365 server.
+        organization_uid (UUID | Unset): UID assigned to an organization to which a Veeam Backup for Microsoft 365
             server belongs.
-        organization_name (Union[Unset, str]): Name of an organization to which a Veeam Backup for Microsoft 365 server
+        organization_name (str | Unset): Name of an organization to which a Veeam Backup for Microsoft 365 server
             belongs.
-        vb_365_organization_uid (Union[Unset, UUID]): UID assigned to a Microsoft organization.
-        vb_365_organization_name (Union[Unset, str]): Name of a Microsoft organization.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site on which an organization that owns a
-            Veeam backup agent protecting an object is registered.
-        site_name (Union[Unset, str]): Name of a Veeam Cloud Connect site on which an organization that owns Veeam
+        vb_365_organization_uid (UUID | Unset): UID assigned to a Microsoft organization.
+        vb_365_organization_name (str | Unset): Name of a Microsoft organization.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site on which an organization that owns a Veeam
             backup agent protecting an object is registered.
-        location_uid (Union[Unset, UUID]): UID assigned to a location assigned to Veeam backup agent protecting an
-            object.
-        location_name (Union[Unset, str]): Name of a location assigned to a Veeam backup agent protecting an object.
-        consumes_license (Union[Unset, bool]): Indicates whether a protected object consumes license units.
-        is_educational_user (Union[Unset, bool]): Indicates whether a protected user has Microsoft 365 educational
+        site_name (str | Unset): Name of a Veeam Cloud Connect site on which an organization that owns Veeam backup
+            agent protecting an object is registered.
+        location_uid (UUID | Unset): UID assigned to a location assigned to Veeam backup agent protecting an object.
+        location_name (str | Unset): Name of a location assigned to a Veeam backup agent protecting an object.
+        consumes_license (bool | Unset): Indicates whether a protected object consumes license units.
+        is_educational_user (bool | Unset): Indicates whether a protected user has Microsoft 365 educational
             subscription.
-        file_restore_portal_url (Union[Unset, str]): URL of a file restore portal.
-        is_file_restore_portal_enabled (Union[Unset, bool]): Indicates whether a file restore portal is enabled.
+        file_restore_portal_url (str | Unset): URL of a file restore portal.
+        is_file_restore_portal_enabled (bool | Unset): Indicates whether a file restore portal is enabled.
     """
 
-    id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    repository_uid: Union[Unset, UUID] = UNSET
-    repository_name: Union[Unset, str] = UNSET
-    archive_repository_uid: Union[Unset, UUID] = UNSET
-    archive_repository_name: Union[Unset, str] = UNSET
-    protected_data_type: Union[Unset, Vb365ProtectedObjectType] = UNSET
-    restore_points_count: Union[Unset, int] = UNSET
-    archive_restore_points_count: Union[Unset, int] = UNSET
-    latest_restore_point_date: Union[Unset, datetime.datetime] = UNSET
-    vb_365_server_uid: Union[Unset, UUID] = UNSET
-    vb_365_server_name: Union[Unset, str] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    organization_name: Union[Unset, str] = UNSET
-    vb_365_organization_uid: Union[Unset, UUID] = UNSET
-    vb_365_organization_name: Union[Unset, str] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    site_name: Union[Unset, str] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    location_name: Union[Unset, str] = UNSET
-    consumes_license: Union[Unset, bool] = UNSET
-    is_educational_user: Union[Unset, bool] = UNSET
-    file_restore_portal_url: Union[Unset, str] = UNSET
-    is_file_restore_portal_enabled: Union[Unset, bool] = UNSET
+    id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    repository_uid: UUID | Unset = UNSET
+    repository_name: str | Unset = UNSET
+    archive_repository_uid: UUID | Unset = UNSET
+    archive_repository_name: str | Unset = UNSET
+    protected_data_type: Vb365ProtectedObjectType | Unset = UNSET
+    restore_points_count: int | Unset = UNSET
+    archive_restore_points_count: int | Unset = UNSET
+    latest_restore_point_date: datetime.datetime | Unset = UNSET
+    vb_365_server_uid: UUID | Unset = UNSET
+    vb_365_server_name: str | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    organization_name: str | Unset = UNSET
+    vb_365_organization_uid: UUID | Unset = UNSET
+    vb_365_organization_name: str | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    site_name: str | Unset = UNSET
+    location_uid: UUID | Unset = UNSET
+    location_name: str | Unset = UNSET
+    consumes_license: bool | Unset = UNSET
+    is_educational_user: bool | Unset = UNSET
+    file_restore_portal_url: str | Unset = UNSET
+    is_file_restore_portal_enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -83,19 +83,19 @@ class Vb365ProtectedObject:
 
         name = self.name
 
-        repository_uid: Union[Unset, str] = UNSET
+        repository_uid: str | Unset = UNSET
         if not isinstance(self.repository_uid, Unset):
             repository_uid = str(self.repository_uid)
 
         repository_name = self.repository_name
 
-        archive_repository_uid: Union[Unset, str] = UNSET
+        archive_repository_uid: str | Unset = UNSET
         if not isinstance(self.archive_repository_uid, Unset):
             archive_repository_uid = str(self.archive_repository_uid)
 
         archive_repository_name = self.archive_repository_name
 
-        protected_data_type: Union[Unset, str] = UNSET
+        protected_data_type: str | Unset = UNSET
         if not isinstance(self.protected_data_type, Unset):
             protected_data_type = self.protected_data_type.value
 
@@ -103,35 +103,35 @@ class Vb365ProtectedObject:
 
         archive_restore_points_count = self.archive_restore_points_count
 
-        latest_restore_point_date: Union[Unset, str] = UNSET
+        latest_restore_point_date: str | Unset = UNSET
         if not isinstance(self.latest_restore_point_date, Unset):
             latest_restore_point_date = self.latest_restore_point_date.isoformat()
 
-        vb_365_server_uid: Union[Unset, str] = UNSET
+        vb_365_server_uid: str | Unset = UNSET
         if not isinstance(self.vb_365_server_uid, Unset):
             vb_365_server_uid = str(self.vb_365_server_uid)
 
         vb_365_server_name = self.vb_365_server_name
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
         organization_name = self.organization_name
 
-        vb_365_organization_uid: Union[Unset, str] = UNSET
+        vb_365_organization_uid: str | Unset = UNSET
         if not isinstance(self.vb_365_organization_uid, Unset):
             vb_365_organization_uid = str(self.vb_365_organization_uid)
 
         vb_365_organization_name = self.vb_365_organization_name
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
         site_name = self.site_name
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
@@ -200,14 +200,14 @@ class Vb365ProtectedObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         name = d.pop("name", UNSET)
 
         _repository_uid = d.pop("repositoryUid", UNSET)
-        repository_uid: Union[Unset, UUID]
+        repository_uid: UUID | Unset
         if isinstance(_repository_uid, Unset):
             repository_uid = UNSET
         else:
@@ -216,7 +216,7 @@ class Vb365ProtectedObject:
         repository_name = d.pop("repositoryName", UNSET)
 
         _archive_repository_uid = d.pop("archiveRepositoryUid", UNSET)
-        archive_repository_uid: Union[Unset, UUID]
+        archive_repository_uid: UUID | Unset
         if isinstance(_archive_repository_uid, Unset):
             archive_repository_uid = UNSET
         else:
@@ -225,7 +225,7 @@ class Vb365ProtectedObject:
         archive_repository_name = d.pop("archiveRepositoryName", UNSET)
 
         _protected_data_type = d.pop("protectedDataType", UNSET)
-        protected_data_type: Union[Unset, Vb365ProtectedObjectType]
+        protected_data_type: Vb365ProtectedObjectType | Unset
         if isinstance(_protected_data_type, Unset):
             protected_data_type = UNSET
         else:
@@ -236,14 +236,16 @@ class Vb365ProtectedObject:
         archive_restore_points_count = d.pop("archiveRestorePointsCount", UNSET)
 
         _latest_restore_point_date = d.pop("latestRestorePointDate", UNSET)
-        latest_restore_point_date: Union[Unset, datetime.datetime]
+        latest_restore_point_date: datetime.datetime | Unset
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         _vb_365_server_uid = d.pop("vb365ServerUid", UNSET)
-        vb_365_server_uid: Union[Unset, UUID]
+        vb_365_server_uid: UUID | Unset
         if isinstance(_vb_365_server_uid, Unset):
             vb_365_server_uid = UNSET
         else:
@@ -252,7 +254,7 @@ class Vb365ProtectedObject:
         vb_365_server_name = d.pop("vb365ServerName", UNSET)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -261,7 +263,7 @@ class Vb365ProtectedObject:
         organization_name = d.pop("organizationName", UNSET)
 
         _vb_365_organization_uid = d.pop("vb365OrganizationUid", UNSET)
-        vb_365_organization_uid: Union[Unset, UUID]
+        vb_365_organization_uid: UUID | Unset
         if isinstance(_vb_365_organization_uid, Unset):
             vb_365_organization_uid = UNSET
         else:
@@ -270,7 +272,7 @@ class Vb365ProtectedObject:
         vb_365_organization_name = d.pop("vb365OrganizationName", UNSET)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
@@ -279,7 +281,7 @@ class Vb365ProtectedObject:
         site_name = d.pop("siteName", UNSET)
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:

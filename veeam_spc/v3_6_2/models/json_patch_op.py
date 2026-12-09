@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class JsonPatchOp(str, Enum):
+class JsonPatchOp(StrEnum):
     ADD = "add"
     COPY = "copy"
     MOVE = "move"

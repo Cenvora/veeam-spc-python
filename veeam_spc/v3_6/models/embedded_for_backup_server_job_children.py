@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,19 +20,19 @@ class EmbeddedForBackupServerJobChildren:
     """Resource representation of the related Veeam Backup & Replication server job entity.
 
     Attributes:
-        backup_server_job (Union[Unset, BackupServerJob]):  Example: {'instanceUid': 'EDEB5975-B409-49B5-8ECE-
-            FFFECB13494F', 'name': 'Web server Backup to Cloud', 'backupServerUid': 'DF997BD3-4AE9-4841-8152-8FF5CC703EAB',
-            'status': 'Success', 'type': 'BackupVm', 'lastRun': '2016-11-01T10:35:28.0000000-07:00', 'endTime':
+        backup_server_job (BackupServerJob | Unset):  Example: {'instanceUid': 'EDEB5975-B409-49B5-8ECE-FFFECB13494F',
+            'name': 'Web server Backup to Cloud', 'backupServerUid': 'DF997BD3-4AE9-4841-8152-8FF5CC703EAB', 'status':
+            'Success', 'type': 'BackupVm', 'lastRun': '2016-11-01T10:35:28.0000000-07:00', 'endTime':
             '2016-11-01T10:40:56.0000000-07:00', 'duration': 328, 'processingRate': 17, 'avgDuration': 328,
             'transferredData': 1052, 'bottleneck': 'Source', 'isEnabled': True, 'scheduleType': 'Periodically',
             'retentionLimit': 14, 'retentionLimitType': 'RestorePoints', 'isGfsOptionEnabled': True}.
     """
 
-    backup_server_job: Union[Unset, "BackupServerJob"] = UNSET
+    backup_server_job: BackupServerJob | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_server_job: Union[Unset, dict[str, Any]] = UNSET
+        backup_server_job: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_server_job, Unset):
             backup_server_job = self.backup_server_job.to_dict()
 
@@ -43,12 +45,12 @@ class EmbeddedForBackupServerJobChildren:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_job import BackupServerJob
 
         d = dict(src_dict)
         _backup_server_job = d.pop("backupServerJob", UNSET)
-        backup_server_job: Union[Unset, BackupServerJob]
+        backup_server_job: BackupServerJob | Unset
         if isinstance(_backup_server_job, Unset):
             backup_server_job = UNSET
         else:

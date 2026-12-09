@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudGoogleNewApplianceInputIpAddressApplianceIpNewIpAddressType(str, Enum):
+class PublicCloudGoogleNewApplianceInputIpAddressApplianceIpNewIpAddressType(StrEnum):
     DYNAMIC = "dynamic"
     STATIC = "static"
 

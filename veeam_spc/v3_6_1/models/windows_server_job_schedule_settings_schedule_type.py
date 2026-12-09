@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsServerJobScheduleSettingsScheduleType(str, Enum):
+class WindowsServerJobScheduleSettingsScheduleType(StrEnum):
     CONTINUOUSLY = "Continuously"
     DAILY = "Daily"
     MONTHLY = "Monthly"

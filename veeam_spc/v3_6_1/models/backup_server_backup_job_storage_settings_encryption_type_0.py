@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_encryption_type_nullable import BackupServerEncryptionTypeNullable
+from ..models.backup_server_encryption_type_nullable import (
+    BackupServerEncryptionTypeNullable,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerBackupJobStorageSettingsEncryptionType0")
@@ -16,29 +20,29 @@ class BackupServerBackupJobStorageSettingsEncryptionType0:
     """Backup file encryption settings.
 
     Attributes:
-        is_enabled (Union[Unset, bool]): Indicates whether backup file content encryption is enabled. Default: False.
-        encryption_type (Union[Unset, BackupServerEncryptionTypeNullable]): Type of backup file content encryption.
-        encryption_password_id (Union[None, UUID, Unset]): ID assigned to a password used for encryption.
+        is_enabled (bool | Unset): Indicates whether backup file content encryption is enabled. Default: False.
+        encryption_type (BackupServerEncryptionTypeNullable | Unset): Type of backup file content encryption.
+        encryption_password_id (None | Unset | UUID): ID assigned to a password used for encryption.
             >For exported objects, the property value is `null`.
-        encryption_password_tag (Union[None, Unset, str]): Tag used to identify the password.
-        kms_server_id (Union[None, UUID, Unset]): ID assigned to a Key Management Server.
+        encryption_password_tag (None | str | Unset): Tag used to identify the password.
+        kms_server_id (None | Unset | UUID): ID assigned to a Key Management Server.
     """
 
-    is_enabled: Union[Unset, bool] = False
-    encryption_type: Union[Unset, BackupServerEncryptionTypeNullable] = UNSET
-    encryption_password_id: Union[None, UUID, Unset] = UNSET
-    encryption_password_tag: Union[None, Unset, str] = UNSET
-    kms_server_id: Union[None, UUID, Unset] = UNSET
+    is_enabled: bool | Unset = False
+    encryption_type: BackupServerEncryptionTypeNullable | Unset = UNSET
+    encryption_password_id: None | Unset | UUID = UNSET
+    encryption_password_tag: None | str | Unset = UNSET
+    kms_server_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        encryption_type: Union[Unset, str] = UNSET
+        encryption_type: str | Unset = UNSET
         if not isinstance(self.encryption_type, Unset):
             encryption_type = self.encryption_type.value
 
-        encryption_password_id: Union[None, Unset, str]
+        encryption_password_id: None | str | Unset
         if isinstance(self.encryption_password_id, Unset):
             encryption_password_id = UNSET
         elif isinstance(self.encryption_password_id, UUID):
@@ -46,13 +50,13 @@ class BackupServerBackupJobStorageSettingsEncryptionType0:
         else:
             encryption_password_id = self.encryption_password_id
 
-        encryption_password_tag: Union[None, Unset, str]
+        encryption_password_tag: None | str | Unset
         if isinstance(self.encryption_password_tag, Unset):
             encryption_password_tag = UNSET
         else:
             encryption_password_tag = self.encryption_password_tag
 
-        kms_server_id: Union[None, Unset, str]
+        kms_server_id: None | str | Unset
         if isinstance(self.kms_server_id, Unset):
             kms_server_id = UNSET
         elif isinstance(self.kms_server_id, UUID):
@@ -77,18 +81,18 @@ class BackupServerBackupJobStorageSettingsEncryptionType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled", UNSET)
 
         _encryption_type = d.pop("encryptionType", UNSET)
-        encryption_type: Union[Unset, BackupServerEncryptionTypeNullable]
+        encryption_type: BackupServerEncryptionTypeNullable | Unset
         if isinstance(_encryption_type, Unset):
             encryption_type = UNSET
         else:
             encryption_type = BackupServerEncryptionTypeNullable(_encryption_type)
 
-        def _parse_encryption_password_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_encryption_password_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -99,22 +103,26 @@ class BackupServerBackupJobStorageSettingsEncryptionType0:
                 encryption_password_id_type_0 = UUID(data)
 
                 return encryption_password_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        encryption_password_id = _parse_encryption_password_id(d.pop("encryptionPasswordId", UNSET))
+        encryption_password_id = _parse_encryption_password_id(
+            d.pop("encryptionPasswordId", UNSET)
+        )
 
-        def _parse_encryption_password_tag(data: object) -> Union[None, Unset, str]:
+        def _parse_encryption_password_tag(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        encryption_password_tag = _parse_encryption_password_tag(d.pop("encryptionPasswordTag", UNSET))
+        encryption_password_tag = _parse_encryption_password_tag(
+            d.pop("encryptionPasswordTag", UNSET)
+        )
 
-        def _parse_kms_server_id(data: object) -> Union[None, UUID, Unset]:
+        def _parse_kms_server_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -125,9 +133,9 @@ class BackupServerBackupJobStorageSettingsEncryptionType0:
                 kms_server_id_type_0 = UUID(data)
 
                 return kms_server_id_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         kms_server_id = _parse_kms_server_id(d.pop("kmsServerId", UNSET))
 

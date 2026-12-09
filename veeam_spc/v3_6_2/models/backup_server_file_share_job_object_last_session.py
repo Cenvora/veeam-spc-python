@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -116,14 +116,16 @@ class BackupServerFileShareJobObjectLastSession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _backup_status = d.pop("backupStatus", UNSET)
         backup_status: BackupServerFileShareJobObjectLastSessionBackupStatus | Unset
         if isinstance(_backup_status, Unset):
             backup_status = UNSET
         else:
-            backup_status = BackupServerFileShareJobObjectLastSessionBackupStatus(_backup_status)
+            backup_status = BackupServerFileShareJobObjectLastSessionBackupStatus(
+                _backup_status
+            )
 
         def _parse_source_files_count(data: object) -> int | None | Unset:
             if data is None:
@@ -141,7 +143,9 @@ class BackupServerFileShareJobObjectLastSession:
                 return data
             return cast(int | None | Unset, data)
 
-        changed_files_count = _parse_changed_files_count(d.pop("changedFilesCount", UNSET))
+        changed_files_count = _parse_changed_files_count(
+            d.pop("changedFilesCount", UNSET)
+        )
 
         def _parse_skipped_files_count(data: object) -> int | None | Unset:
             if data is None:
@@ -150,7 +154,9 @@ class BackupServerFileShareJobObjectLastSession:
                 return data
             return cast(int | None | Unset, data)
 
-        skipped_files_count = _parse_skipped_files_count(d.pop("skippedFilesCount", UNSET))
+        skipped_files_count = _parse_skipped_files_count(
+            d.pop("skippedFilesCount", UNSET)
+        )
 
         def _parse_backed_up_files_count(data: object) -> int | None | Unset:
             if data is None:
@@ -159,7 +165,9 @@ class BackupServerFileShareJobObjectLastSession:
                 return data
             return cast(int | None | Unset, data)
 
-        backed_up_files_count = _parse_backed_up_files_count(d.pop("backedUpFilesCount", UNSET))
+        backed_up_files_count = _parse_backed_up_files_count(
+            d.pop("backedUpFilesCount", UNSET)
+        )
 
         def _parse_transferred_size(data: object) -> int | None | Unset:
             if data is None:

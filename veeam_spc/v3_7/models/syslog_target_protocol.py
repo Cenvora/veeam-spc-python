@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SyslogTargetProtocol(str, Enum):
+class SyslogTargetProtocol(StrEnum):
     TCP = "Tcp"
     UDP = "Udp"
 

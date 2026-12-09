@@ -1,15 +1,18 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
 from ...models.install_v_one_server_on_discovery_computer_response_200 import (
     InstallVOneServerOnDiscoveryComputerResponse200,
 )
-from ...models.v_one_deployment_configuration_with_credentials import VOneDeploymentConfigurationWithCredentials
+from ...models.v_one_deployment_configuration_with_credentials import (
+    VOneDeploymentConfigurationWithCredentials,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -17,8 +20,8 @@ def _get_kwargs(
     computer_uid: UUID,
     *,
     body: VOneDeploymentConfigurationWithCredentials,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -29,7 +32,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/discovery/computers/{computer_uid}/installVOneServer",
+        "url": "/discovery/computers/{computer_uid}/installVOneServer".format(
+            computer_uid=quote(str(computer_uid), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -41,10 +46,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, InstallVOneServerOnDiscoveryComputerResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | InstallVOneServerOnDiscoveryComputerResponse200:
     if response.status_code == 200:
-        response_200 = InstallVOneServerOnDiscoveryComputerResponse200.from_dict(response.json())
+        response_200 = InstallVOneServerOnDiscoveryComputerResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -58,8 +65,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, InstallVOneServerOnDiscoveryComputerResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | InstallVOneServerOnDiscoveryComputerResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -71,11 +78,11 @@ def _build_response(
 def sync_detailed(
     computer_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: VOneDeploymentConfigurationWithCredentials,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, InstallVOneServerOnDiscoveryComputerResponse200]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | InstallVOneServerOnDiscoveryComputerResponse200]:
     """Install Veeam ONE on Discovered Computer
 
      Installs Veeam ONE and management agent on a discovered computer with the specified UID.
@@ -84,16 +91,16 @@ def sync_detailed(
 
     Args:
         computer_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (VOneDeploymentConfigurationWithCredentials):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, InstallVOneServerOnDiscoveryComputerResponse200]]
+        Response[Any | ErrorResponse | InstallVOneServerOnDiscoveryComputerResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -113,11 +120,11 @@ def sync_detailed(
 def sync(
     computer_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: VOneDeploymentConfigurationWithCredentials,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, InstallVOneServerOnDiscoveryComputerResponse200]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | InstallVOneServerOnDiscoveryComputerResponse200 | None:
     """Install Veeam ONE on Discovered Computer
 
      Installs Veeam ONE and management agent on a discovered computer with the specified UID.
@@ -126,16 +133,16 @@ def sync(
 
     Args:
         computer_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (VOneDeploymentConfigurationWithCredentials):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, InstallVOneServerOnDiscoveryComputerResponse200]
+        Any | ErrorResponse | InstallVOneServerOnDiscoveryComputerResponse200
     """
 
     return sync_detailed(
@@ -150,11 +157,11 @@ def sync(
 async def asyncio_detailed(
     computer_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: VOneDeploymentConfigurationWithCredentials,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, InstallVOneServerOnDiscoveryComputerResponse200]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | InstallVOneServerOnDiscoveryComputerResponse200]:
     """Install Veeam ONE on Discovered Computer
 
      Installs Veeam ONE and management agent on a discovered computer with the specified UID.
@@ -163,16 +170,16 @@ async def asyncio_detailed(
 
     Args:
         computer_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (VOneDeploymentConfigurationWithCredentials):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, InstallVOneServerOnDiscoveryComputerResponse200]]
+        Response[Any | ErrorResponse | InstallVOneServerOnDiscoveryComputerResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -190,11 +197,11 @@ async def asyncio_detailed(
 async def asyncio(
     computer_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: VOneDeploymentConfigurationWithCredentials,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, InstallVOneServerOnDiscoveryComputerResponse200]]:
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | InstallVOneServerOnDiscoveryComputerResponse200 | None:
     """Install Veeam ONE on Discovered Computer
 
      Installs Veeam ONE and management agent on a discovered computer with the specified UID.
@@ -203,16 +210,16 @@ async def asyncio(
 
     Args:
         computer_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (VOneDeploymentConfigurationWithCredentials):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, InstallVOneServerOnDiscoveryComputerResponse200]
+        Any | ErrorResponse | InstallVOneServerOnDiscoveryComputerResponse200
     """
 
     return (

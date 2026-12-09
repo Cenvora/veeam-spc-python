@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentInstallationType(str, Enum):
+class BackupAgentInstallationType(StrEnum):
     BROKEN = "Broken"
     FULL = "Full"
     INSTALLING = "Installing"

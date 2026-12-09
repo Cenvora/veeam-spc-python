@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DownloadWindowsManagementPackageOsType(str, Enum):
+class DownloadWindowsManagementPackageOsType(StrEnum):
     X64 = "x64"
     X86 = "x86"
 

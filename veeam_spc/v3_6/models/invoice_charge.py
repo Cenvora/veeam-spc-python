@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,30 +17,30 @@ T = TypeVar("T", bound="InvoiceCharge")
 class InvoiceCharge:
     """
     Attributes:
-        category (Union[Unset, InvoiceChargeCategory]): Type of consumed service.
-        measure (Union[Unset, InvoiceChargeMeasure]): Measurement units of consumed service.
-        quantity (Union[Unset, float]): Amount of consumed service units.
-        net (Union[Unset, float]): Final cost of consumed service.
-        gross (Union[Unset, float]): Cost of consumed service before applying descount and taxes.
-        discount (Union[Unset, float]): Discounted amount.
-        tax (Union[Unset, float]): Sales tax amount.
+        category (InvoiceChargeCategory | Unset): Type of consumed service.
+        measure (InvoiceChargeMeasure | Unset): Measurement units of consumed service.
+        quantity (float | Unset): Amount of consumed service units.
+        net (float | Unset): Final cost of consumed service.
+        gross (float | Unset): Cost of consumed service before applying descount and taxes.
+        discount (float | Unset): Discounted amount.
+        tax (float | Unset): Sales tax amount.
     """
 
-    category: Union[Unset, InvoiceChargeCategory] = UNSET
-    measure: Union[Unset, InvoiceChargeMeasure] = UNSET
-    quantity: Union[Unset, float] = UNSET
-    net: Union[Unset, float] = UNSET
-    gross: Union[Unset, float] = UNSET
-    discount: Union[Unset, float] = UNSET
-    tax: Union[Unset, float] = UNSET
+    category: InvoiceChargeCategory | Unset = UNSET
+    measure: InvoiceChargeMeasure | Unset = UNSET
+    quantity: float | Unset = UNSET
+    net: float | Unset = UNSET
+    gross: float | Unset = UNSET
+    discount: float | Unset = UNSET
+    tax: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        category: Union[Unset, str] = UNSET
+        category: str | Unset = UNSET
         if not isinstance(self.category, Unset):
             category = self.category.value
 
-        measure: Union[Unset, str] = UNSET
+        measure: str | Unset = UNSET
         if not isinstance(self.measure, Unset):
             measure = self.measure.value
 
@@ -73,17 +75,17 @@ class InvoiceCharge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _category = d.pop("category", UNSET)
-        category: Union[Unset, InvoiceChargeCategory]
+        category: InvoiceChargeCategory | Unset
         if isinstance(_category, Unset):
             category = UNSET
         else:
             category = InvoiceChargeCategory(_category)
 
         _measure = d.pop("measure", UNSET)
-        measure: Union[Unset, InvoiceChargeMeasure]
+        measure: InvoiceChargeMeasure | Unset
         if isinstance(_measure, Unset):
             measure = UNSET
         else:

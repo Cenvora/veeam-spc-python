@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.mac_backup_storage_block_size import MacBackupStorageBlockSize
-from ..models.mac_backup_storage_compression_level import MacBackupStorageCompressionLevel
+from ..models.mac_backup_storage_compression_level import (
+    MacBackupStorageCompressionLevel,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="MacBackupStorage")
@@ -15,32 +19,34 @@ T = TypeVar("T", bound="MacBackupStorage")
 class MacBackupStorage:
     """
     Attributes:
-        compression_level (Union[Unset, MacBackupStorageCompressionLevel]): Compression level for the backup. Default:
+        compression_level (MacBackupStorageCompressionLevel | Unset): Compression level for the backup. Default:
             MacBackupStorageCompressionLevel.OPTIMAL.
-        block_size (Union[Unset, MacBackupStorageBlockSize]): Type of data block size. Default:
+        block_size (MacBackupStorageBlockSize | Unset): Type of data block size. Default:
             MacBackupStorageBlockSize.LOCAL1MB.
-        encryption_enabled (Union[Unset, bool]): Indicates whether encryption is enabled.
+        encryption_enabled (bool | Unset): Indicates whether encryption is enabled.
             > Encryption cannot be enabled for backup files stored on a Veeam backup repository.
              Default: False.
-        password (Union[Unset, str]): Password used for encryption.
+        password (str | Unset): Password used for encryption.
             > Required if encryption is enabled.
-        password_hint (Union[Unset, str]): Hint for a password.
+        password_hint (str | Unset): Hint for a password.
             > The hint must not consist of the password.
     """
 
-    compression_level: Union[Unset, MacBackupStorageCompressionLevel] = MacBackupStorageCompressionLevel.OPTIMAL
-    block_size: Union[Unset, MacBackupStorageBlockSize] = MacBackupStorageBlockSize.LOCAL1MB
-    encryption_enabled: Union[Unset, bool] = False
-    password: Union[Unset, str] = UNSET
-    password_hint: Union[Unset, str] = UNSET
+    compression_level: MacBackupStorageCompressionLevel | Unset = (
+        MacBackupStorageCompressionLevel.OPTIMAL
+    )
+    block_size: MacBackupStorageBlockSize | Unset = MacBackupStorageBlockSize.LOCAL1MB
+    encryption_enabled: bool | Unset = False
+    password: str | Unset = UNSET
+    password_hint: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        compression_level: Union[Unset, str] = UNSET
+        compression_level: str | Unset = UNSET
         if not isinstance(self.compression_level, Unset):
             compression_level = self.compression_level.value
 
-        block_size: Union[Unset, str] = UNSET
+        block_size: str | Unset = UNSET
         if not isinstance(self.block_size, Unset):
             block_size = self.block_size.value
 
@@ -67,17 +73,17 @@ class MacBackupStorage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _compression_level = d.pop("compressionLevel", UNSET)
-        compression_level: Union[Unset, MacBackupStorageCompressionLevel]
+        compression_level: MacBackupStorageCompressionLevel | Unset
         if isinstance(_compression_level, Unset):
             compression_level = UNSET
         else:
             compression_level = MacBackupStorageCompressionLevel(_compression_level)
 
         _block_size = d.pop("blockSize", UNSET)
-        block_size: Union[Unset, MacBackupStorageBlockSize]
+        block_size: MacBackupStorageBlockSize | Unset
         if isinstance(_block_size, Unset):
             block_size = UNSET
         else:

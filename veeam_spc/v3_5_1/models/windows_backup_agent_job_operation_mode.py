@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsBackupAgentJobOperationMode(str, Enum):
+class WindowsBackupAgentJobOperationMode(StrEnum):
     SERVER = "Server"
     UNKNOWN = "Unknown"
     UNLICENSED = "UnLicensed"

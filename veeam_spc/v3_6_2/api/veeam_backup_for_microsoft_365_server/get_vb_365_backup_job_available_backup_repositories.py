@@ -3,7 +3,7 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
@@ -51,10 +51,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200:
     if response.status_code == 200:
-        response_200 = GetVb365BackupJobAvailableBackupRepositoriesResponse200.from_dict(response.json())
+        response_200 = (
+            GetVb365BackupJobAvailableBackupRepositoriesResponse200.from_dict(
+                response.json()
+            )
+        )
 
         return response_200
 
@@ -68,8 +72,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -87,7 +93,9 @@ def sync_detailed(
     offset: int | Unset = 0,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200]:
+) -> Response[
+    Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200
+]:
     """Get Available Backup Repositories for Veeam Backup for Microsoft 365 Backup Job
 
      Returns a collection resource representation of backup repositories that can be selected as target
@@ -103,7 +111,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200]
@@ -134,7 +142,9 @@ def sync(
     offset: int | Unset = 0,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200 | None:
+) -> (
+    Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200 | None
+):
     """Get Available Backup Repositories for Veeam Backup for Microsoft 365 Backup Job
 
      Returns a collection resource representation of backup repositories that can be selected as target
@@ -150,7 +160,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200
@@ -176,7 +186,9 @@ async def asyncio_detailed(
     offset: int | Unset = 0,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200]:
+) -> Response[
+    Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200
+]:
     """Get Available Backup Repositories for Veeam Backup for Microsoft 365 Backup Job
 
      Returns a collection resource representation of backup repositories that can be selected as target
@@ -192,7 +204,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200]
@@ -221,7 +233,9 @@ async def asyncio(
     offset: int | Unset = 0,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200 | None:
+) -> (
+    Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200 | None
+):
     """Get Available Backup Repositories for Veeam Backup for Microsoft 365 Backup Job
 
      Returns a collection resource representation of backup repositories that can be selected as target
@@ -237,7 +251,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200

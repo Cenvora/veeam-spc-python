@@ -1,7 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth(str, Enum):
+class WindowsGfsMonthlyRetentionSettingsUseWeeklyFullBackupForTheFollowingWeekOfMonth(
+    StrEnum
+):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerLicenseStatus(str, Enum):
+class BackupServerLicenseStatus(StrEnum):
     ERROR = "Error"
     EXPIRED = "Expired"
     UNKNOWN = "Unknown"

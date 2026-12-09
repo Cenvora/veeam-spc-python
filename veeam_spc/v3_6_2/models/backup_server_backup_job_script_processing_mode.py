@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupJobScriptProcessingMode(str, Enum):
+class BackupServerBackupJobScriptProcessingMode(StrEnum):
     DISABLEEXEC = "disableExec"
     IGNOREEXECFAILURES = "ignoreExecFailures"
     REQUIRESUCCESS = "requireSuccess"

@@ -1,8 +1,8 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
@@ -12,17 +12,19 @@ from ...models.get_custom_welcome_email_templates_organization_scope import (
 from ...models.get_custom_welcome_email_templates_organization_type import (
     GetCustomWelcomeEmailTemplatesOrganizationType,
 )
-from ...models.get_custom_welcome_email_templates_response_200 import GetCustomWelcomeEmailTemplatesResponse200
+from ...models.get_custom_welcome_email_templates_response_200 import (
+    GetCustomWelcomeEmailTemplatesResponse200,
+)
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    organization_uid: Union[Unset, UUID] = UNSET,
-    organization_type: Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationType] = UNSET,
-    organization_scope: Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationScope] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    organization_uid: UUID | Unset = UNSET,
+    organization_type: GetCustomWelcomeEmailTemplatesOrganizationType | Unset = UNSET,
+    organization_scope: GetCustomWelcomeEmailTemplatesOrganizationScope | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -33,18 +35,18 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_organization_uid: Union[Unset, str] = UNSET
+    json_organization_uid: str | Unset = UNSET
     if not isinstance(organization_uid, Unset):
         json_organization_uid = str(organization_uid)
     params["organizationUid"] = json_organization_uid
 
-    json_organization_type: Union[Unset, str] = UNSET
+    json_organization_type: str | Unset = UNSET
     if not isinstance(organization_type, Unset):
         json_organization_type = organization_type.value
 
     params["organizationType"] = json_organization_type
 
-    json_organization_scope: Union[Unset, str] = UNSET
+    json_organization_scope: str | Unset = UNSET
     if not isinstance(organization_scope, Unset):
         json_organization_scope = organization_scope.value
 
@@ -63,10 +65,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetCustomWelcomeEmailTemplatesResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetCustomWelcomeEmailTemplatesResponse200:
     if response.status_code == 200:
-        response_200 = GetCustomWelcomeEmailTemplatesResponse200.from_dict(response.json())
+        response_200 = GetCustomWelcomeEmailTemplatesResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -80,8 +84,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetCustomWelcomeEmailTemplatesResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetCustomWelcomeEmailTemplatesResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -92,33 +96,33 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    organization_uid: Union[Unset, UUID] = UNSET,
-    organization_type: Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationType] = UNSET,
-    organization_scope: Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationScope] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetCustomWelcomeEmailTemplatesResponse200]]:
+    client: AuthenticatedClient | Client,
+    organization_uid: UUID | Unset = UNSET,
+    organization_type: GetCustomWelcomeEmailTemplatesOrganizationType | Unset = UNSET,
+    organization_scope: GetCustomWelcomeEmailTemplatesOrganizationScope | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetCustomWelcomeEmailTemplatesResponse200]:
     """Get All Custom Settings of Email Notification
 
      Returns a collection resource representation of all custom settings configured for email
     notifications.
 
     Args:
-        organization_uid (Union[Unset, UUID]): Organization UID.
-        organization_type (Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationType]):
-            Organization type.
-        organization_scope (Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationScope]): Scope
-            of notified organizations.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        organization_uid (UUID | Unset): Organization UID.
+        organization_type (GetCustomWelcomeEmailTemplatesOrganizationType | Unset): Organization
+            type.
+        organization_scope (GetCustomWelcomeEmailTemplatesOrganizationScope | Unset): Scope of
+            notified organizations.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetCustomWelcomeEmailTemplatesResponse200]]
+        Response[Any | ErrorResponse | GetCustomWelcomeEmailTemplatesResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -138,33 +142,33 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    organization_uid: Union[Unset, UUID] = UNSET,
-    organization_type: Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationType] = UNSET,
-    organization_scope: Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationScope] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetCustomWelcomeEmailTemplatesResponse200]]:
+    client: AuthenticatedClient | Client,
+    organization_uid: UUID | Unset = UNSET,
+    organization_type: GetCustomWelcomeEmailTemplatesOrganizationType | Unset = UNSET,
+    organization_scope: GetCustomWelcomeEmailTemplatesOrganizationScope | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetCustomWelcomeEmailTemplatesResponse200 | None:
     """Get All Custom Settings of Email Notification
 
      Returns a collection resource representation of all custom settings configured for email
     notifications.
 
     Args:
-        organization_uid (Union[Unset, UUID]): Organization UID.
-        organization_type (Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationType]):
-            Organization type.
-        organization_scope (Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationScope]): Scope
-            of notified organizations.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        organization_uid (UUID | Unset): Organization UID.
+        organization_type (GetCustomWelcomeEmailTemplatesOrganizationType | Unset): Organization
+            type.
+        organization_scope (GetCustomWelcomeEmailTemplatesOrganizationScope | Unset): Scope of
+            notified organizations.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetCustomWelcomeEmailTemplatesResponse200]
+        Any | ErrorResponse | GetCustomWelcomeEmailTemplatesResponse200
     """
 
     return sync_detailed(
@@ -179,33 +183,33 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    organization_uid: Union[Unset, UUID] = UNSET,
-    organization_type: Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationType] = UNSET,
-    organization_scope: Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationScope] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetCustomWelcomeEmailTemplatesResponse200]]:
+    client: AuthenticatedClient | Client,
+    organization_uid: UUID | Unset = UNSET,
+    organization_type: GetCustomWelcomeEmailTemplatesOrganizationType | Unset = UNSET,
+    organization_scope: GetCustomWelcomeEmailTemplatesOrganizationScope | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetCustomWelcomeEmailTemplatesResponse200]:
     """Get All Custom Settings of Email Notification
 
      Returns a collection resource representation of all custom settings configured for email
     notifications.
 
     Args:
-        organization_uid (Union[Unset, UUID]): Organization UID.
-        organization_type (Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationType]):
-            Organization type.
-        organization_scope (Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationScope]): Scope
-            of notified organizations.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        organization_uid (UUID | Unset): Organization UID.
+        organization_type (GetCustomWelcomeEmailTemplatesOrganizationType | Unset): Organization
+            type.
+        organization_scope (GetCustomWelcomeEmailTemplatesOrganizationScope | Unset): Scope of
+            notified organizations.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetCustomWelcomeEmailTemplatesResponse200]]
+        Response[Any | ErrorResponse | GetCustomWelcomeEmailTemplatesResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -223,33 +227,33 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    organization_uid: Union[Unset, UUID] = UNSET,
-    organization_type: Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationType] = UNSET,
-    organization_scope: Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationScope] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetCustomWelcomeEmailTemplatesResponse200]]:
+    client: AuthenticatedClient | Client,
+    organization_uid: UUID | Unset = UNSET,
+    organization_type: GetCustomWelcomeEmailTemplatesOrganizationType | Unset = UNSET,
+    organization_scope: GetCustomWelcomeEmailTemplatesOrganizationScope | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetCustomWelcomeEmailTemplatesResponse200 | None:
     """Get All Custom Settings of Email Notification
 
      Returns a collection resource representation of all custom settings configured for email
     notifications.
 
     Args:
-        organization_uid (Union[Unset, UUID]): Organization UID.
-        organization_type (Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationType]):
-            Organization type.
-        organization_scope (Union[Unset, GetCustomWelcomeEmailTemplatesOrganizationScope]): Scope
-            of notified organizations.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        organization_uid (UUID | Unset): Organization UID.
+        organization_type (GetCustomWelcomeEmailTemplatesOrganizationType | Unset): Organization
+            type.
+        organization_scope (GetCustomWelcomeEmailTemplatesOrganizationScope | Unset): Scope of
+            notified organizations.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetCustomWelcomeEmailTemplatesResponse200]
+        Any | ErrorResponse | GetCustomWelcomeEmailTemplatesResponse200
     """
 
     return (

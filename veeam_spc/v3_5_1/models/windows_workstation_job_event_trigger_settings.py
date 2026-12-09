@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,31 +18,30 @@ T = TypeVar("T", bound="WindowsWorkstationJobEventTriggerSettings")
 class WindowsWorkstationJobEventTriggerSettings:
     """
     Attributes:
-        backup_on_lock (Union[Unset, bool]): Indicates whether a scheduled backup job must start when the user locks the
+        backup_on_lock (bool | Unset): Indicates whether a scheduled backup job must start when the user locks the
             computer. Default: False.
-        backup_on_log_off (Union[Unset, bool]): Indicates whether a scheduled backup job must start when the user
-            working with the computer performs a logout operation. Default: False.
-        backup_on_target_connection (Union[Unset, bool]): Indicates whether a scheduled backup job must start when the
-            backup storage becomes available. Default: False.
-        eject_target_on_backup_complete (Union[Unset, bool]): Indicates whether Veeam Agent for Microsoft Windows must
-            unmount the storage device after the backup job completes successfully.
+        backup_on_log_off (bool | Unset): Indicates whether a scheduled backup job must start when the user working with
+            the computer performs a logout operation. Default: False.
+        backup_on_target_connection (bool | Unset): Indicates whether a scheduled backup job must start when the backup
+            storage becomes available. Default: False.
+        eject_target_on_backup_complete (bool | Unset): Indicates whether Veeam Agent for Microsoft Windows must unmount
+            the storage device after the backup job completes successfully.
             > Cannot be enabled if the `backupOnTargetConnection` property has the `false` value.
              Default: False.
-        backup_not_often (Union[Unset, int]): Minutely, hourly or daily interval between the backup job sessions.
-            Default: 2.
-        not_often_time_unit (Union[Unset, WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit]): Measurement units
-            of interval between the backup job sessions. Default:
+        backup_not_often (int | Unset): Minutely, hourly or daily interval between the backup job sessions. Default: 2.
+        not_often_time_unit (WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit | Unset): Measurement units of
+            interval between the backup job sessions. Default:
             WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit.HOURS.
     """
 
-    backup_on_lock: Union[Unset, bool] = False
-    backup_on_log_off: Union[Unset, bool] = False
-    backup_on_target_connection: Union[Unset, bool] = False
-    eject_target_on_backup_complete: Union[Unset, bool] = False
-    backup_not_often: Union[Unset, int] = 2
-    not_often_time_unit: Union[Unset, WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit] = (
-        WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit.HOURS
-    )
+    backup_on_lock: bool | Unset = False
+    backup_on_log_off: bool | Unset = False
+    backup_on_target_connection: bool | Unset = False
+    eject_target_on_backup_complete: bool | Unset = False
+    backup_not_often: int | Unset = 2
+    not_often_time_unit: (
+        WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit | Unset
+    ) = WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit.HOURS
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -54,7 +55,7 @@ class WindowsWorkstationJobEventTriggerSettings:
 
         backup_not_often = self.backup_not_often
 
-        not_often_time_unit: Union[Unset, str] = UNSET
+        not_often_time_unit: str | Unset = UNSET
         if not isinstance(self.not_often_time_unit, Unset):
             not_often_time_unit = self.not_often_time_unit.value
 
@@ -77,7 +78,7 @@ class WindowsWorkstationJobEventTriggerSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backup_on_lock = d.pop("backupOnLock", UNSET)
 
@@ -90,11 +91,17 @@ class WindowsWorkstationJobEventTriggerSettings:
         backup_not_often = d.pop("backupNotOften", UNSET)
 
         _not_often_time_unit = d.pop("notOftenTimeUnit", UNSET)
-        not_often_time_unit: Union[Unset, WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit]
+        not_often_time_unit: (
+            WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit | Unset
+        )
         if isinstance(_not_often_time_unit, Unset):
             not_often_time_unit = UNSET
         else:
-            not_often_time_unit = WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit(_not_often_time_unit)
+            not_often_time_unit = (
+                WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit(
+                    _not_often_time_unit
+                )
+            )
 
         windows_workstation_job_event_trigger_settings = cls(
             backup_on_lock=backup_on_lock,

@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_job_operation_mode_readonly import BackupJobOperationModeReadonly
 from ..models.backup_policy_access_mode import BackupPolicyAccessMode
@@ -19,7 +20,7 @@ T = TypeVar("T", bound="BackupPolicy")
 
 @_attrs_define
 class BackupPolicy:
-    r"""
+    """
     Example:
         {'instanceUid': 'D80427DD-3F62-4AF3-A206-98ABC24C87E5', 'organizationUid':
             'A41427DD-3F62-4AF3-A206-98ABC24C87E5', 'name': 'Backup Policy X', 'configId': 'CC221975-B409-49B5-8ECE-
@@ -27,38 +28,36 @@ class BackupPolicy:
             'Provider', 'accessMode': 'Public'}
 
     Attributes:
-        name (str): Backup policy name. Pattern is '^[^$()%]+$' for Windows policy and '^[^~"#%&*:<>?/\\{|}.'`]+$' for
+        name (str): Backup policy name. Pattern is '^[^$()%]+$' for Windows policy and '^[^~"#%&*:<>?/\\\\{|}.'`]+$' for
             Linux and Mac policies.
         operation_mode (BackupJobOperationModeReadonly): Backup job operation mode.
         access_mode (BackupPolicyAccessMode): Backup policy access mode.
-        instance_uid (Union[Unset, UUID]): UID assigned to a backup policy.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization to whose agents a backup policy is
-            assigned.
-        description (Union[Unset, str]): Backup policy description.
-        config_id (Union[Unset, UUID]): System ID assigned to a backup policy configuration.
-        mode (Union[Unset, BackupPolicyMode]): Backup job operation mode.
+        instance_uid (UUID | Unset): UID assigned to a backup policy.
+        organization_uid (UUID | Unset): UID assigned to an organization to whose agents a backup policy is assigned.
+        description (str | Unset): Backup policy description.
+        config_id (UUID | Unset): System ID assigned to a backup policy configuration.
+        mode (BackupPolicyMode | Unset): Backup job operation mode.
             > Property is deprecated. We recommend to use the `operationMode` property.
-        type_ (Union[Unset, BackupPolicyType]): Backup policy type.
-        system_type (Union[Unset, BackupPolicySystemType]): Type of guest OS on a managed computer.
-        created_by (Union[Unset, str]): Name of a company, reseller or service provider that created a backup policy.
-        modified_date (Union[Unset, datetime.datetime]): Date and time when settings of a backup policy were last
-            modified.
-        companies_count (Union[Unset, int]): Number of companies to whose Veeam backup agents a policy is assigned.
+        type_ (BackupPolicyType | Unset): Backup policy type.
+        system_type (BackupPolicySystemType | Unset): Type of guest OS on a managed computer.
+        created_by (str | Unset): Name of a company, reseller or service provider that created a backup policy.
+        modified_date (datetime.datetime | Unset): Date and time when settings of a backup policy were last modified.
+        companies_count (int | Unset): Number of companies to whose Veeam backup agents a policy is assigned.
     """
 
     name: str
     operation_mode: BackupJobOperationModeReadonly
     access_mode: BackupPolicyAccessMode
-    instance_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    description: Union[Unset, str] = UNSET
-    config_id: Union[Unset, UUID] = UNSET
-    mode: Union[Unset, BackupPolicyMode] = UNSET
-    type_: Union[Unset, BackupPolicyType] = UNSET
-    system_type: Union[Unset, BackupPolicySystemType] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    modified_date: Union[Unset, datetime.datetime] = UNSET
-    companies_count: Union[Unset, int] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    description: str | Unset = UNSET
+    config_id: UUID | Unset = UNSET
+    mode: BackupPolicyMode | Unset = UNSET
+    type_: BackupPolicyType | Unset = UNSET
+    system_type: BackupPolicySystemType | Unset = UNSET
+    created_by: str | Unset = UNSET
+    modified_date: datetime.datetime | Unset = UNSET
+    companies_count: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -68,35 +67,35 @@ class BackupPolicy:
 
         access_mode = self.access_mode.value
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
         description = self.description
 
-        config_id: Union[Unset, str] = UNSET
+        config_id: str | Unset = UNSET
         if not isinstance(self.config_id, Unset):
             config_id = str(self.config_id)
 
-        mode: Union[Unset, str] = UNSET
+        mode: str | Unset = UNSET
         if not isinstance(self.mode, Unset):
             mode = self.mode.value
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        system_type: Union[Unset, str] = UNSET
+        system_type: str | Unset = UNSET
         if not isinstance(self.system_type, Unset):
             system_type = self.system_type.value
 
         created_by = self.created_by
 
-        modified_date: Union[Unset, str] = UNSET
+        modified_date: str | Unset = UNSET
         if not isinstance(self.modified_date, Unset):
             modified_date = self.modified_date.isoformat()
 
@@ -135,7 +134,7 @@ class BackupPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
@@ -144,14 +143,14 @@ class BackupPolicy:
         access_mode = BackupPolicyAccessMode(d.pop("accessMode"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -160,28 +159,28 @@ class BackupPolicy:
         description = d.pop("description", UNSET)
 
         _config_id = d.pop("configId", UNSET)
-        config_id: Union[Unset, UUID]
+        config_id: UUID | Unset
         if isinstance(_config_id, Unset):
             config_id = UNSET
         else:
             config_id = UUID(_config_id)
 
         _mode = d.pop("mode", UNSET)
-        mode: Union[Unset, BackupPolicyMode]
+        mode: BackupPolicyMode | Unset
         if isinstance(_mode, Unset):
             mode = UNSET
         else:
             mode = BackupPolicyMode(_mode)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, BackupPolicyType]
+        type_: BackupPolicyType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = BackupPolicyType(_type_)
 
         _system_type = d.pop("systemType", UNSET)
-        system_type: Union[Unset, BackupPolicySystemType]
+        system_type: BackupPolicySystemType | Unset
         if isinstance(_system_type, Unset):
             system_type = UNSET
         else:
@@ -190,11 +189,11 @@ class BackupPolicy:
         created_by = d.pop("createdBy", UNSET)
 
         _modified_date = d.pop("modifiedDate", UNSET)
-        modified_date: Union[Unset, datetime.datetime]
+        modified_date: datetime.datetime | Unset
         if isinstance(_modified_date, Unset):
             modified_date = UNSET
         else:
-            modified_date = isoparse(_modified_date)
+            modified_date = datetime.datetime.fromisoformat(_modified_date)
 
         companies_count = d.pop("companiesCount", UNSET)
 

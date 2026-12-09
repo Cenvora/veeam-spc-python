@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -55,7 +55,7 @@ class LinuxVbrUpgradeConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         update_ids = []
         _update_ids = d.pop("updateIds")
@@ -71,7 +71,9 @@ class LinuxVbrUpgradeConfiguration:
                 return data
             return cast(bool | None | Unset, data)
 
-        stop_all_activities = _parse_stop_all_activities(d.pop("stopAllActivities", UNSET))
+        stop_all_activities = _parse_stop_all_activities(
+            d.pop("stopAllActivities", UNSET)
+        )
 
         linux_vbr_upgrade_configuration = cls(
             update_ids=update_ids,

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +11,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.response_error import ResponseError
     from ..models.response_metadata_type_0 import ResponseMetadataType0
-    from ..models.vcd_organization_to_company_mapping import VcdOrganizationToCompanyMapping
+    from ..models.vcd_organization_to_company_mapping import (
+        VcdOrganizationToCompanyMapping,
+    )
 
 
 T = TypeVar("T", bound="CreateCompanyHostedVbrVcdOrganizationMappingResponse200")
@@ -20,13 +24,13 @@ class CreateCompanyHostedVbrVcdOrganizationMappingResponse200:
     """
     Attributes:
         data (VcdOrganizationToCompanyMapping):
-        meta (Union['ResponseMetadataType0', None, Unset]):
-        errors (Union[None, Unset, list['ResponseError']]):
+        meta (None | ResponseMetadataType0 | Unset):
+        errors (list[ResponseError] | None | Unset):
     """
 
-    data: "VcdOrganizationToCompanyMapping"
-    meta: Union["ResponseMetadataType0", None, Unset] = UNSET
-    errors: Union[None, Unset, list["ResponseError"]] = UNSET
+    data: VcdOrganizationToCompanyMapping
+    meta: None | ResponseMetadataType0 | Unset = UNSET
+    errors: list[ResponseError] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,7 +38,7 @@ class CreateCompanyHostedVbrVcdOrganizationMappingResponse200:
 
         data = self.data.to_dict()
 
-        meta: Union[None, Unset, dict[str, Any]]
+        meta: dict[str, Any] | None | Unset
         if isinstance(self.meta, Unset):
             meta = UNSET
         elif isinstance(self.meta, ResponseMetadataType0):
@@ -42,7 +46,7 @@ class CreateCompanyHostedVbrVcdOrganizationMappingResponse200:
         else:
             meta = self.meta
 
-        errors: Union[None, Unset, list[dict[str, Any]]]
+        errors: list[dict[str, Any]] | None | Unset
         if isinstance(self.errors, Unset):
             errors = UNSET
         elif isinstance(self.errors, list):
@@ -69,15 +73,17 @@ class CreateCompanyHostedVbrVcdOrganizationMappingResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
         from ..models.response_metadata_type_0 import ResponseMetadataType0
-        from ..models.vcd_organization_to_company_mapping import VcdOrganizationToCompanyMapping
+        from ..models.vcd_organization_to_company_mapping import (
+            VcdOrganizationToCompanyMapping,
+        )
 
         d = dict(src_dict)
         data = VcdOrganizationToCompanyMapping.from_dict(d.pop("data"))
 
-        def _parse_meta(data: object) -> Union["ResponseMetadataType0", None, Unset]:
+        def _parse_meta(data: object) -> None | ResponseMetadataType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -85,16 +91,18 @@ class CreateCompanyHostedVbrVcdOrganizationMappingResponse200:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_response_metadata_type_0 = ResponseMetadataType0.from_dict(data)
+                componentsschemas_response_metadata_type_0 = (
+                    ResponseMetadataType0.from_dict(data)
+                )
 
                 return componentsschemas_response_metadata_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["ResponseMetadataType0", None, Unset], data)
+            return cast(None | ResponseMetadataType0 | Unset, data)
 
         meta = _parse_meta(d.pop("meta", UNSET))
 
-        def _parse_errors(data: object) -> Union[None, Unset, list["ResponseError"]]:
+        def _parse_errors(data: object) -> list[ResponseError] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -105,14 +113,16 @@ class CreateCompanyHostedVbrVcdOrganizationMappingResponse200:
                 errors_type_0 = []
                 _errors_type_0 = data
                 for errors_type_0_item_data in _errors_type_0:
-                    errors_type_0_item = ResponseError.from_dict(errors_type_0_item_data)
+                    errors_type_0_item = ResponseError.from_dict(
+                        errors_type_0_item_data
+                    )
 
                     errors_type_0.append(errors_type_0_item)
 
                 return errors_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list["ResponseError"]], data)
+            return cast(list[ResponseError] | None | Unset, data)
 
         errors = _parse_errors(d.pop("errors", UNSET))
 

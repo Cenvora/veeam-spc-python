@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SubscriptionPlanTaxType(str, Enum):
+class SubscriptionPlanTaxType(StrEnum):
     GST = "GST"
     SALESTAX = "SalesTax"
     UNKNOWN = "Unknown"

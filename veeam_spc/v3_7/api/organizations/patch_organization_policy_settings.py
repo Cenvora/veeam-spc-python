@@ -3,12 +3,14 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
 from ...models.json_patch import JsonPatch
-from ...models.patch_organization_policy_settings_response_200 import PatchOrganizationPolicySettingsResponse200
+from ...models.patch_organization_policy_settings_response_200 import (
+    PatchOrganizationPolicySettingsResponse200,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -43,7 +45,9 @@ def _get_kwargs(
 
     _kwargs["json"] = []
     for componentsschemas_json_patches_item_data in body:
-        componentsschemas_json_patches_item = componentsschemas_json_patches_item_data.to_dict()
+        componentsschemas_json_patches_item = (
+            componentsschemas_json_patches_item_data.to_dict()
+        )
         _kwargs["json"].append(componentsschemas_json_patches_item)
 
     headers["Content-Type"] = "application/json"
@@ -53,10 +57,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | ErrorResponse | PatchOrganizationPolicySettingsResponse200:
     if response.status_code == 200:
-        response_200 = PatchOrganizationPolicySettingsResponse200.from_dict(response.json())
+        response_200 = PatchOrganizationPolicySettingsResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -70,7 +76,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | ErrorResponse | PatchOrganizationPolicySettingsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -103,7 +109,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | PatchOrganizationPolicySettingsResponse200]
@@ -147,7 +153,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | PatchOrganizationPolicySettingsResponse200
@@ -186,7 +192,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | PatchOrganizationPolicySettingsResponse200]
@@ -228,7 +234,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | PatchOrganizationPolicySettingsResponse200

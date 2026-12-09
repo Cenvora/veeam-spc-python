@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -31,15 +33,15 @@ class PublicCloudGoogleAddExistingApplianceInput:
         account (PublicCloudGoogleAddExistingApplianceInputAccount):
         virtual_machine (PublicCloudGoogleAddExistingApplianceInputVirtualMachine):
         guest_os_credentials (PublicCloudGoogleAddExistingApplianceInputGuestOsCredentials):
-        network (Union[Unset, PublicCloudGoogleAddExistingApplianceInputNetwork]): Veeam Backup for Google Cloud
-            appliance connection settings.
+        network (PublicCloudGoogleAddExistingApplianceInputNetwork | Unset): Veeam Backup for Google Cloud appliance
+            connection settings.
             > Send `null` to connect a Veeam Backup for Google Cloud appliance directly to the internet.
     """
 
-    account: "PublicCloudGoogleAddExistingApplianceInputAccount"
-    virtual_machine: "PublicCloudGoogleAddExistingApplianceInputVirtualMachine"
-    guest_os_credentials: "PublicCloudGoogleAddExistingApplianceInputGuestOsCredentials"
-    network: Union[Unset, "PublicCloudGoogleAddExistingApplianceInputNetwork"] = UNSET
+    account: PublicCloudGoogleAddExistingApplianceInputAccount
+    virtual_machine: PublicCloudGoogleAddExistingApplianceInputVirtualMachine
+    guest_os_credentials: PublicCloudGoogleAddExistingApplianceInputGuestOsCredentials
+    network: PublicCloudGoogleAddExistingApplianceInputNetwork | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,7 +51,7 @@ class PublicCloudGoogleAddExistingApplianceInput:
 
         guest_os_credentials = self.guest_os_credentials.to_dict()
 
-        network: Union[Unset, dict[str, Any]] = UNSET
+        network: dict[str, Any] | Unset = UNSET
         if not isinstance(self.network, Unset):
             network = self.network.to_dict()
 
@@ -68,7 +70,7 @@ class PublicCloudGoogleAddExistingApplianceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.public_cloud_google_add_existing_appliance_input_account import (
             PublicCloudGoogleAddExistingApplianceInputAccount,
         )
@@ -83,20 +85,30 @@ class PublicCloudGoogleAddExistingApplianceInput:
         )
 
         d = dict(src_dict)
-        account = PublicCloudGoogleAddExistingApplianceInputAccount.from_dict(d.pop("account"))
+        account = PublicCloudGoogleAddExistingApplianceInputAccount.from_dict(
+            d.pop("account")
+        )
 
-        virtual_machine = PublicCloudGoogleAddExistingApplianceInputVirtualMachine.from_dict(d.pop("virtualMachine"))
+        virtual_machine = (
+            PublicCloudGoogleAddExistingApplianceInputVirtualMachine.from_dict(
+                d.pop("virtualMachine")
+            )
+        )
 
-        guest_os_credentials = PublicCloudGoogleAddExistingApplianceInputGuestOsCredentials.from_dict(
-            d.pop("guestOsCredentials")
+        guest_os_credentials = (
+            PublicCloudGoogleAddExistingApplianceInputGuestOsCredentials.from_dict(
+                d.pop("guestOsCredentials")
+            )
         )
 
         _network = d.pop("network", UNSET)
-        network: Union[Unset, PublicCloudGoogleAddExistingApplianceInputNetwork]
+        network: PublicCloudGoogleAddExistingApplianceInputNetwork | Unset
         if isinstance(_network, Unset):
             network = UNSET
         else:
-            network = PublicCloudGoogleAddExistingApplianceInputNetwork.from_dict(_network)
+            network = PublicCloudGoogleAddExistingApplianceInputNetwork.from_dict(
+                _network
+            )
 
         public_cloud_google_add_existing_appliance_input = cls(
             account=account,

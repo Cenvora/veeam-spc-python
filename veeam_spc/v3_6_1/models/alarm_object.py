@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,41 +17,41 @@ T = TypeVar("T", bound="AlarmObject")
 class AlarmObject:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to an object for which an alarm was triggered.
-        type_ (Union[Unset, AlarmObjectType]): Object type.
-        organization_uid (Union[Unset, UUID]): UID assigned to a organization for which an alarm was triggered.
-        location_uid (Union[None, UUID, Unset]): UID assigned to a location for which an alarm was triggered.
-        management_agent_uid (Union[None, UUID, Unset]): UID assigned to a managed agent that is installed on an alarm
+        instance_uid (UUID | Unset): UID assigned to an object for which an alarm was triggered.
+        type_ (AlarmObjectType | Unset): Object type.
+        organization_uid (UUID | Unset): UID assigned to a organization for which an alarm was triggered.
+        location_uid (None | Unset | UUID): UID assigned to a location for which an alarm was triggered.
+        management_agent_uid (None | Unset | UUID): UID assigned to a managed agent that is installed on an alarm
             object.
-        computer_name (Union[Unset, str]): Name of a computer for which an alarm was triggered.
-        object_uid (Union[None, UUID, Unset]): UID assigned to an alarm object.
-        object_name (Union[None, Unset, str]): Name of an alarm object.
+        computer_name (str | Unset): Name of a computer for which an alarm was triggered.
+        object_uid (None | Unset | UUID): UID assigned to an alarm object.
+        object_name (None | str | Unset): Name of an alarm object.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    type_: Union[Unset, AlarmObjectType] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    location_uid: Union[None, UUID, Unset] = UNSET
-    management_agent_uid: Union[None, UUID, Unset] = UNSET
-    computer_name: Union[Unset, str] = UNSET
-    object_uid: Union[None, UUID, Unset] = UNSET
-    object_name: Union[None, Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    type_: AlarmObjectType | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    location_uid: None | Unset | UUID = UNSET
+    management_agent_uid: None | Unset | UUID = UNSET
+    computer_name: str | Unset = UNSET
+    object_uid: None | Unset | UUID = UNSET
+    object_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        location_uid: Union[None, Unset, str]
+        location_uid: None | str | Unset
         if isinstance(self.location_uid, Unset):
             location_uid = UNSET
         elif isinstance(self.location_uid, UUID):
@@ -57,7 +59,7 @@ class AlarmObject:
         else:
             location_uid = self.location_uid
 
-        management_agent_uid: Union[None, Unset, str]
+        management_agent_uid: None | str | Unset
         if isinstance(self.management_agent_uid, Unset):
             management_agent_uid = UNSET
         elif isinstance(self.management_agent_uid, UUID):
@@ -67,7 +69,7 @@ class AlarmObject:
 
         computer_name = self.computer_name
 
-        object_uid: Union[None, Unset, str]
+        object_uid: None | str | Unset
         if isinstance(self.object_uid, Unset):
             object_uid = UNSET
         elif isinstance(self.object_uid, UUID):
@@ -75,7 +77,7 @@ class AlarmObject:
         else:
             object_uid = self.object_uid
 
-        object_name: Union[None, Unset, str]
+        object_name: None | str | Unset
         if isinstance(self.object_name, Unset):
             object_name = UNSET
         else:
@@ -104,30 +106,30 @@ class AlarmObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, AlarmObjectType]
+        type_: AlarmObjectType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = AlarmObjectType(_type_)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
-        def _parse_location_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_location_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -138,13 +140,13 @@ class AlarmObject:
                 location_uid_type_0 = UUID(data)
 
                 return location_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         location_uid = _parse_location_uid(d.pop("locationUid", UNSET))
 
-        def _parse_management_agent_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_management_agent_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -155,15 +157,17 @@ class AlarmObject:
                 management_agent_uid_type_0 = UUID(data)
 
                 return management_agent_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        management_agent_uid = _parse_management_agent_uid(d.pop("managementAgentUid", UNSET))
+        management_agent_uid = _parse_management_agent_uid(
+            d.pop("managementAgentUid", UNSET)
+        )
 
         computer_name = d.pop("computerName", UNSET)
 
-        def _parse_object_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_object_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -174,18 +178,18 @@ class AlarmObject:
                 object_uid_type_0 = UUID(data)
 
                 return object_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         object_uid = _parse_object_uid(d.pop("objectUid", UNSET))
 
-        def _parse_object_name(data: object) -> Union[None, Unset, str]:
+        def _parse_object_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         object_name = _parse_object_name(d.pop("objectName", UNSET))
 

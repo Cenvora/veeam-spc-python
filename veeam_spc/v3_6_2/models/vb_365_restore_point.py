@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.vb_365_restore_point_processed_object_types_type_0_item import (
     Vb365RestorePointProcessedObjectTypesType0Item,
@@ -40,7 +39,9 @@ class Vb365RestorePoint:
     repository_name: str | Unset = UNSET
     backup_time: datetime.datetime | Unset = UNSET
     is_archive: bool | Unset = UNSET
-    processed_object_types: list[Vb365RestorePointProcessedObjectTypesType0Item] | None | Unset = UNSET
+    processed_object_types: (
+        list[Vb365RestorePointProcessedObjectTypesType0Item] | None | Unset
+    ) = UNSET
     processed_object_types_str: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -75,7 +76,9 @@ class Vb365RestorePoint:
         elif isinstance(self.processed_object_types, list):
             processed_object_types = []
             for processed_object_types_type_0_item_data in self.processed_object_types:
-                processed_object_types_type_0_item = processed_object_types_type_0_item_data.value
+                processed_object_types_type_0_item = (
+                    processed_object_types_type_0_item_data.value
+                )
                 processed_object_types.append(processed_object_types_type_0_item)
 
         else:
@@ -108,7 +111,7 @@ class Vb365RestorePoint:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _id = d.pop("id", UNSET)
         id: UUID | Unset
@@ -145,7 +148,7 @@ class Vb365RestorePoint:
         if isinstance(_backup_time, Unset):
             backup_time = UNSET
         else:
-            backup_time = isoparse(_backup_time)
+            backup_time = datetime.datetime.fromisoformat(_backup_time)
 
         is_archive = d.pop("isArchive", UNSET)
 
@@ -161,19 +164,30 @@ class Vb365RestorePoint:
                     raise TypeError()
                 processed_object_types_type_0 = []
                 _processed_object_types_type_0 = data
-                for processed_object_types_type_0_item_data in _processed_object_types_type_0:
-                    processed_object_types_type_0_item = Vb365RestorePointProcessedObjectTypesType0Item(
-                        processed_object_types_type_0_item_data
+                for (
+                    processed_object_types_type_0_item_data
+                ) in _processed_object_types_type_0:
+                    processed_object_types_type_0_item = (
+                        Vb365RestorePointProcessedObjectTypesType0Item(
+                            processed_object_types_type_0_item_data
+                        )
                     )
 
-                    processed_object_types_type_0.append(processed_object_types_type_0_item)
+                    processed_object_types_type_0.append(
+                        processed_object_types_type_0_item
+                    )
 
                 return processed_object_types_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[Vb365RestorePointProcessedObjectTypesType0Item] | None | Unset, data)
+            return cast(
+                list[Vb365RestorePointProcessedObjectTypesType0Item] | None | Unset,
+                data,
+            )
 
-        processed_object_types = _parse_processed_object_types(d.pop("processedObjectTypes", UNSET))
+        processed_object_types = _parse_processed_object_types(
+            d.pop("processedObjectTypes", UNSET)
+        )
 
         processed_object_types_str = d.pop("processedObjectTypesStr", UNSET)
 

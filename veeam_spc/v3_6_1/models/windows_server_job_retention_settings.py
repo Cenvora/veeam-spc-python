@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.windows_server_job_retention_settings_retention_mode import WindowsServerJobRetentionSettingsRetentionMode
+from ..models.windows_server_job_retention_settings_retention_mode import (
+    WindowsServerJobRetentionSettingsRetentionMode,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="WindowsServerJobRetentionSettings")
@@ -14,21 +18,21 @@ T = TypeVar("T", bound="WindowsServerJobRetentionSettings")
 class WindowsServerJobRetentionSettings:
     """
     Attributes:
-        retention_mode (Union[Unset, WindowsServerJobRetentionSettingsRetentionMode]): Retention policy type.
+        retention_mode (WindowsServerJobRetentionSettingsRetentionMode | Unset): Retention policy type.
             > The `Days` type is available only for Veeam Agent for Microsoft Windows version 5.0 or later. For earlier
             versions the `RestorePoints` type is used.'
              Default: WindowsServerJobRetentionSettingsRetentionMode.RESTOREPOINTS.
-        retention_count (Union[Unset, int]): Retention policy counter value. Default: 7.
+        retention_count (int | Unset): Retention policy counter value. Default: 7.
     """
 
-    retention_mode: Union[Unset, WindowsServerJobRetentionSettingsRetentionMode] = (
+    retention_mode: WindowsServerJobRetentionSettingsRetentionMode | Unset = (
         WindowsServerJobRetentionSettingsRetentionMode.RESTOREPOINTS
     )
-    retention_count: Union[Unset, int] = 7
+    retention_count: int | Unset = 7
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        retention_mode: Union[Unset, str] = UNSET
+        retention_mode: str | Unset = UNSET
         if not isinstance(self.retention_mode, Unset):
             retention_mode = self.retention_mode.value
 
@@ -45,14 +49,16 @@ class WindowsServerJobRetentionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _retention_mode = d.pop("retentionMode", UNSET)
-        retention_mode: Union[Unset, WindowsServerJobRetentionSettingsRetentionMode]
+        retention_mode: WindowsServerJobRetentionSettingsRetentionMode | Unset
         if isinstance(_retention_mode, Unset):
             retention_mode = UNSET
         else:
-            retention_mode = WindowsServerJobRetentionSettingsRetentionMode(_retention_mode)
+            retention_mode = WindowsServerJobRetentionSettingsRetentionMode(
+                _retention_mode
+            )
 
         retention_count = d.pop("retentionCount", UNSET)
 

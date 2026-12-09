@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetMountServersTypeFilter(str, Enum):
+class GetMountServersTypeFilter(StrEnum):
     LINUX = "Linux"
     UNKNOWN = "Unknown"
     WINDOWS = "Windows"

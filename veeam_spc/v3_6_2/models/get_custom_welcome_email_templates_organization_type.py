@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetCustomWelcomeEmailTemplatesOrganizationType(str, Enum):
+class GetCustomWelcomeEmailTemplatesOrganizationType(StrEnum):
     COMPANY = "Company"
     RESELLER = "Reseller"
     UNKNOWN = "Unknown"

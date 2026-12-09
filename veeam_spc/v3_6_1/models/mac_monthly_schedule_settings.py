@@ -1,12 +1,20 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.mac_monthly_schedule_settings_day_of_week import MacMonthlyScheduleSettingsDayOfWeek
-from ..models.mac_monthly_schedule_settings_monthly_mode import MacMonthlyScheduleSettingsMonthlyMode
-from ..models.mac_monthly_schedule_settings_week_day_number import MacMonthlyScheduleSettingsWeekDayNumber
+from ..models.mac_monthly_schedule_settings_day_of_week import (
+    MacMonthlyScheduleSettingsDayOfWeek,
+)
+from ..models.mac_monthly_schedule_settings_monthly_mode import (
+    MacMonthlyScheduleSettingsMonthlyMode,
+)
+from ..models.mac_monthly_schedule_settings_week_day_number import (
+    MacMonthlyScheduleSettingsWeekDayNumber,
+)
 from ..models.month import Month
 from ..types import UNSET, Unset
 
@@ -19,22 +27,26 @@ class MacMonthlyScheduleSettings:
     Attributes:
         monthly_mode (MacMonthlyScheduleSettingsMonthlyMode): Type of the monthly schedule. Default:
             MacMonthlyScheduleSettingsMonthlyMode.DAY.
-        time (Union[Unset, str]): Time when a job must start, in the `hh:mm` format. Default: '10:00'.
-        week_day_number (Union[Unset, MacMonthlyScheduleSettingsWeekDayNumber]): Ordinal number of the week on which a
-            job must start.
-        day_of_month (Union[None, Unset, int]): Numerical value of the day of the month on which a job must start.
-        day_of_week (Union[Unset, MacMonthlyScheduleSettingsDayOfWeek]): Name of the week day on which a job must start.
+        time (str | Unset): Time when a job must start, in the `hh:mm` format. Default: '10:00'.
+        week_day_number (MacMonthlyScheduleSettingsWeekDayNumber | Unset): Ordinal number of the week on which a job
+            must start.
+        day_of_month (int | None | Unset): Numerical value of the day of the month on which a job must start.
+        day_of_week (MacMonthlyScheduleSettingsDayOfWeek | Unset): Name of the week day on which a job must start.
             Required for all `WeekDayNumber` property values except `Every`. Default:
             MacMonthlyScheduleSettingsDayOfWeek.SUNDAY.
-        months (Union[None, Unset, list[Month]]): Array of months when a job must start.
+        months (list[Month] | None | Unset): Array of months when a job must start.
     """
 
-    monthly_mode: MacMonthlyScheduleSettingsMonthlyMode = MacMonthlyScheduleSettingsMonthlyMode.DAY
-    time: Union[Unset, str] = "10:00"
-    week_day_number: Union[Unset, MacMonthlyScheduleSettingsWeekDayNumber] = UNSET
-    day_of_month: Union[None, Unset, int] = UNSET
-    day_of_week: Union[Unset, MacMonthlyScheduleSettingsDayOfWeek] = MacMonthlyScheduleSettingsDayOfWeek.SUNDAY
-    months: Union[None, Unset, list[Month]] = UNSET
+    monthly_mode: MacMonthlyScheduleSettingsMonthlyMode = (
+        MacMonthlyScheduleSettingsMonthlyMode.DAY
+    )
+    time: str | Unset = "10:00"
+    week_day_number: MacMonthlyScheduleSettingsWeekDayNumber | Unset = UNSET
+    day_of_month: int | None | Unset = UNSET
+    day_of_week: MacMonthlyScheduleSettingsDayOfWeek | Unset = (
+        MacMonthlyScheduleSettingsDayOfWeek.SUNDAY
+    )
+    months: list[Month] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,21 +54,21 @@ class MacMonthlyScheduleSettings:
 
         time = self.time
 
-        week_day_number: Union[Unset, str] = UNSET
+        week_day_number: str | Unset = UNSET
         if not isinstance(self.week_day_number, Unset):
             week_day_number = self.week_day_number.value
 
-        day_of_month: Union[None, Unset, int]
+        day_of_month: int | None | Unset
         if isinstance(self.day_of_month, Unset):
             day_of_month = UNSET
         else:
             day_of_month = self.day_of_month
 
-        day_of_week: Union[Unset, str] = UNSET
+        day_of_week: str | Unset = UNSET
         if not isinstance(self.day_of_week, Unset):
             day_of_week = self.day_of_week.value
 
-        months: Union[None, Unset, list[str]]
+        months: list[str] | None | Unset
         if isinstance(self.months, Unset):
             months = UNSET
         elif isinstance(self.months, list):
@@ -89,36 +101,36 @@ class MacMonthlyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         monthly_mode = MacMonthlyScheduleSettingsMonthlyMode(d.pop("monthlyMode"))
 
         time = d.pop("time", UNSET)
 
         _week_day_number = d.pop("weekDayNumber", UNSET)
-        week_day_number: Union[Unset, MacMonthlyScheduleSettingsWeekDayNumber]
+        week_day_number: MacMonthlyScheduleSettingsWeekDayNumber | Unset
         if isinstance(_week_day_number, Unset):
             week_day_number = UNSET
         else:
             week_day_number = MacMonthlyScheduleSettingsWeekDayNumber(_week_day_number)
 
-        def _parse_day_of_month(data: object) -> Union[None, Unset, int]:
+        def _parse_day_of_month(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         day_of_month = _parse_day_of_month(d.pop("dayOfMonth", UNSET))
 
         _day_of_week = d.pop("dayOfWeek", UNSET)
-        day_of_week: Union[Unset, MacMonthlyScheduleSettingsDayOfWeek]
+        day_of_week: MacMonthlyScheduleSettingsDayOfWeek | Unset
         if isinstance(_day_of_week, Unset):
             day_of_week = UNSET
         else:
             day_of_week = MacMonthlyScheduleSettingsDayOfWeek(_day_of_week)
 
-        def _parse_months(data: object) -> Union[None, Unset, list[Month]]:
+        def _parse_months(data: object) -> list[Month] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -134,9 +146,9 @@ class MacMonthlyScheduleSettings:
                     months_type_0.append(months_type_0_item)
 
                 return months_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[Month]], data)
+            return cast(list[Month] | None | Unset, data)
 
         months = _parse_months(d.pop("months", UNSET))
 

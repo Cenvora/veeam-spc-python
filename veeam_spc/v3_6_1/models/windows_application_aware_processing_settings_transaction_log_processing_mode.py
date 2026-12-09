@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode(str, Enum):
+class WindowsApplicationAwareProcessingSettingsTransactionLogProcessingMode(StrEnum):
     PERFORMCOPYONLY = "PerformCopyOnly"
     PROCESSTRANSACTIONLOGSWITHJOB = "ProcessTransactionLogsWithJob"
 

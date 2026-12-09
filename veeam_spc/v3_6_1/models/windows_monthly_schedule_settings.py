@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,11 +22,11 @@ class WindowsMonthlyScheduleSettings:
     """
     Attributes:
         calendar_settings (WindowsMonthlyScheduleCalendarWithDaySettings):
-        time (Union[Unset, str]): Timestamp of a job start. Default: '10:00'.
+        time (str | Unset): Timestamp of a job start. Default: '10:00'.
     """
 
-    calendar_settings: "WindowsMonthlyScheduleCalendarWithDaySettings"
-    time: Union[Unset, str] = "10:00"
+    calendar_settings: WindowsMonthlyScheduleCalendarWithDaySettings
+    time: str | Unset = "10:00"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,13 +47,15 @@ class WindowsMonthlyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.windows_monthly_schedule_calendar_with_day_settings import (
             WindowsMonthlyScheduleCalendarWithDaySettings,
         )
 
         d = dict(src_dict)
-        calendar_settings = WindowsMonthlyScheduleCalendarWithDaySettings.from_dict(d.pop("calendarSettings"))
+        calendar_settings = WindowsMonthlyScheduleCalendarWithDaySettings.from_dict(
+            d.pop("calendarSettings")
+        )
 
         time = d.pop("time", UNSET)
 

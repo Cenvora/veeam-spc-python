@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupJobRetentionPolicyType(str, Enum):
+class BackupServerBackupJobRetentionPolicyType(StrEnum):
     DAYS = "Days"
     RESTOREPOINTS = "RestorePoints"
 

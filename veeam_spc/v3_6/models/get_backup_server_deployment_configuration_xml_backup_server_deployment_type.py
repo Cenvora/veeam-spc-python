@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetBackupServerDeploymentConfigurationXmlBackupServerDeploymentType(str, Enum):
+class GetBackupServerDeploymentConfigurationXmlBackupServerDeploymentType(StrEnum):
     INSTALLATION = "installation"
     UPGRADE = "upgrade"
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxActiveFullSettingsScheduleType(str, Enum):
+class LinuxActiveFullSettingsScheduleType(StrEnum):
     MONTHLY = "Monthly"
     NOTSCHEDULED = "NotScheduled"
     UNKNOWN = "Unknown"

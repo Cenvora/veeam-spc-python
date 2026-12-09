@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsMonthlyScheduleCalendarWithDaySettingsMonthlyMode(str, Enum):
+class WindowsMonthlyScheduleCalendarWithDaySettingsMonthlyMode(StrEnum):
     DAY = "Day"
     DAYOFWEEK = "DayOfWeek"
     LASTDAYOFMONTH = "LastDayOfMonth"

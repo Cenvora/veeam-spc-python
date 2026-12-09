@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,7 +19,7 @@ T = TypeVar("T", bound="GetActiveAlarmResponse200")
 
 @_attrs_define
 class GetActiveAlarmResponse200:
-    r"""
+    """
     Attributes:
         data (ActiveAlarm):  Example: {'instanceUid': '08b46982-1160-4804-bb12-6227b521972e', 'alarmTemplateUid':
             '5cf175f4-d596-4636-bf8e-f166516418df', 'repeatCount': 3, 'object': {'instanceUid': 'baf8d020-fb95-41ba-
@@ -27,7 +27,7 @@ class GetActiveAlarmResponse200:
             '5523b04d-077b-4526-a219-4533d6f23987', 'managementAgentUid': 'd4b32a13-0b1b-4e7f-9050-309fa0eb7055',
             'computerName': 'ws-5floor', 'objectName': 'Premium repository'}, 'lastActivation': {'instanceUid':
             '86477f51-389e-49bb-9480-25dc9abc71d2', 'time': '2020-01-12T23:20:50.5200000+00:00', 'status': 'Error',
-            'message': 'Free space (2.55%, 1.01 GB) is below the defined threshold (5%).\r\n', 'remark': '\r\n'}}.
+            'message': 'Free space (2.55%, 1.01 GB) is below the defined threshold (5%).\\r\\n', 'remark': '\\r\\n'}}.
         meta (None | ResponseMetadataType0 | Unset):
         errors (list[ResponseError] | None | Unset):
     """
@@ -77,7 +77,7 @@ class GetActiveAlarmResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.active_alarm import ActiveAlarm
         from ..models.response_error import ResponseError
         from ..models.response_metadata_type_0 import ResponseMetadataType0
@@ -93,7 +93,9 @@ class GetActiveAlarmResponse200:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_response_metadata_type_0 = ResponseMetadataType0.from_dict(data)
+                componentsschemas_response_metadata_type_0 = (
+                    ResponseMetadataType0.from_dict(data)
+                )
 
                 return componentsschemas_response_metadata_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -113,7 +115,9 @@ class GetActiveAlarmResponse200:
                 errors_type_0 = []
                 _errors_type_0 = data
                 for errors_type_0_item_data in _errors_type_0:
-                    errors_type_0_item = ResponseError.from_dict(errors_type_0_item_data)
+                    errors_type_0_item = ResponseError.from_dict(
+                        errors_type_0_item_data
+                    )
 
                     errors_type_0.append(errors_type_0_item)
 

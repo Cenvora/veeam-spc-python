@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365BackupRepositoryMonthlyDayNumber(str, Enum):
+class Vb365BackupRepositoryMonthlyDayNumber(StrEnum):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,25 +23,25 @@ class InvoiceData:
     Attributes:
         period (InvoicePeriod): Period for which information about services consumed by each company is included in an
             invoice.
-        charges (Union[Unset, list['InvoiceCharge']]): Detailed information on all consumed services and their costs.
-        total_net (Union[Unset, float]): Final cost.
-        total_gross (Union[Unset, float]): Total cost before applying discounts and taxes.
-        total_discount (Union[Unset, float]): Discounted amount.
-        total_tax (Union[Unset, float]): Sales tax amount.
+        charges (list[InvoiceCharge] | Unset): Detailed information on all consumed services and their costs.
+        total_net (float | Unset): Final cost.
+        total_gross (float | Unset): Total cost before applying discounts and taxes.
+        total_discount (float | Unset): Discounted amount.
+        total_tax (float | Unset): Sales tax amount.
     """
 
-    period: "InvoicePeriod"
-    charges: Union[Unset, list["InvoiceCharge"]] = UNSET
-    total_net: Union[Unset, float] = UNSET
-    total_gross: Union[Unset, float] = UNSET
-    total_discount: Union[Unset, float] = UNSET
-    total_tax: Union[Unset, float] = UNSET
+    period: InvoicePeriod
+    charges: list[InvoiceCharge] | Unset = UNSET
+    total_net: float | Unset = UNSET
+    total_gross: float | Unset = UNSET
+    total_discount: float | Unset = UNSET
+    total_tax: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         period = self.period.to_dict()
 
-        charges: Union[Unset, list[dict[str, Any]]] = UNSET
+        charges: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.charges, Unset):
             charges = []
             for charges_item_data in self.charges:
@@ -75,19 +77,21 @@ class InvoiceData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_charge import InvoiceCharge
         from ..models.invoice_period import InvoicePeriod
 
         d = dict(src_dict)
         period = InvoicePeriod.from_dict(d.pop("period"))
 
-        charges = []
         _charges = d.pop("charges", UNSET)
-        for charges_item_data in _charges or []:
-            charges_item = InvoiceCharge.from_dict(charges_item_data)
+        charges: list[InvoiceCharge] | Unset = UNSET
+        if _charges is not UNSET:
+            charges = []
+            for charges_item_data in _charges:
+                charges_item = InvoiceCharge.from_dict(charges_item_data)
 
-            charges.append(charges_item)
+                charges.append(charges_item)
 
         total_net = d.pop("totalNet", UNSET)
 

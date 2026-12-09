@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudSqlAccountDatabaseType(str, Enum):
+class PublicCloudSqlAccountDatabaseType(StrEnum):
     AWSSQL = "AwsSql"
     AZURESQL = "AzureSql"
     GCPMYSQLBUILTIN = "GcpMySqlBuiltIn"

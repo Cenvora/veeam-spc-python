@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ManagementAgentConnectionStatus(str, Enum):
+class ManagementAgentConnectionStatus(StrEnum):
     INACCESSIBLE = "Inaccessible"
     ONLINE = "Online"
     REJECTED = "Rejected"

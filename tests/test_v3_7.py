@@ -30,7 +30,7 @@ def test_the_version_is_routable():
 
     client = VeeamClient(
         host="https://vspc.example.com:1280",
-        token="token",  # noqa: S106 - placeholder, no connection is made
+        token="token",  # placeholder, no connection is made
         api_version=API_VERSION,
     )
 
@@ -66,9 +66,9 @@ def test_about_reports_the_console_version():
 
 def test_x_client_version_is_still_a_parameter():
     """VSPC negotiates by header rather than by URL, so every operation takes this."""
-    from veeam_spc.v3_7.api.about import get_about_information
-
     import inspect
+
+    from veeam_spc.v3_7.api.about import get_about_information
 
     signature = inspect.signature(get_about_information.asyncio)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerVmJobObjectPlatform(str, Enum):
+class BackupServerVmJobObjectPlatform(StrEnum):
     HYPERV = "HyperV"
     UNKNOWN = "Unknown"
     VCD = "Vcd"

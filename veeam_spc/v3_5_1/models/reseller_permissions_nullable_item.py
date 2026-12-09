@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ResellerPermissionsNullableItem(str, Enum):
+class ResellerPermissionsNullableItem(StrEnum):
     REST = "REST"
     UNKNOWN = "Unknown"
 

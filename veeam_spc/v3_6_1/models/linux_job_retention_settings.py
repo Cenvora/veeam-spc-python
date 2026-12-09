@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,24 +15,23 @@ T = TypeVar("T", bound="LinuxJobRetentionSettings")
 class LinuxJobRetentionSettings:
     """
     Attributes:
-        restore_points_count (Union[None, Unset, int]): Number of restore points that must be kept in the target
-            location.
-        retention_days (Union[None, Unset, int]): Number of days for which backup files must be stored in the target
+        restore_points_count (int | None | Unset): Number of restore points that must be kept in the target location.
+        retention_days (int | None | Unset): Number of days for which backup files must be stored in the target
             location. Days without backups are not included.
     """
 
-    restore_points_count: Union[None, Unset, int] = UNSET
-    retention_days: Union[None, Unset, int] = UNSET
+    restore_points_count: int | None | Unset = UNSET
+    retention_days: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        restore_points_count: Union[None, Unset, int]
+        restore_points_count: int | None | Unset
         if isinstance(self.restore_points_count, Unset):
             restore_points_count = UNSET
         else:
             restore_points_count = self.restore_points_count
 
-        retention_days: Union[None, Unset, int]
+        retention_days: int | None | Unset
         if isinstance(self.retention_days, Unset):
             retention_days = UNSET
         else:
@@ -47,24 +48,26 @@ class LinuxJobRetentionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_restore_points_count(data: object) -> Union[None, Unset, int]:
+        def _parse_restore_points_count(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        restore_points_count = _parse_restore_points_count(d.pop("restorePointsCount", UNSET))
+        restore_points_count = _parse_restore_points_count(
+            d.pop("restorePointsCount", UNSET)
+        )
 
-        def _parse_retention_days(data: object) -> Union[None, Unset, int]:
+        def _parse_retention_days(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         retention_days = _parse_retention_days(d.pop("retentionDays", UNSET))
 

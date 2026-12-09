@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -56,7 +56,9 @@ class PublicCloudAwsAddExistingApplianceInput:
         network: dict[str, Any] | None | Unset
         if isinstance(self.network, Unset):
             network = UNSET
-        elif isinstance(self.network, PublicCloudAwsAddExistingApplianceInputNetworkType0):
+        elif isinstance(
+            self.network, PublicCloudAwsAddExistingApplianceInputNetworkType0
+        ):
             network = self.network.to_dict()
         else:
             network = self.network
@@ -76,7 +78,7 @@ class PublicCloudAwsAddExistingApplianceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.public_cloud_aws_add_existing_appliance_input_account import (
             PublicCloudAwsAddExistingApplianceInputAccount,
         )
@@ -91,15 +93,25 @@ class PublicCloudAwsAddExistingApplianceInput:
         )
 
         d = dict(src_dict)
-        account = PublicCloudAwsAddExistingApplianceInputAccount.from_dict(d.pop("account"))
-
-        virtual_machine = PublicCloudAwsAddExistingApplianceInputVirtualMachine.from_dict(d.pop("virtualMachine"))
-
-        guest_os_credentials = PublicCloudAwsAddExistingApplianceInputGuestOsCredentials.from_dict(
-            d.pop("guestOsCredentials")
+        account = PublicCloudAwsAddExistingApplianceInputAccount.from_dict(
+            d.pop("account")
         )
 
-        def _parse_network(data: object) -> None | PublicCloudAwsAddExistingApplianceInputNetworkType0 | Unset:
+        virtual_machine = (
+            PublicCloudAwsAddExistingApplianceInputVirtualMachine.from_dict(
+                d.pop("virtualMachine")
+            )
+        )
+
+        guest_os_credentials = (
+            PublicCloudAwsAddExistingApplianceInputGuestOsCredentials.from_dict(
+                d.pop("guestOsCredentials")
+            )
+        )
+
+        def _parse_network(
+            data: object,
+        ) -> None | PublicCloudAwsAddExistingApplianceInputNetworkType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -107,12 +119,16 @@ class PublicCloudAwsAddExistingApplianceInput:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                network_type_0 = PublicCloudAwsAddExistingApplianceInputNetworkType0.from_dict(data)
+                network_type_0 = (
+                    PublicCloudAwsAddExistingApplianceInputNetworkType0.from_dict(data)
+                )
 
                 return network_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | PublicCloudAwsAddExistingApplianceInputNetworkType0 | Unset, data)
+            return cast(
+                None | PublicCloudAwsAddExistingApplianceInputNetworkType0 | Unset, data
+            )
 
         network = _parse_network(d.pop("network", UNSET))
 

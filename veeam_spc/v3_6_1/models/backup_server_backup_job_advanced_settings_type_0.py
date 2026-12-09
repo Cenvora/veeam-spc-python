@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_backup_mode_type import BackupServerBackupJobBackupModeType
+from ..models.backup_server_backup_job_backup_mode_type import (
+    BackupServerBackupJobBackupModeType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -26,11 +30,15 @@ if TYPE_CHECKING:
     from ..models.backup_server_backup_job_primary_storage_integration_settings_type_0 import (
         BackupServerBackupJobPrimaryStorageIntegrationSettingsType0,
     )
-    from ..models.backup_server_backup_job_storage_setting_type_0 import BackupServerBackupJobStorageSettingType0
+    from ..models.backup_server_backup_job_storage_setting_type_0 import (
+        BackupServerBackupJobStorageSettingType0,
+    )
     from ..models.backup_server_backup_job_synthetic_full_settings_type_0 import (
         BackupServerBackupJobSyntheticFullSettingsType0,
     )
-    from ..models.backup_server_job_scripts_settings_type_0 import BackupServerJobScriptsSettingsType0
+    from ..models.backup_server_job_scripts_settings_type_0 import (
+        BackupServerJobScriptsSettingsType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobAdvancedSettingsType0")
@@ -41,32 +49,38 @@ class BackupServerBackupJobAdvancedSettingsType0:
     """Backup job advanced settings.
 
     Attributes:
-        backup_mode_type (Union[Unset, BackupServerBackupJobBackupModeType]): Backup method.
-        synthetic_fulls (Union['BackupServerBackupJobSyntheticFullSettingsType0', None, Unset]): Synthetic full backup
+        backup_mode_type (BackupServerBackupJobBackupModeType | Unset): Backup method.
+        synthetic_fulls (BackupServerBackupJobSyntheticFullSettingsType0 | None | Unset): Synthetic full backup
             settings.
-        active_fulls (Union['BackupServerBackupJobActiveFullSettingsType0', None, Unset]): Active full backup settings.
-        backup_health (Union['BackupServerBackupJobHealthCheckSettingsType0', None, Unset]): Health check settings for
-            the latest restore point in the backup chain.
-        full_backup_maintenance (Union['BackupServerBackupJobFullBackupMaintenanceType0', None, Unset]): Maintenance
-            settings for full backup files.
-        storage_data (Union['BackupServerBackupJobStorageSettingType0', None, Unset]): Storage settings.
-        notifications (Union['BackupServerBackupJobNotificationSettingsType0', None, Unset]): Notification settings.
-        v_sphere (Union['BackupServerBackupJobAdvancedSettingsVSphereType0', None, Unset]): VMware vSphere settings.
-        storage_integration (Union['BackupServerBackupJobPrimaryStorageIntegrationSettingsType0', None, Unset]): Backup
-            from Storage Snapshots settings.
-        scripts (Union['BackupServerJobScriptsSettingsType0', None, Unset]): Script settings.
+        active_fulls (BackupServerBackupJobActiveFullSettingsType0 | None | Unset): Active full backup settings.
+        backup_health (BackupServerBackupJobHealthCheckSettingsType0 | None | Unset): Health check settings for the
+            latest restore point in the backup chain.
+        full_backup_maintenance (BackupServerBackupJobFullBackupMaintenanceType0 | None | Unset): Maintenance settings
+            for full backup files.
+        storage_data (BackupServerBackupJobStorageSettingType0 | None | Unset): Storage settings.
+        notifications (BackupServerBackupJobNotificationSettingsType0 | None | Unset): Notification settings.
+        v_sphere (BackupServerBackupJobAdvancedSettingsVSphereType0 | None | Unset): VMware vSphere settings.
+        storage_integration (BackupServerBackupJobPrimaryStorageIntegrationSettingsType0 | None | Unset): Backup from
+            Storage Snapshots settings.
+        scripts (BackupServerJobScriptsSettingsType0 | None | Unset): Script settings.
     """
 
-    backup_mode_type: Union[Unset, BackupServerBackupJobBackupModeType] = UNSET
-    synthetic_fulls: Union["BackupServerBackupJobSyntheticFullSettingsType0", None, Unset] = UNSET
-    active_fulls: Union["BackupServerBackupJobActiveFullSettingsType0", None, Unset] = UNSET
-    backup_health: Union["BackupServerBackupJobHealthCheckSettingsType0", None, Unset] = UNSET
-    full_backup_maintenance: Union["BackupServerBackupJobFullBackupMaintenanceType0", None, Unset] = UNSET
-    storage_data: Union["BackupServerBackupJobStorageSettingType0", None, Unset] = UNSET
-    notifications: Union["BackupServerBackupJobNotificationSettingsType0", None, Unset] = UNSET
-    v_sphere: Union["BackupServerBackupJobAdvancedSettingsVSphereType0", None, Unset] = UNSET
-    storage_integration: Union["BackupServerBackupJobPrimaryStorageIntegrationSettingsType0", None, Unset] = UNSET
-    scripts: Union["BackupServerJobScriptsSettingsType0", None, Unset] = UNSET
+    backup_mode_type: BackupServerBackupJobBackupModeType | Unset = UNSET
+    synthetic_fulls: BackupServerBackupJobSyntheticFullSettingsType0 | None | Unset = (
+        UNSET
+    )
+    active_fulls: BackupServerBackupJobActiveFullSettingsType0 | None | Unset = UNSET
+    backup_health: BackupServerBackupJobHealthCheckSettingsType0 | None | Unset = UNSET
+    full_backup_maintenance: (
+        BackupServerBackupJobFullBackupMaintenanceType0 | None | Unset
+    ) = UNSET
+    storage_data: BackupServerBackupJobStorageSettingType0 | None | Unset = UNSET
+    notifications: BackupServerBackupJobNotificationSettingsType0 | None | Unset = UNSET
+    v_sphere: BackupServerBackupJobAdvancedSettingsVSphereType0 | None | Unset = UNSET
+    storage_integration: (
+        BackupServerBackupJobPrimaryStorageIntegrationSettingsType0 | None | Unset
+    ) = UNSET
+    scripts: BackupServerJobScriptsSettingsType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -88,49 +102,62 @@ class BackupServerBackupJobAdvancedSettingsType0:
         from ..models.backup_server_backup_job_primary_storage_integration_settings_type_0 import (
             BackupServerBackupJobPrimaryStorageIntegrationSettingsType0,
         )
-        from ..models.backup_server_backup_job_storage_setting_type_0 import BackupServerBackupJobStorageSettingType0
+        from ..models.backup_server_backup_job_storage_setting_type_0 import (
+            BackupServerBackupJobStorageSettingType0,
+        )
         from ..models.backup_server_backup_job_synthetic_full_settings_type_0 import (
             BackupServerBackupJobSyntheticFullSettingsType0,
         )
-        from ..models.backup_server_job_scripts_settings_type_0 import BackupServerJobScriptsSettingsType0
+        from ..models.backup_server_job_scripts_settings_type_0 import (
+            BackupServerJobScriptsSettingsType0,
+        )
 
-        backup_mode_type: Union[Unset, str] = UNSET
+        backup_mode_type: str | Unset = UNSET
         if not isinstance(self.backup_mode_type, Unset):
             backup_mode_type = self.backup_mode_type.value
 
-        synthetic_fulls: Union[None, Unset, dict[str, Any]]
+        synthetic_fulls: dict[str, Any] | None | Unset
         if isinstance(self.synthetic_fulls, Unset):
             synthetic_fulls = UNSET
-        elif isinstance(self.synthetic_fulls, BackupServerBackupJobSyntheticFullSettingsType0):
+        elif isinstance(
+            self.synthetic_fulls, BackupServerBackupJobSyntheticFullSettingsType0
+        ):
             synthetic_fulls = self.synthetic_fulls.to_dict()
         else:
             synthetic_fulls = self.synthetic_fulls
 
-        active_fulls: Union[None, Unset, dict[str, Any]]
+        active_fulls: dict[str, Any] | None | Unset
         if isinstance(self.active_fulls, Unset):
             active_fulls = UNSET
-        elif isinstance(self.active_fulls, BackupServerBackupJobActiveFullSettingsType0):
+        elif isinstance(
+            self.active_fulls, BackupServerBackupJobActiveFullSettingsType0
+        ):
             active_fulls = self.active_fulls.to_dict()
         else:
             active_fulls = self.active_fulls
 
-        backup_health: Union[None, Unset, dict[str, Any]]
+        backup_health: dict[str, Any] | None | Unset
         if isinstance(self.backup_health, Unset):
             backup_health = UNSET
-        elif isinstance(self.backup_health, BackupServerBackupJobHealthCheckSettingsType0):
+        elif isinstance(
+            self.backup_health, BackupServerBackupJobHealthCheckSettingsType0
+        ):
             backup_health = self.backup_health.to_dict()
         else:
             backup_health = self.backup_health
 
-        full_backup_maintenance: Union[None, Unset, dict[str, Any]]
+        full_backup_maintenance: dict[str, Any] | None | Unset
         if isinstance(self.full_backup_maintenance, Unset):
             full_backup_maintenance = UNSET
-        elif isinstance(self.full_backup_maintenance, BackupServerBackupJobFullBackupMaintenanceType0):
+        elif isinstance(
+            self.full_backup_maintenance,
+            BackupServerBackupJobFullBackupMaintenanceType0,
+        ):
             full_backup_maintenance = self.full_backup_maintenance.to_dict()
         else:
             full_backup_maintenance = self.full_backup_maintenance
 
-        storage_data: Union[None, Unset, dict[str, Any]]
+        storage_data: dict[str, Any] | None | Unset
         if isinstance(self.storage_data, Unset):
             storage_data = UNSET
         elif isinstance(self.storage_data, BackupServerBackupJobStorageSettingType0):
@@ -138,31 +165,38 @@ class BackupServerBackupJobAdvancedSettingsType0:
         else:
             storage_data = self.storage_data
 
-        notifications: Union[None, Unset, dict[str, Any]]
+        notifications: dict[str, Any] | None | Unset
         if isinstance(self.notifications, Unset):
             notifications = UNSET
-        elif isinstance(self.notifications, BackupServerBackupJobNotificationSettingsType0):
+        elif isinstance(
+            self.notifications, BackupServerBackupJobNotificationSettingsType0
+        ):
             notifications = self.notifications.to_dict()
         else:
             notifications = self.notifications
 
-        v_sphere: Union[None, Unset, dict[str, Any]]
+        v_sphere: dict[str, Any] | None | Unset
         if isinstance(self.v_sphere, Unset):
             v_sphere = UNSET
-        elif isinstance(self.v_sphere, BackupServerBackupJobAdvancedSettingsVSphereType0):
+        elif isinstance(
+            self.v_sphere, BackupServerBackupJobAdvancedSettingsVSphereType0
+        ):
             v_sphere = self.v_sphere.to_dict()
         else:
             v_sphere = self.v_sphere
 
-        storage_integration: Union[None, Unset, dict[str, Any]]
+        storage_integration: dict[str, Any] | None | Unset
         if isinstance(self.storage_integration, Unset):
             storage_integration = UNSET
-        elif isinstance(self.storage_integration, BackupServerBackupJobPrimaryStorageIntegrationSettingsType0):
+        elif isinstance(
+            self.storage_integration,
+            BackupServerBackupJobPrimaryStorageIntegrationSettingsType0,
+        ):
             storage_integration = self.storage_integration.to_dict()
         else:
             storage_integration = self.storage_integration
 
-        scripts: Union[None, Unset, dict[str, Any]]
+        scripts: dict[str, Any] | None | Unset
         if isinstance(self.scripts, Unset):
             scripts = UNSET
         elif isinstance(self.scripts, BackupServerJobScriptsSettingsType0):
@@ -197,7 +231,7 @@ class BackupServerBackupJobAdvancedSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_active_full_settings_type_0 import (
             BackupServerBackupJobActiveFullSettingsType0,
         )
@@ -216,15 +250,19 @@ class BackupServerBackupJobAdvancedSettingsType0:
         from ..models.backup_server_backup_job_primary_storage_integration_settings_type_0 import (
             BackupServerBackupJobPrimaryStorageIntegrationSettingsType0,
         )
-        from ..models.backup_server_backup_job_storage_setting_type_0 import BackupServerBackupJobStorageSettingType0
+        from ..models.backup_server_backup_job_storage_setting_type_0 import (
+            BackupServerBackupJobStorageSettingType0,
+        )
         from ..models.backup_server_backup_job_synthetic_full_settings_type_0 import (
             BackupServerBackupJobSyntheticFullSettingsType0,
         )
-        from ..models.backup_server_job_scripts_settings_type_0 import BackupServerJobScriptsSettingsType0
+        from ..models.backup_server_job_scripts_settings_type_0 import (
+            BackupServerJobScriptsSettingsType0,
+        )
 
         d = dict(src_dict)
         _backup_mode_type = d.pop("backupModeType", UNSET)
-        backup_mode_type: Union[Unset, BackupServerBackupJobBackupModeType]
+        backup_mode_type: BackupServerBackupJobBackupModeType | Unset
         if isinstance(_backup_mode_type, Unset):
             backup_mode_type = UNSET
         else:
@@ -232,7 +270,7 @@ class BackupServerBackupJobAdvancedSettingsType0:
 
         def _parse_synthetic_fulls(
             data: object,
-        ) -> Union["BackupServerBackupJobSyntheticFullSettingsType0", None, Unset]:
+        ) -> BackupServerBackupJobSyntheticFullSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -240,18 +278,22 @@ class BackupServerBackupJobAdvancedSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_synthetic_full_settings_type_0 = (
-                    BackupServerBackupJobSyntheticFullSettingsType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_synthetic_full_settings_type_0 = BackupServerBackupJobSyntheticFullSettingsType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_synthetic_full_settings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobSyntheticFullSettingsType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobSyntheticFullSettingsType0 | None | Unset, data
+            )
 
         synthetic_fulls = _parse_synthetic_fulls(d.pop("syntheticFulls", UNSET))
 
-        def _parse_active_fulls(data: object) -> Union["BackupServerBackupJobActiveFullSettingsType0", None, Unset]:
+        def _parse_active_fulls(
+            data: object,
+        ) -> BackupServerBackupJobActiveFullSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -259,18 +301,22 @@ class BackupServerBackupJobAdvancedSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_active_full_settings_type_0 = (
-                    BackupServerBackupJobActiveFullSettingsType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_active_full_settings_type_0 = BackupServerBackupJobActiveFullSettingsType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_active_full_settings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobActiveFullSettingsType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobActiveFullSettingsType0 | None | Unset, data
+            )
 
         active_fulls = _parse_active_fulls(d.pop("activeFulls", UNSET))
 
-        def _parse_backup_health(data: object) -> Union["BackupServerBackupJobHealthCheckSettingsType0", None, Unset]:
+        def _parse_backup_health(
+            data: object,
+        ) -> BackupServerBackupJobHealthCheckSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -278,20 +324,22 @@ class BackupServerBackupJobAdvancedSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_health_check_settings_type_0 = (
-                    BackupServerBackupJobHealthCheckSettingsType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_health_check_settings_type_0 = BackupServerBackupJobHealthCheckSettingsType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_health_check_settings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobHealthCheckSettingsType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobHealthCheckSettingsType0 | None | Unset, data
+            )
 
         backup_health = _parse_backup_health(d.pop("backupHealth", UNSET))
 
         def _parse_full_backup_maintenance(
             data: object,
-        ) -> Union["BackupServerBackupJobFullBackupMaintenanceType0", None, Unset]:
+        ) -> BackupServerBackupJobFullBackupMaintenanceType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -299,18 +347,24 @@ class BackupServerBackupJobAdvancedSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_full_backup_maintenance_type_0 = (
-                    BackupServerBackupJobFullBackupMaintenanceType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_full_backup_maintenance_type_0 = BackupServerBackupJobFullBackupMaintenanceType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_full_backup_maintenance_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobFullBackupMaintenanceType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobFullBackupMaintenanceType0 | None | Unset, data
+            )
 
-        full_backup_maintenance = _parse_full_backup_maintenance(d.pop("fullBackupMaintenance", UNSET))
+        full_backup_maintenance = _parse_full_backup_maintenance(
+            d.pop("fullBackupMaintenance", UNSET)
+        )
 
-        def _parse_storage_data(data: object) -> Union["BackupServerBackupJobStorageSettingType0", None, Unset]:
+        def _parse_storage_data(
+            data: object,
+        ) -> BackupServerBackupJobStorageSettingType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -323,13 +377,15 @@ class BackupServerBackupJobAdvancedSettingsType0:
                 )
 
                 return componentsschemas_backup_server_backup_job_storage_setting_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobStorageSettingType0", None, Unset], data)
+            return cast(BackupServerBackupJobStorageSettingType0 | None | Unset, data)
 
         storage_data = _parse_storage_data(d.pop("storageData", UNSET))
 
-        def _parse_notifications(data: object) -> Union["BackupServerBackupJobNotificationSettingsType0", None, Unset]:
+        def _parse_notifications(
+            data: object,
+        ) -> BackupServerBackupJobNotificationSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -337,18 +393,22 @@ class BackupServerBackupJobAdvancedSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_notification_settings_type_0 = (
-                    BackupServerBackupJobNotificationSettingsType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_notification_settings_type_0 = BackupServerBackupJobNotificationSettingsType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_notification_settings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobNotificationSettingsType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobNotificationSettingsType0 | None | Unset, data
+            )
 
         notifications = _parse_notifications(d.pop("notifications", UNSET))
 
-        def _parse_v_sphere(data: object) -> Union["BackupServerBackupJobAdvancedSettingsVSphereType0", None, Unset]:
+        def _parse_v_sphere(
+            data: object,
+        ) -> BackupServerBackupJobAdvancedSettingsVSphereType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -356,20 +416,22 @@ class BackupServerBackupJobAdvancedSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_advanced_settings_v_sphere_type_0 = (
-                    BackupServerBackupJobAdvancedSettingsVSphereType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_advanced_settings_v_sphere_type_0 = BackupServerBackupJobAdvancedSettingsVSphereType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_advanced_settings_v_sphere_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobAdvancedSettingsVSphereType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobAdvancedSettingsVSphereType0 | None | Unset, data
+            )
 
         v_sphere = _parse_v_sphere(d.pop("vSphere", UNSET))
 
         def _parse_storage_integration(
             data: object,
-        ) -> Union["BackupServerBackupJobPrimaryStorageIntegrationSettingsType0", None, Unset]:
+        ) -> BackupServerBackupJobPrimaryStorageIntegrationSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -377,18 +439,27 @@ class BackupServerBackupJobAdvancedSettingsType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_primary_storage_integration_settings_type_0 = (
-                    BackupServerBackupJobPrimaryStorageIntegrationSettingsType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_primary_storage_integration_settings_type_0 = BackupServerBackupJobPrimaryStorageIntegrationSettingsType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_primary_storage_integration_settings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerBackupJobPrimaryStorageIntegrationSettingsType0", None, Unset], data)
+            return cast(
+                BackupServerBackupJobPrimaryStorageIntegrationSettingsType0
+                | None
+                | Unset,
+                data,
+            )
 
-        storage_integration = _parse_storage_integration(d.pop("storageIntegration", UNSET))
+        storage_integration = _parse_storage_integration(
+            d.pop("storageIntegration", UNSET)
+        )
 
-        def _parse_scripts(data: object) -> Union["BackupServerJobScriptsSettingsType0", None, Unset]:
+        def _parse_scripts(
+            data: object,
+        ) -> BackupServerJobScriptsSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -401,9 +472,9 @@ class BackupServerBackupJobAdvancedSettingsType0:
                 )
 
                 return componentsschemas_backup_server_job_scripts_settings_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupServerJobScriptsSettingsType0", None, Unset], data)
+            return cast(BackupServerJobScriptsSettingsType0 | None | Unset, data)
 
         scripts = _parse_scripts(d.pop("scripts", UNSET))
 

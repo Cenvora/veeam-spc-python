@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudPolicySessionStatusReadonly(str, Enum):
+class PublicCloudPolicySessionStatusReadonly(StrEnum):
     DELETING = "Deleting"
     DISABLING = "Disabling"
     ENABLING = "Enabling"

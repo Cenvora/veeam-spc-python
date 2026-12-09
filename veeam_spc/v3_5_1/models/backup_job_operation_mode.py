@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupJobOperationMode(str, Enum):
+class BackupJobOperationMode(StrEnum):
     SERVER = "Server"
     UNKNOWN = "Unknown"
     WORKSTATION = "Workstation"

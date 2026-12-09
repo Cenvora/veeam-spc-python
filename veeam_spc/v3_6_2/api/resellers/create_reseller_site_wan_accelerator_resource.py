@@ -3,14 +3,16 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.create_reseller_site_wan_accelerator_resource_response_200 import (
     CreateResellerSiteWanAcceleratorResourceResponse200,
 )
 from ...models.error_response import ErrorResponse
-from ...models.reseller_site_wan_accelerator_resource_input import ResellerSiteWanAcceleratorResourceInput
+from ...models.reseller_site_wan_accelerator_resource_input import (
+    ResellerSiteWanAcceleratorResourceInput,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -46,10 +48,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateResellerSiteWanAcceleratorResourceResponse200.from_dict(response.json())
+        response_200 = CreateResellerSiteWanAcceleratorResourceResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -63,8 +67,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -81,7 +87,9 @@ def sync_detailed(
     body: ResellerSiteWanAcceleratorResourceInput,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse]:
+) -> Response[
+    Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse
+]:
     """Create Reseller Cloud WAN Accelerator Resource
 
      Creates a reseller cloud WAN accelerator resource on a site with the specified UID.
@@ -95,7 +103,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse]
@@ -138,7 +146,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse
@@ -162,7 +170,9 @@ async def asyncio_detailed(
     body: ResellerSiteWanAcceleratorResourceInput,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse]:
+) -> Response[
+    Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse
+]:
     """Create Reseller Cloud WAN Accelerator Resource
 
      Creates a reseller cloud WAN accelerator resource on a site with the specified UID.
@@ -176,7 +186,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse]
@@ -217,7 +227,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateResellerSiteWanAcceleratorResourceResponse200 | ErrorResponse

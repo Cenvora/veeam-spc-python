@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerVmwareInventoryType(str, Enum):
+class BackupServerVmwareInventoryType(StrEnum):
     CATEGORY = "Category"
     CLUSTER = "Cluster"
     COMPUTERESOURCE = "ComputeResource"

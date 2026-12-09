@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -16,51 +17,50 @@ T = TypeVar("T", bound="About")
 class About:
     """
     Attributes:
-        installation_id (Union[Unset, UUID]): UID assigned to a Veeam Service Provider Console unique installation type.
-        installation_date (Union[Unset, datetime.datetime]): Date of Veeam Service Provider Console installation.
-        actual_vaw_version (Union[None, Unset, str]): Current version of Veeam Agent for Windows.
-        actual_val_version (Union[None, Unset, str]): Current version of Veeam Agent for Linux.
-        actual_vam_version (Union[None, Unset, str]): Current version of Veeam Agent for Mac.
-        server_version (Union[Unset, str]): Veeam Service Provider Console Server version.
-        windows_management_agent_version (Union[Unset, str]): Version of management agents for Microsoft Windows
-            computers.
-        linux_management_agent_version (Union[Unset, str]): Version of management agents for Linux computers.
-        mac_management_agent_version (Union[Unset, str]): Version of management agents for macOS computers.
+        installation_id (UUID | Unset): UID assigned to a Veeam Service Provider Console unique installation type.
+        installation_date (datetime.datetime | Unset): Date of Veeam Service Provider Console installation.
+        actual_vaw_version (None | str | Unset): Current version of Veeam Agent for Windows.
+        actual_val_version (None | str | Unset): Current version of Veeam Agent for Linux.
+        actual_vam_version (None | str | Unset): Current version of Veeam Agent for Mac.
+        server_version (str | Unset): Veeam Service Provider Console Server version.
+        windows_management_agent_version (str | Unset): Version of management agents for Microsoft Windows computers.
+        linux_management_agent_version (str | Unset): Version of management agents for Linux computers.
+        mac_management_agent_version (str | Unset): Version of management agents for macOS computers.
     """
 
-    installation_id: Union[Unset, UUID] = UNSET
-    installation_date: Union[Unset, datetime.datetime] = UNSET
-    actual_vaw_version: Union[None, Unset, str] = UNSET
-    actual_val_version: Union[None, Unset, str] = UNSET
-    actual_vam_version: Union[None, Unset, str] = UNSET
-    server_version: Union[Unset, str] = UNSET
-    windows_management_agent_version: Union[Unset, str] = UNSET
-    linux_management_agent_version: Union[Unset, str] = UNSET
-    mac_management_agent_version: Union[Unset, str] = UNSET
+    installation_id: UUID | Unset = UNSET
+    installation_date: datetime.datetime | Unset = UNSET
+    actual_vaw_version: None | str | Unset = UNSET
+    actual_val_version: None | str | Unset = UNSET
+    actual_vam_version: None | str | Unset = UNSET
+    server_version: str | Unset = UNSET
+    windows_management_agent_version: str | Unset = UNSET
+    linux_management_agent_version: str | Unset = UNSET
+    mac_management_agent_version: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        installation_id: Union[Unset, str] = UNSET
+        installation_id: str | Unset = UNSET
         if not isinstance(self.installation_id, Unset):
             installation_id = str(self.installation_id)
 
-        installation_date: Union[Unset, str] = UNSET
+        installation_date: str | Unset = UNSET
         if not isinstance(self.installation_date, Unset):
             installation_date = self.installation_date.isoformat()
 
-        actual_vaw_version: Union[None, Unset, str]
+        actual_vaw_version: None | str | Unset
         if isinstance(self.actual_vaw_version, Unset):
             actual_vaw_version = UNSET
         else:
             actual_vaw_version = self.actual_vaw_version
 
-        actual_val_version: Union[None, Unset, str]
+        actual_val_version: None | str | Unset
         if isinstance(self.actual_val_version, Unset):
             actual_val_version = UNSET
         else:
             actual_val_version = self.actual_val_version
 
-        actual_vam_version: Union[None, Unset, str]
+        actual_vam_version: None | str | Unset
         if isinstance(self.actual_vam_version, Unset):
             actual_vam_version = UNSET
         else:
@@ -90,7 +90,9 @@ class About:
         if server_version is not UNSET:
             field_dict["serverVersion"] = server_version
         if windows_management_agent_version is not UNSET:
-            field_dict["windowsManagementAgentVersion"] = windows_management_agent_version
+            field_dict["windowsManagementAgentVersion"] = (
+                windows_management_agent_version
+            )
         if linux_management_agent_version is not UNSET:
             field_dict["linuxManagementAgentVersion"] = linux_management_agent_version
         if mac_management_agent_version is not UNSET:
@@ -99,46 +101,46 @@ class About:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _installation_id = d.pop("installationId", UNSET)
-        installation_id: Union[Unset, UUID]
+        installation_id: UUID | Unset
         if isinstance(_installation_id, Unset):
             installation_id = UNSET
         else:
             installation_id = UUID(_installation_id)
 
         _installation_date = d.pop("installationDate", UNSET)
-        installation_date: Union[Unset, datetime.datetime]
+        installation_date: datetime.datetime | Unset
         if isinstance(_installation_date, Unset):
             installation_date = UNSET
         else:
-            installation_date = isoparse(_installation_date)
+            installation_date = datetime.datetime.fromisoformat(_installation_date)
 
-        def _parse_actual_vaw_version(data: object) -> Union[None, Unset, str]:
+        def _parse_actual_vaw_version(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         actual_vaw_version = _parse_actual_vaw_version(d.pop("actualVawVersion", UNSET))
 
-        def _parse_actual_val_version(data: object) -> Union[None, Unset, str]:
+        def _parse_actual_val_version(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         actual_val_version = _parse_actual_val_version(d.pop("actualValVersion", UNSET))
 
-        def _parse_actual_vam_version(data: object) -> Union[None, Unset, str]:
+        def _parse_actual_vam_version(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         actual_vam_version = _parse_actual_vam_version(d.pop("actualVamVersion", UNSET))
 

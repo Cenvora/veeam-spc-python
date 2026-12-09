@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -19,28 +21,28 @@ class CloudSubTenant:
             'DF997BD3-4AE9-4841-8152-8FF5CC703EAB', 'isEnabled': True}
 
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a subtenant account.
-        tenant_uid (Union[Unset, UUID]): UID assigned to a tenant that manages a subtenant account.
-        name (Union[Unset, str]): User name of a subtenant account.
-        description (Union[Unset, str]): Description of a subtenant account.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect server.
-        is_enabled (Union[Unset, bool]): Indicates whether a subtenant account is enabled.
+        instance_uid (UUID | Unset): UID assigned to a subtenant account.
+        tenant_uid (UUID | Unset): UID assigned to a tenant that manages a subtenant account.
+        name (str | Unset): User name of a subtenant account.
+        description (str | Unset): Description of a subtenant account.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect server.
+        is_enabled (bool | Unset): Indicates whether a subtenant account is enabled.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    tenant_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    is_enabled: Union[Unset, bool] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    tenant_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    description: str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    is_enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        tenant_uid: Union[Unset, str] = UNSET
+        tenant_uid: str | Unset = UNSET
         if not isinstance(self.tenant_uid, Unset):
             tenant_uid = str(self.tenant_uid)
 
@@ -48,7 +50,7 @@ class CloudSubTenant:
 
         description = self.description
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
@@ -73,17 +75,17 @@ class CloudSubTenant:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _tenant_uid = d.pop("tenantUid", UNSET)
-        tenant_uid: Union[Unset, UUID]
+        tenant_uid: UUID | Unset
         if isinstance(_tenant_uid, Unset):
             tenant_uid = UNSET
         else:
@@ -94,7 +96,7 @@ class CloudSubTenant:
         description = d.pop("description", UNSET)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserMfaPolicyConfigurationStatus(str, Enum):
+class UserMfaPolicyConfigurationStatus(StrEnum):
     CONFIGURED = "Configured"
     NOTCONFIGURED = "NotConfigured"
     UNKNOWN = "Unknown"

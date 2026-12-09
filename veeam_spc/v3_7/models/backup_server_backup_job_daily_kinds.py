@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupJobDailyKinds(str, Enum):
+class BackupServerBackupJobDailyKinds(StrEnum):
     EVERYDAY = "Everyday"
     SELECTEDDAYS = "SelectedDays"
     WEEKDAYS = "WeekDays"

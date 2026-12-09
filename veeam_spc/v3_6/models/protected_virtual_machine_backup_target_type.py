@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedVirtualMachineBackupTargetType(str, Enum):
+class ProtectedVirtualMachineBackupTargetType(StrEnum):
     CLOUD = "Cloud"
     LOCAL = "Local"
     UNKNOWN = "Unknown"

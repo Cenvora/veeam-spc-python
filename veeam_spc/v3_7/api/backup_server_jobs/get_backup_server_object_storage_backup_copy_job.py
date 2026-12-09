@@ -3,10 +3,12 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.backup_server_object_storage_backup_copy_job_expand import BackupServerObjectStorageBackupCopyJobExpand
+from ...models.backup_server_object_storage_backup_copy_job_expand import (
+    BackupServerObjectStorageBackupCopyJobExpand,
+)
 from ...models.error_response import ErrorResponse
 from ...models.get_backup_server_object_storage_backup_copy_job_response_200 import (
     GetBackupServerObjectStorageBackupCopyJobResponse200,
@@ -57,10 +59,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200:
     if response.status_code == 200:
-        response_200 = GetBackupServerObjectStorageBackupCopyJobResponse200.from_dict(response.json())
+        response_200 = GetBackupServerObjectStorageBackupCopyJobResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -74,8 +78,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -92,7 +98,9 @@ def sync_detailed(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200]:
+) -> Response[
+    Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200
+]:
     """Get Object Storage Backup Copy Job
 
      Returns a resource representation of a object storage backup backup copy job with the specified UID.
@@ -106,7 +114,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200]
@@ -149,7 +157,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200
@@ -173,7 +181,9 @@ async def asyncio_detailed(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200]:
+) -> Response[
+    Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200
+]:
     """Get Object Storage Backup Copy Job
 
      Returns a resource representation of a object storage backup backup copy job with the specified UID.
@@ -187,7 +197,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200]
@@ -228,7 +238,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | ErrorResponse | GetBackupServerObjectStorageBackupCopyJobResponse200

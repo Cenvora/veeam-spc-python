@@ -1,6 +1,6 @@
 import importlib
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 # ----------------------------
@@ -96,8 +96,7 @@ class VeeamClient:
         cleaned = host.rstrip("/")
         # Remove common API path suffixes
         for suffix in ["/api/v3", "/api"]:
-            if cleaned.endswith(suffix):
-                cleaned = cleaned[: -len(suffix)]
+            cleaned = cleaned.removesuffix(suffix)
         return cleaned
 
     # ----------------------------
@@ -105,8 +104,8 @@ class VeeamClient:
     # ----------------------------
 
     async def connect(self):
-        Client = getattr(importlib.import_module(f"{self.package}.client"), "Client")
-        AuthenticatedClient = getattr(importlib.import_module(f"{self.package}.client"), "AuthenticatedClient")
+        Client = importlib.import_module(f"{self.package}.client").Client
+        AuthenticatedClient = importlib.import_module(f"{self.package}.client").AuthenticatedClient
 
         # If using a pre-existing token, skip authentication
         if self.token:
@@ -121,14 +120,12 @@ class VeeamClient:
         # Otherwise, authenticate with username/password
         o_auth_2_issue_token = importlib.import_module(f"{self.package}.api.authentication.o_auth_2_issue_token")
 
-        OAuth2IssueTokenBody = getattr(
-            importlib.import_module(f"{self.package}.models.o_auth_2_issue_token_body"),
-            "OAuth2IssueTokenBody",
-        )
-        OAuth2IssueTokenBodyGrantType = getattr(
-            importlib.import_module(f"{self.package}.models.o_auth_2_issue_token_body_grant_type"),
-            "OAuth2IssueTokenBodyGrantType",
-        )
+        OAuth2IssueTokenBody = importlib.import_module(
+            f"{self.package}.models.o_auth_2_issue_token_body"
+        ).OAuth2IssueTokenBody
+        OAuth2IssueTokenBodyGrantType = importlib.import_module(
+            f"{self.package}.models.o_auth_2_issue_token_body_grant_type"
+        ).OAuth2IssueTokenBodyGrantType
 
         # unauthenticated client for initial auth
         self._client = Client(
@@ -161,7 +158,7 @@ class VeeamClient:
     def _store_token(self, token, AuthenticatedClient):
         self._access_token = token.access_token
         self._refresh_token = token.refresh_token
-        self._expires_at = datetime.now(timezone.utc) + timedelta(seconds=token.expires_in - 30)
+        self._expires_at = datetime.now(UTC) + timedelta(seconds=token.expires_in - 30)
 
         self._client = AuthenticatedClient(
             base_url=f"{self.host}/api/v3",
@@ -174,22 +171,20 @@ class VeeamClient:
         if self.token:
             return
 
-        if self._expires_at and datetime.now(timezone.utc) < self._expires_at:
+        if self._expires_at and datetime.now(UTC) < self._expires_at:
             return
 
         o_auth_2_issue_token = importlib.import_module(f"{self.package}.api.authentication.o_auth_2_issue_token")
 
-        OAuth2IssueTokenBody = getattr(
-            importlib.import_module(f"{self.package}.models.o_auth_2_issue_token_body"),
-            "OAuth2IssueTokenBody",
-        )
-        OAuth2IssueTokenBodyGrantType = getattr(
-            importlib.import_module(f"{self.package}.models.o_auth_2_issue_token_body_grant_type"),
-            "OAuth2IssueTokenBodyGrantType",
-        )
+        OAuth2IssueTokenBody = importlib.import_module(
+            f"{self.package}.models.o_auth_2_issue_token_body"
+        ).OAuth2IssueTokenBody
+        OAuth2IssueTokenBodyGrantType = importlib.import_module(
+            f"{self.package}.models.o_auth_2_issue_token_body_grant_type"
+        ).OAuth2IssueTokenBodyGrantType
 
-        Client = getattr(importlib.import_module(f"{self.package}.client"), "Client")
-        AuthenticatedClient = getattr(importlib.import_module(f"{self.package}.client"), "AuthenticatedClient")
+        Client = importlib.import_module(f"{self.package}.client").Client
+        AuthenticatedClient = importlib.import_module(f"{self.package}.client").AuthenticatedClient
 
         # try refresh first
         try:
@@ -259,4 +254,4 @@ class VeeamClient:
         if "x_client_version" not in kwargs:
             kwargs["x_client_version"] = self.api_version
 
-        return await fn(client=self._client, *args, **kwargs)
+        return await fn(*args, client=self._client, **kwargs)

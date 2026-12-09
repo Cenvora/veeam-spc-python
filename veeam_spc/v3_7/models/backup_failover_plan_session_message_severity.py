@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupFailoverPlanSessionMessageSeverity(str, Enum):
+class BackupFailoverPlanSessionMessageSeverity(StrEnum):
     FAILED = "Failed"
     NONE = "None"
     SUCCESS = "Success"

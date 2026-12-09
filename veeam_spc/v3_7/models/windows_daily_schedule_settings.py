@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.windows_daily_schedule_settings_daily_mode import WindowsDailyScheduleSettingsDailyMode
+from ..models.windows_daily_schedule_settings_daily_mode import (
+    WindowsDailyScheduleSettingsDailyMode,
+)
 from ..models.windows_daily_schedule_settings_specific_days_type_0_item import (
     WindowsDailyScheduleSettingsSpecificDaysType0Item,
 )
@@ -28,8 +30,12 @@ class WindowsDailyScheduleSettings:
     """
 
     time: str | Unset = "0:30"
-    daily_mode: WindowsDailyScheduleSettingsDailyMode | Unset = WindowsDailyScheduleSettingsDailyMode.EVERYDAY
-    specific_days: list[WindowsDailyScheduleSettingsSpecificDaysType0Item] | None | Unset = UNSET
+    daily_mode: WindowsDailyScheduleSettingsDailyMode | Unset = (
+        WindowsDailyScheduleSettingsDailyMode.EVERYDAY
+    )
+    specific_days: (
+        list[WindowsDailyScheduleSettingsSpecificDaysType0Item] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -64,7 +70,7 @@ class WindowsDailyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         time = d.pop("time", UNSET)
 
@@ -88,8 +94,10 @@ class WindowsDailyScheduleSettings:
                 specific_days_type_0 = []
                 _specific_days_type_0 = data
                 for specific_days_type_0_item_data in _specific_days_type_0:
-                    specific_days_type_0_item = WindowsDailyScheduleSettingsSpecificDaysType0Item(
-                        specific_days_type_0_item_data
+                    specific_days_type_0_item = (
+                        WindowsDailyScheduleSettingsSpecificDaysType0Item(
+                            specific_days_type_0_item_data
+                        )
                     )
 
                     specific_days_type_0.append(specific_days_type_0_item)
@@ -97,7 +105,10 @@ class WindowsDailyScheduleSettings:
                 return specific_days_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[WindowsDailyScheduleSettingsSpecificDaysType0Item] | None | Unset, data)
+            return cast(
+                list[WindowsDailyScheduleSettingsSpecificDaysType0Item] | None | Unset,
+                data,
+            )
 
         specific_days = _parse_specific_days(d.pop("specificDays", UNSET))
 

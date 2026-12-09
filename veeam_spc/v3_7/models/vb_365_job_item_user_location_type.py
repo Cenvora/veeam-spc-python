@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365JobItemUserLocationType(str, Enum):
+class Vb365JobItemUserLocationType(StrEnum):
     CLOUD = "Cloud"
     HYBRID = "Hybrid"
     ONPREMISES = "OnPremises"

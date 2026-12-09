@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AlarmActivationStatus(str, Enum):
+class AlarmActivationStatus(StrEnum):
     ACKNOWLEDGED = "Acknowledged"
     ERROR = "Error"
     INFO = "Info"

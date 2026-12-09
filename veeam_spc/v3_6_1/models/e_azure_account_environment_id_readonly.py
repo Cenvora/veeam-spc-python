@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EAzureAccountEnvironmentIdReadonly(str, Enum):
+class EAzureAccountEnvironmentIdReadonly(StrEnum):
     CHINA = "China"
     GLOBAL = "Global"
     USGOVERNMENT = "UsGovernment"

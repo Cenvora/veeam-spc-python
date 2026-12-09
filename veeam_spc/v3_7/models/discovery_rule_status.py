@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveryRuleStatus(str, Enum):
+class DiscoveryRuleStatus(StrEnum):
     CANCELED = "Canceled"
     CANCELLATIONREQUESTED = "CancellationRequested"
     CANCELLATIONREQUESTFAILED = "CancellationRequestFailed"

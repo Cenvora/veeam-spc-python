@@ -3,12 +3,12 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
 from ...models.get_vcd_organization_vd_cs_by_backup_server_response_200 import (
-    GetVcdOrganizationVDCsByBackupServerResponse200,
+    GetVcdOrganizationVdCsByBackupServerResponse200,
 )
 from ...types import UNSET, Response, Unset
 
@@ -58,10 +58,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | ErrorResponse | GetVcdOrganizationVDCsByBackupServerResponse200:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetVcdOrganizationVdCsByBackupServerResponse200:
     if response.status_code == 200:
-        response_200 = GetVcdOrganizationVDCsByBackupServerResponse200.from_dict(response.json())
+        response_200 = GetVcdOrganizationVdCsByBackupServerResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -75,8 +77,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | ErrorResponse | GetVcdOrganizationVDCsByBackupServerResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetVcdOrganizationVdCsByBackupServerResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -96,7 +98,7 @@ def sync_detailed(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | ErrorResponse | GetVcdOrganizationVDCsByBackupServerResponse200]:
+) -> Response[Any | ErrorResponse | GetVcdOrganizationVdCsByBackupServerResponse200]:
     """Get All Organization VDCs Managed by Veeam Backup & Replication Server
 
      Returns a collection resource representation of all organization VDCs managed by a Veeam Backup &
@@ -114,10 +116,10 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorResponse | GetVcdOrganizationVDCsByBackupServerResponse200]
+        Response[Any | ErrorResponse | GetVcdOrganizationVdCsByBackupServerResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -149,7 +151,7 @@ def sync(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | ErrorResponse | GetVcdOrganizationVDCsByBackupServerResponse200 | None:
+) -> Any | ErrorResponse | GetVcdOrganizationVdCsByBackupServerResponse200 | None:
     """Get All Organization VDCs Managed by Veeam Backup & Replication Server
 
      Returns a collection resource representation of all organization VDCs managed by a Veeam Backup &
@@ -167,10 +169,10 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ErrorResponse | GetVcdOrganizationVDCsByBackupServerResponse200
+        Any | ErrorResponse | GetVcdOrganizationVdCsByBackupServerResponse200
     """
 
     return sync_detailed(
@@ -197,7 +199,7 @@ async def asyncio_detailed(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | ErrorResponse | GetVcdOrganizationVDCsByBackupServerResponse200]:
+) -> Response[Any | ErrorResponse | GetVcdOrganizationVdCsByBackupServerResponse200]:
     """Get All Organization VDCs Managed by Veeam Backup & Replication Server
 
      Returns a collection resource representation of all organization VDCs managed by a Veeam Backup &
@@ -215,10 +217,10 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorResponse | GetVcdOrganizationVDCsByBackupServerResponse200]
+        Response[Any | ErrorResponse | GetVcdOrganizationVdCsByBackupServerResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -248,7 +250,7 @@ async def asyncio(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | ErrorResponse | GetVcdOrganizationVDCsByBackupServerResponse200 | None:
+) -> Any | ErrorResponse | GetVcdOrganizationVdCsByBackupServerResponse200 | None:
     """Get All Organization VDCs Managed by Veeam Backup & Replication Server
 
      Returns a collection resource representation of all organization VDCs managed by a Veeam Backup &
@@ -266,10 +268,10 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ErrorResponse | GetVcdOrganizationVDCsByBackupServerResponse200
+        Any | ErrorResponse | GetVcdOrganizationVdCsByBackupServerResponse200
     """
 
     return (

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsAdvancedScheduleSettingsSyntheticFullOnDaysItem(str, Enum):
+class WindowsAdvancedScheduleSettingsSyntheticFullOnDaysItem(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

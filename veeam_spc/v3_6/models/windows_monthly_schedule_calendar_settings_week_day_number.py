@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsMonthlyScheduleCalendarSettingsWeekDayNumber(str, Enum):
+class WindowsMonthlyScheduleCalendarSettingsWeekDayNumber(StrEnum):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 if TYPE_CHECKING:
     from ..models.license_report_interval import LicenseReportInterval
@@ -31,7 +32,7 @@ class LicenseReportParameters:
     organization_uid: UUID
     license_company_name: str
     generation_date: datetime.date
-    report_interval: "LicenseReportInterval"
+    report_interval: LicenseReportInterval
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -63,7 +64,7 @@ class LicenseReportParameters:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.license_report_interval import LicenseReportInterval
 
         d = dict(src_dict)
@@ -75,7 +76,7 @@ class LicenseReportParameters:
 
         license_company_name = d.pop("licenseCompanyName")
 
-        generation_date = isoparse(d.pop("generationDate")).date()
+        generation_date = datetime.date.fromisoformat(d.pop("generationDate"))
 
         report_interval = LicenseReportInterval.from_dict(d.pop("reportInterval"))
 

@@ -1,8 +1,9 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.empty_response import EmptyResponse
@@ -15,8 +16,8 @@ def _get_kwargs(
     vbr_hosted_resource_uid: UUID,
     hosted_vbr_backup_resource_uid: UUID,
     *,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -27,7 +28,13 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
-        "url": f"/organizations/companies/{company_uid}/hostedResources/vbr/{vbr_hosted_resource_uid}/backupResources/{hosted_vbr_backup_resource_uid}",
+        "url": "/organizations/companies/{company_uid}/hostedResources/vbr/{vbr_hosted_resource_uid}/backupResources/{hosted_vbr_backup_resource_uid}".format(
+            company_uid=quote(str(company_uid), safe=""),
+            vbr_hosted_resource_uid=quote(str(vbr_hosted_resource_uid), safe=""),
+            hosted_vbr_backup_resource_uid=quote(
+                str(hosted_vbr_backup_resource_uid), safe=""
+            ),
+        ),
     }
 
     _kwargs["headers"] = headers
@@ -35,8 +42,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, EmptyResponse, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | EmptyResponse | ErrorResponse:
     if response.status_code == 200:
         response_200 = EmptyResponse.from_dict(response.json())
 
@@ -52,8 +59,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, EmptyResponse, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | EmptyResponse | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -67,10 +74,10 @@ def sync_detailed(
     vbr_hosted_resource_uid: UUID,
     hosted_vbr_backup_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, EmptyResponse, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | EmptyResponse | ErrorResponse]:
     """Delete Company Hosted Repository Resource
 
      Deletes a company hosted Veeam Backup & Replication repository resource with the specified UID.
@@ -79,15 +86,15 @@ def sync_detailed(
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
         hosted_vbr_backup_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, EmptyResponse, ErrorResponse]]
+        Response[Any | EmptyResponse | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -110,10 +117,10 @@ def sync(
     vbr_hosted_resource_uid: UUID,
     hosted_vbr_backup_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, EmptyResponse, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | EmptyResponse | ErrorResponse | None:
     """Delete Company Hosted Repository Resource
 
      Deletes a company hosted Veeam Backup & Replication repository resource with the specified UID.
@@ -122,15 +129,15 @@ def sync(
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
         hosted_vbr_backup_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, EmptyResponse, ErrorResponse]
+        Any | EmptyResponse | ErrorResponse
     """
 
     return sync_detailed(
@@ -148,10 +155,10 @@ async def asyncio_detailed(
     vbr_hosted_resource_uid: UUID,
     hosted_vbr_backup_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, EmptyResponse, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | EmptyResponse | ErrorResponse]:
     """Delete Company Hosted Repository Resource
 
      Deletes a company hosted Veeam Backup & Replication repository resource with the specified UID.
@@ -160,15 +167,15 @@ async def asyncio_detailed(
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
         hosted_vbr_backup_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, EmptyResponse, ErrorResponse]]
+        Response[Any | EmptyResponse | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -189,10 +196,10 @@ async def asyncio(
     vbr_hosted_resource_uid: UUID,
     hosted_vbr_backup_resource_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, EmptyResponse, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | EmptyResponse | ErrorResponse | None:
     """Delete Company Hosted Repository Resource
 
      Deletes a company hosted Veeam Backup & Replication repository resource with the specified UID.
@@ -201,15 +208,15 @@ async def asyncio(
         company_uid (UUID):
         vbr_hosted_resource_uid (UUID):
         hosted_vbr_backup_resource_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, EmptyResponse, ErrorResponse]
+        Any | EmptyResponse | ErrorResponse
     """
 
     return (

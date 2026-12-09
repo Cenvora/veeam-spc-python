@@ -1,24 +1,27 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.company_expand import CompanyExpand
 from ...models.error_response import ErrorResponse
-from ...models.get_companies_by_subscription_plan_response_200 import GetCompaniesBySubscriptionPlanResponse200
+from ...models.get_companies_by_subscription_plan_response_200 import (
+    GetCompaniesBySubscriptionPlanResponse200,
+)
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     subscription_plan_uid: UUID,
     *,
-    expand: Union[Unset, list[CompanyExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    expand: list[CompanyExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -29,7 +32,7 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_expand: Union[Unset, list[str]] = UNSET
+    json_expand: list[str] | Unset = UNSET
     if not isinstance(expand, Unset):
         json_expand = []
         for expand_item_data in expand:
@@ -46,7 +49,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/subscriptionPlans/{subscription_plan_uid}/companies",
+        "url": "/subscriptionPlans/{subscription_plan_uid}/companies".format(
+            subscription_plan_uid=quote(str(subscription_plan_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -55,10 +60,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetCompaniesBySubscriptionPlanResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetCompaniesBySubscriptionPlanResponse200:
     if response.status_code == 200:
-        response_200 = GetCompaniesBySubscriptionPlanResponse200.from_dict(response.json())
+        response_200 = GetCompaniesBySubscriptionPlanResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -72,8 +79,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetCompaniesBySubscriptionPlanResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetCompaniesBySubscriptionPlanResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,13 +92,13 @@ def _build_response(
 def sync_detailed(
     subscription_plan_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[CompanyExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetCompaniesBySubscriptionPlanResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[CompanyExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetCompaniesBySubscriptionPlanResponse200]:
     """Get Companies by Subscription Plan
 
      Returns a collection resource representation of all companies to which a subscription plan with the
@@ -99,18 +106,18 @@ def sync_detailed(
 
     Args:
         subscription_plan_uid (UUID):
-        expand (Union[Unset, list[CompanyExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[CompanyExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetCompaniesBySubscriptionPlanResponse200]]
+        Response[Any | ErrorResponse | GetCompaniesBySubscriptionPlanResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -132,13 +139,13 @@ def sync_detailed(
 def sync(
     subscription_plan_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[CompanyExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetCompaniesBySubscriptionPlanResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[CompanyExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetCompaniesBySubscriptionPlanResponse200 | None:
     """Get Companies by Subscription Plan
 
      Returns a collection resource representation of all companies to which a subscription plan with the
@@ -146,18 +153,18 @@ def sync(
 
     Args:
         subscription_plan_uid (UUID):
-        expand (Union[Unset, list[CompanyExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[CompanyExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetCompaniesBySubscriptionPlanResponse200]
+        Any | ErrorResponse | GetCompaniesBySubscriptionPlanResponse200
     """
 
     return sync_detailed(
@@ -174,13 +181,13 @@ def sync(
 async def asyncio_detailed(
     subscription_plan_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[CompanyExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetCompaniesBySubscriptionPlanResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[CompanyExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetCompaniesBySubscriptionPlanResponse200]:
     """Get Companies by Subscription Plan
 
      Returns a collection resource representation of all companies to which a subscription plan with the
@@ -188,18 +195,18 @@ async def asyncio_detailed(
 
     Args:
         subscription_plan_uid (UUID):
-        expand (Union[Unset, list[CompanyExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[CompanyExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetCompaniesBySubscriptionPlanResponse200]]
+        Response[Any | ErrorResponse | GetCompaniesBySubscriptionPlanResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -219,13 +226,13 @@ async def asyncio_detailed(
 async def asyncio(
     subscription_plan_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[CompanyExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetCompaniesBySubscriptionPlanResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[CompanyExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetCompaniesBySubscriptionPlanResponse200 | None:
     """Get Companies by Subscription Plan
 
      Returns a collection resource representation of all companies to which a subscription plan with the
@@ -233,18 +240,18 @@ async def asyncio(
 
     Args:
         subscription_plan_uid (UUID):
-        expand (Union[Unset, list[CompanyExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[CompanyExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetCompaniesBySubscriptionPlanResponse200]
+        Any | ErrorResponse | GetCompaniesBySubscriptionPlanResponse200
     """
 
     return (

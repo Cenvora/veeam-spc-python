@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,41 +17,41 @@ T = TypeVar("T", bound="EnterpriseManager")
 class EnterpriseManager:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup Enterprise Manager server.
-        name (Union[Unset, str]): Hostname of a Veeam Backup Enterprise Manager server.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent installed on a Veeam Backup
-            Enterprise Manager server.
-        installation_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup Enterprise Manager installation.
-        version (Union[Unset, str]): Version of a Veeam Backup Enterprise Manager.
-        status (Union[Unset, EnterpriseManagerStatus]): Status of a Veeam Backup Enterprise Manager server.
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup Enterprise Manager server.
+        name (str | Unset): Hostname of a Veeam Backup Enterprise Manager server.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent installed on a Veeam Backup Enterprise
+            Manager server.
+        installation_uid (UUID | Unset): UID assigned to a Veeam Backup Enterprise Manager installation.
+        version (str | Unset): Version of a Veeam Backup Enterprise Manager.
+        status (EnterpriseManagerStatus | Unset): Status of a Veeam Backup Enterprise Manager server.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    installation_uid: Union[Unset, UUID] = UNSET
-    version: Union[Unset, str] = UNSET
-    status: Union[Unset, EnterpriseManagerStatus] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    installation_uid: UUID | Unset = UNSET
+    version: str | Unset = UNSET
+    status: EnterpriseManagerStatus | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
-        installation_uid: Union[Unset, str] = UNSET
+        installation_uid: str | Unset = UNSET
         if not isinstance(self.installation_uid, Unset):
             installation_uid = str(self.installation_uid)
 
         version = self.version
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
@@ -72,10 +74,10 @@ class EnterpriseManager:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -84,14 +86,14 @@ class EnterpriseManager:
         name = d.pop("name", UNSET)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
             management_agent_uid = UUID(_management_agent_uid)
 
         _installation_uid = d.pop("installationUid", UNSET)
-        installation_uid: Union[Unset, UUID]
+        installation_uid: UUID | Unset
         if isinstance(_installation_uid, Unset):
             installation_uid = UNSET
         else:
@@ -100,7 +102,7 @@ class EnterpriseManager:
         version = d.pop("version", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, EnterpriseManagerStatus]
+        status: EnterpriseManagerStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:

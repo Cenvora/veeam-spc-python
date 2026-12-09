@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,19 +15,18 @@ T = TypeVar("T", bound="ResellerHostedServices")
 class ResellerHostedServices:
     """
     Attributes:
-        backup_resources_enabled (Union[Unset, bool]): Indicates whether reseller companies can create jobs on a hosted
-            Veeam Backup & Replication server.
+        backup_resources_enabled (bool | Unset): Indicates whether reseller companies can create jobs on a hosted Veeam
+            Backup & Replication server.
              Default: False.
-        vb_365_management_enabled (Union[Unset, bool]): Indicates whether reseller companies can use Microsoft 365
-            resources.
+        vb_365_management_enabled (bool | Unset): Indicates whether reseller companies can use Microsoft 365 resources.
              Default: False.
-        vb_public_cloud_management_enabled (Union[Unset, bool]): Indicates whether integration with Veeam Backup for
-            Public Clouds is available to a reseller. Default: False.
+        vb_public_cloud_management_enabled (bool | Unset): Indicates whether integration with Veeam Backup for Public
+            Clouds is available to a reseller. Default: False.
     """
 
-    backup_resources_enabled: Union[Unset, bool] = False
-    vb_365_management_enabled: Union[Unset, bool] = False
-    vb_public_cloud_management_enabled: Union[Unset, bool] = False
+    backup_resources_enabled: bool | Unset = False
+    vb_365_management_enabled: bool | Unset = False
+    vb_public_cloud_management_enabled: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,18 +44,22 @@ class ResellerHostedServices:
         if vb_365_management_enabled is not UNSET:
             field_dict["vb365ManagementEnabled"] = vb_365_management_enabled
         if vb_public_cloud_management_enabled is not UNSET:
-            field_dict["vbPublicCloudManagementEnabled"] = vb_public_cloud_management_enabled
+            field_dict["vbPublicCloudManagementEnabled"] = (
+                vb_public_cloud_management_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backup_resources_enabled = d.pop("backupResourcesEnabled", UNSET)
 
         vb_365_management_enabled = d.pop("vb365ManagementEnabled", UNSET)
 
-        vb_public_cloud_management_enabled = d.pop("vbPublicCloudManagementEnabled", UNSET)
+        vb_public_cloud_management_enabled = d.pop(
+            "vbPublicCloudManagementEnabled", UNSET
+        )
 
         reseller_hosted_services = cls(
             backup_resources_enabled=backup_resources_enabled,

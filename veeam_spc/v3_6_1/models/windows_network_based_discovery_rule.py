@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -21,15 +23,15 @@ T = TypeVar("T", bound="WindowsNetworkBasedDiscoveryRule")
 class WindowsNetworkBasedDiscoveryRule:
     """
     Attributes:
-        networks (list['DiscoveryRuleNetwork']): Network settings.
-        instance_uid (Union[Unset, UUID]): UID assigned to a network-based discovery rule.
-        field_embedded (Union['EmbeddedForWindowsDiscoveryRuleChildrenType0', None, Unset]): Resource representation of
-            the related Windows discovery rule entity.
+        networks (list[DiscoveryRuleNetwork]): Network settings.
+        instance_uid (UUID | Unset): UID assigned to a network-based discovery rule.
+        field_embedded (EmbeddedForWindowsDiscoveryRuleChildrenType0 | None | Unset): Resource representation of the
+            related Windows discovery rule entity.
     """
 
-    networks: list["DiscoveryRuleNetwork"]
-    instance_uid: Union[Unset, UUID] = UNSET
-    field_embedded: Union["EmbeddedForWindowsDiscoveryRuleChildrenType0", None, Unset] = UNSET
+    networks: list[DiscoveryRuleNetwork]
+    instance_uid: UUID | Unset = UNSET
+    field_embedded: EmbeddedForWindowsDiscoveryRuleChildrenType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -42,14 +44,16 @@ class WindowsNetworkBasedDiscoveryRule:
             networks_item = networks_item_data.to_dict()
             networks.append(networks_item)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        field_embedded: Union[None, Unset, dict[str, Any]]
+        field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
-        elif isinstance(self.field_embedded, EmbeddedForWindowsDiscoveryRuleChildrenType0):
+        elif isinstance(
+            self.field_embedded, EmbeddedForWindowsDiscoveryRuleChildrenType0
+        ):
             field_embedded = self.field_embedded.to_dict()
         else:
             field_embedded = self.field_embedded
@@ -69,7 +73,7 @@ class WindowsNetworkBasedDiscoveryRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_network import DiscoveryRuleNetwork
         from ..models.embedded_for_windows_discovery_rule_children_type_0 import (
             EmbeddedForWindowsDiscoveryRuleChildrenType0,
@@ -84,13 +88,15 @@ class WindowsNetworkBasedDiscoveryRule:
             networks.append(networks_item)
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
-        def _parse_field_embedded(data: object) -> Union["EmbeddedForWindowsDiscoveryRuleChildrenType0", None, Unset]:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForWindowsDiscoveryRuleChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -98,14 +104,16 @@ class WindowsNetworkBasedDiscoveryRule:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_embedded_for_windows_discovery_rule_children_type_0 = (
-                    EmbeddedForWindowsDiscoveryRuleChildrenType0.from_dict(data)
+                componentsschemas_embedded_for_windows_discovery_rule_children_type_0 = EmbeddedForWindowsDiscoveryRuleChildrenType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_embedded_for_windows_discovery_rule_children_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["EmbeddedForWindowsDiscoveryRuleChildrenType0", None, Unset], data)
+            return cast(
+                EmbeddedForWindowsDiscoveryRuleChildrenType0 | None | Unset, data
+            )
 
         field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 

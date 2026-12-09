@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Collation(str, Enum):
+class Collation(StrEnum):
     IGNORECASE = "ignorecase"
     LEXICOGRAPHIC = "lexicographic"
     ORDINAL = "ordinal"

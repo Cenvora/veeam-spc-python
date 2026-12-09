@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerCredentialsType(str, Enum):
+class BackupServerCredentialsType(StrEnum):
     LINUX = "Linux"
     STANDARD = "Standard"
     UNKNOWN = "Unknown"

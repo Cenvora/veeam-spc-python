@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,7 +11,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.response_error import ResponseError
-    from ..models.smtp_server_certificate_info_type_0 import SmtpServerCertificateInfoType0
+    from ..models.smtp_server_certificate_info_type_0 import (
+        SmtpServerCertificateInfoType0,
+    )
     from ..models.smtp_settings import SmtpSettings
 
 
@@ -37,7 +39,9 @@ class TestSmtpSettingsResponse:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.smtp_server_certificate_info_type_0 import SmtpServerCertificateInfoType0
+        from ..models.smtp_server_certificate_info_type_0 import (
+            SmtpServerCertificateInfoType0,
+        )
 
         result = self.result.value
 
@@ -74,9 +78,11 @@ class TestSmtpSettingsResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
-        from ..models.smtp_server_certificate_info_type_0 import SmtpServerCertificateInfoType0
+        from ..models.smtp_server_certificate_info_type_0 import (
+            SmtpServerCertificateInfoType0,
+        )
         from ..models.smtp_settings import SmtpSettings
 
         d = dict(src_dict)
@@ -89,7 +95,9 @@ class TestSmtpSettingsResponse:
         else:
             smtp_settings = SmtpSettings.from_dict(_smtp_settings)
 
-        def _parse_server_certificate(data: object) -> None | SmtpServerCertificateInfoType0 | Unset:
+        def _parse_server_certificate(
+            data: object,
+        ) -> None | SmtpServerCertificateInfoType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -97,14 +105,18 @@ class TestSmtpSettingsResponse:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_smtp_server_certificate_info_type_0 = SmtpServerCertificateInfoType0.from_dict(data)
+                componentsschemas_smtp_server_certificate_info_type_0 = (
+                    SmtpServerCertificateInfoType0.from_dict(data)
+                )
 
                 return componentsschemas_smtp_server_certificate_info_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | SmtpServerCertificateInfoType0 | Unset, data)
 
-        server_certificate = _parse_server_certificate(d.pop("serverCertificate", UNSET))
+        server_certificate = _parse_server_certificate(
+            d.pop("serverCertificate", UNSET)
+        )
 
         _error = d.pop("error", UNSET)
         error: ResponseError | Unset

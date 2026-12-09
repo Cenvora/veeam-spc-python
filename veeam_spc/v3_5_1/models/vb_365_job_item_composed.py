@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,68 +23,64 @@ T = TypeVar("T", bound="Vb365JobItemComposed")
 class Vb365JobItemComposed:
     """
     Attributes:
-        id (Union[Unset, str]): ID assigned to a backup job item.
-        item_type (Union[Unset, Vb365JobItemComposedItemType]): Type of a backup job item.
-        folders (Union[Unset, list[str]]): Array of folders included in a backup job.
-        backup_mailbox (Union[Unset, bool]): Indicates whether a backup job must include mailboxes. Default: False.
-        backup_one_drive (Union[Unset, bool]): Indicates whether a backup job must include OneDrive data. Default:
+        id (str | Unset): ID assigned to a backup job item.
+        item_type (Vb365JobItemComposedItemType | Unset): Type of a backup job item.
+        folders (list[str] | Unset): Array of folders included in a backup job.
+        backup_mailbox (bool | Unset): Indicates whether a backup job must include mailboxes. Default: False.
+        backup_one_drive (bool | Unset): Indicates whether a backup job must include OneDrive data. Default: False.
+        backup_archive_mailbox (bool | Unset): Indicates whether a backup job must include mailbox archive. Default:
             False.
-        backup_archive_mailbox (Union[Unset, bool]): Indicates whether a backup job must include mailbox archive.
+        backup_personal_site (bool | Unset): Indicates whether a backup job must include personal sites. Default: False.
+        backup_sites (bool | Unset): Indicates whether a backup job must include sites. Default: False.
+        backup_teams (bool | Unset): Indicates whether a backup job must include Microsoft Teams data. Default: False.
+        backup_teams_chats (bool | Unset): Indicates whether a backup job must include Microsoft Teams chat data.
             Default: False.
-        backup_personal_site (Union[Unset, bool]): Indicates whether a backup job must include personal sites. Default:
+        backup_members (bool | Unset): Indicates whether a backup job must include group member data. Default: False.
+        backup_member_mailbox (bool | Unset): Indicates whether a backup job must include group member mailboxes.
+            Default: False.
+        backup_member_archive_mailbox (bool | Unset): Indicates whether a backup job must include group member mailbox
+            archive. Default: False.
+        backup_member_one_drive (bool | Unset): Indicates whether a backup job must include group member OneDrive data.
+            Default: False.
+        backup_member_site (bool | Unset): Indicates whether a backup job must include group member sites. Default:
             False.
-        backup_sites (Union[Unset, bool]): Indicates whether a backup job must include sites. Default: False.
-        backup_teams (Union[Unset, bool]): Indicates whether a backup job must include Microsoft Teams data. Default:
-            False.
-        backup_teams_chats (Union[Unset, bool]): Indicates whether a backup job must include Microsoft Teams chat data.
-            Default: False.
-        backup_members (Union[Unset, bool]): Indicates whether a backup job must include group member data. Default:
-            False.
-        backup_member_mailbox (Union[Unset, bool]): Indicates whether a backup job must include group member mailboxes.
-            Default: False.
-        backup_member_archive_mailbox (Union[Unset, bool]): Indicates whether a backup job must include group member
-            mailbox archive. Default: False.
-        backup_member_one_drive (Union[Unset, bool]): Indicates whether a backup job must include group member OneDrive
-            data. Default: False.
-        backup_member_site (Union[Unset, bool]): Indicates whether a backup job must include group member sites.
-            Default: False.
-        backup_group_site (Union[Unset, bool]): Indicates whether a backup job must include group sites. Default: False.
-        site (Union[Unset, Vb365JobItemSite]):
-        team (Union[Unset, Vb365JobItemTeam]):
-        user (Union[Unset, Vb365JobItemUser]):
-        group (Union[Unset, Vb365JobItemGroup]):
+        backup_group_site (bool | Unset): Indicates whether a backup job must include group sites. Default: False.
+        site (Vb365JobItemSite | Unset):
+        team (Vb365JobItemTeam | Unset):
+        user (Vb365JobItemUser | Unset):
+        group (Vb365JobItemGroup | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    item_type: Union[Unset, Vb365JobItemComposedItemType] = UNSET
-    folders: Union[Unset, list[str]] = UNSET
-    backup_mailbox: Union[Unset, bool] = False
-    backup_one_drive: Union[Unset, bool] = False
-    backup_archive_mailbox: Union[Unset, bool] = False
-    backup_personal_site: Union[Unset, bool] = False
-    backup_sites: Union[Unset, bool] = False
-    backup_teams: Union[Unset, bool] = False
-    backup_teams_chats: Union[Unset, bool] = False
-    backup_members: Union[Unset, bool] = False
-    backup_member_mailbox: Union[Unset, bool] = False
-    backup_member_archive_mailbox: Union[Unset, bool] = False
-    backup_member_one_drive: Union[Unset, bool] = False
-    backup_member_site: Union[Unset, bool] = False
-    backup_group_site: Union[Unset, bool] = False
-    site: Union[Unset, "Vb365JobItemSite"] = UNSET
-    team: Union[Unset, "Vb365JobItemTeam"] = UNSET
-    user: Union[Unset, "Vb365JobItemUser"] = UNSET
-    group: Union[Unset, "Vb365JobItemGroup"] = UNSET
+    id: str | Unset = UNSET
+    item_type: Vb365JobItemComposedItemType | Unset = UNSET
+    folders: list[str] | Unset = UNSET
+    backup_mailbox: bool | Unset = False
+    backup_one_drive: bool | Unset = False
+    backup_archive_mailbox: bool | Unset = False
+    backup_personal_site: bool | Unset = False
+    backup_sites: bool | Unset = False
+    backup_teams: bool | Unset = False
+    backup_teams_chats: bool | Unset = False
+    backup_members: bool | Unset = False
+    backup_member_mailbox: bool | Unset = False
+    backup_member_archive_mailbox: bool | Unset = False
+    backup_member_one_drive: bool | Unset = False
+    backup_member_site: bool | Unset = False
+    backup_group_site: bool | Unset = False
+    site: Vb365JobItemSite | Unset = UNSET
+    team: Vb365JobItemTeam | Unset = UNSET
+    user: Vb365JobItemUser | Unset = UNSET
+    group: Vb365JobItemGroup | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        item_type: Union[Unset, str] = UNSET
+        item_type: str | Unset = UNSET
         if not isinstance(self.item_type, Unset):
             item_type = self.item_type.value
 
-        folders: Union[Unset, list[str]] = UNSET
+        folders: list[str] | Unset = UNSET
         if not isinstance(self.folders, Unset):
             folders = self.folders
 
@@ -112,19 +110,19 @@ class Vb365JobItemComposed:
 
         backup_group_site = self.backup_group_site
 
-        site: Union[Unset, dict[str, Any]] = UNSET
+        site: dict[str, Any] | Unset = UNSET
         if not isinstance(self.site, Unset):
             site = self.site.to_dict()
 
-        team: Union[Unset, dict[str, Any]] = UNSET
+        team: dict[str, Any] | Unset = UNSET
         if not isinstance(self.team, Unset):
             team = self.team.to_dict()
 
-        user: Union[Unset, dict[str, Any]] = UNSET
+        user: dict[str, Any] | Unset = UNSET
         if not isinstance(self.user, Unset):
             user = self.user.to_dict()
 
-        group: Union[Unset, dict[str, Any]] = UNSET
+        group: dict[str, Any] | Unset = UNSET
         if not isinstance(self.group, Unset):
             group = self.group.to_dict()
 
@@ -175,7 +173,7 @@ class Vb365JobItemComposed:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_job_item_group import Vb365JobItemGroup
         from ..models.vb_365_job_item_site import Vb365JobItemSite
         from ..models.vb_365_job_item_team import Vb365JobItemTeam
@@ -185,7 +183,7 @@ class Vb365JobItemComposed:
         id = d.pop("id", UNSET)
 
         _item_type = d.pop("itemType", UNSET)
-        item_type: Union[Unset, Vb365JobItemComposedItemType]
+        item_type: Vb365JobItemComposedItemType | Unset
         if isinstance(_item_type, Unset):
             item_type = UNSET
         else:
@@ -220,28 +218,28 @@ class Vb365JobItemComposed:
         backup_group_site = d.pop("backupGroupSite", UNSET)
 
         _site = d.pop("site", UNSET)
-        site: Union[Unset, Vb365JobItemSite]
+        site: Vb365JobItemSite | Unset
         if isinstance(_site, Unset):
             site = UNSET
         else:
             site = Vb365JobItemSite.from_dict(_site)
 
         _team = d.pop("team", UNSET)
-        team: Union[Unset, Vb365JobItemTeam]
+        team: Vb365JobItemTeam | Unset
         if isinstance(_team, Unset):
             team = UNSET
         else:
             team = Vb365JobItemTeam.from_dict(_team)
 
         _user = d.pop("user", UNSET)
-        user: Union[Unset, Vb365JobItemUser]
+        user: Vb365JobItemUser | Unset
         if isinstance(_user, Unset):
             user = UNSET
         else:
             user = Vb365JobItemUser.from_dict(_user)
 
         _group = d.pop("group", UNSET)
-        group: Union[Unset, Vb365JobItemGroup]
+        group: Vb365JobItemGroup | Unset
         if isinstance(_group, Unset):
             group = UNSET
         else:

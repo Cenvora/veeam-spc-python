@@ -1,14 +1,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.mac_monthly_schedule_settings_day_of_week import MacMonthlyScheduleSettingsDayOfWeek
-from ..models.mac_monthly_schedule_settings_monthly_mode import MacMonthlyScheduleSettingsMonthlyMode
-from ..models.mac_monthly_schedule_settings_week_day_number import MacMonthlyScheduleSettingsWeekDayNumber
+from ..models.mac_monthly_schedule_settings_day_of_week import (
+    MacMonthlyScheduleSettingsDayOfWeek,
+)
+from ..models.mac_monthly_schedule_settings_monthly_mode import (
+    MacMonthlyScheduleSettingsMonthlyMode,
+)
+from ..models.mac_monthly_schedule_settings_week_day_number import (
+    MacMonthlyScheduleSettingsWeekDayNumber,
+)
 from ..models.month import Month
 from ..types import UNSET, Unset
 
@@ -31,11 +37,15 @@ class MacMonthlyScheduleSettings:
         months (list[Month] | None | Unset): Array of months when a job must start.
     """
 
-    monthly_mode: MacMonthlyScheduleSettingsMonthlyMode = MacMonthlyScheduleSettingsMonthlyMode.DAY
+    monthly_mode: MacMonthlyScheduleSettingsMonthlyMode = (
+        MacMonthlyScheduleSettingsMonthlyMode.DAY
+    )
     time: str | Unset = "10:00"
     week_day_number: MacMonthlyScheduleSettingsWeekDayNumber | Unset = UNSET
     day_of_month: int | None | Unset = UNSET
-    day_of_week: MacMonthlyScheduleSettingsDayOfWeek | Unset = MacMonthlyScheduleSettingsDayOfWeek.SUNDAY
+    day_of_week: MacMonthlyScheduleSettingsDayOfWeek | Unset = (
+        MacMonthlyScheduleSettingsDayOfWeek.SUNDAY
+    )
     months: list[Month] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -91,7 +101,7 @@ class MacMonthlyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         monthly_mode = MacMonthlyScheduleSettingsMonthlyMode(d.pop("monthlyMode"))
 

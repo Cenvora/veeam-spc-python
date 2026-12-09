@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -106,7 +106,9 @@ class IdentityProviderSettings:
         if type_ is not UNSET:
             field_dict["type"] = type_
         if configuration_validation_succeeded is not UNSET:
-            field_dict["configurationValidationSucceeded"] = configuration_validation_succeeded
+            field_dict["configurationValidationSucceeded"] = (
+                configuration_validation_succeeded
+            )
         if error_message is not UNSET:
             field_dict["errorMessage"] = error_message
         if rules_count is not UNSET:
@@ -121,7 +123,7 @@ class IdentityProviderSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.saml_2_configuration import Saml2Configuration
 
         d = dict(src_dict)
@@ -145,7 +147,9 @@ class IdentityProviderSettings:
         else:
             type_ = IdentityProviderType(_type_)
 
-        configuration_validation_succeeded = d.pop("configurationValidationSucceeded", UNSET)
+        configuration_validation_succeeded = d.pop(
+            "configurationValidationSucceeded", UNSET
+        )
 
         def _parse_error_message(data: object) -> None | str | Unset:
             if data is None:

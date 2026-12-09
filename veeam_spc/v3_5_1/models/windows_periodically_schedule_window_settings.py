@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,17 +19,17 @@ T = TypeVar("T", bound="WindowsPeriodicallyScheduleWindowSettings")
 class WindowsPeriodicallyScheduleWindowSettings:
     """
     Attributes:
-        schedule_window (Union[Unset, list['JobScheduleWindowDay']]): Permitted time window for a job.
+        schedule_window (list[JobScheduleWindowDay] | Unset): Permitted time window for a job.
             > By default includes all days and all hours.
-        shift_for_minutes (Union[Unset, int]): Exact time of the job start within an hour, in minutes. Default: 0.
+        shift_for_minutes (int | Unset): Exact time of the job start within an hour, in minutes. Default: 0.
     """
 
-    schedule_window: Union[Unset, list["JobScheduleWindowDay"]] = UNSET
-    shift_for_minutes: Union[Unset, int] = 0
+    schedule_window: list[JobScheduleWindowDay] | Unset = UNSET
+    shift_for_minutes: int | Unset = 0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        schedule_window: Union[Unset, list[dict[str, Any]]] = UNSET
+        schedule_window: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.schedule_window, Unset):
             schedule_window = []
             for schedule_window_item_data in self.schedule_window:
@@ -47,16 +49,20 @@ class WindowsPeriodicallyScheduleWindowSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.job_schedule_window_day import JobScheduleWindowDay
 
         d = dict(src_dict)
-        schedule_window = []
         _schedule_window = d.pop("scheduleWindow", UNSET)
-        for schedule_window_item_data in _schedule_window or []:
-            schedule_window_item = JobScheduleWindowDay.from_dict(schedule_window_item_data)
+        schedule_window: list[JobScheduleWindowDay] | Unset = UNSET
+        if _schedule_window is not UNSET:
+            schedule_window = []
+            for schedule_window_item_data in _schedule_window:
+                schedule_window_item = JobScheduleWindowDay.from_dict(
+                    schedule_window_item_data
+                )
 
-            schedule_window.append(schedule_window_item)
+                schedule_window.append(schedule_window_item)
 
         shift_for_minutes = d.pop("shiftForMinutes", UNSET)
 

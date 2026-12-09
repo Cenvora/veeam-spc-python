@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +12,9 @@ if TYPE_CHECKING:
     from ..models.backup_server_backup_job_guest_interaction_proxies_settings import (
         BackupServerBackupJobGuestInteractionProxiesSettings,
     )
-    from ..models.backup_server_backup_job_guest_os_credentials import BackupServerBackupJobGuestOsCredentials
+    from ..models.backup_server_backup_job_guest_os_credentials import (
+        BackupServerBackupJobGuestOsCredentials,
+    )
     from ..models.backup_server_cloud_director_backup_job_application_aware_processing import (
         BackupServerCloudDirectorBackupJobApplicationAwareProcessing,
     )
@@ -27,35 +31,40 @@ class BackupServerCloudDirectorBackupJobGuestProcessing:
     """Guest processing settings.
 
     Attributes:
-        app_aware_processing (Union[Unset, BackupServerCloudDirectorBackupJobApplicationAwareProcessing]): Application-
-            aware processing settings.
-        guest_fs_indexing (Union[Unset, BackupServerCloudDirectorBackupJobGuestFileSystemIndexing]): Guest OS file
-            indexing.
-        guest_interaction_proxies (Union[Unset, BackupServerBackupJobGuestInteractionProxiesSettings]): Interaction
-            proxy settings.
-        guest_credentials (Union[Unset, BackupServerBackupJobGuestOsCredentials]): VM custom credentials.
+        app_aware_processing (BackupServerCloudDirectorBackupJobApplicationAwareProcessing | Unset): Application-aware
+            processing settings.
+        guest_fs_indexing (BackupServerCloudDirectorBackupJobGuestFileSystemIndexing | Unset): Guest OS file indexing.
+        guest_interaction_proxies (BackupServerBackupJobGuestInteractionProxiesSettings | Unset): Interaction proxy
+            settings.
+        guest_credentials (BackupServerBackupJobGuestOsCredentials | Unset): VM custom credentials.
     """
 
-    app_aware_processing: Union[Unset, "BackupServerCloudDirectorBackupJobApplicationAwareProcessing"] = UNSET
-    guest_fs_indexing: Union[Unset, "BackupServerCloudDirectorBackupJobGuestFileSystemIndexing"] = UNSET
-    guest_interaction_proxies: Union[Unset, "BackupServerBackupJobGuestInteractionProxiesSettings"] = UNSET
-    guest_credentials: Union[Unset, "BackupServerBackupJobGuestOsCredentials"] = UNSET
+    app_aware_processing: (
+        BackupServerCloudDirectorBackupJobApplicationAwareProcessing | Unset
+    ) = UNSET
+    guest_fs_indexing: (
+        BackupServerCloudDirectorBackupJobGuestFileSystemIndexing | Unset
+    ) = UNSET
+    guest_interaction_proxies: (
+        BackupServerBackupJobGuestInteractionProxiesSettings | Unset
+    ) = UNSET
+    guest_credentials: BackupServerBackupJobGuestOsCredentials | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        app_aware_processing: Union[Unset, dict[str, Any]] = UNSET
+        app_aware_processing: dict[str, Any] | Unset = UNSET
         if not isinstance(self.app_aware_processing, Unset):
             app_aware_processing = self.app_aware_processing.to_dict()
 
-        guest_fs_indexing: Union[Unset, dict[str, Any]] = UNSET
+        guest_fs_indexing: dict[str, Any] | Unset = UNSET
         if not isinstance(self.guest_fs_indexing, Unset):
             guest_fs_indexing = self.guest_fs_indexing.to_dict()
 
-        guest_interaction_proxies: Union[Unset, dict[str, Any]] = UNSET
+        guest_interaction_proxies: dict[str, Any] | Unset = UNSET
         if not isinstance(self.guest_interaction_proxies, Unset):
             guest_interaction_proxies = self.guest_interaction_proxies.to_dict()
 
-        guest_credentials: Union[Unset, dict[str, Any]] = UNSET
+        guest_credentials: dict[str, Any] | Unset = UNSET
         if not isinstance(self.guest_credentials, Unset):
             guest_credentials = self.guest_credentials.to_dict()
 
@@ -74,11 +83,13 @@ class BackupServerCloudDirectorBackupJobGuestProcessing:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_guest_interaction_proxies_settings import (
             BackupServerBackupJobGuestInteractionProxiesSettings,
         )
-        from ..models.backup_server_backup_job_guest_os_credentials import BackupServerBackupJobGuestOsCredentials
+        from ..models.backup_server_backup_job_guest_os_credentials import (
+            BackupServerBackupJobGuestOsCredentials,
+        )
         from ..models.backup_server_cloud_director_backup_job_application_aware_processing import (
             BackupServerCloudDirectorBackupJobApplicationAwareProcessing,
         )
@@ -88,36 +99,52 @@ class BackupServerCloudDirectorBackupJobGuestProcessing:
 
         d = dict(src_dict)
         _app_aware_processing = d.pop("appAwareProcessing", UNSET)
-        app_aware_processing: Union[Unset, BackupServerCloudDirectorBackupJobApplicationAwareProcessing]
+        app_aware_processing: (
+            BackupServerCloudDirectorBackupJobApplicationAwareProcessing | Unset
+        )
         if isinstance(_app_aware_processing, Unset):
             app_aware_processing = UNSET
         else:
-            app_aware_processing = BackupServerCloudDirectorBackupJobApplicationAwareProcessing.from_dict(
-                _app_aware_processing
+            app_aware_processing = (
+                BackupServerCloudDirectorBackupJobApplicationAwareProcessing.from_dict(
+                    _app_aware_processing
+                )
             )
 
         _guest_fs_indexing = d.pop("guestFSIndexing", UNSET)
-        guest_fs_indexing: Union[Unset, BackupServerCloudDirectorBackupJobGuestFileSystemIndexing]
+        guest_fs_indexing: (
+            BackupServerCloudDirectorBackupJobGuestFileSystemIndexing | Unset
+        )
         if isinstance(_guest_fs_indexing, Unset):
             guest_fs_indexing = UNSET
         else:
-            guest_fs_indexing = BackupServerCloudDirectorBackupJobGuestFileSystemIndexing.from_dict(_guest_fs_indexing)
+            guest_fs_indexing = (
+                BackupServerCloudDirectorBackupJobGuestFileSystemIndexing.from_dict(
+                    _guest_fs_indexing
+                )
+            )
 
         _guest_interaction_proxies = d.pop("guestInteractionProxies", UNSET)
-        guest_interaction_proxies: Union[Unset, BackupServerBackupJobGuestInteractionProxiesSettings]
+        guest_interaction_proxies: (
+            BackupServerBackupJobGuestInteractionProxiesSettings | Unset
+        )
         if isinstance(_guest_interaction_proxies, Unset):
             guest_interaction_proxies = UNSET
         else:
-            guest_interaction_proxies = BackupServerBackupJobGuestInteractionProxiesSettings.from_dict(
-                _guest_interaction_proxies
+            guest_interaction_proxies = (
+                BackupServerBackupJobGuestInteractionProxiesSettings.from_dict(
+                    _guest_interaction_proxies
+                )
             )
 
         _guest_credentials = d.pop("guestCredentials", UNSET)
-        guest_credentials: Union[Unset, BackupServerBackupJobGuestOsCredentials]
+        guest_credentials: BackupServerBackupJobGuestOsCredentials | Unset
         if isinstance(_guest_credentials, Unset):
             guest_credentials = UNSET
         else:
-            guest_credentials = BackupServerBackupJobGuestOsCredentials.from_dict(_guest_credentials)
+            guest_credentials = BackupServerBackupJobGuestOsCredentials.from_dict(
+                _guest_credentials
+            )
 
         backup_server_cloud_director_backup_job_guest_processing = cls(
             app_aware_processing=app_aware_processing,

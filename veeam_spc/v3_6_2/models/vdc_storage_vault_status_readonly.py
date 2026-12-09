@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VdcStorageVaultStatusReadonly(str, Enum):
+class VdcStorageVaultStatusReadonly(StrEnum):
     ACTIVE = "Active"
     DELETING = "Deleting"
     UNKNOWN = "Unknown"

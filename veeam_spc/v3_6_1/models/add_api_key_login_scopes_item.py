@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AddApiKeyLoginScopesItem(str, Enum):
+class AddApiKeyLoginScopesItem(StrEnum):
     INTEGRATION = "integration"
     REST = "rest"
     UI = "ui"

@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_day_number_in_month import BackupServerBackupJobDayNumberInMonth
+from ..models.backup_server_backup_job_day_number_in_month import (
+    BackupServerBackupJobDayNumberInMonth,
+)
 from ..models.days_of_week_nullable import DaysOfWeekNullable
 from ..models.month import Month
 from ..types import UNSET, Unset
@@ -18,19 +22,19 @@ class BackupServerBackupJobScheduleMonthly:
 
     Attributes:
         is_enabled (bool): Indicates whether monthly schedule is enabled. Default: False.
-        local_time (Union[Unset, str]): Local time when a job must start.
-        day_of_week (Union[Unset, DaysOfWeekNullable]):
-        day_number_in_month (Union[Unset, BackupServerBackupJobDayNumberInMonth]): Week day number in a month.
-        day_of_month (Union[Unset, int]): Numerical value of the day of the month on which a job must start.
-        months (Union[Unset, list[Month]]): Array of months when a job must start.
+        local_time (str | Unset): Local time when a job must start.
+        day_of_week (DaysOfWeekNullable | Unset):
+        day_number_in_month (BackupServerBackupJobDayNumberInMonth | Unset): Week day number in a month.
+        day_of_month (int | Unset): Numerical value of the day of the month on which a job must start.
+        months (list[Month] | Unset): Array of months when a job must start.
     """
 
     is_enabled: bool = False
-    local_time: Union[Unset, str] = UNSET
-    day_of_week: Union[Unset, DaysOfWeekNullable] = UNSET
-    day_number_in_month: Union[Unset, BackupServerBackupJobDayNumberInMonth] = UNSET
-    day_of_month: Union[Unset, int] = UNSET
-    months: Union[Unset, list[Month]] = UNSET
+    local_time: str | Unset = UNSET
+    day_of_week: DaysOfWeekNullable | Unset = UNSET
+    day_number_in_month: BackupServerBackupJobDayNumberInMonth | Unset = UNSET
+    day_of_month: int | Unset = UNSET
+    months: list[Month] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,17 +42,17 @@ class BackupServerBackupJobScheduleMonthly:
 
         local_time = self.local_time
 
-        day_of_week: Union[Unset, str] = UNSET
+        day_of_week: str | Unset = UNSET
         if not isinstance(self.day_of_week, Unset):
             day_of_week = self.day_of_week.value
 
-        day_number_in_month: Union[Unset, str] = UNSET
+        day_number_in_month: str | Unset = UNSET
         if not isinstance(self.day_number_in_month, Unset):
             day_number_in_month = self.day_number_in_month.value
 
         day_of_month = self.day_of_month
 
-        months: Union[Unset, list[str]] = UNSET
+        months: list[str] | Unset = UNSET
         if not isinstance(self.months, Unset):
             months = []
             for months_item_data in self.months:
@@ -76,34 +80,38 @@ class BackupServerBackupJobScheduleMonthly:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
         local_time = d.pop("localTime", UNSET)
 
         _day_of_week = d.pop("dayOfWeek", UNSET)
-        day_of_week: Union[Unset, DaysOfWeekNullable]
+        day_of_week: DaysOfWeekNullable | Unset
         if isinstance(_day_of_week, Unset):
             day_of_week = UNSET
         else:
             day_of_week = DaysOfWeekNullable(_day_of_week)
 
         _day_number_in_month = d.pop("dayNumberInMonth", UNSET)
-        day_number_in_month: Union[Unset, BackupServerBackupJobDayNumberInMonth]
+        day_number_in_month: BackupServerBackupJobDayNumberInMonth | Unset
         if isinstance(_day_number_in_month, Unset):
             day_number_in_month = UNSET
         else:
-            day_number_in_month = BackupServerBackupJobDayNumberInMonth(_day_number_in_month)
+            day_number_in_month = BackupServerBackupJobDayNumberInMonth(
+                _day_number_in_month
+            )
 
         day_of_month = d.pop("dayOfMonth", UNSET)
 
-        months = []
         _months = d.pop("months", UNSET)
-        for months_item_data in _months or []:
-            months_item = Month(months_item_data)
+        months: list[Month] | Unset = UNSET
+        if _months is not UNSET:
+            months = []
+            for months_item_data in _months:
+                months_item = Month(months_item_data)
 
-            months.append(months_item)
+                months.append(months_item)
 
         backup_server_backup_job_schedule_monthly = cls(
             is_enabled=is_enabled,

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -19,41 +21,41 @@ class TenantReplicationResourceNetworkAppliance:
     """
     Attributes:
         name (str): Name of a network extension appliance.
-        instance_uid (Union[Unset, UUID]): UID assigned to a network extension appliance.
-        hardware_plan_uid (Union[Unset, UUID]): UID assigned to a hardware plan.
-        host_name (Union[None, Unset, str]): Name of a host on which network extension appliance is deployed.
-        root_host_name (Union[None, Unset, str]): Name of a root host on which network extension appliance is deployed.
-        external_network_name (Union[Unset, str]): Name of an external production network.
-        tcp_ip_settings (Union[Unset, NetworkApplianceTcpIpSettings]):
+        instance_uid (UUID | Unset): UID assigned to a network extension appliance.
+        hardware_plan_uid (UUID | Unset): UID assigned to a hardware plan.
+        host_name (None | str | Unset): Name of a host on which network extension appliance is deployed.
+        root_host_name (None | str | Unset): Name of a root host on which network extension appliance is deployed.
+        external_network_name (str | Unset): Name of an external production network.
+        tcp_ip_settings (NetworkApplianceTcpIpSettings | Unset):
     """
 
     name: str
-    instance_uid: Union[Unset, UUID] = UNSET
-    hardware_plan_uid: Union[Unset, UUID] = UNSET
-    host_name: Union[None, Unset, str] = UNSET
-    root_host_name: Union[None, Unset, str] = UNSET
-    external_network_name: Union[Unset, str] = UNSET
-    tcp_ip_settings: Union[Unset, "NetworkApplianceTcpIpSettings"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    hardware_plan_uid: UUID | Unset = UNSET
+    host_name: None | str | Unset = UNSET
+    root_host_name: None | str | Unset = UNSET
+    external_network_name: str | Unset = UNSET
+    tcp_ip_settings: NetworkApplianceTcpIpSettings | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        hardware_plan_uid: Union[Unset, str] = UNSET
+        hardware_plan_uid: str | Unset = UNSET
         if not isinstance(self.hardware_plan_uid, Unset):
             hardware_plan_uid = str(self.hardware_plan_uid)
 
-        host_name: Union[None, Unset, str]
+        host_name: None | str | Unset
         if isinstance(self.host_name, Unset):
             host_name = UNSET
         else:
             host_name = self.host_name
 
-        root_host_name: Union[None, Unset, str]
+        root_host_name: None | str | Unset
         if isinstance(self.root_host_name, Unset):
             root_host_name = UNSET
         else:
@@ -61,7 +63,7 @@ class TenantReplicationResourceNetworkAppliance:
 
         external_network_name = self.external_network_name
 
-        tcp_ip_settings: Union[Unset, dict[str, Any]] = UNSET
+        tcp_ip_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.tcp_ip_settings, Unset):
             tcp_ip_settings = self.tcp_ip_settings.to_dict()
 
@@ -88,48 +90,50 @@ class TenantReplicationResourceNetworkAppliance:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.network_appliance_tcp_ip_settings import NetworkApplianceTcpIpSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.network_appliance_tcp_ip_settings import (
+            NetworkApplianceTcpIpSettings,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _hardware_plan_uid = d.pop("hardwarePlanUid", UNSET)
-        hardware_plan_uid: Union[Unset, UUID]
+        hardware_plan_uid: UUID | Unset
         if isinstance(_hardware_plan_uid, Unset):
             hardware_plan_uid = UNSET
         else:
             hardware_plan_uid = UUID(_hardware_plan_uid)
 
-        def _parse_host_name(data: object) -> Union[None, Unset, str]:
+        def _parse_host_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         host_name = _parse_host_name(d.pop("hostName", UNSET))
 
-        def _parse_root_host_name(data: object) -> Union[None, Unset, str]:
+        def _parse_root_host_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         root_host_name = _parse_root_host_name(d.pop("rootHostName", UNSET))
 
         external_network_name = d.pop("externalNetworkName", UNSET)
 
         _tcp_ip_settings = d.pop("tcpIpSettings", UNSET)
-        tcp_ip_settings: Union[Unset, NetworkApplianceTcpIpSettings]
+        tcp_ip_settings: NetworkApplianceTcpIpSettings | Unset
         if isinstance(_tcp_ip_settings, Unset):
             tcp_ip_settings = UNSET
         else:

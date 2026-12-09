@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupFailoverPlanType(str, Enum):
+class BackupFailoverPlanType(StrEnum):
     CLOUD = "Cloud"
     LOCAL = "Local"
     TENANT = "Tenant"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,16 +18,16 @@ class BackupServerVcdVirtualMachine:
     Attributes:
         urn (str): VM URN.
         name (str): Name of a VM.
-        size (Union[None, Unset, str]): Size used by a VM.
-        vcd_organization_uid (Union[None, UUID, Unset]): UID assigned to a VMware Cloud Director organization.
-        vcd_organization_name (Union[None, Unset, str]): Name assigned to a VMware Cloud Director organization.
+        size (None | str | Unset): Size used by a VM.
+        vcd_organization_uid (None | Unset | UUID): UID assigned to a VMware Cloud Director organization.
+        vcd_organization_name (None | str | Unset): Name assigned to a VMware Cloud Director organization.
     """
 
     urn: str
     name: str
-    size: Union[None, Unset, str] = UNSET
-    vcd_organization_uid: Union[None, UUID, Unset] = UNSET
-    vcd_organization_name: Union[None, Unset, str] = UNSET
+    size: None | str | Unset = UNSET
+    vcd_organization_uid: None | Unset | UUID = UNSET
+    vcd_organization_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,13 +35,13 @@ class BackupServerVcdVirtualMachine:
 
         name = self.name
 
-        size: Union[None, Unset, str]
+        size: None | str | Unset
         if isinstance(self.size, Unset):
             size = UNSET
         else:
             size = self.size
 
-        vcd_organization_uid: Union[None, Unset, str]
+        vcd_organization_uid: None | str | Unset
         if isinstance(self.vcd_organization_uid, Unset):
             vcd_organization_uid = UNSET
         elif isinstance(self.vcd_organization_uid, UUID):
@@ -47,7 +49,7 @@ class BackupServerVcdVirtualMachine:
         else:
             vcd_organization_uid = self.vcd_organization_uid
 
-        vcd_organization_name: Union[None, Unset, str]
+        vcd_organization_name: None | str | Unset
         if isinstance(self.vcd_organization_name, Unset):
             vcd_organization_name = UNSET
         else:
@@ -71,22 +73,22 @@ class BackupServerVcdVirtualMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         urn = d.pop("urn")
 
         name = d.pop("name")
 
-        def _parse_size(data: object) -> Union[None, Unset, str]:
+        def _parse_size(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         size = _parse_size(d.pop("size", UNSET))
 
-        def _parse_vcd_organization_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_vcd_organization_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -97,20 +99,24 @@ class BackupServerVcdVirtualMachine:
                 vcd_organization_uid_type_0 = UUID(data)
 
                 return vcd_organization_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        vcd_organization_uid = _parse_vcd_organization_uid(d.pop("vcdOrganizationUid", UNSET))
+        vcd_organization_uid = _parse_vcd_organization_uid(
+            d.pop("vcdOrganizationUid", UNSET)
+        )
 
-        def _parse_vcd_organization_name(data: object) -> Union[None, Unset, str]:
+        def _parse_vcd_organization_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        vcd_organization_name = _parse_vcd_organization_name(d.pop("vcdOrganizationName", UNSET))
+        vcd_organization_name = _parse_vcd_organization_name(
+            d.pop("vcdOrganizationName", UNSET)
+        )
 
         backup_server_vcd_virtual_machine = cls(
             urn=urn,

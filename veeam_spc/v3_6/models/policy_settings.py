@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,17 +16,19 @@ T = TypeVar("T", bound="PolicySettings")
 class PolicySettings:
     """
     Attributes:
-        mfa_policy_status (Union[Unset, PolicySettingsMfaPolicyStatus]): Status of MFA configuration requirement for
-            user. Default: PolicySettingsMfaPolicyStatus.DISABLED.
-        enforce_mfa_policy (Union[Unset, bool]): Indicates whether MFA policy is applied to child organizations.
+        mfa_policy_status (PolicySettingsMfaPolicyStatus | Unset): Status of MFA configuration requirement for user.
+            Default: PolicySettingsMfaPolicyStatus.DISABLED.
+        enforce_mfa_policy (bool | Unset): Indicates whether MFA policy is applied to child organizations.
     """
 
-    mfa_policy_status: Union[Unset, PolicySettingsMfaPolicyStatus] = PolicySettingsMfaPolicyStatus.DISABLED
-    enforce_mfa_policy: Union[Unset, bool] = UNSET
+    mfa_policy_status: PolicySettingsMfaPolicyStatus | Unset = (
+        PolicySettingsMfaPolicyStatus.DISABLED
+    )
+    enforce_mfa_policy: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        mfa_policy_status: Union[Unset, str] = UNSET
+        mfa_policy_status: str | Unset = UNSET
         if not isinstance(self.mfa_policy_status, Unset):
             mfa_policy_status = self.mfa_policy_status.value
 
@@ -41,10 +45,10 @@ class PolicySettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _mfa_policy_status = d.pop("mfaPolicyStatus", UNSET)
-        mfa_policy_status: Union[Unset, PolicySettingsMfaPolicyStatus]
+        mfa_policy_status: PolicySettingsMfaPolicyStatus | Unset
         if isinstance(_mfa_policy_status, Unset):
             mfa_policy_status = UNSET
         else:

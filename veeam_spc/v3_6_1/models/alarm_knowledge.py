@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,14 +16,14 @@ class AlarmKnowledge:
     """Knowledge base for an alarm template.
 
     Attributes:
-        summary (Union[Unset, str]): General description of an alarm template.
-        cause (Union[Unset, str]): Possible causes of an alarm trigger.
-        resolution (Union[Unset, str]): Recommended solutions.
+        summary (str | Unset): General description of an alarm template.
+        cause (str | Unset): Possible causes of an alarm trigger.
+        resolution (str | Unset): Recommended solutions.
     """
 
-    summary: Union[Unset, str] = UNSET
-    cause: Union[Unset, str] = UNSET
-    resolution: Union[Unset, str] = UNSET
+    summary: str | Unset = UNSET
+    cause: str | Unset = UNSET
+    resolution: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,7 +46,7 @@ class AlarmKnowledge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         summary = d.pop("summary", UNSET)
 

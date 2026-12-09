@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,18 +16,18 @@ T = TypeVar("T", bound="ActiveDirectoryTreeNode")
 class ActiveDirectoryTreeNode:
     """
     Attributes:
-        id (Union[Unset, str]): ID assigned to an organizational unit.
-        name (Union[Unset, str]): Name of an organizational unit.
-        children (Union[None, Unset, list['ActiveDirectoryTreeNode']]): Array of child organizational units.
-        type_ (Union[Unset, ActiveDirectoryTreeNodeType]): Type of an organizational unit.
-        leaf (Union[Unset, bool]): Indicates whether an organizational unit has child objects.
+        id (str | Unset): ID assigned to an organizational unit.
+        name (str | Unset): Name of an organizational unit.
+        children (list[ActiveDirectoryTreeNode] | None | Unset): Array of child organizational units.
+        type_ (ActiveDirectoryTreeNodeType | Unset): Type of an organizational unit.
+        leaf (bool | Unset): Indicates whether an organizational unit has child objects.
     """
 
-    id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    children: Union[None, Unset, list["ActiveDirectoryTreeNode"]] = UNSET
-    type_: Union[Unset, ActiveDirectoryTreeNodeType] = UNSET
-    leaf: Union[Unset, bool] = UNSET
+    id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    children: list[ActiveDirectoryTreeNode] | None | Unset = UNSET
+    type_: ActiveDirectoryTreeNodeType | Unset = UNSET
+    leaf: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,7 +35,7 @@ class ActiveDirectoryTreeNode:
 
         name = self.name
 
-        children: Union[None, Unset, list[dict[str, Any]]]
+        children: list[dict[str, Any]] | None | Unset
         if isinstance(self.children, Unset):
             children = UNSET
         elif isinstance(self.children, list):
@@ -45,7 +47,7 @@ class ActiveDirectoryTreeNode:
         else:
             children = self.children
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -68,13 +70,15 @@ class ActiveDirectoryTreeNode:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
         name = d.pop("name", UNSET)
 
-        def _parse_children(data: object) -> Union[None, Unset, list["ActiveDirectoryTreeNode"]]:
+        def _parse_children(
+            data: object,
+        ) -> list[ActiveDirectoryTreeNode] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -85,19 +89,21 @@ class ActiveDirectoryTreeNode:
                 children_type_0 = []
                 _children_type_0 = data
                 for children_type_0_item_data in _children_type_0:
-                    children_type_0_item = ActiveDirectoryTreeNode.from_dict(children_type_0_item_data)
+                    children_type_0_item = ActiveDirectoryTreeNode.from_dict(
+                        children_type_0_item_data
+                    )
 
                     children_type_0.append(children_type_0_item)
 
                 return children_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list["ActiveDirectoryTreeNode"]], data)
+            return cast(list[ActiveDirectoryTreeNode] | None | Unset, data)
 
         children = _parse_children(d.pop("children", UNSET))
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, ActiveDirectoryTreeNodeType]
+        type_: ActiveDirectoryTreeNodeType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

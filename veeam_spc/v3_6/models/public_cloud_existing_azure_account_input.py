@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,7 +21,7 @@ class PublicCloudExistingAzureAccountInput:
         application_id (str): ID assigned to a Microsoft Azure application.
         tenant_id (str): ID assigned to a tenant available to a Microsoft Azure account.
         secret (str): Client secret.
-        description (Union[Unset, str]): Description of a Microsoft Azure account.
+        description (str | Unset): Description of a Microsoft Azure account.
     """
 
     account_name: str
@@ -27,7 +29,7 @@ class PublicCloudExistingAzureAccountInput:
     application_id: str
     tenant_id: str
     secret: str
-    description: Union[Unset, str] = UNSET
+    description: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -60,7 +62,7 @@ class PublicCloudExistingAzureAccountInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         account_name = d.pop("accountName")
 

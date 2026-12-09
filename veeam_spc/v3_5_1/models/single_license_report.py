@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -24,72 +26,72 @@ T = TypeVar("T", bound="SingleLicenseReport")
 class SingleLicenseReport:
     """
     Attributes:
-        report_status (Union[Unset, SingleLicenseReportReportStatus]): License usage report status.
-        report_paremeters (Union[Unset, LicenseReportParameters]):
-        report_summary (Union[Unset, LicenseReportSummary]):
-        organizations_usage (Union[Unset, list['OrganizationLicenseUsage']]): Number of license points used by managed
+        report_status (SingleLicenseReportReportStatus | Unset): License usage report status.
+        report_paremeters (LicenseReportParameters | Unset):
+        report_summary (LicenseReportSummary | Unset):
+        organizations_usage (list[OrganizationLicenseUsage] | Unset): Number of license points used by managed
             organizations.
-        not_collected_cloud_servers (Union[Unset, list[str]]): Array of Veeam Cloud Connect servers from which Veeam
-            Service Provider Console could not collect the license usage data.
-        cloned_cloud_servers (Union[Unset, list[str]]): Array of cloned Veeam Cloud Connect servers.
-        unsupported_cloud_servers (Union[Unset, list[str]]): Array of unsupported Veeam Cloud Connect servers.
-        usage_details (Union[Unset, list['OrganizationUsageOfLicensesWithSameSupportId']]): Usage of licenses with the
-            same support ID.
-        appendices (Union[Unset, list['LicenseReportAppendix']]): Usage of licenses issued to organizations other than
-            report owner.
+        not_collected_cloud_servers (list[str] | Unset): Array of Veeam Cloud Connect servers from which Veeam Service
+            Provider Console could not collect the license usage data.
+        cloned_cloud_servers (list[str] | Unset): Array of cloned Veeam Cloud Connect servers.
+        unsupported_cloud_servers (list[str] | Unset): Array of unsupported Veeam Cloud Connect servers.
+        usage_details (list[OrganizationUsageOfLicensesWithSameSupportId] | Unset): Usage of licenses with the same
+            support ID.
+        appendices (list[LicenseReportAppendix] | Unset): Usage of licenses issued to organizations other than report
+            owner.
     """
 
-    report_status: Union[Unset, SingleLicenseReportReportStatus] = UNSET
-    report_paremeters: Union[Unset, "LicenseReportParameters"] = UNSET
-    report_summary: Union[Unset, "LicenseReportSummary"] = UNSET
-    organizations_usage: Union[Unset, list["OrganizationLicenseUsage"]] = UNSET
-    not_collected_cloud_servers: Union[Unset, list[str]] = UNSET
-    cloned_cloud_servers: Union[Unset, list[str]] = UNSET
-    unsupported_cloud_servers: Union[Unset, list[str]] = UNSET
-    usage_details: Union[Unset, list["OrganizationUsageOfLicensesWithSameSupportId"]] = UNSET
-    appendices: Union[Unset, list["LicenseReportAppendix"]] = UNSET
+    report_status: SingleLicenseReportReportStatus | Unset = UNSET
+    report_paremeters: LicenseReportParameters | Unset = UNSET
+    report_summary: LicenseReportSummary | Unset = UNSET
+    organizations_usage: list[OrganizationLicenseUsage] | Unset = UNSET
+    not_collected_cloud_servers: list[str] | Unset = UNSET
+    cloned_cloud_servers: list[str] | Unset = UNSET
+    unsupported_cloud_servers: list[str] | Unset = UNSET
+    usage_details: list[OrganizationUsageOfLicensesWithSameSupportId] | Unset = UNSET
+    appendices: list[LicenseReportAppendix] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        report_status: Union[Unset, str] = UNSET
+        report_status: str | Unset = UNSET
         if not isinstance(self.report_status, Unset):
             report_status = self.report_status.value
 
-        report_paremeters: Union[Unset, dict[str, Any]] = UNSET
+        report_paremeters: dict[str, Any] | Unset = UNSET
         if not isinstance(self.report_paremeters, Unset):
             report_paremeters = self.report_paremeters.to_dict()
 
-        report_summary: Union[Unset, dict[str, Any]] = UNSET
+        report_summary: dict[str, Any] | Unset = UNSET
         if not isinstance(self.report_summary, Unset):
             report_summary = self.report_summary.to_dict()
 
-        organizations_usage: Union[Unset, list[dict[str, Any]]] = UNSET
+        organizations_usage: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.organizations_usage, Unset):
             organizations_usage = []
             for organizations_usage_item_data in self.organizations_usage:
                 organizations_usage_item = organizations_usage_item_data.to_dict()
                 organizations_usage.append(organizations_usage_item)
 
-        not_collected_cloud_servers: Union[Unset, list[str]] = UNSET
+        not_collected_cloud_servers: list[str] | Unset = UNSET
         if not isinstance(self.not_collected_cloud_servers, Unset):
             not_collected_cloud_servers = self.not_collected_cloud_servers
 
-        cloned_cloud_servers: Union[Unset, list[str]] = UNSET
+        cloned_cloud_servers: list[str] | Unset = UNSET
         if not isinstance(self.cloned_cloud_servers, Unset):
             cloned_cloud_servers = self.cloned_cloud_servers
 
-        unsupported_cloud_servers: Union[Unset, list[str]] = UNSET
+        unsupported_cloud_servers: list[str] | Unset = UNSET
         if not isinstance(self.unsupported_cloud_servers, Unset):
             unsupported_cloud_servers = self.unsupported_cloud_servers
 
-        usage_details: Union[Unset, list[dict[str, Any]]] = UNSET
+        usage_details: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.usage_details, Unset):
             usage_details = []
             for usage_details_item_data in self.usage_details:
                 usage_details_item = usage_details_item_data.to_dict()
                 usage_details.append(usage_details_item)
 
-        appendices: Union[Unset, list[dict[str, Any]]] = UNSET
+        appendices: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.appendices, Unset):
             appendices = []
             for appendices_item_data in self.appendices:
@@ -121,7 +123,7 @@ class SingleLicenseReport:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.license_report_appendix import LicenseReportAppendix
         from ..models.license_report_parameters import LicenseReportParameters
         from ..models.license_report_summary import LicenseReportSummary
@@ -132,52 +134,70 @@ class SingleLicenseReport:
 
         d = dict(src_dict)
         _report_status = d.pop("reportStatus", UNSET)
-        report_status: Union[Unset, SingleLicenseReportReportStatus]
+        report_status: SingleLicenseReportReportStatus | Unset
         if isinstance(_report_status, Unset):
             report_status = UNSET
         else:
             report_status = SingleLicenseReportReportStatus(_report_status)
 
         _report_paremeters = d.pop("reportParemeters", UNSET)
-        report_paremeters: Union[Unset, LicenseReportParameters]
+        report_paremeters: LicenseReportParameters | Unset
         if isinstance(_report_paremeters, Unset):
             report_paremeters = UNSET
         else:
             report_paremeters = LicenseReportParameters.from_dict(_report_paremeters)
 
         _report_summary = d.pop("reportSummary", UNSET)
-        report_summary: Union[Unset, LicenseReportSummary]
+        report_summary: LicenseReportSummary | Unset
         if isinstance(_report_summary, Unset):
             report_summary = UNSET
         else:
             report_summary = LicenseReportSummary.from_dict(_report_summary)
 
-        organizations_usage = []
         _organizations_usage = d.pop("organizationsUsage", UNSET)
-        for organizations_usage_item_data in _organizations_usage or []:
-            organizations_usage_item = OrganizationLicenseUsage.from_dict(organizations_usage_item_data)
+        organizations_usage: list[OrganizationLicenseUsage] | Unset = UNSET
+        if _organizations_usage is not UNSET:
+            organizations_usage = []
+            for organizations_usage_item_data in _organizations_usage:
+                organizations_usage_item = OrganizationLicenseUsage.from_dict(
+                    organizations_usage_item_data
+                )
 
-            organizations_usage.append(organizations_usage_item)
+                organizations_usage.append(organizations_usage_item)
 
-        not_collected_cloud_servers = cast(list[str], d.pop("notCollectedCloudServers", UNSET))
+        not_collected_cloud_servers = cast(
+            list[str], d.pop("notCollectedCloudServers", UNSET)
+        )
 
         cloned_cloud_servers = cast(list[str], d.pop("clonedCloudServers", UNSET))
 
-        unsupported_cloud_servers = cast(list[str], d.pop("unsupportedCloudServers", UNSET))
+        unsupported_cloud_servers = cast(
+            list[str], d.pop("unsupportedCloudServers", UNSET)
+        )
 
-        usage_details = []
         _usage_details = d.pop("usageDetails", UNSET)
-        for usage_details_item_data in _usage_details or []:
-            usage_details_item = OrganizationUsageOfLicensesWithSameSupportId.from_dict(usage_details_item_data)
+        usage_details: list[OrganizationUsageOfLicensesWithSameSupportId] | Unset = (
+            UNSET
+        )
+        if _usage_details is not UNSET:
+            usage_details = []
+            for usage_details_item_data in _usage_details:
+                usage_details_item = (
+                    OrganizationUsageOfLicensesWithSameSupportId.from_dict(
+                        usage_details_item_data
+                    )
+                )
 
-            usage_details.append(usage_details_item)
+                usage_details.append(usage_details_item)
 
-        appendices = []
         _appendices = d.pop("appendices", UNSET)
-        for appendices_item_data in _appendices or []:
-            appendices_item = LicenseReportAppendix.from_dict(appendices_item_data)
+        appendices: list[LicenseReportAppendix] | Unset = UNSET
+        if _appendices is not UNSET:
+            appendices = []
+            for appendices_item_data in _appendices:
+                appendices_item = LicenseReportAppendix.from_dict(appendices_item_data)
 
-            appendices.append(appendices_item)
+                appendices.append(appendices_item)
 
         single_license_report = cls(
             report_status=report_status,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,8 +12,12 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.discovery_rule_credentials import DiscoveryRuleCredentials
-    from ..models.embedded_for_discovery_rule_children_type_0 import EmbeddedForDiscoveryRuleChildrenType0
-    from ..models.windows_discovery_rule_deployment_settings import WindowsDiscoveryRuleDeploymentSettings
+    from ..models.embedded_for_discovery_rule_children_type_0 import (
+        EmbeddedForDiscoveryRuleChildrenType0,
+    )
+    from ..models.windows_discovery_rule_deployment_settings import (
+        WindowsDiscoveryRuleDeploymentSettings,
+    )
 
 
 T = TypeVar("T", bound="WindowsDiscoveryRule")
@@ -28,7 +32,8 @@ class WindowsDiscoveryRule:
         method (WindowsDiscoveryRuleMethod | Unset): Discovery method. Default: WindowsDiscoveryRuleMethod.NETWORKBASED.
         use_master_management_agent_credentials (bool | Unset): Indicates whether Veeam Service Provider Console must
             use master agent credentials to connect discovered computers. Default: True.
-        deployment_settings (WindowsDiscoveryRuleDeploymentSettings | Unset):
+        deployment_settings (None | Unset | WindowsDiscoveryRuleDeploymentSettings): Settings configured for Veeam
+            backup agent deployment.
         field_embedded (EmbeddedForDiscoveryRuleChildrenType0 | None | Unset): Resource representation of the related
             discovery rule entity.
     """
@@ -37,12 +42,17 @@ class WindowsDiscoveryRule:
     instance_uid: UUID | Unset = UNSET
     method: WindowsDiscoveryRuleMethod | Unset = WindowsDiscoveryRuleMethod.NETWORKBASED
     use_master_management_agent_credentials: bool | Unset = True
-    deployment_settings: WindowsDiscoveryRuleDeploymentSettings | Unset = UNSET
+    deployment_settings: None | Unset | WindowsDiscoveryRuleDeploymentSettings = UNSET
     field_embedded: EmbeddedForDiscoveryRuleChildrenType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_discovery_rule_children_type_0 import EmbeddedForDiscoveryRuleChildrenType0
+        from ..models.embedded_for_discovery_rule_children_type_0 import (
+            EmbeddedForDiscoveryRuleChildrenType0,
+        )
+        from ..models.windows_discovery_rule_deployment_settings import (
+            WindowsDiscoveryRuleDeploymentSettings,
+        )
 
         access_account = self.access_account.to_dict()
 
@@ -54,11 +64,19 @@ class WindowsDiscoveryRule:
         if not isinstance(self.method, Unset):
             method = self.method.value
 
-        use_master_management_agent_credentials = self.use_master_management_agent_credentials
+        use_master_management_agent_credentials = (
+            self.use_master_management_agent_credentials
+        )
 
-        deployment_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.deployment_settings, Unset):
+        deployment_settings: dict[str, Any] | None | Unset
+        if isinstance(self.deployment_settings, Unset):
+            deployment_settings = UNSET
+        elif isinstance(
+            self.deployment_settings, WindowsDiscoveryRuleDeploymentSettings
+        ):
             deployment_settings = self.deployment_settings.to_dict()
+        else:
+            deployment_settings = self.deployment_settings
 
         field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
@@ -80,7 +98,9 @@ class WindowsDiscoveryRule:
         if method is not UNSET:
             field_dict["method"] = method
         if use_master_management_agent_credentials is not UNSET:
-            field_dict["useMasterManagementAgentCredentials"] = use_master_management_agent_credentials
+            field_dict["useMasterManagementAgentCredentials"] = (
+                use_master_management_agent_credentials
+            )
         if deployment_settings is not UNSET:
             field_dict["deploymentSettings"] = deployment_settings
         if field_embedded is not UNSET:
@@ -89,10 +109,14 @@ class WindowsDiscoveryRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_credentials import DiscoveryRuleCredentials
-        from ..models.embedded_for_discovery_rule_children_type_0 import EmbeddedForDiscoveryRuleChildrenType0
-        from ..models.windows_discovery_rule_deployment_settings import WindowsDiscoveryRuleDeploymentSettings
+        from ..models.embedded_for_discovery_rule_children_type_0 import (
+            EmbeddedForDiscoveryRuleChildrenType0,
+        )
+        from ..models.windows_discovery_rule_deployment_settings import (
+            WindowsDiscoveryRuleDeploymentSettings,
+        )
 
         d = dict(src_dict)
         access_account = DiscoveryRuleCredentials.from_dict(d.pop("accessAccount"))
@@ -111,16 +135,36 @@ class WindowsDiscoveryRule:
         else:
             method = WindowsDiscoveryRuleMethod(_method)
 
-        use_master_management_agent_credentials = d.pop("useMasterManagementAgentCredentials", UNSET)
+        use_master_management_agent_credentials = d.pop(
+            "useMasterManagementAgentCredentials", UNSET
+        )
 
-        _deployment_settings = d.pop("deploymentSettings", UNSET)
-        deployment_settings: WindowsDiscoveryRuleDeploymentSettings | Unset
-        if isinstance(_deployment_settings, Unset):
-            deployment_settings = UNSET
-        else:
-            deployment_settings = WindowsDiscoveryRuleDeploymentSettings.from_dict(_deployment_settings)
+        def _parse_deployment_settings(
+            data: object,
+        ) -> None | Unset | WindowsDiscoveryRuleDeploymentSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                deployment_settings_type_0 = (
+                    WindowsDiscoveryRuleDeploymentSettings.from_dict(data)
+                )
 
-        def _parse_field_embedded(data: object) -> EmbeddedForDiscoveryRuleChildrenType0 | None | Unset:
+                return deployment_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsDiscoveryRuleDeploymentSettings, data)
+
+        deployment_settings = _parse_deployment_settings(
+            d.pop("deploymentSettings", UNSET)
+        )
+
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForDiscoveryRuleChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

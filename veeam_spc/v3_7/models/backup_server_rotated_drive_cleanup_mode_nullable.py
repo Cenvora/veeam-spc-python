@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerRotatedDriveCleanupModeNullable(str, Enum):
+class BackupServerRotatedDriveCleanupModeNullable(StrEnum):
     CLEARBACKUPFOLDER = "ClearBackupFolder"
     CLEARREPOSITORYFOLDER = "ClearRepositoryFolder"
     DISABLED = "Disabled"

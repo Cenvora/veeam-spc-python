@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,11 +9,19 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.subscription_plan_backup_and_replication_licenses import SubscriptionPlanBackupAndReplicationLicenses
-    from ..models.subscription_plan_cloud_connect_licenses import SubscriptionPlanCloudConnectLicenses
-    from ..models.subscription_plan_public_cloud_licenses import SubscriptionPlanPublicCloudLicenses
+    from ..models.subscription_plan_backup_and_replication_licenses import (
+        SubscriptionPlanBackupAndReplicationLicenses,
+    )
+    from ..models.subscription_plan_cloud_connect_licenses import (
+        SubscriptionPlanCloudConnectLicenses,
+    )
+    from ..models.subscription_plan_public_cloud_licenses import (
+        SubscriptionPlanPublicCloudLicenses,
+    )
     from ..models.subscription_plan_vb365_licenses import SubscriptionPlanVB365Licenses
-    from ..models.subscription_plan_veeam_one_licenses import SubscriptionPlanVeeamOneLicenses
+    from ..models.subscription_plan_veeam_one_licenses import (
+        SubscriptionPlanVeeamOneLicenses,
+    )
     from ..models.subscription_plan_vspc_licenses import SubscriptionPlanVspcLicenses
 
 
@@ -22,69 +32,76 @@ T = TypeVar("T", bound="SubscriptionPlanLicenses")
 class SubscriptionPlanLicenses:
     """
     Attributes:
-        vspc_licenses (Union[Unset, SubscriptionPlanVspcLicenses]):
-        backup_and_replication_standard_edition_licenses (Union[Unset, SubscriptionPlanBackupAndReplicationLicenses]):
-        backup_and_replication_enterprise_edition_licenses (Union[Unset, SubscriptionPlanBackupAndReplicationLicenses]):
-        backup_and_replication_enterprise_plus_edition_licenses (Union[Unset,
-            SubscriptionPlanBackupAndReplicationLicenses]):
-        cloud_connect_licenses (Union[Unset, SubscriptionPlanCloudConnectLicenses]):
-        vb_365_licenses (Union[Unset, SubscriptionPlanVB365Licenses]):
-        public_cloud_licenses (Union[Unset, SubscriptionPlanPublicCloudLicenses]):
-        veeam_one_licenses (Union[Unset, SubscriptionPlanVeeamOneLicenses]):
+        vspc_licenses (SubscriptionPlanVspcLicenses | Unset):
+        backup_and_replication_standard_edition_licenses (SubscriptionPlanBackupAndReplicationLicenses | Unset):
+        backup_and_replication_enterprise_edition_licenses (SubscriptionPlanBackupAndReplicationLicenses | Unset):
+        backup_and_replication_enterprise_plus_edition_licenses (SubscriptionPlanBackupAndReplicationLicenses | Unset):
+        cloud_connect_licenses (SubscriptionPlanCloudConnectLicenses | Unset):
+        vb_365_licenses (SubscriptionPlanVB365Licenses | Unset):
+        public_cloud_licenses (SubscriptionPlanPublicCloudLicenses | Unset):
+        veeam_one_licenses (SubscriptionPlanVeeamOneLicenses | Unset):
     """
 
-    vspc_licenses: Union[Unset, "SubscriptionPlanVspcLicenses"] = UNSET
-    backup_and_replication_standard_edition_licenses: Union[Unset, "SubscriptionPlanBackupAndReplicationLicenses"] = (
-        UNSET
-    )
-    backup_and_replication_enterprise_edition_licenses: Union[Unset, "SubscriptionPlanBackupAndReplicationLicenses"] = (
-        UNSET
-    )
-    backup_and_replication_enterprise_plus_edition_licenses: Union[
-        Unset, "SubscriptionPlanBackupAndReplicationLicenses"
-    ] = UNSET
-    cloud_connect_licenses: Union[Unset, "SubscriptionPlanCloudConnectLicenses"] = UNSET
-    vb_365_licenses: Union[Unset, "SubscriptionPlanVB365Licenses"] = UNSET
-    public_cloud_licenses: Union[Unset, "SubscriptionPlanPublicCloudLicenses"] = UNSET
-    veeam_one_licenses: Union[Unset, "SubscriptionPlanVeeamOneLicenses"] = UNSET
+    vspc_licenses: SubscriptionPlanVspcLicenses | Unset = UNSET
+    backup_and_replication_standard_edition_licenses: (
+        SubscriptionPlanBackupAndReplicationLicenses | Unset
+    ) = UNSET
+    backup_and_replication_enterprise_edition_licenses: (
+        SubscriptionPlanBackupAndReplicationLicenses | Unset
+    ) = UNSET
+    backup_and_replication_enterprise_plus_edition_licenses: (
+        SubscriptionPlanBackupAndReplicationLicenses | Unset
+    ) = UNSET
+    cloud_connect_licenses: SubscriptionPlanCloudConnectLicenses | Unset = UNSET
+    vb_365_licenses: SubscriptionPlanVB365Licenses | Unset = UNSET
+    public_cloud_licenses: SubscriptionPlanPublicCloudLicenses | Unset = UNSET
+    veeam_one_licenses: SubscriptionPlanVeeamOneLicenses | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        vspc_licenses: Union[Unset, dict[str, Any]] = UNSET
+        vspc_licenses: dict[str, Any] | Unset = UNSET
         if not isinstance(self.vspc_licenses, Unset):
             vspc_licenses = self.vspc_licenses.to_dict()
 
-        backup_and_replication_standard_edition_licenses: Union[Unset, dict[str, Any]] = UNSET
+        backup_and_replication_standard_edition_licenses: dict[str, Any] | Unset = UNSET
         if not isinstance(self.backup_and_replication_standard_edition_licenses, Unset):
             backup_and_replication_standard_edition_licenses = (
                 self.backup_and_replication_standard_edition_licenses.to_dict()
             )
 
-        backup_and_replication_enterprise_edition_licenses: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.backup_and_replication_enterprise_edition_licenses, Unset):
+        backup_and_replication_enterprise_edition_licenses: dict[str, Any] | Unset = (
+            UNSET
+        )
+        if not isinstance(
+            self.backup_and_replication_enterprise_edition_licenses, Unset
+        ):
             backup_and_replication_enterprise_edition_licenses = (
                 self.backup_and_replication_enterprise_edition_licenses.to_dict()
             )
 
-        backup_and_replication_enterprise_plus_edition_licenses: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.backup_and_replication_enterprise_plus_edition_licenses, Unset):
+        backup_and_replication_enterprise_plus_edition_licenses: (
+            dict[str, Any] | Unset
+        ) = UNSET
+        if not isinstance(
+            self.backup_and_replication_enterprise_plus_edition_licenses, Unset
+        ):
             backup_and_replication_enterprise_plus_edition_licenses = (
                 self.backup_and_replication_enterprise_plus_edition_licenses.to_dict()
             )
 
-        cloud_connect_licenses: Union[Unset, dict[str, Any]] = UNSET
+        cloud_connect_licenses: dict[str, Any] | Unset = UNSET
         if not isinstance(self.cloud_connect_licenses, Unset):
             cloud_connect_licenses = self.cloud_connect_licenses.to_dict()
 
-        vb_365_licenses: Union[Unset, dict[str, Any]] = UNSET
+        vb_365_licenses: dict[str, Any] | Unset = UNSET
         if not isinstance(self.vb_365_licenses, Unset):
             vb_365_licenses = self.vb_365_licenses.to_dict()
 
-        public_cloud_licenses: Union[Unset, dict[str, Any]] = UNSET
+        public_cloud_licenses: dict[str, Any] | Unset = UNSET
         if not isinstance(self.public_cloud_licenses, Unset):
             public_cloud_licenses = self.public_cloud_licenses.to_dict()
 
-        veeam_one_licenses: Union[Unset, dict[str, Any]] = UNSET
+        veeam_one_licenses: dict[str, Any] | Unset = UNSET
         if not isinstance(self.veeam_one_licenses, Unset):
             veeam_one_licenses = self.veeam_one_licenses.to_dict()
 
@@ -94,7 +111,9 @@ class SubscriptionPlanLicenses:
         if vspc_licenses is not UNSET:
             field_dict["vspcLicenses"] = vspc_licenses
         if backup_and_replication_standard_edition_licenses is not UNSET:
-            field_dict["backupAndReplicationStandardEditionLicenses"] = backup_and_replication_standard_edition_licenses
+            field_dict["backupAndReplicationStandardEditionLicenses"] = (
+                backup_and_replication_standard_edition_licenses
+            )
         if backup_and_replication_enterprise_edition_licenses is not UNSET:
             field_dict["backupAndReplicationEnterpriseEditionLicenses"] = (
                 backup_and_replication_enterprise_edition_licenses
@@ -115,50 +134,70 @@ class SubscriptionPlanLicenses:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.subscription_plan_backup_and_replication_licenses import (
             SubscriptionPlanBackupAndReplicationLicenses,
         )
-        from ..models.subscription_plan_cloud_connect_licenses import SubscriptionPlanCloudConnectLicenses
-        from ..models.subscription_plan_public_cloud_licenses import SubscriptionPlanPublicCloudLicenses
-        from ..models.subscription_plan_vb365_licenses import SubscriptionPlanVB365Licenses
-        from ..models.subscription_plan_veeam_one_licenses import SubscriptionPlanVeeamOneLicenses
-        from ..models.subscription_plan_vspc_licenses import SubscriptionPlanVspcLicenses
+        from ..models.subscription_plan_cloud_connect_licenses import (
+            SubscriptionPlanCloudConnectLicenses,
+        )
+        from ..models.subscription_plan_public_cloud_licenses import (
+            SubscriptionPlanPublicCloudLicenses,
+        )
+        from ..models.subscription_plan_vb365_licenses import (
+            SubscriptionPlanVB365Licenses,
+        )
+        from ..models.subscription_plan_veeam_one_licenses import (
+            SubscriptionPlanVeeamOneLicenses,
+        )
+        from ..models.subscription_plan_vspc_licenses import (
+            SubscriptionPlanVspcLicenses,
+        )
 
         d = dict(src_dict)
         _vspc_licenses = d.pop("vspcLicenses", UNSET)
-        vspc_licenses: Union[Unset, SubscriptionPlanVspcLicenses]
+        vspc_licenses: SubscriptionPlanVspcLicenses | Unset
         if isinstance(_vspc_licenses, Unset):
             vspc_licenses = UNSET
         else:
             vspc_licenses = SubscriptionPlanVspcLicenses.from_dict(_vspc_licenses)
 
-        _backup_and_replication_standard_edition_licenses = d.pop("backupAndReplicationStandardEditionLicenses", UNSET)
-        backup_and_replication_standard_edition_licenses: Union[Unset, SubscriptionPlanBackupAndReplicationLicenses]
+        _backup_and_replication_standard_edition_licenses = d.pop(
+            "backupAndReplicationStandardEditionLicenses", UNSET
+        )
+        backup_and_replication_standard_edition_licenses: (
+            SubscriptionPlanBackupAndReplicationLicenses | Unset
+        )
         if isinstance(_backup_and_replication_standard_edition_licenses, Unset):
             backup_and_replication_standard_edition_licenses = UNSET
         else:
-            backup_and_replication_standard_edition_licenses = SubscriptionPlanBackupAndReplicationLicenses.from_dict(
-                _backup_and_replication_standard_edition_licenses
+            backup_and_replication_standard_edition_licenses = (
+                SubscriptionPlanBackupAndReplicationLicenses.from_dict(
+                    _backup_and_replication_standard_edition_licenses
+                )
             )
 
         _backup_and_replication_enterprise_edition_licenses = d.pop(
             "backupAndReplicationEnterpriseEditionLicenses", UNSET
         )
-        backup_and_replication_enterprise_edition_licenses: Union[Unset, SubscriptionPlanBackupAndReplicationLicenses]
+        backup_and_replication_enterprise_edition_licenses: (
+            SubscriptionPlanBackupAndReplicationLicenses | Unset
+        )
         if isinstance(_backup_and_replication_enterprise_edition_licenses, Unset):
             backup_and_replication_enterprise_edition_licenses = UNSET
         else:
-            backup_and_replication_enterprise_edition_licenses = SubscriptionPlanBackupAndReplicationLicenses.from_dict(
-                _backup_and_replication_enterprise_edition_licenses
+            backup_and_replication_enterprise_edition_licenses = (
+                SubscriptionPlanBackupAndReplicationLicenses.from_dict(
+                    _backup_and_replication_enterprise_edition_licenses
+                )
             )
 
         _backup_and_replication_enterprise_plus_edition_licenses = d.pop(
             "backupAndReplicationEnterprisePlusEditionLicenses", UNSET
         )
-        backup_and_replication_enterprise_plus_edition_licenses: Union[
-            Unset, SubscriptionPlanBackupAndReplicationLicenses
-        ]
+        backup_and_replication_enterprise_plus_edition_licenses: (
+            SubscriptionPlanBackupAndReplicationLicenses | Unset
+        )
         if isinstance(_backup_and_replication_enterprise_plus_edition_licenses, Unset):
             backup_and_replication_enterprise_plus_edition_licenses = UNSET
         else:
@@ -169,32 +208,38 @@ class SubscriptionPlanLicenses:
             )
 
         _cloud_connect_licenses = d.pop("cloudConnectLicenses", UNSET)
-        cloud_connect_licenses: Union[Unset, SubscriptionPlanCloudConnectLicenses]
+        cloud_connect_licenses: SubscriptionPlanCloudConnectLicenses | Unset
         if isinstance(_cloud_connect_licenses, Unset):
             cloud_connect_licenses = UNSET
         else:
-            cloud_connect_licenses = SubscriptionPlanCloudConnectLicenses.from_dict(_cloud_connect_licenses)
+            cloud_connect_licenses = SubscriptionPlanCloudConnectLicenses.from_dict(
+                _cloud_connect_licenses
+            )
 
         _vb_365_licenses = d.pop("vb365Licenses", UNSET)
-        vb_365_licenses: Union[Unset, SubscriptionPlanVB365Licenses]
+        vb_365_licenses: SubscriptionPlanVB365Licenses | Unset
         if isinstance(_vb_365_licenses, Unset):
             vb_365_licenses = UNSET
         else:
             vb_365_licenses = SubscriptionPlanVB365Licenses.from_dict(_vb_365_licenses)
 
         _public_cloud_licenses = d.pop("publicCloudLicenses", UNSET)
-        public_cloud_licenses: Union[Unset, SubscriptionPlanPublicCloudLicenses]
+        public_cloud_licenses: SubscriptionPlanPublicCloudLicenses | Unset
         if isinstance(_public_cloud_licenses, Unset):
             public_cloud_licenses = UNSET
         else:
-            public_cloud_licenses = SubscriptionPlanPublicCloudLicenses.from_dict(_public_cloud_licenses)
+            public_cloud_licenses = SubscriptionPlanPublicCloudLicenses.from_dict(
+                _public_cloud_licenses
+            )
 
         _veeam_one_licenses = d.pop("veeamOneLicenses", UNSET)
-        veeam_one_licenses: Union[Unset, SubscriptionPlanVeeamOneLicenses]
+        veeam_one_licenses: SubscriptionPlanVeeamOneLicenses | Unset
         if isinstance(_veeam_one_licenses, Unset):
             veeam_one_licenses = UNSET
         else:
-            veeam_one_licenses = SubscriptionPlanVeeamOneLicenses.from_dict(_veeam_one_licenses)
+            veeam_one_licenses = SubscriptionPlanVeeamOneLicenses.from_dict(
+                _veeam_one_licenses
+            )
 
         subscription_plan_licenses = cls(
             vspc_licenses=vspc_licenses,

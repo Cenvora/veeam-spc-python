@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,22 +15,22 @@ T = TypeVar("T", bound="OrganizationLoginUrlAndSuggestion")
 class OrganizationLoginUrlAndSuggestion:
     """
     Attributes:
-        login_url (Union[None, Unset, str]): Current portal URL of a company.
+        login_url (None | str | Unset): Current portal URL of a company.
             > Has the `null` value if the URL is not configured.
-        login_url_is_inherited (Union[Unset, bool]): Indicates whether an portal URL is inherited from the manager
+        login_url_is_inherited (bool | Unset): Indicates whether an portal URL is inherited from the manager
             organization.
-        login_url_suggestion (Union[None, Unset, str]): Suggested portal URL based on the organization alias and the
-            current request URL.
+        login_url_suggestion (None | str | Unset): Suggested portal URL based on the organization alias and the current
+            request URL.
             > Has the `null` value if the URL is already configured.
     """
 
-    login_url: Union[None, Unset, str] = UNSET
-    login_url_is_inherited: Union[Unset, bool] = UNSET
-    login_url_suggestion: Union[None, Unset, str] = UNSET
+    login_url: None | str | Unset = UNSET
+    login_url_is_inherited: bool | Unset = UNSET
+    login_url_suggestion: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        login_url: Union[None, Unset, str]
+        login_url: None | str | Unset
         if isinstance(self.login_url, Unset):
             login_url = UNSET
         else:
@@ -36,7 +38,7 @@ class OrganizationLoginUrlAndSuggestion:
 
         login_url_is_inherited = self.login_url_is_inherited
 
-        login_url_suggestion: Union[None, Unset, str]
+        login_url_suggestion: None | str | Unset
         if isinstance(self.login_url_suggestion, Unset):
             login_url_suggestion = UNSET
         else:
@@ -55,28 +57,30 @@ class OrganizationLoginUrlAndSuggestion:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_login_url(data: object) -> Union[None, Unset, str]:
+        def _parse_login_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         login_url = _parse_login_url(d.pop("loginUrl", UNSET))
 
         login_url_is_inherited = d.pop("loginUrlIsInherited", UNSET)
 
-        def _parse_login_url_suggestion(data: object) -> Union[None, Unset, str]:
+        def _parse_login_url_suggestion(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        login_url_suggestion = _parse_login_url_suggestion(d.pop("loginUrlSuggestion", UNSET))
+        login_url_suggestion = _parse_login_url_suggestion(
+            d.pop("loginUrlSuggestion", UNSET)
+        )
 
         organization_login_url_and_suggestion = cls(
             login_url=login_url,

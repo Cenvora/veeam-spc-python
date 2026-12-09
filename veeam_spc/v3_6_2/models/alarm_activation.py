@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.alarm_activation_status import AlarmActivationStatus
 from ..types import UNSET, Unset
@@ -17,15 +16,15 @@ T = TypeVar("T", bound="AlarmActivation")
 
 @_attrs_define
 class AlarmActivation:
-    r"""
+    """
     Attributes:
         instance_uid (UUID | Unset): UID assigned to an alarm trigger.
         time (datetime.datetime | Unset): Date and time of an alarm trigger.
         status (AlarmActivationStatus | Unset): Alarm status.
         message (None | str | Unset): Cause of an alarm trigger.
-            > Every line break is represented by the `\r\n` control characters.
+            > Every line break is represented by the `\\r\\n` control characters.
         remark (None | str | Unset): Comment to the resolved alarm.
-            > Every line break is represented by the `\r\n` control characters.
+            > Every line break is represented by the `\\r\\n` control characters.
     """
 
     instance_uid: UUID | Unset = UNSET
@@ -77,7 +76,7 @@ class AlarmActivation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -91,7 +90,7 @@ class AlarmActivation:
         if isinstance(_time, Unset):
             time = UNSET
         else:
-            time = isoparse(_time)
+            time = datetime.datetime.fromisoformat(_time)
 
         _status = d.pop("status", UNSET)
         status: AlarmActivationStatus | Unset

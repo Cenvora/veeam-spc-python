@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveredComputerBackupAgentManagementStatus(str, Enum):
+class DiscoveredComputerBackupAgentManagementStatus(StrEnum):
     MANAGEDBYCONSOLE = "ManagedByConsole"
     MANAGEDBYVBR = "ManagedByVBR"
     UNKNOWN = "Unknown"

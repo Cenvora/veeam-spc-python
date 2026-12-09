@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SingleLicenseReportReportStatus(str, Enum):
+class SingleLicenseReportReportStatus(StrEnum):
     APPROVALREQUIRED = "ApprovalRequired"
     APPROVED = "Approved"
     FINALIZATION = "Finalization"

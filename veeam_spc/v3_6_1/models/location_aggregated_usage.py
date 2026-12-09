@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -20,26 +21,26 @@ T = TypeVar("T", bound="LocationAggregatedUsage")
 class LocationAggregatedUsage:
     """
     Attributes:
-        company_uid (Union[Unset, UUID]): UID assigned to a company.
-        reseller_uid (Union[None, UUID, Unset]): UID assigned to a reseller.
-        location_uid (Union[Unset, UUID]): UID assigned to a location.
-        date (Union[Unset, datetime.date]): Date of data aggregation.
-        counters (Union[Unset, list['AggregatedUsage']]): Managed services counters.
+        company_uid (UUID | Unset): UID assigned to a company.
+        reseller_uid (None | Unset | UUID): UID assigned to a reseller.
+        location_uid (UUID | Unset): UID assigned to a location.
+        date (datetime.date | Unset): Date of data aggregation.
+        counters (list[AggregatedUsage] | Unset): Managed services counters.
     """
 
-    company_uid: Union[Unset, UUID] = UNSET
-    reseller_uid: Union[None, UUID, Unset] = UNSET
-    location_uid: Union[Unset, UUID] = UNSET
-    date: Union[Unset, datetime.date] = UNSET
-    counters: Union[Unset, list["AggregatedUsage"]] = UNSET
+    company_uid: UUID | Unset = UNSET
+    reseller_uid: None | Unset | UUID = UNSET
+    location_uid: UUID | Unset = UNSET
+    date: datetime.date | Unset = UNSET
+    counters: list[AggregatedUsage] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        company_uid: Union[Unset, str] = UNSET
+        company_uid: str | Unset = UNSET
         if not isinstance(self.company_uid, Unset):
             company_uid = str(self.company_uid)
 
-        reseller_uid: Union[None, Unset, str]
+        reseller_uid: None | str | Unset
         if isinstance(self.reseller_uid, Unset):
             reseller_uid = UNSET
         elif isinstance(self.reseller_uid, UUID):
@@ -47,15 +48,15 @@ class LocationAggregatedUsage:
         else:
             reseller_uid = self.reseller_uid
 
-        location_uid: Union[Unset, str] = UNSET
+        location_uid: str | Unset = UNSET
         if not isinstance(self.location_uid, Unset):
             location_uid = str(self.location_uid)
 
-        date: Union[Unset, str] = UNSET
+        date: str | Unset = UNSET
         if not isinstance(self.date, Unset):
             date = self.date.isoformat()
 
-        counters: Union[Unset, list[dict[str, Any]]] = UNSET
+        counters: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.counters, Unset):
             counters = []
             for counters_item_data in self.counters:
@@ -79,18 +80,18 @@ class LocationAggregatedUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.aggregated_usage import AggregatedUsage
 
         d = dict(src_dict)
         _company_uid = d.pop("companyUid", UNSET)
-        company_uid: Union[Unset, UUID]
+        company_uid: UUID | Unset
         if isinstance(_company_uid, Unset):
             company_uid = UNSET
         else:
             company_uid = UUID(_company_uid)
 
-        def _parse_reseller_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_reseller_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -101,32 +102,34 @@ class LocationAggregatedUsage:
                 reseller_uid_type_0 = UUID(data)
 
                 return reseller_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         reseller_uid = _parse_reseller_uid(d.pop("resellerUid", UNSET))
 
         _location_uid = d.pop("locationUid", UNSET)
-        location_uid: Union[Unset, UUID]
+        location_uid: UUID | Unset
         if isinstance(_location_uid, Unset):
             location_uid = UNSET
         else:
             location_uid = UUID(_location_uid)
 
         _date = d.pop("date", UNSET)
-        date: Union[Unset, datetime.date]
+        date: datetime.date | Unset
         if isinstance(_date, Unset):
             date = UNSET
         else:
-            date = isoparse(_date).date()
+            date = datetime.date.fromisoformat(_date)
 
-        counters = []
         _counters = d.pop("counters", UNSET)
-        for counters_item_data in _counters or []:
-            counters_item = AggregatedUsage.from_dict(counters_item_data)
+        counters: list[AggregatedUsage] | Unset = UNSET
+        if _counters is not UNSET:
+            counters = []
+            for counters_item_data in _counters:
+                counters_item = AggregatedUsage.from_dict(counters_item_data)
 
-            counters.append(counters_item)
+                counters.append(counters_item)
 
         location_aggregated_usage = cls(
             company_uid=company_uid,

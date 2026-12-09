@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ManagementAgentType(str, Enum):
+class ManagementAgentType(StrEnum):
     CLIENT = "Client"
     CLOUDCONNECT = "CloudConnect"
     HOSTED = "Hosted"

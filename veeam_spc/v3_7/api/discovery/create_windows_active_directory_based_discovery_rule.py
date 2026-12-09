@@ -2,14 +2,16 @@ from http import HTTPStatus
 from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.create_windows_active_directory_based_discovery_rule_response_200 import (
     CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200,
 )
 from ...models.error_response import ErrorResponse
-from ...models.windows_active_directory_based_discovery_rule_input import WindowsActiveDirectoryBasedDiscoveryRuleInput
+from ...models.windows_active_directory_based_discovery_rule_input import (
+    WindowsActiveDirectoryBasedDiscoveryRuleInput,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -48,10 +50,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200.from_dict(response.json())
+        response_200 = (
+            CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200.from_dict(
+                response.json()
+            )
+        )
 
         return response_200
 
@@ -65,8 +71,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,8 +90,10 @@ def sync_detailed(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse]:
-    r"""Create Microsoft Entra ID Discovery Rule for Windows
+) -> Response[
+    Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse
+]:
+    """Create Microsoft Entra ID Discovery Rule for Windows
 
      Creates an Microsoft Entra ID discovery rule.
 
@@ -95,7 +105,7 @@ def sync_detailed(
             By Query', 'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5',
             'skipOfflineComputersDays': 45, 'customQuery': 'OU=auto, DC=n, DC=local', 'adMethod':
             'Query', 'useMasterManagementAgentCredentials': True, 'accessAccount': {'userName':
-            'tech\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
+            'tech\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
             'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer'], 'applications':
             ['MicrosoftExchangeServer', 'MicrosoftActiveDirectory'], 'customApplication': None,
             'platforms': ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings': {'isEnabled':
@@ -113,7 +123,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse]
@@ -140,8 +150,13 @@ def sync(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse | None:
-    r"""Create Microsoft Entra ID Discovery Rule for Windows
+) -> (
+    Any
+    | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200
+    | ErrorResponse
+    | None
+):
+    """Create Microsoft Entra ID Discovery Rule for Windows
 
      Creates an Microsoft Entra ID discovery rule.
 
@@ -153,7 +168,7 @@ def sync(
             By Query', 'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5',
             'skipOfflineComputersDays': 45, 'customQuery': 'OU=auto, DC=n, DC=local', 'adMethod':
             'Query', 'useMasterManagementAgentCredentials': True, 'accessAccount': {'userName':
-            'tech\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
+            'tech\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
             'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer'], 'applications':
             ['MicrosoftExchangeServer', 'MicrosoftActiveDirectory'], 'customApplication': None,
             'platforms': ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings': {'isEnabled':
@@ -171,7 +186,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse
@@ -193,8 +208,10 @@ async def asyncio_detailed(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Response[Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse]:
-    r"""Create Microsoft Entra ID Discovery Rule for Windows
+) -> Response[
+    Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse
+]:
+    """Create Microsoft Entra ID Discovery Rule for Windows
 
      Creates an Microsoft Entra ID discovery rule.
 
@@ -206,7 +223,7 @@ async def asyncio_detailed(
             By Query', 'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5',
             'skipOfflineComputersDays': 45, 'customQuery': 'OU=auto, DC=n, DC=local', 'adMethod':
             'Query', 'useMasterManagementAgentCredentials': True, 'accessAccount': {'userName':
-            'tech\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
+            'tech\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
             'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer'], 'applications':
             ['MicrosoftExchangeServer', 'MicrosoftActiveDirectory'], 'customApplication': None,
             'platforms': ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings': {'isEnabled':
@@ -224,7 +241,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse]
@@ -249,8 +266,13 @@ async def asyncio(
     select: str | Unset = UNSET,
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
-) -> Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse | None:
-    r"""Create Microsoft Entra ID Discovery Rule for Windows
+) -> (
+    Any
+    | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200
+    | ErrorResponse
+    | None
+):
+    """Create Microsoft Entra ID Discovery Rule for Windows
 
      Creates an Microsoft Entra ID discovery rule.
 
@@ -262,7 +284,7 @@ async def asyncio(
             By Query', 'masterAgentUid': '4ae8db95-8a4e-4a6a-b1fb-89a0d4b8aca5',
             'skipOfflineComputersDays': 45, 'customQuery': 'OU=auto, DC=n, DC=local', 'adMethod':
             'Query', 'useMasterManagementAgentCredentials': True, 'accessAccount': {'userName':
-            'tech\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
+            'tech\\\\administrator', 'password': 'Password1'}, 'filter': {'exclusionMask': ['string'],
             'ignoreInaccessibleMachine': True, 'osTypes': ['WindowsServer'], 'applications':
             ['MicrosoftExchangeServer', 'MicrosoftActiveDirectory'], 'customApplication': None,
             'platforms': ['MicrosoftHyperVandVmWareVSphere']}, 'notificationSettings': {'isEnabled':
@@ -280,7 +302,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateWindowsActiveDirectoryBasedDiscoveryRuleResponse200 | ErrorResponse

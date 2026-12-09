@@ -1,27 +1,32 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-T = TypeVar("T", bound="Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings")
+T = TypeVar(
+    "T",
+    bound="Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings",
+)
 
 
 @_attrs_define
 class Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings:
     """
     Attributes:
-        share_point_save_all_web_parts (Union[Unset, bool]): Indicates whether the export mode for SharePoint Web Parts
-            must be changed to back up a customized content of Microsoft SharePoint Online sites. Default: False.
-        office_organization_name (Union[Unset, str]): Name of a Microsoft SharePoint Online organization in the
-            following format: `<name>.onmicrosoft.com`.
+        share_point_save_all_web_parts (bool | Unset): Indicates whether the export mode for SharePoint Web Parts must
+            be changed to back up a customized content of Microsoft SharePoint Online sites. Default: False.
+        office_organization_name (str | Unset): Name of a Microsoft SharePoint Online organization in the following
+            format: `<name>.onmicrosoft.com`.
             > Required only for an existing Azure AD application.
     """
 
-    share_point_save_all_web_parts: Union[Unset, bool] = False
-    office_organization_name: Union[Unset, str] = UNSET
+    share_point_save_all_web_parts: bool | Unset = False
+    office_organization_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,7 +45,7 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         share_point_save_all_web_parts = d.pop("sharePointSaveAllWebParts", UNSET)
 

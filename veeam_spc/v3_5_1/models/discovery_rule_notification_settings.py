@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.discovery_rule_notification_settings_schedule_type import DiscoveryRuleNotificationSettingsScheduleType
+from ..models.discovery_rule_notification_settings_schedule_type import (
+    DiscoveryRuleNotificationSettingsScheduleType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -25,24 +29,22 @@ class DiscoveryRuleNotificationSettings:
 
     Attributes:
         schedule_type (DiscoveryRuleNotificationSettingsScheduleType): Notification frequency.
-        is_enabled (Union[Unset, bool]): Indicates whether notifications about discovery results are enabled. Default:
-            True.
-        schedule_time (Union[Unset, str]): Time at which notifications must are sent in the `hh:mm` format. Default:
-            '10:00'.
-        week_settings (Union[Unset, DiscoveryRuleNotificationSettingsWeekSettings]):
-        to (Union[Unset, str]): Email address at which notifications must be sent.
-        subject (Union[Unset, str]): Subject of a notification message.
-        notify_on_the_first_run (Union[Unset, bool]): Indicates whether a notification must be sent on the first
-            Default: False.
+        is_enabled (bool | Unset): Indicates whether notifications about discovery results are enabled. Default: True.
+        schedule_time (str | Unset): Time at which notifications must are sent in the `hh:mm` format. Default: '10:00'.
+        week_settings (DiscoveryRuleNotificationSettingsWeekSettings | Unset):
+        to (str | Unset): Email address at which notifications must be sent.
+        subject (str | Unset): Subject of a notification message.
+        notify_on_the_first_run (bool | Unset): Indicates whether a notification must be sent on the first  Default:
+            False.
     """
 
     schedule_type: DiscoveryRuleNotificationSettingsScheduleType
-    is_enabled: Union[Unset, bool] = True
-    schedule_time: Union[Unset, str] = "10:00"
-    week_settings: Union[Unset, "DiscoveryRuleNotificationSettingsWeekSettings"] = UNSET
-    to: Union[Unset, str] = UNSET
-    subject: Union[Unset, str] = UNSET
-    notify_on_the_first_run: Union[Unset, bool] = False
+    is_enabled: bool | Unset = True
+    schedule_time: str | Unset = "10:00"
+    week_settings: DiscoveryRuleNotificationSettingsWeekSettings | Unset = UNSET
+    to: str | Unset = UNSET
+    subject: str | Unset = UNSET
+    notify_on_the_first_run: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -52,7 +54,7 @@ class DiscoveryRuleNotificationSettings:
 
         schedule_time = self.schedule_time
 
-        week_settings: Union[Unset, dict[str, Any]] = UNSET
+        week_settings: dict[str, Any] | Unset = UNSET
         if not isinstance(self.week_settings, Unset):
             week_settings = self.week_settings.to_dict()
 
@@ -85,24 +87,28 @@ class DiscoveryRuleNotificationSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_notification_settings_week_settings import (
             DiscoveryRuleNotificationSettingsWeekSettings,
         )
 
         d = dict(src_dict)
-        schedule_type = DiscoveryRuleNotificationSettingsScheduleType(d.pop("scheduleType"))
+        schedule_type = DiscoveryRuleNotificationSettingsScheduleType(
+            d.pop("scheduleType")
+        )
 
         is_enabled = d.pop("isEnabled", UNSET)
 
         schedule_time = d.pop("scheduleTime", UNSET)
 
         _week_settings = d.pop("weekSettings", UNSET)
-        week_settings: Union[Unset, DiscoveryRuleNotificationSettingsWeekSettings]
+        week_settings: DiscoveryRuleNotificationSettingsWeekSettings | Unset
         if isinstance(_week_settings, Unset):
             week_settings = UNSET
         else:
-            week_settings = DiscoveryRuleNotificationSettingsWeekSettings.from_dict(_week_settings)
+            week_settings = DiscoveryRuleNotificationSettingsWeekSettings.from_dict(
+                _week_settings
+            )
 
         to = d.pop("to", UNSET)
 

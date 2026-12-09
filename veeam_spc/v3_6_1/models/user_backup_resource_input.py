@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,22 +18,22 @@ class UserBackupResourceInput:
     Attributes:
         tenant_backup_resource_uid (UUID): UID assigned to a tenant backup resource.
         resource_friendly_name (str): Friendly name of a subtenant backup resource.
-        site_uid (Union[None, UUID, Unset]): UID assigned to a Veeam Cloud Connect site.
+        site_uid (None | Unset | UUID): UID assigned to a Veeam Cloud Connect site.
             > You can provide the `null` value only if a single tenant is assigned to a company. Otherwise, the server will
             return an error.'
-        description (Union[None, Unset, str]): Subtenant user description.
-        vcd_user_id (Union[None, Unset, str]): UID assigned to a VMware Cloud Director organization user account.
-        storage_quota (Union[None, Unset, int]): Subtenant quota, in bytes.
-        is_storage_quota_unlimited (Union[Unset, bool]): Defines whether a subtenant has unlimited quota. Default: True.
+        description (None | str | Unset): Subtenant user description.
+        vcd_user_id (None | str | Unset): UID assigned to a VMware Cloud Director organization user account.
+        storage_quota (int | None | Unset): Subtenant quota, in bytes.
+        is_storage_quota_unlimited (bool | Unset): Defines whether a subtenant has unlimited quota. Default: True.
     """
 
     tenant_backup_resource_uid: UUID
     resource_friendly_name: str
-    site_uid: Union[None, UUID, Unset] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    vcd_user_id: Union[None, Unset, str] = UNSET
-    storage_quota: Union[None, Unset, int] = UNSET
-    is_storage_quota_unlimited: Union[Unset, bool] = True
+    site_uid: None | Unset | UUID = UNSET
+    description: None | str | Unset = UNSET
+    vcd_user_id: None | str | Unset = UNSET
+    storage_quota: int | None | Unset = UNSET
+    is_storage_quota_unlimited: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,7 +41,7 @@ class UserBackupResourceInput:
 
         resource_friendly_name = self.resource_friendly_name
 
-        site_uid: Union[None, Unset, str]
+        site_uid: None | str | Unset
         if isinstance(self.site_uid, Unset):
             site_uid = UNSET
         elif isinstance(self.site_uid, UUID):
@@ -47,19 +49,19 @@ class UserBackupResourceInput:
         else:
             site_uid = self.site_uid
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        vcd_user_id: Union[None, Unset, str]
+        vcd_user_id: None | str | Unset
         if isinstance(self.vcd_user_id, Unset):
             vcd_user_id = UNSET
         else:
             vcd_user_id = self.vcd_user_id
 
-        storage_quota: Union[None, Unset, int]
+        storage_quota: int | None | Unset
         if isinstance(self.storage_quota, Unset):
             storage_quota = UNSET
         else:
@@ -89,13 +91,13 @@ class UserBackupResourceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         tenant_backup_resource_uid = UUID(d.pop("tenantBackupResourceUid"))
 
         resource_friendly_name = d.pop("resourceFriendlyName")
 
-        def _parse_site_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_site_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -106,36 +108,36 @@ class UserBackupResourceInput:
                 site_uid_type_0 = UUID(data)
 
                 return site_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         site_uid = _parse_site_uid(d.pop("siteUid", UNSET))
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_vcd_user_id(data: object) -> Union[None, Unset, str]:
+        def _parse_vcd_user_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         vcd_user_id = _parse_vcd_user_id(d.pop("vcdUserId", UNSET))
 
-        def _parse_storage_quota(data: object) -> Union[None, Unset, int]:
+        def _parse_storage_quota(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         storage_quota = _parse_storage_quota(d.pop("storageQuota", UNSET))
 

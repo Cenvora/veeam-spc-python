@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,11 +20,11 @@ class Vb365BackupWindowSettings:
             These elements can be logically divided into 7 groups by 24. Each group represents a day of the week starting
             from Sunday.
             Each element represents a backup hours: `true` — backup is allowed, `false` — backup is not allowed.
-        minute_offset (Union[Unset, int]): Number of minutes that must be skipped after specified job starting time.
+        minute_offset (int | Unset): Number of minutes that must be skipped after specified job starting time.
     """
 
     backup_window: list[bool]
-    minute_offset: Union[Unset, int] = UNSET
+    minute_offset: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,7 +45,7 @@ class Vb365BackupWindowSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backup_window = cast(list[bool], d.pop("backupWindow"))
 

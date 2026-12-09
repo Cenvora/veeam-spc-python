@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -24,25 +26,24 @@ class IdentityProviderSettingsInput:
         configuration (Saml2Configuration): Represents the `<sustainsys.saml2>` element of SAML2 configuration. For
             details, see the [Sustainsys.Saml2 documentation](https://saml2.sustainsys.com/en/v2/config-elements/sustainsys-
             saml2.html).
-        template (Union[Unset, IdentityProviderTemplate]): Identity provider template.
-        type_ (Union[Unset, IdentityProviderType]): Type of an identity provider.
-        configuration_completed (Union[Unset, bool]): Indicates whether the identity provider configuration is
-            completed.
+        template (IdentityProviderTemplate | Unset): Identity provider template.
+        type_ (IdentityProviderType | Unset): Type of an identity provider.
+        configuration_completed (bool | Unset): Indicates whether the identity provider configuration is completed.
             >If configuration is not completed, an identity provider is not available on the authorization screen of the
             Veeam Service Provider Console web interface.
             >You can complete configuration by modifying this property using the PATCH operation.
             >If another identity provider is already enabled for an organization, this value cannot be modified.
              Default: False.
-        enabled (Union[Unset, bool]): Indicates whether an identity provider is enabled. Default: True.
+        enabled (bool | Unset): Indicates whether an identity provider is enabled. Default: True.
     """
 
     name: str
     display_name: str
-    configuration: "Saml2Configuration"
-    template: Union[Unset, IdentityProviderTemplate] = UNSET
-    type_: Union[Unset, IdentityProviderType] = UNSET
-    configuration_completed: Union[Unset, bool] = False
-    enabled: Union[Unset, bool] = True
+    configuration: Saml2Configuration
+    template: IdentityProviderTemplate | Unset = UNSET
+    type_: IdentityProviderType | Unset = UNSET
+    configuration_completed: bool | Unset = False
+    enabled: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -52,11 +53,11 @@ class IdentityProviderSettingsInput:
 
         configuration = self.configuration.to_dict()
 
-        template: Union[Unset, str] = UNSET
+        template: str | Unset = UNSET
         if not isinstance(self.template, Unset):
             template = self.template.value
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -85,7 +86,7 @@ class IdentityProviderSettingsInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.saml_2_configuration import Saml2Configuration
 
         d = dict(src_dict)
@@ -96,14 +97,14 @@ class IdentityProviderSettingsInput:
         configuration = Saml2Configuration.from_dict(d.pop("configuration"))
 
         _template = d.pop("template", UNSET)
-        template: Union[Unset, IdentityProviderTemplate]
+        template: IdentityProviderTemplate | Unset
         if isinstance(_template, Unset):
             template = UNSET
         else:
             template = IdentityProviderTemplate(_template)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, IdentityProviderType]
+        type_: IdentityProviderType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

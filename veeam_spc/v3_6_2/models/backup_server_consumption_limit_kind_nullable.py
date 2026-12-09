@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerConsumptionLimitKindNullable(str, Enum):
+class BackupServerConsumptionLimitKindNullable(StrEnum):
     PB = "PB"
     TB = "TB"
     UNKNOWN = "Unknown"

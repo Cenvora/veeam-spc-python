@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -45,7 +45,9 @@ class BackupServerBackupJobStorageSettingType0:
     exclude_deleted_file_blocks: bool | Unset = True
     compression_level: BackupServerCompressionLevel | Unset = UNSET
     storage_optimization: BackupServerStorageOptimization | Unset = UNSET
-    encryption: BackupServerBackupJobStorageSettingsEncryptionType0 | None | Unset = UNSET
+    encryption: BackupServerBackupJobStorageSettingsEncryptionType0 | None | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -70,7 +72,9 @@ class BackupServerBackupJobStorageSettingType0:
         encryption: dict[str, Any] | None | Unset
         if isinstance(self.encryption, Unset):
             encryption = UNSET
-        elif isinstance(self.encryption, BackupServerBackupJobStorageSettingsEncryptionType0):
+        elif isinstance(
+            self.encryption, BackupServerBackupJobStorageSettingsEncryptionType0
+        ):
             encryption = self.encryption.to_dict()
         else:
             encryption = self.encryption
@@ -79,7 +83,9 @@ class BackupServerBackupJobStorageSettingType0:
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if enable_inline_data_deduplication is not UNSET:
-            field_dict["enableInlineDataDeduplication"] = enable_inline_data_deduplication
+            field_dict["enableInlineDataDeduplication"] = (
+                enable_inline_data_deduplication
+            )
         if exclude_swap_file_blocks is not UNSET:
             field_dict["excludeSwapFileBlocks"] = exclude_swap_file_blocks
         if exclude_deleted_file_blocks is not UNSET:
@@ -94,7 +100,7 @@ class BackupServerBackupJobStorageSettingType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_storage_settings_encryption_type_0 import (
             BackupServerBackupJobStorageSettingsEncryptionType0,
         )
@@ -118,9 +124,13 @@ class BackupServerBackupJobStorageSettingType0:
         if isinstance(_storage_optimization, Unset):
             storage_optimization = UNSET
         else:
-            storage_optimization = BackupServerStorageOptimization(_storage_optimization)
+            storage_optimization = BackupServerStorageOptimization(
+                _storage_optimization
+            )
 
-        def _parse_encryption(data: object) -> BackupServerBackupJobStorageSettingsEncryptionType0 | None | Unset:
+        def _parse_encryption(
+            data: object,
+        ) -> BackupServerBackupJobStorageSettingsEncryptionType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -128,14 +138,16 @@ class BackupServerBackupJobStorageSettingType0:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_storage_settings_encryption_type_0 = (
-                    BackupServerBackupJobStorageSettingsEncryptionType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_storage_settings_encryption_type_0 = BackupServerBackupJobStorageSettingsEncryptionType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_storage_settings_encryption_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerBackupJobStorageSettingsEncryptionType0 | None | Unset, data)
+            return cast(
+                BackupServerBackupJobStorageSettingsEncryptionType0 | None | Unset, data
+            )
 
         encryption = _parse_encryption(d.pop("encryption", UNSET))
 

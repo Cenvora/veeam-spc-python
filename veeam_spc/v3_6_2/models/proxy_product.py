@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProxyProduct(str, Enum):
+class ProxyProduct(StrEnum):
     VEEAMBACKUPMICROSOFT365 = "VeeamBackupMicrosoft365"
     VEEAMBACKUPREPLICATION = "VeeamBackupReplication"
     VEEAMONE = "VeeamONE"

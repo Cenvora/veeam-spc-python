@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsDiscoveryRuleMethod(str, Enum):
+class WindowsDiscoveryRuleMethod(StrEnum):
     AD = "AD"
     MANUAL = "Manual"
     NETWORKBASED = "NetworkBased"

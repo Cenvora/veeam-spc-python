@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerFileShareJobArchiveRetentionUnit(str, Enum):
+class BackupServerFileShareJobArchiveRetentionUnit(StrEnum):
     DAYS = "Days"
     HOURS = "Hours"
     MINUTES = "Minutes"

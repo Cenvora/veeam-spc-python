@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,13 +18,13 @@ class WindowsBackupServerConnectionOptions:
         address (str): DNS name or IP address of a Veeam Backup & Replication server that manages the target backup
             repository.
         remote_repository_name (str): Name of a backup repository.
-        port (Union[Unset, int]): Port over which Veeam Agent for Microsoft Windows must communicate with the backup
+        port (int | Unset): Port over which Veeam Agent for Microsoft Windows must communicate with the backup
             repository. Default: 10001.
     """
 
     address: str
     remote_repository_name: str
-    port: Union[Unset, int] = 10001
+    port: int | Unset = 10001
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,7 +48,7 @@ class WindowsBackupServerConnectionOptions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         address = d.pop("address")
 

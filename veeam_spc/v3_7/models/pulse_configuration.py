@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.pulse_configuration_status import PulseConfigurationStatus
 from ..types import UNSET, Unset
@@ -45,7 +44,9 @@ class PulseConfiguration:
 
         is_license_management_enabled = self.is_license_management_enabled
 
-        is_pushing_new_companies_to_pulse_enabled = self.is_pushing_new_companies_to_pulse_enabled
+        is_pushing_new_companies_to_pulse_enabled = (
+            self.is_pushing_new_companies_to_pulse_enabled
+        )
 
         token: None | str | Unset
         if isinstance(self.token, Unset):
@@ -98,13 +99,15 @@ class PulseConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_company_mapping_enabled = d.pop("isCompanyMappingEnabled")
 
         is_license_management_enabled = d.pop("isLicenseManagementEnabled")
 
-        is_pushing_new_companies_to_pulse_enabled = d.pop("isPushingNewCompaniesToPulseEnabled")
+        is_pushing_new_companies_to_pulse_enabled = d.pop(
+            "isPushingNewCompaniesToPulseEnabled"
+        )
 
         def _parse_token(data: object) -> None | str | Unset:
             if data is None:
@@ -132,7 +135,7 @@ class PulseConfiguration:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_update_date_type_0 = isoparse(data)
+                last_update_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_update_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -141,7 +144,9 @@ class PulseConfiguration:
 
         last_update_date = _parse_last_update_date(d.pop("lastUpdateDate", UNSET))
 
-        def _parse_token_expiration_date(data: object) -> datetime.datetime | None | Unset:
+        def _parse_token_expiration_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -149,14 +154,16 @@ class PulseConfiguration:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                token_expiration_date_type_0 = isoparse(data)
+                token_expiration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return token_expiration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
-        token_expiration_date = _parse_token_expiration_date(d.pop("tokenExpirationDate", UNSET))
+        token_expiration_date = _parse_token_expiration_date(
+            d.pop("tokenExpirationDate", UNSET)
+        )
 
         pulse_configuration = cls(
             is_company_mapping_enabled=is_company_mapping_enabled,

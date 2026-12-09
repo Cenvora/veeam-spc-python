@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsPersonalFilesBackupAdvancedSettingsExclusionsItem(str, Enum):
+class WindowsPersonalFilesBackupAdvancedSettingsExclusionsItem(StrEnum):
     ROAMINGUSERS = "RoamingUsers"
     UNKNOWN = "Unknown"
 

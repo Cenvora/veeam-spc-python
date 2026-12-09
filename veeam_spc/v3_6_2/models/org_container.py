@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -48,7 +48,9 @@ class OrgContainer:
         elif isinstance(self.children_organizations, list):
             children_organizations = []
             for children_organizations_type_0_item_data in self.children_organizations:
-                children_organizations_type_0_item = str(children_organizations_type_0_item_data)
+                children_organizations_type_0_item = str(
+                    children_organizations_type_0_item_data
+                )
                 children_organizations.append(children_organizations_type_0_item)
 
         else:
@@ -60,7 +62,9 @@ class OrgContainer:
         elif isinstance(self.children_containers, list):
             children_containers = []
             for children_containers_type_0_item_data in self.children_containers:
-                children_containers_type_0_item = str(children_containers_type_0_item_data)
+                children_containers_type_0_item = str(
+                    children_containers_type_0_item_data
+                )
                 children_containers.append(children_containers_type_0_item)
 
         else:
@@ -85,7 +89,7 @@ class OrgContainer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
@@ -113,17 +117,25 @@ class OrgContainer:
                     raise TypeError()
                 children_organizations_type_0 = []
                 _children_organizations_type_0 = data
-                for children_organizations_type_0_item_data in _children_organizations_type_0:
-                    children_organizations_type_0_item = UUID(children_organizations_type_0_item_data)
+                for (
+                    children_organizations_type_0_item_data
+                ) in _children_organizations_type_0:
+                    children_organizations_type_0_item = UUID(
+                        children_organizations_type_0_item_data
+                    )
 
-                    children_organizations_type_0.append(children_organizations_type_0_item)
+                    children_organizations_type_0.append(
+                        children_organizations_type_0_item
+                    )
 
                 return children_organizations_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[UUID] | None | Unset, data)
 
-        children_organizations = _parse_children_organizations(d.pop("childrenOrganizations", UNSET))
+        children_organizations = _parse_children_organizations(
+            d.pop("childrenOrganizations", UNSET)
+        )
 
         def _parse_children_containers(data: object) -> list[UUID] | None | Unset:
             if data is None:
@@ -136,7 +148,9 @@ class OrgContainer:
                 children_containers_type_0 = []
                 _children_containers_type_0 = data
                 for children_containers_type_0_item_data in _children_containers_type_0:
-                    children_containers_type_0_item = UUID(children_containers_type_0_item_data)
+                    children_containers_type_0_item = UUID(
+                        children_containers_type_0_item_data
+                    )
 
                     children_containers_type_0.append(children_containers_type_0_item)
 
@@ -145,7 +159,9 @@ class OrgContainer:
                 pass
             return cast(list[UUID] | None | Unset, data)
 
-        children_containers = _parse_children_containers(d.pop("childrenContainers", UNSET))
+        children_containers = _parse_children_containers(
+            d.pop("childrenContainers", UNSET)
+        )
 
         org_container = cls(
             name=name,

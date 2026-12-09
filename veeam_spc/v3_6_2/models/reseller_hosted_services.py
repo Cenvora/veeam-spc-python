@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -44,18 +44,22 @@ class ResellerHostedServices:
         if vb_365_management_enabled is not UNSET:
             field_dict["vb365ManagementEnabled"] = vb_365_management_enabled
         if vb_public_cloud_management_enabled is not UNSET:
-            field_dict["vbPublicCloudManagementEnabled"] = vb_public_cloud_management_enabled
+            field_dict["vbPublicCloudManagementEnabled"] = (
+                vb_public_cloud_management_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backup_resources_enabled = d.pop("backupResourcesEnabled", UNSET)
 
         vb_365_management_enabled = d.pop("vb365ManagementEnabled", UNSET)
 
-        vb_public_cloud_management_enabled = d.pop("vbPublicCloudManagementEnabled", UNSET)
+        vb_public_cloud_management_enabled = d.pop(
+            "vbPublicCloudManagementEnabled", UNSET
+        )
 
         reseller_hosted_services = cls(
             backup_resources_enabled=backup_resources_enabled,

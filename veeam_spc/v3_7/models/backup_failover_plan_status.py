@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupFailoverPlanStatus(str, Enum):
+class BackupFailoverPlanStatus(StrEnum):
     COMPLETED = "Completed"
     FAILED = "Failed"
     INPROGRESS = "InProgress"

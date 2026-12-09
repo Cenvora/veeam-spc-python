@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,7 +9,10 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-T = TypeVar("T", bound="Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings")
+T = TypeVar(
+    "T",
+    bound="Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings",
+)
 
 
 @_attrs_define
@@ -90,14 +93,18 @@ class Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSe
         if application_certificate is not UNSET:
             field_dict["applicationCertificate"] = application_certificate
         if application_certificate_password is not UNSET:
-            field_dict["applicationCertificatePassword"] = application_certificate_password
+            field_dict["applicationCertificatePassword"] = (
+                application_certificate_password
+            )
         if application_certificate_thumbprint is not UNSET:
-            field_dict["applicationCertificateThumbprint"] = application_certificate_thumbprint
+            field_dict["applicationCertificateThumbprint"] = (
+                application_certificate_thumbprint
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         account = d.pop("account")
 
@@ -114,7 +121,9 @@ class Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSe
                 return data
             return cast(None | str | Unset, data)
 
-        application_secret = _parse_application_secret(d.pop("applicationSecret", UNSET))
+        application_secret = _parse_application_secret(
+            d.pop("applicationSecret", UNSET)
+        )
 
         def _parse_application_certificate(data: object) -> None | str | Unset:
             if data is None:
@@ -123,7 +132,9 @@ class Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSe
                 return data
             return cast(None | str | Unset, data)
 
-        application_certificate = _parse_application_certificate(d.pop("applicationCertificate", UNSET))
+        application_certificate = _parse_application_certificate(
+            d.pop("applicationCertificate", UNSET)
+        )
 
         def _parse_application_certificate_password(data: object) -> None | str | Unset:
             if data is None:
@@ -136,7 +147,9 @@ class Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSe
             d.pop("applicationCertificatePassword", UNSET)
         )
 
-        application_certificate_thumbprint = d.pop("applicationCertificateThumbprint", UNSET)
+        application_certificate_thumbprint = d.pop(
+            "applicationCertificateThumbprint", UNSET
+        )
 
         vb_365_microsoft_365_modern_authentication_with_legacy_protocols_common_connection_settings = cls(
             account=account,

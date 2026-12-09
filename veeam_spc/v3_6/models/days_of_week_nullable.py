@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DaysOfWeekNullable(str, Enum):
+class DaysOfWeekNullable(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

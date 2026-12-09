@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -24,23 +26,23 @@ class BackupServerBackupJobHealthCheckSettings:
 
     Attributes:
         is_enabled (bool): Indicates whether health checks are enabled.
-        weekly (Union[Unset, BackupServerBackupJobAdvancedStorageScheduleWeekly]): Weekly schedule settings.
-        monthly (Union[Unset, BackupServerBackupJobAdvancedStorageScheduleMonthly]): Monthly schedule settings.
+        weekly (BackupServerBackupJobAdvancedStorageScheduleWeekly | Unset): Weekly schedule settings.
+        monthly (BackupServerBackupJobAdvancedStorageScheduleMonthly | Unset): Monthly schedule settings.
     """
 
     is_enabled: bool
-    weekly: Union[Unset, "BackupServerBackupJobAdvancedStorageScheduleWeekly"] = UNSET
-    monthly: Union[Unset, "BackupServerBackupJobAdvancedStorageScheduleMonthly"] = UNSET
+    weekly: BackupServerBackupJobAdvancedStorageScheduleWeekly | Unset = UNSET
+    monthly: BackupServerBackupJobAdvancedStorageScheduleMonthly | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        weekly: Union[Unset, dict[str, Any]] = UNSET
+        weekly: dict[str, Any] | Unset = UNSET
         if not isinstance(self.weekly, Unset):
             weekly = self.weekly.to_dict()
 
-        monthly: Union[Unset, dict[str, Any]] = UNSET
+        monthly: dict[str, Any] | Unset = UNSET
         if not isinstance(self.monthly, Unset):
             monthly = self.monthly.to_dict()
 
@@ -59,7 +61,7 @@ class BackupServerBackupJobHealthCheckSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_advanced_storage_schedule_monthly import (
             BackupServerBackupJobAdvancedStorageScheduleMonthly,
         )
@@ -71,18 +73,22 @@ class BackupServerBackupJobHealthCheckSettings:
         is_enabled = d.pop("isEnabled")
 
         _weekly = d.pop("weekly", UNSET)
-        weekly: Union[Unset, BackupServerBackupJobAdvancedStorageScheduleWeekly]
+        weekly: BackupServerBackupJobAdvancedStorageScheduleWeekly | Unset
         if isinstance(_weekly, Unset):
             weekly = UNSET
         else:
-            weekly = BackupServerBackupJobAdvancedStorageScheduleWeekly.from_dict(_weekly)
+            weekly = BackupServerBackupJobAdvancedStorageScheduleWeekly.from_dict(
+                _weekly
+            )
 
         _monthly = d.pop("monthly", UNSET)
-        monthly: Union[Unset, BackupServerBackupJobAdvancedStorageScheduleMonthly]
+        monthly: BackupServerBackupJobAdvancedStorageScheduleMonthly | Unset
         if isinstance(_monthly, Unset):
             monthly = UNSET
         else:
-            monthly = BackupServerBackupJobAdvancedStorageScheduleMonthly.from_dict(_monthly)
+            monthly = BackupServerBackupJobAdvancedStorageScheduleMonthly.from_dict(
+                _monthly
+            )
 
         backup_server_backup_job_health_check_settings = cls(
             is_enabled=is_enabled,

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,17 +15,17 @@ T = TypeVar("T", bound="SubscriptionPlanPublicCloudLicenses")
 class SubscriptionPlanPublicCloudLicenses:
     """
     Attributes:
-        cloud_vm_price (Union[Unset, float]): Monthly charge rate for a licensed cloud VM managed in Veeam Backup for
-            Public Cloud. Default: 0.0.
-        cloud_file_share_price (Union[Unset, float]): Monthly charge rate for a licensed cloud file share managed in
-            Veeam Backup for Public Cloud. Default: 0.0.
-        cloud_database_price (Union[Unset, float]): Monthly charge rate for a licensed cloud database managed in Veeam
+        cloud_vm_price (float | Unset): Monthly charge rate for a licensed cloud VM managed in Veeam Backup for Public
+            Cloud. Default: 0.0.
+        cloud_file_share_price (float | Unset): Monthly charge rate for a licensed cloud file share managed in Veeam
             Backup for Public Cloud. Default: 0.0.
+        cloud_database_price (float | Unset): Monthly charge rate for a licensed cloud database managed in Veeam Backup
+            for Public Cloud. Default: 0.0.
     """
 
-    cloud_vm_price: Union[Unset, float] = 0.0
-    cloud_file_share_price: Union[Unset, float] = 0.0
-    cloud_database_price: Union[Unset, float] = 0.0
+    cloud_vm_price: float | Unset = 0.0
+    cloud_file_share_price: float | Unset = 0.0
+    cloud_database_price: float | Unset = 0.0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,7 +48,7 @@ class SubscriptionPlanPublicCloudLicenses:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         cloud_vm_price = d.pop("cloudVmPrice", UNSET)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VdcVaultSubscriptionType(str, Enum):
+class VdcVaultSubscriptionType(StrEnum):
     AZURE = "Azure"
     UNKNOWN = "Unknown"
 

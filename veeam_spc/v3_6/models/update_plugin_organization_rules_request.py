@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,26 +15,26 @@ T = TypeVar("T", bound="UpdatePluginOrganizationRulesRequest")
 class UpdatePluginOrganizationRulesRequest:
     """
     Attributes:
-        allow_organization_ids (Union[Unset, list[str]]): Array of IDs assigned to organizations that are permitted to
+        allow_organization_ids (list[str] | Unset): Array of IDs assigned to organizations that are permitted to access
+            plugin.
+        deny_organization_ids (list[str] | Unset): Array of IDs assigned to organizations that are not permitted to
             access plugin.
-        deny_organization_ids (Union[Unset, list[str]]): Array of IDs assigned to organizations that are not permitted
-            to access plugin.
-        allow_organizations_by_default (Union[Unset, bool]): Defines whether all other organizations are permitted to
-            access plugin by default.
+        allow_organizations_by_default (bool | Unset): Defines whether all other organizations are permitted to access
+            plugin by default.
             > Provide the `null` value to keep the current settings.
     """
 
-    allow_organization_ids: Union[Unset, list[str]] = UNSET
-    deny_organization_ids: Union[Unset, list[str]] = UNSET
-    allow_organizations_by_default: Union[Unset, bool] = UNSET
+    allow_organization_ids: list[str] | Unset = UNSET
+    deny_organization_ids: list[str] | Unset = UNSET
+    allow_organizations_by_default: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        allow_organization_ids: Union[Unset, list[str]] = UNSET
+        allow_organization_ids: list[str] | Unset = UNSET
         if not isinstance(self.allow_organization_ids, Unset):
             allow_organization_ids = self.allow_organization_ids
 
-        deny_organization_ids: Union[Unset, list[str]] = UNSET
+        deny_organization_ids: list[str] | Unset = UNSET
         if not isinstance(self.deny_organization_ids, Unset):
             deny_organization_ids = self.deny_organization_ids
 
@@ -51,7 +53,7 @@ class UpdatePluginOrganizationRulesRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         allow_organization_ids = cast(list[str], d.pop("allowOrganizationIds", UNSET))
 

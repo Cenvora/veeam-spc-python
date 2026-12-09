@@ -2,15 +2,18 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.vb_365_organization_base_cloud_authenticated_method import Vb365OrganizationBaseCloudAuthenticatedMethod
-from ..models.vb_365_organization_base_protected_services_item import Vb365OrganizationBaseProtectedServicesItem
+from ..models.vb_365_organization_base_cloud_authenticated_method import (
+    Vb365OrganizationBaseCloudAuthenticatedMethod,
+)
+from ..models.vb_365_organization_base_protected_services_item import (
+    Vb365OrganizationBaseProtectedServicesItem,
+)
 from ..models.vb_365_organization_base_region import Vb365OrganizationBaseRegion
 from ..models.vb_365_organization_base_type import Vb365OrganizationBaseType
 from ..types import UNSET, Unset
@@ -65,7 +68,8 @@ class Vb365OrganizationBase:
             organization.
         mapped_organization_name (None | str | Unset): Name of an organization that is mapped to a Microsoft
             organization.
-        field_embedded (Vb365OrganizationBaseEmbedded | Unset):
+        field_embedded (None | Unset | Vb365OrganizationBaseEmbedded): Detailed information about a Microsoft
+            organization.
     """
 
     name: str
@@ -73,7 +77,9 @@ class Vb365OrganizationBase:
     is_backed_up: bool
     instance_uid: UUID | Unset = UNSET
     region: Vb365OrganizationBaseRegion | Unset = UNSET
-    cloud_authenticated_method: Vb365OrganizationBaseCloudAuthenticatedMethod | Unset = UNSET
+    cloud_authenticated_method: (
+        Vb365OrganizationBaseCloudAuthenticatedMethod | Unset
+    ) = UNSET
     protected_services: list[Vb365OrganizationBaseProtectedServicesItem] | Unset = UNSET
     vb_365_server_uid: UUID | Unset = UNSET
     vb_365_server_name: str | Unset = UNSET
@@ -87,10 +93,14 @@ class Vb365OrganizationBase:
     is_job_scheduling_enabled: bool | None | Unset = UNSET
     mapped_organization_uid: None | Unset | UUID = UNSET
     mapped_organization_name: None | str | Unset = UNSET
-    field_embedded: Vb365OrganizationBaseEmbedded | Unset = UNSET
+    field_embedded: None | Unset | Vb365OrganizationBaseEmbedded = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.vb_365_organization_base_embedded import (
+            Vb365OrganizationBaseEmbedded,
+        )
+
         name = self.name
 
         type_ = self.type_.value
@@ -188,9 +198,13 @@ class Vb365OrganizationBase:
         else:
             mapped_organization_name = self.mapped_organization_name
 
-        field_embedded: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.field_embedded, Unset):
+        field_embedded: dict[str, Any] | None | Unset
+        if isinstance(self.field_embedded, Unset):
+            field_embedded = UNSET
+        elif isinstance(self.field_embedded, Vb365OrganizationBaseEmbedded):
             field_embedded = self.field_embedded.to_dict()
+        else:
+            field_embedded = self.field_embedded
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -239,8 +253,10 @@ class Vb365OrganizationBase:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.vb_365_organization_base_embedded import Vb365OrganizationBaseEmbedded
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.vb_365_organization_base_embedded import (
+            Vb365OrganizationBaseEmbedded,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -264,18 +280,26 @@ class Vb365OrganizationBase:
             region = Vb365OrganizationBaseRegion(_region)
 
         _cloud_authenticated_method = d.pop("cloudAuthenticatedMethod", UNSET)
-        cloud_authenticated_method: Vb365OrganizationBaseCloudAuthenticatedMethod | Unset
+        cloud_authenticated_method: (
+            Vb365OrganizationBaseCloudAuthenticatedMethod | Unset
+        )
         if isinstance(_cloud_authenticated_method, Unset):
             cloud_authenticated_method = UNSET
         else:
-            cloud_authenticated_method = Vb365OrganizationBaseCloudAuthenticatedMethod(_cloud_authenticated_method)
+            cloud_authenticated_method = Vb365OrganizationBaseCloudAuthenticatedMethod(
+                _cloud_authenticated_method
+            )
 
         _protected_services = d.pop("protectedServices", UNSET)
-        protected_services: list[Vb365OrganizationBaseProtectedServicesItem] | Unset = UNSET
+        protected_services: list[Vb365OrganizationBaseProtectedServicesItem] | Unset = (
+            UNSET
+        )
         if _protected_services is not UNSET:
             protected_services = []
             for protected_services_item_data in _protected_services:
-                protected_services_item = Vb365OrganizationBaseProtectedServicesItem(protected_services_item_data)
+                protected_services_item = Vb365OrganizationBaseProtectedServicesItem(
+                    protected_services_item_data
+                )
 
                 protected_services.append(protected_services_item)
 
@@ -322,7 +346,7 @@ class Vb365OrganizationBase:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                first_backup_time_type_0 = isoparse(data)
+                first_backup_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return first_backup_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -339,7 +363,7 @@ class Vb365OrganizationBase:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_backup_time_type_0 = isoparse(data)
+                last_backup_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_backup_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -365,7 +389,7 @@ class Vb365OrganizationBase:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                registration_date_type_0 = isoparse(data)
+                registration_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return registration_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -383,7 +407,9 @@ class Vb365OrganizationBase:
                 return data
             return cast(bool | None | Unset, data)
 
-        is_job_scheduling_enabled = _parse_is_job_scheduling_enabled(d.pop("isJobSchedulingEnabled", UNSET))
+        is_job_scheduling_enabled = _parse_is_job_scheduling_enabled(
+            d.pop("isJobSchedulingEnabled", UNSET)
+        )
 
         def _parse_mapped_organization_uid(data: object) -> None | Unset | UUID:
             if data is None:
@@ -400,7 +426,9 @@ class Vb365OrganizationBase:
                 pass
             return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
         def _parse_mapped_organization_name(data: object) -> None | str | Unset:
             if data is None:
@@ -409,14 +437,28 @@ class Vb365OrganizationBase:
                 return data
             return cast(None | str | Unset, data)
 
-        mapped_organization_name = _parse_mapped_organization_name(d.pop("mappedOrganizationName", UNSET))
+        mapped_organization_name = _parse_mapped_organization_name(
+            d.pop("mappedOrganizationName", UNSET)
+        )
 
-        _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Vb365OrganizationBaseEmbedded | Unset
-        if isinstance(_field_embedded, Unset):
-            field_embedded = UNSET
-        else:
-            field_embedded = Vb365OrganizationBaseEmbedded.from_dict(_field_embedded)
+        def _parse_field_embedded(
+            data: object,
+        ) -> None | Unset | Vb365OrganizationBaseEmbedded:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                field_embedded_type_0 = Vb365OrganizationBaseEmbedded.from_dict(data)
+
+                return field_embedded_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Vb365OrganizationBaseEmbedded, data)
+
+        field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 
         vb_365_organization_base = cls(
             name=name,

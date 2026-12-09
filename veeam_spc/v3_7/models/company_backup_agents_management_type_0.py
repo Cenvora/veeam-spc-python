@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -59,7 +59,7 @@ class CompanyBackupAgentsManagementType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_hard_quota_enabled = d.pop("isHardQuotaEnabled", UNSET)
 
@@ -70,7 +70,9 @@ class CompanyBackupAgentsManagementType0:
                 return data
             return cast(int | None | Unset, data)
 
-        workstation_agents_quota = _parse_workstation_agents_quota(d.pop("workstationAgentsQuota", UNSET))
+        workstation_agents_quota = _parse_workstation_agents_quota(
+            d.pop("workstationAgentsQuota", UNSET)
+        )
 
         def _parse_server_agents_quota(data: object) -> int | None | Unset:
             if data is None:
@@ -79,7 +81,9 @@ class CompanyBackupAgentsManagementType0:
                 return data
             return cast(int | None | Unset, data)
 
-        server_agents_quota = _parse_server_agents_quota(d.pop("serverAgentsQuota", UNSET))
+        server_agents_quota = _parse_server_agents_quota(
+            d.pop("serverAgentsQuota", UNSET)
+        )
 
         company_backup_agents_management_type_0 = cls(
             is_hard_quota_enabled=is_hard_quota_enabled,

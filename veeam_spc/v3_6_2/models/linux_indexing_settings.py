@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.linux_indexing_settings_indexing_type import LinuxIndexingSettingsIndexingType
+from ..models.linux_indexing_settings_indexing_type import (
+    LinuxIndexingSettingsIndexingType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="LinuxIndexingSettings")
@@ -25,7 +27,9 @@ class LinuxIndexingSettings:
             > Required for the `ExceptSpecifiedFolders` indexing mode.
     """
 
-    indexing_type: LinuxIndexingSettingsIndexingType | Unset = LinuxIndexingSettingsIndexingType.NONE
+    indexing_type: LinuxIndexingSettingsIndexingType | Unset = (
+        LinuxIndexingSettingsIndexingType.NONE
+    )
     included_folders: list[str] | None | Unset = UNSET
     excluded_folders: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -66,7 +70,7 @@ class LinuxIndexingSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _indexing_type = d.pop("indexingType", UNSET)
         indexing_type: LinuxIndexingSettingsIndexingType | Unset

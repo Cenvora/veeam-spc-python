@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WorkloadLicenseUsageWorkloadType(str, Enum):
+class WorkloadLicenseUsageWorkloadType(StrEnum):
     CC_SERVER_BACKUP = "CC_Server_Backup"
     CC_VM_BACKUP = "CC_VM_Backup"
     CC_VM_REPLICA = "CC_VM_Replica"

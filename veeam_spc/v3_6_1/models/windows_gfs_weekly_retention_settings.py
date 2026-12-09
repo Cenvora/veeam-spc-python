@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,13 +20,13 @@ class WindowsGfsWeeklyRetentionSettings:
     Attributes:
         keep_weekly_backups_for_weeks (int): Number of weeks during which restore points must not be modified or
             deleted. Default: 1.
-        use_full_backup_from (Union[Unset, WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom]): Week day when Veeam
-            Backup & Replication must assign the weekly GFS flag to a full restore point. Default:
+        use_full_backup_from (WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom | Unset): Week day when Veeam Backup &
+            Replication must assign the weekly GFS flag to a full restore point. Default:
             WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom.SUNDAY.
     """
 
     keep_weekly_backups_for_weeks: int = 1
-    use_full_backup_from: Union[Unset, WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom] = (
+    use_full_backup_from: WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom | Unset = (
         WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom.SUNDAY
     )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -32,7 +34,7 @@ class WindowsGfsWeeklyRetentionSettings:
     def to_dict(self) -> dict[str, Any]:
         keep_weekly_backups_for_weeks = self.keep_weekly_backups_for_weeks
 
-        use_full_backup_from: Union[Unset, str] = UNSET
+        use_full_backup_from: str | Unset = UNSET
         if not isinstance(self.use_full_backup_from, Unset):
             use_full_backup_from = self.use_full_backup_from.value
 
@@ -49,16 +51,18 @@ class WindowsGfsWeeklyRetentionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         keep_weekly_backups_for_weeks = d.pop("keepWeeklyBackupsForWeeks")
 
         _use_full_backup_from = d.pop("useFullBackupFrom", UNSET)
-        use_full_backup_from: Union[Unset, WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom]
+        use_full_backup_from: WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom | Unset
         if isinstance(_use_full_backup_from, Unset):
             use_full_backup_from = UNSET
         else:
-            use_full_backup_from = WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom(_use_full_backup_from)
+            use_full_backup_from = WindowsGfsWeeklyRetentionSettingsUseFullBackupFrom(
+                _use_full_backup_from
+            )
 
         windows_gfs_weekly_retention_settings = cls(
             keep_weekly_backups_for_weeks=keep_weekly_backups_for_weeks,

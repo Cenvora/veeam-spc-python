@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VOneServerManagementAgentStatus(str, Enum):
+class VOneServerManagementAgentStatus(StrEnum):
     ERROR = "Error"
     FAILEDTOUPDATE = "FailedToUpdate"
     HEALTHY = "Healthy"

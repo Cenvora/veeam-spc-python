@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,13 +16,13 @@ class TimeZone:
     """
     Attributes:
         time_zone_id (str): ID assigned to a time zone.
-        display_name (Union[Unset, str]): Time zone name.
-        utc_offset (Union[Unset, int]): UTC offset, in minutes.
+        display_name (str | Unset): Time zone name.
+        utc_offset (int | Unset): UTC offset, in minutes.
     """
 
     time_zone_id: str
-    display_name: Union[Unset, str] = UNSET
-    utc_offset: Union[Unset, int] = UNSET
+    display_name: str | Unset = UNSET
+    utc_offset: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,7 +47,7 @@ class TimeZone:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         time_zone_id = d.pop("timeZoneId")
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ActiveAlarmArea(str, Enum):
+class ActiveAlarmArea(StrEnum):
     VONE = "vone"
     VSPC = "vspc"
 

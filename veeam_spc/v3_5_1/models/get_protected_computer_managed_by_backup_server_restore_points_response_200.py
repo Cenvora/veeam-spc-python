@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,36 +16,38 @@ if TYPE_CHECKING:
     from ..models.response_metadata import ResponseMetadata
 
 
-T = TypeVar("T", bound="GetProtectedComputerManagedByBackupServerRestorePointsResponse200")
+T = TypeVar(
+    "T", bound="GetProtectedComputerManagedByBackupServerRestorePointsResponse200"
+)
 
 
 @_attrs_define
 class GetProtectedComputerManagedByBackupServerRestorePointsResponse200:
     """
     Attributes:
-        meta (Union[Unset, ResponseMetadata]):
-        data (Union[Unset, list['ProtectedComputerManagedByBackupServerRestorePoint']]):
-        errors (Union[Unset, list['ResponseError']]):
+        meta (ResponseMetadata | Unset):
+        data (list[ProtectedComputerManagedByBackupServerRestorePoint] | Unset):
+        errors (list[ResponseError] | Unset):
     """
 
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    data: Union[Unset, list["ProtectedComputerManagedByBackupServerRestorePoint"]] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    meta: ResponseMetadata | Unset = UNSET
+    data: list[ProtectedComputerManagedByBackupServerRestorePoint] | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        data: Union[Unset, list[dict[str, Any]]] = UNSET
+        data: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = []
             for data_item_data in self.data:
                 data_item = data_item_data.to_dict()
                 data.append(data_item)
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -63,7 +67,7 @@ class GetProtectedComputerManagedByBackupServerRestorePointsResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.protected_computer_managed_by_backup_server_restore_point import (
             ProtectedComputerManagedByBackupServerRestorePoint,
         )
@@ -72,34 +76,46 @@ class GetProtectedComputerManagedByBackupServerRestorePointsResponse200:
 
         d = dict(src_dict)
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
-        data = []
         _data = d.pop("data", UNSET)
-        for data_item_data in _data or []:
-            data_item = ProtectedComputerManagedByBackupServerRestorePoint.from_dict(data_item_data)
+        data: list[ProtectedComputerManagedByBackupServerRestorePoint] | Unset = UNSET
+        if _data is not UNSET:
+            data = []
+            for data_item_data in _data:
+                data_item = (
+                    ProtectedComputerManagedByBackupServerRestorePoint.from_dict(
+                        data_item_data
+                    )
+                )
 
-            data.append(data_item)
+                data.append(data_item)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
-        get_protected_computer_managed_by_backup_server_restore_points_response_200 = cls(
-            meta=meta,
-            data=data,
-            errors=errors,
+        get_protected_computer_managed_by_backup_server_restore_points_response_200 = (
+            cls(
+                meta=meta,
+                data=data,
+                errors=errors,
+            )
         )
 
         get_protected_computer_managed_by_backup_server_restore_points_response_200.additional_properties = d
-        return get_protected_computer_managed_by_backup_server_restore_points_response_200
+        return (
+            get_protected_computer_managed_by_backup_server_restore_points_response_200
+        )
 
     @property
     def additional_keys(self) -> list[str]:

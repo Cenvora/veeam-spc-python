@@ -3,10 +3,12 @@ from typing import Any, cast
 from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.backup_server_veeam_vault_repository import BackupServerVeeamVaultRepository
+from ...models.backup_server_veeam_vault_repository import (
+    BackupServerVeeamVaultRepository,
+)
 from ...models.create_backup_server_veeam_vault_repository_response_200 import (
     CreateBackupServerVeeamVaultRepositoryResponse200,
 )
@@ -61,10 +63,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Any | CreateBackupServerVeeamVaultRepositoryResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateBackupServerVeeamVaultRepositoryResponse200.from_dict(response.json())
+        response_200 = CreateBackupServerVeeamVaultRepositoryResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -78,7 +82,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[Any | CreateBackupServerVeeamVaultRepositoryResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -100,7 +104,7 @@ def sync_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateBackupServerVeeamVaultRepositoryResponse200 | ErrorResponse]:
-    r"""Create Veeam Data Cloud Vault Backup Repository Connected to Backup Server
+    """Create Veeam Data Cloud Vault Backup Repository Connected to Backup Server
 
      Creates a Veeam Data Cloud Vault backup repository connected to a Veeam Backup & Replication server
     with the specified UID.
@@ -114,12 +118,12 @@ def sync_detailed(
         x_request_id (UUID | Unset):
         x_client_version (str | Unset):
         body (BackupServerVeeamVaultRepository):  Example: {'description': 'Created by Veeam
-            Service Provider Console VSPC1\\Administrator at 3/17/2026 2:03:57 PM.', 'name': 'ALpha
+            Service Provider Console VSPC1\\\\Administrator at 3/17/2026 2:03:57 PM.', 'name': 'ALpha
             Vault Repository', 'uniqueId': 'F4B1ABA32F964CC5A5DF156E3DF5146E', 'taskLimitEnabled':
             False, 'maxTaskCount': 2, 'mountServer': {'type': 'Windows', 'windows': {'mountServerId':
             '6745a759-2205-4cd2-b172-8ec8f7e60ef8', 'vPowerNFSEnabled': True, 'writeCacheFolder':
-            'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': None}, 'linux':
-            None}, 'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8',
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings': None},
+            'linux': None}, 'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8',
             'vaultName': 'vault1', 'storageContainerName': 'immutable-vbr', 'isInitialized': True,
             'folders': []}, 'connectionSettings': {'connectionType': 'Direct', 'gatewayServerIds':
             ['6745a759-2205-4cd2-b172-8ec8f7e60ef8']}}, 'container': {'folder': 'backup',
@@ -129,7 +133,7 @@ def sync_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateBackupServerVeeamVaultRepositoryResponse200 | ErrorResponse]
@@ -165,7 +169,7 @@ def sync(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateBackupServerVeeamVaultRepositoryResponse200 | ErrorResponse | None:
-    r"""Create Veeam Data Cloud Vault Backup Repository Connected to Backup Server
+    """Create Veeam Data Cloud Vault Backup Repository Connected to Backup Server
 
      Creates a Veeam Data Cloud Vault backup repository connected to a Veeam Backup & Replication server
     with the specified UID.
@@ -179,12 +183,12 @@ def sync(
         x_request_id (UUID | Unset):
         x_client_version (str | Unset):
         body (BackupServerVeeamVaultRepository):  Example: {'description': 'Created by Veeam
-            Service Provider Console VSPC1\\Administrator at 3/17/2026 2:03:57 PM.', 'name': 'ALpha
+            Service Provider Console VSPC1\\\\Administrator at 3/17/2026 2:03:57 PM.', 'name': 'ALpha
             Vault Repository', 'uniqueId': 'F4B1ABA32F964CC5A5DF156E3DF5146E', 'taskLimitEnabled':
             False, 'maxTaskCount': 2, 'mountServer': {'type': 'Windows', 'windows': {'mountServerId':
             '6745a759-2205-4cd2-b172-8ec8f7e60ef8', 'vPowerNFSEnabled': True, 'writeCacheFolder':
-            'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': None}, 'linux':
-            None}, 'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8',
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings': None},
+            'linux': None}, 'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8',
             'vaultName': 'vault1', 'storageContainerName': 'immutable-vbr', 'isInitialized': True,
             'folders': []}, 'connectionSettings': {'connectionType': 'Direct', 'gatewayServerIds':
             ['6745a759-2205-4cd2-b172-8ec8f7e60ef8']}}, 'container': {'folder': 'backup',
@@ -194,7 +198,7 @@ def sync(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateBackupServerVeeamVaultRepositoryResponse200 | ErrorResponse
@@ -225,7 +229,7 @@ async def asyncio_detailed(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Response[Any | CreateBackupServerVeeamVaultRepositoryResponse200 | ErrorResponse]:
-    r"""Create Veeam Data Cloud Vault Backup Repository Connected to Backup Server
+    """Create Veeam Data Cloud Vault Backup Repository Connected to Backup Server
 
      Creates a Veeam Data Cloud Vault backup repository connected to a Veeam Backup & Replication server
     with the specified UID.
@@ -239,12 +243,12 @@ async def asyncio_detailed(
         x_request_id (UUID | Unset):
         x_client_version (str | Unset):
         body (BackupServerVeeamVaultRepository):  Example: {'description': 'Created by Veeam
-            Service Provider Console VSPC1\\Administrator at 3/17/2026 2:03:57 PM.', 'name': 'ALpha
+            Service Provider Console VSPC1\\\\Administrator at 3/17/2026 2:03:57 PM.', 'name': 'ALpha
             Vault Repository', 'uniqueId': 'F4B1ABA32F964CC5A5DF156E3DF5146E', 'taskLimitEnabled':
             False, 'maxTaskCount': 2, 'mountServer': {'type': 'Windows', 'windows': {'mountServerId':
             '6745a759-2205-4cd2-b172-8ec8f7e60ef8', 'vPowerNFSEnabled': True, 'writeCacheFolder':
-            'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': None}, 'linux':
-            None}, 'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8',
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings': None},
+            'linux': None}, 'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8',
             'vaultName': 'vault1', 'storageContainerName': 'immutable-vbr', 'isInitialized': True,
             'folders': []}, 'connectionSettings': {'connectionType': 'Direct', 'gatewayServerIds':
             ['6745a759-2205-4cd2-b172-8ec8f7e60ef8']}}, 'container': {'folder': 'backup',
@@ -254,7 +258,7 @@ async def asyncio_detailed(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[Any | CreateBackupServerVeeamVaultRepositoryResponse200 | ErrorResponse]
@@ -288,7 +292,7 @@ async def asyncio(
     x_request_id: UUID | Unset = UNSET,
     x_client_version: str | Unset = UNSET,
 ) -> Any | CreateBackupServerVeeamVaultRepositoryResponse200 | ErrorResponse | None:
-    r"""Create Veeam Data Cloud Vault Backup Repository Connected to Backup Server
+    """Create Veeam Data Cloud Vault Backup Repository Connected to Backup Server
 
      Creates a Veeam Data Cloud Vault backup repository connected to a Veeam Backup & Replication server
     with the specified UID.
@@ -302,12 +306,12 @@ async def asyncio(
         x_request_id (UUID | Unset):
         x_client_version (str | Unset):
         body (BackupServerVeeamVaultRepository):  Example: {'description': 'Created by Veeam
-            Service Provider Console VSPC1\\Administrator at 3/17/2026 2:03:57 PM.', 'name': 'ALpha
+            Service Provider Console VSPC1\\\\Administrator at 3/17/2026 2:03:57 PM.', 'name': 'ALpha
             Vault Repository', 'uniqueId': 'F4B1ABA32F964CC5A5DF156E3DF5146E', 'taskLimitEnabled':
             False, 'maxTaskCount': 2, 'mountServer': {'type': 'Windows', 'windows': {'mountServerId':
             '6745a759-2205-4cd2-b172-8ec8f7e60ef8', 'vPowerNFSEnabled': True, 'writeCacheFolder':
-            'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': None}, 'linux':
-            None}, 'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8',
+            'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings': None},
+            'linux': None}, 'account': {'vault': {'vaultId': 'b29dbf9c-93ec-4533-9b51-1df3a4e219f8',
             'vaultName': 'vault1', 'storageContainerName': 'immutable-vbr', 'isInitialized': True,
             'folders': []}, 'connectionSettings': {'connectionType': 'Direct', 'gatewayServerIds':
             ['6745a759-2205-4cd2-b172-8ec8f7e60ef8']}}, 'container': {'folder': 'backup',
@@ -317,7 +321,7 @@ async def asyncio(
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Any | CreateBackupServerVeeamVaultRepositoryResponse200 | ErrorResponse

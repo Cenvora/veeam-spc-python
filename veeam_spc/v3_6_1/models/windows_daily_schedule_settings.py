@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.windows_daily_schedule_settings_daily_mode import WindowsDailyScheduleSettingsDailyMode
+from ..models.windows_daily_schedule_settings_daily_mode import (
+    WindowsDailyScheduleSettingsDailyMode,
+)
 from ..models.windows_daily_schedule_settings_specific_days_type_0_item import (
     WindowsDailyScheduleSettingsSpecificDaysType0Item,
 )
@@ -17,27 +21,31 @@ T = TypeVar("T", bound="WindowsDailyScheduleSettings")
 class WindowsDailyScheduleSettings:
     """
     Attributes:
-        time (Union[Unset, str]): Time when a job must start, in the `hh:mm` format. Default: '0:30'.
-        daily_mode (Union[Unset, WindowsDailyScheduleSettingsDailyMode]): Type of daily schedule. Default:
+        time (str | Unset): Time when a job must start, in the `hh:mm` format. Default: '0:30'.
+        daily_mode (WindowsDailyScheduleSettingsDailyMode | Unset): Type of daily schedule. Default:
             WindowsDailyScheduleSettingsDailyMode.EVERYDAY.
-        specific_days (Union[None, Unset, list[WindowsDailyScheduleSettingsSpecificDaysType0Item]]): Array of the week
-            days on which a job must start.
+        specific_days (list[WindowsDailyScheduleSettingsSpecificDaysType0Item] | None | Unset): Array of the week days
+            on which a job must start.
             > Required for the `SpecificDays` type of daily schedule.
     """
 
-    time: Union[Unset, str] = "0:30"
-    daily_mode: Union[Unset, WindowsDailyScheduleSettingsDailyMode] = WindowsDailyScheduleSettingsDailyMode.EVERYDAY
-    specific_days: Union[None, Unset, list[WindowsDailyScheduleSettingsSpecificDaysType0Item]] = UNSET
+    time: str | Unset = "0:30"
+    daily_mode: WindowsDailyScheduleSettingsDailyMode | Unset = (
+        WindowsDailyScheduleSettingsDailyMode.EVERYDAY
+    )
+    specific_days: (
+        list[WindowsDailyScheduleSettingsSpecificDaysType0Item] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         time = self.time
 
-        daily_mode: Union[Unset, str] = UNSET
+        daily_mode: str | Unset = UNSET
         if not isinstance(self.daily_mode, Unset):
             daily_mode = self.daily_mode.value
 
-        specific_days: Union[None, Unset, list[str]]
+        specific_days: list[str] | None | Unset
         if isinstance(self.specific_days, Unset):
             specific_days = UNSET
         elif isinstance(self.specific_days, list):
@@ -62,12 +70,12 @@ class WindowsDailyScheduleSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         time = d.pop("time", UNSET)
 
         _daily_mode = d.pop("dailyMode", UNSET)
-        daily_mode: Union[Unset, WindowsDailyScheduleSettingsDailyMode]
+        daily_mode: WindowsDailyScheduleSettingsDailyMode | Unset
         if isinstance(_daily_mode, Unset):
             daily_mode = UNSET
         else:
@@ -75,7 +83,7 @@ class WindowsDailyScheduleSettings:
 
         def _parse_specific_days(
             data: object,
-        ) -> Union[None, Unset, list[WindowsDailyScheduleSettingsSpecificDaysType0Item]]:
+        ) -> list[WindowsDailyScheduleSettingsSpecificDaysType0Item] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -86,16 +94,21 @@ class WindowsDailyScheduleSettings:
                 specific_days_type_0 = []
                 _specific_days_type_0 = data
                 for specific_days_type_0_item_data in _specific_days_type_0:
-                    specific_days_type_0_item = WindowsDailyScheduleSettingsSpecificDaysType0Item(
-                        specific_days_type_0_item_data
+                    specific_days_type_0_item = (
+                        WindowsDailyScheduleSettingsSpecificDaysType0Item(
+                            specific_days_type_0_item_data
+                        )
                     )
 
                     specific_days_type_0.append(specific_days_type_0_item)
 
                 return specific_days_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[WindowsDailyScheduleSettingsSpecificDaysType0Item]], data)
+            return cast(
+                list[WindowsDailyScheduleSettingsSpecificDaysType0Item] | None | Unset,
+                data,
+            )
 
         specific_days = _parse_specific_days(d.pop("specificDays", UNSET))
 

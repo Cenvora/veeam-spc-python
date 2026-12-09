@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -25,60 +27,59 @@ T = TypeVar("T", bound="SubscriptionPlanPublicCloud")
 class SubscriptionPlanPublicCloud:
     """
     Attributes:
-        cloud_vm_price (Union[Unset, float]): Charge rate for a managed cloud VM. Default: 0.0.
-        free_cloud_vms (Union[Unset, int]): Number of cloud VMs that are managed for free. Default: 0.
-        cloud_file_share_price (Union[Unset, float]): Charge rate for a managed cloud file share. Default: 0.0.
-        free_cloud_file_shares (Union[Unset, int]): Number of cloud file shares that are managed for free. Default: 0.
-        cloud_database_price (Union[Unset, float]): Charge rate for a managed cloud database. Default: 0.0.
-        free_cloud_databases (Union[Unset, int]): Number of cloud databases that are managed for free. Default: 0.
-        cloud_network_price (Union[Unset, float]): Charge rate for a managed cloud network. Default: 0.0.
-        free_cloud_networks (Union[Unset, int]): Number of cloud networks that are managed for free. Default: 0.
-        backup_used_space_price (Union[Unset, float]): Charge rate for one GB or TB of consumed space on backup
-            repository. Default: 0.0.
-        backup_used_space_units (Union[Unset, SubscriptionPlanPublicCloudBackupUsedSpaceUnits]): Measurement units of
-            consumed space on backup repository. Default: SubscriptionPlanPublicCloudBackupUsedSpaceUnits.GB.
-        free_backup_used_space (Union[Unset, int]): Amount of consumed space on backup repository that is processed for
+        cloud_vm_price (float | Unset): Charge rate for a managed cloud VM. Default: 0.0.
+        free_cloud_vms (int | Unset): Number of cloud VMs that are managed for free. Default: 0.
+        cloud_file_share_price (float | Unset): Charge rate for a managed cloud file share. Default: 0.0.
+        free_cloud_file_shares (int | Unset): Number of cloud file shares that are managed for free. Default: 0.
+        cloud_database_price (float | Unset): Charge rate for a managed cloud database. Default: 0.0.
+        free_cloud_databases (int | Unset): Number of cloud databases that are managed for free. Default: 0.
+        cloud_network_price (float | Unset): Charge rate for a managed cloud network. Default: 0.0.
+        free_cloud_networks (int | Unset): Number of cloud networks that are managed for free. Default: 0.
+        backup_used_space_price (float | Unset): Charge rate for one GB or TB of consumed space on backup repository.
+            Default: 0.0.
+        backup_used_space_units (SubscriptionPlanPublicCloudBackupUsedSpaceUnits | Unset): Measurement units of consumed
+            space on backup repository. Default: SubscriptionPlanPublicCloudBackupUsedSpaceUnits.GB.
+        free_backup_used_space (int | Unset): Amount of consumed space on backup repository that is processed for free.
+            > Maximum value is `1048576` for GB and `1024` for TB.
+        free_backup_used_space_units (SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits | Unset): Measurement units of
+            consumed space on backup repository that is processed for free. Default:
+            SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits.GB.
+        archive_used_space_price (float | Unset): Charge rate for one GB or TB of consumed space on archive repository.
+            Default: 0.0.
+        archive_used_space_units (SubscriptionPlanPublicCloudArchiveUsedSpaceUnits | Unset): Measurement units of
+            consumed space on archive repository. Default: SubscriptionPlanPublicCloudArchiveUsedSpaceUnits.GB.
+        free_archive_used_space (int | Unset): Amount of consumed space on archive repository that is processed for
             free.
             > Maximum value is `1048576` for GB and `1024` for TB.
-        free_backup_used_space_units (Union[Unset, SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits]): Measurement
-            units of consumed space on backup repository that is processed for free. Default:
-            SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits.GB.
-        archive_used_space_price (Union[Unset, float]): Charge rate for one GB or TB of consumed space on archive
-            repository. Default: 0.0.
-        archive_used_space_units (Union[Unset, SubscriptionPlanPublicCloudArchiveUsedSpaceUnits]): Measurement units of
-            consumed space on archive repository. Default: SubscriptionPlanPublicCloudArchiveUsedSpaceUnits.GB.
-        free_archive_used_space (Union[Unset, int]): Amount of consumed space on archive repository that is processed
-            for free.
-            > Maximum value is `1048576` for GB and `1024` for TB.
-        free_archive_used_space_units (Union[Unset, SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits]): Measurement
-            units of consumed space on archive repository that is processed for free. Default:
+        free_archive_used_space_units (SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits | Unset): Measurement units
+            of consumed space on archive repository that is processed for free. Default:
             SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits.GB.
     """
 
-    cloud_vm_price: Union[Unset, float] = 0.0
-    free_cloud_vms: Union[Unset, int] = 0
-    cloud_file_share_price: Union[Unset, float] = 0.0
-    free_cloud_file_shares: Union[Unset, int] = 0
-    cloud_database_price: Union[Unset, float] = 0.0
-    free_cloud_databases: Union[Unset, int] = 0
-    cloud_network_price: Union[Unset, float] = 0.0
-    free_cloud_networks: Union[Unset, int] = 0
-    backup_used_space_price: Union[Unset, float] = 0.0
-    backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudBackupUsedSpaceUnits] = (
+    cloud_vm_price: float | Unset = 0.0
+    free_cloud_vms: int | Unset = 0
+    cloud_file_share_price: float | Unset = 0.0
+    free_cloud_file_shares: int | Unset = 0
+    cloud_database_price: float | Unset = 0.0
+    free_cloud_databases: int | Unset = 0
+    cloud_network_price: float | Unset = 0.0
+    free_cloud_networks: int | Unset = 0
+    backup_used_space_price: float | Unset = 0.0
+    backup_used_space_units: SubscriptionPlanPublicCloudBackupUsedSpaceUnits | Unset = (
         SubscriptionPlanPublicCloudBackupUsedSpaceUnits.GB
     )
-    free_backup_used_space: Union[Unset, int] = UNSET
-    free_backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits.GB
-    )
-    archive_used_space_price: Union[Unset, float] = 0.0
-    archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudArchiveUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudArchiveUsedSpaceUnits.GB
-    )
-    free_archive_used_space: Union[Unset, int] = UNSET
-    free_archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits] = (
-        SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits.GB
-    )
+    free_backup_used_space: int | Unset = UNSET
+    free_backup_used_space_units: (
+        SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits.GB
+    archive_used_space_price: float | Unset = 0.0
+    archive_used_space_units: (
+        SubscriptionPlanPublicCloudArchiveUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudArchiveUsedSpaceUnits.GB
+    free_archive_used_space: int | Unset = UNSET
+    free_archive_used_space_units: (
+        SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits | Unset
+    ) = SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits.GB
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -100,25 +101,25 @@ class SubscriptionPlanPublicCloud:
 
         backup_used_space_price = self.backup_used_space_price
 
-        backup_used_space_units: Union[Unset, str] = UNSET
+        backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.backup_used_space_units, Unset):
             backup_used_space_units = self.backup_used_space_units.value
 
         free_backup_used_space = self.free_backup_used_space
 
-        free_backup_used_space_units: Union[Unset, str] = UNSET
+        free_backup_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_backup_used_space_units, Unset):
             free_backup_used_space_units = self.free_backup_used_space_units.value
 
         archive_used_space_price = self.archive_used_space_price
 
-        archive_used_space_units: Union[Unset, str] = UNSET
+        archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.archive_used_space_units, Unset):
             archive_used_space_units = self.archive_used_space_units.value
 
         free_archive_used_space = self.free_archive_used_space
 
-        free_archive_used_space_units: Union[Unset, str] = UNSET
+        free_archive_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_archive_used_space_units, Unset):
             free_archive_used_space_units = self.free_archive_used_space_units.value
 
@@ -161,7 +162,7 @@ class SubscriptionPlanPublicCloud:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         cloud_vm_price = d.pop("cloudVmPrice", UNSET)
 
@@ -182,41 +183,55 @@ class SubscriptionPlanPublicCloud:
         backup_used_space_price = d.pop("backupUsedSpacePrice", UNSET)
 
         _backup_used_space_units = d.pop("backupUsedSpaceUnits", UNSET)
-        backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudBackupUsedSpaceUnits]
+        backup_used_space_units: SubscriptionPlanPublicCloudBackupUsedSpaceUnits | Unset
         if isinstance(_backup_used_space_units, Unset):
             backup_used_space_units = UNSET
         else:
-            backup_used_space_units = SubscriptionPlanPublicCloudBackupUsedSpaceUnits(_backup_used_space_units)
+            backup_used_space_units = SubscriptionPlanPublicCloudBackupUsedSpaceUnits(
+                _backup_used_space_units
+            )
 
         free_backup_used_space = d.pop("freeBackupUsedSpace", UNSET)
 
         _free_backup_used_space_units = d.pop("freeBackupUsedSpaceUnits", UNSET)
-        free_backup_used_space_units: Union[Unset, SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits]
+        free_backup_used_space_units: (
+            SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits | Unset
+        )
         if isinstance(_free_backup_used_space_units, Unset):
             free_backup_used_space_units = UNSET
         else:
-            free_backup_used_space_units = SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits(
-                _free_backup_used_space_units
+            free_backup_used_space_units = (
+                SubscriptionPlanPublicCloudFreeBackupUsedSpaceUnits(
+                    _free_backup_used_space_units
+                )
             )
 
         archive_used_space_price = d.pop("archiveUsedSpacePrice", UNSET)
 
         _archive_used_space_units = d.pop("archiveUsedSpaceUnits", UNSET)
-        archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudArchiveUsedSpaceUnits]
+        archive_used_space_units: (
+            SubscriptionPlanPublicCloudArchiveUsedSpaceUnits | Unset
+        )
         if isinstance(_archive_used_space_units, Unset):
             archive_used_space_units = UNSET
         else:
-            archive_used_space_units = SubscriptionPlanPublicCloudArchiveUsedSpaceUnits(_archive_used_space_units)
+            archive_used_space_units = SubscriptionPlanPublicCloudArchiveUsedSpaceUnits(
+                _archive_used_space_units
+            )
 
         free_archive_used_space = d.pop("freeArchiveUsedSpace", UNSET)
 
         _free_archive_used_space_units = d.pop("freeArchiveUsedSpaceUnits", UNSET)
-        free_archive_used_space_units: Union[Unset, SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits]
+        free_archive_used_space_units: (
+            SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits | Unset
+        )
         if isinstance(_free_archive_used_space_units, Unset):
             free_archive_used_space_units = UNSET
         else:
-            free_archive_used_space_units = SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits(
-                _free_archive_used_space_units
+            free_archive_used_space_units = (
+                SubscriptionPlanPublicCloudFreeArchiveUsedSpaceUnits(
+                    _free_archive_used_space_units
+                )
             )
 
         subscription_plan_public_cloud = cls(

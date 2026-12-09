@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WebhookAuthType(str, Enum):
+class WebhookAuthType(StrEnum):
     BASICAUTH = "BasicAuth"
     BEARERTOKEN = "BearerToken"
     CUSTOMHEADER = "CustomHeader"

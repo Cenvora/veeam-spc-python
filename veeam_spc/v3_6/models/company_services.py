@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,20 +20,20 @@ T = TypeVar("T", bound="CompanyServices")
 class CompanyServices:
     """
     Attributes:
-        hosted_services (Union[Unset, CompanyHostedServices]):
-        remote_services (Union[Unset, CompanyRemoteServices]):
+        hosted_services (CompanyHostedServices | Unset):
+        remote_services (CompanyRemoteServices | Unset):
     """
 
-    hosted_services: Union[Unset, "CompanyHostedServices"] = UNSET
-    remote_services: Union[Unset, "CompanyRemoteServices"] = UNSET
+    hosted_services: CompanyHostedServices | Unset = UNSET
+    remote_services: CompanyRemoteServices | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        hosted_services: Union[Unset, dict[str, Any]] = UNSET
+        hosted_services: dict[str, Any] | Unset = UNSET
         if not isinstance(self.hosted_services, Unset):
             hosted_services = self.hosted_services.to_dict()
 
-        remote_services: Union[Unset, dict[str, Any]] = UNSET
+        remote_services: dict[str, Any] | Unset = UNSET
         if not isinstance(self.remote_services, Unset):
             remote_services = self.remote_services.to_dict()
 
@@ -46,20 +48,20 @@ class CompanyServices:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.company_hosted_services import CompanyHostedServices
         from ..models.company_remote_services import CompanyRemoteServices
 
         d = dict(src_dict)
         _hosted_services = d.pop("hostedServices", UNSET)
-        hosted_services: Union[Unset, CompanyHostedServices]
+        hosted_services: CompanyHostedServices | Unset
         if isinstance(_hosted_services, Unset):
             hosted_services = UNSET
         else:
             hosted_services = CompanyHostedServices.from_dict(_hosted_services)
 
         _remote_services = d.pop("remoteServices", UNSET)
-        remote_services: Union[Unset, CompanyRemoteServices]
+        remote_services: CompanyRemoteServices | Unset
         if isinstance(_remote_services, Unset):
             remote_services = UNSET
         else:

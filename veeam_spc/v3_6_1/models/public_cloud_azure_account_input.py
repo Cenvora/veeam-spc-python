@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,13 +19,13 @@ class PublicCloudAzureAccountInput:
         account_name (str): Name of an account.
         environment (EAzureAccountEnvironmentId): Type of a Microsoft Azure cloud environment.
         user_code (str): User code.
-        description (Union[None, Unset, str]): Description of an account.
+        description (None | str | Unset): Description of an account.
     """
 
     account_name: str
     environment: EAzureAccountEnvironmentId
     user_code: str
-    description: Union[None, Unset, str] = UNSET
+    description: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,7 +35,7 @@ class PublicCloudAzureAccountInput:
 
         user_code = self.user_code
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
@@ -54,7 +56,7 @@ class PublicCloudAzureAccountInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         account_name = d.pop("accountName")
 
@@ -62,12 +64,12 @@ class PublicCloudAzureAccountInput:
 
         user_code = d.pop("userCode")
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 

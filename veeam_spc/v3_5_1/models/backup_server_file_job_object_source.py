@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_file_job_object_source_type import BackupServerFileJobObjectSourceType
+from ..models.backup_server_file_job_object_source_type import (
+    BackupServerFileJobObjectSourceType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerFileJobObjectSource")
@@ -14,32 +18,30 @@ T = TypeVar("T", bound="BackupServerFileJobObjectSource")
 class BackupServerFileJobObjectSource:
     """
     Attributes:
-        path (Union[Unset, str]): Path to a location of protected data.
-        type_ (Union[Unset, BackupServerFileJobObjectSourceType]): Type of protected object.
-        inclusion_masks (Union[Unset, list[str]]): Names and name masks of files that must be included into a backup
-            scope.
-        exclusion_masks (Union[Unset, list[str]]): Names and name masks of files that must be excluded from a backup
-            scope.
+        path (str | Unset): Path to a location of protected data.
+        type_ (BackupServerFileJobObjectSourceType | Unset): Type of protected object.
+        inclusion_masks (list[str] | Unset): Names and name masks of files that must be included into a backup scope.
+        exclusion_masks (list[str] | Unset): Names and name masks of files that must be excluded from a backup scope.
     """
 
-    path: Union[Unset, str] = UNSET
-    type_: Union[Unset, BackupServerFileJobObjectSourceType] = UNSET
-    inclusion_masks: Union[Unset, list[str]] = UNSET
-    exclusion_masks: Union[Unset, list[str]] = UNSET
+    path: str | Unset = UNSET
+    type_: BackupServerFileJobObjectSourceType | Unset = UNSET
+    inclusion_masks: list[str] | Unset = UNSET
+    exclusion_masks: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         path = self.path
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        inclusion_masks: Union[Unset, list[str]] = UNSET
+        inclusion_masks: list[str] | Unset = UNSET
         if not isinstance(self.inclusion_masks, Unset):
             inclusion_masks = self.inclusion_masks
 
-        exclusion_masks: Union[Unset, list[str]] = UNSET
+        exclusion_masks: list[str] | Unset = UNSET
         if not isinstance(self.exclusion_masks, Unset):
             exclusion_masks = self.exclusion_masks
 
@@ -58,12 +60,12 @@ class BackupServerFileJobObjectSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         path = d.pop("path", UNSET)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, BackupServerFileJobObjectSourceType]
+        type_: BackupServerFileJobObjectSourceType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.public_cloud_policy_session_status_readonly import PublicCloudPolicySessionStatusReadonly
+from ..models.public_cloud_policy_session_status_readonly import (
+    PublicCloudPolicySessionStatusReadonly,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PublicCloudPolicySession")
@@ -63,7 +64,7 @@ class PublicCloudPolicySession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_end_time(data: object) -> datetime.datetime | None | Unset:
@@ -74,7 +75,7 @@ class PublicCloudPolicySession:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                end_time_type_0 = isoparse(data)
+                end_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return end_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

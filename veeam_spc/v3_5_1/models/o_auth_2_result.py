@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,20 +15,20 @@ T = TypeVar("T", bound="OAuth2Result")
 class OAuth2Result:
     """
     Attributes:
-        access_token (Union[Unset, str]): Access token.
-        token_type (Union[Unset, str]): Token type.
-        refresh_token (Union[Unset, str]): Refresh token.
-        mfa_token (Union[Unset, str]): MFA token.
-        encrypted_code (Union[Unset, str]): Encrypted authorization code.
-        expires_in (Union[Unset, int]): Date and time when an access token will expire.
+        access_token (str | Unset): Access token.
+        token_type (str | Unset): Token type.
+        refresh_token (str | Unset): Refresh token.
+        mfa_token (str | Unset): MFA token.
+        encrypted_code (str | Unset): Encrypted authorization code.
+        expires_in (int | Unset): Date and time when an access token will expire.
     """
 
-    access_token: Union[Unset, str] = UNSET
-    token_type: Union[Unset, str] = UNSET
-    refresh_token: Union[Unset, str] = UNSET
-    mfa_token: Union[Unset, str] = UNSET
-    encrypted_code: Union[Unset, str] = UNSET
-    expires_in: Union[Unset, int] = UNSET
+    access_token: str | Unset = UNSET
+    token_type: str | Unset = UNSET
+    refresh_token: str | Unset = UNSET
+    mfa_token: str | Unset = UNSET
+    encrypted_code: str | Unset = UNSET
+    expires_in: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -61,7 +63,7 @@ class OAuth2Result:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         access_token = d.pop("access_token", UNSET)
 

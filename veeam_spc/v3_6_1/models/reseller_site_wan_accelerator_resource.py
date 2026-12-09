@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,29 +17,29 @@ class ResellerSiteWanAcceleratorResource:
     """
     Attributes:
         wan_accelerator_uid (UUID): UID assigned to a cloud backup repository.
-        instance_uid (Union[Unset, UUID]): UID assigned to a cloud backup resource.
-        site_uid (Union[Unset, UUID]): UID assigned to a site.
-        reseller_uid (Union[Unset, UUID]): UID assigned to a reseller.
+        instance_uid (UUID | Unset): UID assigned to a cloud backup resource.
+        site_uid (UUID | Unset): UID assigned to a site.
+        reseller_uid (UUID | Unset): UID assigned to a reseller.
     """
 
     wan_accelerator_uid: UUID
-    instance_uid: Union[Unset, UUID] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    reseller_uid: Union[Unset, UUID] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    reseller_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         wan_accelerator_uid = str(self.wan_accelerator_uid)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        reseller_uid: Union[Unset, str] = UNSET
+        reseller_uid: str | Unset = UNSET
         if not isinstance(self.reseller_uid, Unset):
             reseller_uid = str(self.reseller_uid)
 
@@ -58,26 +60,26 @@ class ResellerSiteWanAcceleratorResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         wan_accelerator_uid = UUID(d.pop("wanAcceleratorUid"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
         _reseller_uid = d.pop("resellerUid", UNSET)
-        reseller_uid: Union[Unset, UUID]
+        reseller_uid: UUID | Unset
         if isinstance(_reseller_uid, Unset):
             reseller_uid = UNSET
         else:

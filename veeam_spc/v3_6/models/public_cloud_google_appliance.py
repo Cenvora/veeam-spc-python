@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,32 +19,32 @@ class PublicCloudGoogleAppliance:
         account_uid (UUID): UID assigned to a Google Cloud account used to access a Veeam Backup for Google Cloud
             appliance.
         guest_os_credentials_uid (UUID): UID assigned to guest OS credentials record.
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Google Cloud appliance.
-        name (Union[Unset, str]): Name of a Veeam Backup for Google Cloud appliance.
-        description (Union[Unset, str]): Description of a Veeam Backup for Google Cloud appliance.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to management agent installed on a Veeam Backup for
-            Google Cloud appliance server.
-        certificate_thumbprint (Union[Unset, str]): Thumbprint of a security certificate.
-        public_address (Union[Unset, str]): IP address or DNS name of a Veeam Backup for Google Cloud appliance.
-        private_network_address (Union[Unset, str]): Private IP address or DNS name of a Google Cloud network.
-        virtual_machine_id (Union[Unset, str]): ID assigned to a VM on which a Veeam Backup for Google Cloud appliance
-            is deployed.
-        data_center_id (Union[Unset, str]): ID assigned to a Google Cloud datacenter.
-        availability_zone_id (Union[Unset, str]): ID assigned to an availability zone.
+        instance_uid (UUID | Unset): UID assigned to a Veeam Backup for Google Cloud appliance.
+        name (str | Unset): Name of a Veeam Backup for Google Cloud appliance.
+        description (str | Unset): Description of a Veeam Backup for Google Cloud appliance.
+        management_agent_uid (UUID | Unset): UID assigned to management agent installed on a Veeam Backup for Google
+            Cloud appliance server.
+        certificate_thumbprint (str | Unset): Thumbprint of a security certificate.
+        public_address (str | Unset): IP address or DNS name of a Veeam Backup for Google Cloud appliance.
+        private_network_address (str | Unset): Private IP address or DNS name of a Google Cloud network.
+        virtual_machine_id (str | Unset): ID assigned to a VM on which a Veeam Backup for Google Cloud appliance is
+            deployed.
+        data_center_id (str | Unset): ID assigned to a Google Cloud datacenter.
+        availability_zone_id (str | Unset): ID assigned to an availability zone.
     """
 
     account_uid: UUID
     guest_os_credentials_uid: UUID
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    certificate_thumbprint: Union[Unset, str] = UNSET
-    public_address: Union[Unset, str] = UNSET
-    private_network_address: Union[Unset, str] = UNSET
-    virtual_machine_id: Union[Unset, str] = UNSET
-    data_center_id: Union[Unset, str] = UNSET
-    availability_zone_id: Union[Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    description: str | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    certificate_thumbprint: str | Unset = UNSET
+    public_address: str | Unset = UNSET
+    private_network_address: str | Unset = UNSET
+    virtual_machine_id: str | Unset = UNSET
+    data_center_id: str | Unset = UNSET
+    availability_zone_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,7 +52,7 @@ class PublicCloudGoogleAppliance:
 
         guest_os_credentials_uid = str(self.guest_os_credentials_uid)
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -58,7 +60,7 @@ class PublicCloudGoogleAppliance:
 
         description = self.description
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
@@ -106,14 +108,14 @@ class PublicCloudGoogleAppliance:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         account_uid = UUID(d.pop("accountUid"))
 
         guest_os_credentials_uid = UUID(d.pop("guestOsCredentialsUid"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -124,7 +126,7 @@ class PublicCloudGoogleAppliance:
         description = d.pop("description", UNSET)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:

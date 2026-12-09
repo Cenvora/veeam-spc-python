@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,13 +15,12 @@ T = TypeVar("T", bound="PluginPermissionRule")
 class PluginPermissionRule:
     """
     Attributes:
-        id (Union[Unset, str]): ID assigned to an organization or management agent.
-        allowed (Union[Unset, bool]): Indicates whether an organization or management agent is allowed to access a
-            plugin.
+        id (str | Unset): ID assigned to an organization or management agent.
+        allowed (bool | Unset): Indicates whether an organization or management agent is allowed to access a plugin.
     """
 
-    id: Union[Unset, str] = UNSET
-    allowed: Union[Unset, bool] = UNSET
+    id: str | Unset = UNSET
+    allowed: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,7 +39,7 @@ class PluginPermissionRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 

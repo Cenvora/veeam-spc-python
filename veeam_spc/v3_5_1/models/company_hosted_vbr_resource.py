@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,16 +18,16 @@ class CompanyHostedVbrResource:
     Attributes:
         server_uid (UUID): UID assigned to a Veeam Backup & Replication server that provides resources to a company.
         friendly_name (str): Friendly name of a company hosted resource.
-        instance_uid (Union[Unset, UUID]): UID assigned to a company hosted resource.
-        is_job_scheduling_enabled (Union[Unset, bool]): Indicates whether job schedule can be enabled. Default: False.
-        company_uid (Union[Unset, UUID]): UID assigned to a company.
+        instance_uid (UUID | Unset): UID assigned to a company hosted resource.
+        is_job_scheduling_enabled (bool | Unset): Indicates whether job schedule can be enabled. Default: False.
+        company_uid (UUID | Unset): UID assigned to a company.
     """
 
     server_uid: UUID
     friendly_name: str
-    instance_uid: Union[Unset, UUID] = UNSET
-    is_job_scheduling_enabled: Union[Unset, bool] = False
-    company_uid: Union[Unset, UUID] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    is_job_scheduling_enabled: bool | Unset = False
+    company_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,13 +35,13 @@ class CompanyHostedVbrResource:
 
         friendly_name = self.friendly_name
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         is_job_scheduling_enabled = self.is_job_scheduling_enabled
 
-        company_uid: Union[Unset, str] = UNSET
+        company_uid: str | Unset = UNSET
         if not isinstance(self.company_uid, Unset):
             company_uid = str(self.company_uid)
 
@@ -61,14 +63,14 @@ class CompanyHostedVbrResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         server_uid = UUID(d.pop("serverUid"))
 
         friendly_name = d.pop("friendlyName")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -77,7 +79,7 @@ class CompanyHostedVbrResource:
         is_job_scheduling_enabled = d.pop("isJobSchedulingEnabled", UNSET)
 
         _company_uid = d.pop("companyUid", UNSET)
-        company_uid: Union[Unset, UUID]
+        company_uid: UUID | Unset
         if isinstance(_company_uid, Unset):
             company_uid = UNSET
         else:

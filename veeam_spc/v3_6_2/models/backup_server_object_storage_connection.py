@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_repository_connection_type import BackupServerRepositoryConnectionType
+from ..models.backup_server_repository_connection_type import (
+    BackupServerRepositoryConnectionType,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerObjectStorageConnection")
@@ -35,7 +37,9 @@ class BackupServerObjectStorageConnection:
         elif isinstance(self.gateway_server_ids, list):
             gateway_server_ids = []
             for gateway_server_ids_type_0_item_data in self.gateway_server_ids:
-                gateway_server_ids_type_0_item = str(gateway_server_ids_type_0_item_data)
+                gateway_server_ids_type_0_item = str(
+                    gateway_server_ids_type_0_item_data
+                )
                 gateway_server_ids.append(gateway_server_ids_type_0_item)
 
         else:
@@ -54,7 +58,7 @@ class BackupServerObjectStorageConnection:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         connection_type = BackupServerRepositoryConnectionType(d.pop("connectionType"))
 
@@ -69,7 +73,9 @@ class BackupServerObjectStorageConnection:
                 gateway_server_ids_type_0 = []
                 _gateway_server_ids_type_0 = data
                 for gateway_server_ids_type_0_item_data in _gateway_server_ids_type_0:
-                    gateway_server_ids_type_0_item = UUID(gateway_server_ids_type_0_item_data)
+                    gateway_server_ids_type_0_item = UUID(
+                        gateway_server_ids_type_0_item_data
+                    )
 
                     gateway_server_ids_type_0.append(gateway_server_ids_type_0_item)
 

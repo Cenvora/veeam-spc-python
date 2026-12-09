@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_agent_assigned_backup_policy_status import BackupAgentAssignedBackupPolicyStatus
+from ..models.backup_agent_assigned_backup_policy_status import (
+    BackupAgentAssignedBackupPolicyStatus,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupAgentAssignedBackupPolicy")
@@ -122,7 +123,7 @@ class BackupAgentAssignedBackupPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _config_uid = d.pop("configUid", UNSET)
         config_uid: UUID | Unset
@@ -167,7 +168,9 @@ class BackupAgentAssignedBackupPolicy:
                 return data
             return cast(int | None | Unset, data)
 
-        backup_policy_revision = _parse_backup_policy_revision(d.pop("backupPolicyRevision", UNSET))
+        backup_policy_revision = _parse_backup_policy_revision(
+            d.pop("backupPolicyRevision", UNSET)
+        )
 
         def _parse_assigned_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -177,7 +180,7 @@ class BackupAgentAssignedBackupPolicy:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                assigned_date_type_0 = isoparse(data)
+                assigned_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return assigned_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

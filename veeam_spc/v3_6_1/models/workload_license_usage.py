@@ -1,14 +1,20 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.workload_license_usage_workload_type import WorkloadLicenseUsageWorkloadType
+from ..models.workload_license_usage_workload_type import (
+    WorkloadLicenseUsageWorkloadType,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.workload_license_usage_by_platform import WorkloadLicenseUsageByPlatform
+    from ..models.workload_license_usage_by_platform import (
+        WorkloadLicenseUsageByPlatform,
+    )
 
 
 T = TypeVar("T", bound="WorkloadLicenseUsage")
@@ -18,29 +24,29 @@ T = TypeVar("T", bound="WorkloadLicenseUsage")
 class WorkloadLicenseUsage:
     """
     Attributes:
-        workload_type (Union[Unset, WorkloadLicenseUsageWorkloadType]): Workload type.
-        description (Union[Unset, str]): Workload description.
-        initial_count (Union[Unset, int]): Number of managed agents.
-        reported_count (Union[Unset, int]): Number of managed agents after report finalization.
-        new_count (Union[Unset, int]): Number of managed agents that were activated within the current calendar month.
-        weight (Union[Unset, float]): Number of points a single workload uses.
-        used_points (Union[Unset, float]): Number of points used by all managed agents of the same type.
-        workloads_by_platform (Union[Unset, list['WorkloadLicenseUsageByPlatform']]): License usage by workloads for
-            each platform.
+        workload_type (WorkloadLicenseUsageWorkloadType | Unset): Workload type.
+        description (str | Unset): Workload description.
+        initial_count (int | Unset): Number of managed agents.
+        reported_count (int | Unset): Number of managed agents after report finalization.
+        new_count (int | Unset): Number of managed agents that were activated within the current calendar month.
+        weight (float | Unset): Number of points a single workload uses.
+        used_points (float | Unset): Number of points used by all managed agents of the same type.
+        workloads_by_platform (list[WorkloadLicenseUsageByPlatform] | Unset): License usage by workloads for each
+            platform.
     """
 
-    workload_type: Union[Unset, WorkloadLicenseUsageWorkloadType] = UNSET
-    description: Union[Unset, str] = UNSET
-    initial_count: Union[Unset, int] = UNSET
-    reported_count: Union[Unset, int] = UNSET
-    new_count: Union[Unset, int] = UNSET
-    weight: Union[Unset, float] = UNSET
-    used_points: Union[Unset, float] = UNSET
-    workloads_by_platform: Union[Unset, list["WorkloadLicenseUsageByPlatform"]] = UNSET
+    workload_type: WorkloadLicenseUsageWorkloadType | Unset = UNSET
+    description: str | Unset = UNSET
+    initial_count: int | Unset = UNSET
+    reported_count: int | Unset = UNSET
+    new_count: int | Unset = UNSET
+    weight: float | Unset = UNSET
+    used_points: float | Unset = UNSET
+    workloads_by_platform: list[WorkloadLicenseUsageByPlatform] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        workload_type: Union[Unset, str] = UNSET
+        workload_type: str | Unset = UNSET
         if not isinstance(self.workload_type, Unset):
             workload_type = self.workload_type.value
 
@@ -56,7 +62,7 @@ class WorkloadLicenseUsage:
 
         used_points = self.used_points
 
-        workloads_by_platform: Union[Unset, list[dict[str, Any]]] = UNSET
+        workloads_by_platform: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.workloads_by_platform, Unset):
             workloads_by_platform = []
             for workloads_by_platform_item_data in self.workloads_by_platform:
@@ -86,12 +92,14 @@ class WorkloadLicenseUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workload_license_usage_by_platform import WorkloadLicenseUsageByPlatform
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.workload_license_usage_by_platform import (
+            WorkloadLicenseUsageByPlatform,
+        )
 
         d = dict(src_dict)
         _workload_type = d.pop("workloadType", UNSET)
-        workload_type: Union[Unset, WorkloadLicenseUsageWorkloadType]
+        workload_type: WorkloadLicenseUsageWorkloadType | Unset
         if isinstance(_workload_type, Unset):
             workload_type = UNSET
         else:
@@ -109,12 +117,16 @@ class WorkloadLicenseUsage:
 
         used_points = d.pop("usedPoints", UNSET)
 
-        workloads_by_platform = []
         _workloads_by_platform = d.pop("workloadsByPlatform", UNSET)
-        for workloads_by_platform_item_data in _workloads_by_platform or []:
-            workloads_by_platform_item = WorkloadLicenseUsageByPlatform.from_dict(workloads_by_platform_item_data)
+        workloads_by_platform: list[WorkloadLicenseUsageByPlatform] | Unset = UNSET
+        if _workloads_by_platform is not UNSET:
+            workloads_by_platform = []
+            for workloads_by_platform_item_data in _workloads_by_platform:
+                workloads_by_platform_item = WorkloadLicenseUsageByPlatform.from_dict(
+                    workloads_by_platform_item_data
+                )
 
-            workloads_by_platform.append(workloads_by_platform_item)
+                workloads_by_platform.append(workloads_by_platform_item)
 
         workload_license_usage = cls(
             workload_type=workload_type,

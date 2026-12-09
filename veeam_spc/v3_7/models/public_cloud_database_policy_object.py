@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.protected_cloud_database_engine_type import ProtectedCloudDatabaseEngineType
+from ..models.protected_cloud_database_engine_type import (
+    ProtectedCloudDatabaseEngineType,
+)
 from ..models.public_cloud_database_type import PublicCloudDatabaseType
 from ..types import UNSET, Unset
 
@@ -128,7 +130,7 @@ class PublicCloudDatabasePolicyObject:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.public_cloud_policy_session import PublicCloudPolicySession
 
         d = dict(src_dict)
@@ -199,7 +201,9 @@ class PublicCloudDatabasePolicyObject:
         if isinstance(_last_replica_snapshot, Unset):
             last_replica_snapshot = UNSET
         else:
-            last_replica_snapshot = PublicCloudPolicySession.from_dict(_last_replica_snapshot)
+            last_replica_snapshot = PublicCloudPolicySession.from_dict(
+                _last_replica_snapshot
+            )
 
         _last_archive = d.pop("lastArchive", UNSET)
         last_archive: PublicCloudPolicySession | Unset

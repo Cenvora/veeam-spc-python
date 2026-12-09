@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -98,7 +98,7 @@ class InvoiceData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_charge import InvoiceCharge
         from ..models.invoice_period import InvoicePeriod
 
@@ -116,7 +116,9 @@ class InvoiceData:
                 charges_type_0 = []
                 _charges_type_0 = data
                 for charges_type_0_item_data in _charges_type_0:
-                    charges_type_0_item = InvoiceCharge.from_dict(charges_type_0_item_data)
+                    charges_type_0_item = InvoiceCharge.from_dict(
+                        charges_type_0_item_data
+                    )
 
                     charges_type_0.append(charges_type_0_item)
 

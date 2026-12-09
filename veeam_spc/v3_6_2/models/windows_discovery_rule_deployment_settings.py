@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -26,16 +26,18 @@ class WindowsDiscoveryRuleDeploymentSettings:
             Microsoft Windows installation.
         set_read_only_access (bool | Unset): Indicates whether the read-only access mode is enabled for Veeam Agent for
             Microsoft Windows. Default: True.
-        backup_agent_settings (BackupAgentSettings | Unset):
+        backup_agent_settings (BackupAgentSettings | None | Unset): Veeam backup agent settings.
     """
 
     is_enabled: bool | Unset = False
     backup_policy_uid: None | Unset | UUID = UNSET
     set_read_only_access: bool | Unset = True
-    backup_agent_settings: BackupAgentSettings | Unset = UNSET
+    backup_agent_settings: BackupAgentSettings | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.backup_agent_settings import BackupAgentSettings
+
         is_enabled = self.is_enabled
 
         backup_policy_uid: None | str | Unset
@@ -48,9 +50,13 @@ class WindowsDiscoveryRuleDeploymentSettings:
 
         set_read_only_access = self.set_read_only_access
 
-        backup_agent_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.backup_agent_settings, Unset):
+        backup_agent_settings: dict[str, Any] | None | Unset
+        if isinstance(self.backup_agent_settings, Unset):
+            backup_agent_settings = UNSET
+        elif isinstance(self.backup_agent_settings, BackupAgentSettings):
             backup_agent_settings = self.backup_agent_settings.to_dict()
+        else:
+            backup_agent_settings = self.backup_agent_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -67,7 +73,7 @@ class WindowsDiscoveryRuleDeploymentSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_agent_settings import BackupAgentSettings
 
         d = dict(src_dict)
@@ -92,12 +98,26 @@ class WindowsDiscoveryRuleDeploymentSettings:
 
         set_read_only_access = d.pop("setReadOnlyAccess", UNSET)
 
-        _backup_agent_settings = d.pop("backupAgentSettings", UNSET)
-        backup_agent_settings: BackupAgentSettings | Unset
-        if isinstance(_backup_agent_settings, Unset):
-            backup_agent_settings = UNSET
-        else:
-            backup_agent_settings = BackupAgentSettings.from_dict(_backup_agent_settings)
+        def _parse_backup_agent_settings(
+            data: object,
+        ) -> BackupAgentSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                backup_agent_settings_type_0 = BackupAgentSettings.from_dict(data)
+
+                return backup_agent_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupAgentSettings | None | Unset, data)
+
+        backup_agent_settings = _parse_backup_agent_settings(
+            d.pop("backupAgentSettings", UNSET)
+        )
 
         windows_discovery_rule_deployment_settings = cls(
             is_enabled=is_enabled,

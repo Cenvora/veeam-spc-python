@@ -186006,15 +186006,14 @@
         "type": "object",
         "properties": {
           "organization": {
-            "type": "object",
-            "allOf": [
+            "description": "Resource representation of an organization.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Organization"
               }
-            ],
-            "description": "Resource representation of an organization.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         },
         "description": "Resource representation of the related organization entity.",
@@ -186084,26 +186083,24 @@
         "type": "object",
         "properties": {
           "hostedServices": {
-            "type": "object",
-            "allOf": [
+            "description": "Hosted services provided to a company.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/CompanyHostedServices"
               }
-            ],
-            "description": "Hosted services provided to a company.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "remoteServices": {
-            "type": "object",
-            "allOf": [
+            "description": "Remote services that a company is allowed to manage.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/CompanyRemoteServices"
               }
-            ],
-            "description": "Remote services that a company is allowed to manage.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           }
         }
       },
@@ -187966,15 +187963,14 @@
             }
           },
           "computerInfo": {
-            "type": "object",
-            "allOf": [
+            "description": "Information about a computer on which a management agent is deployed.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/ComputerInfo"
               }
-            ],
-            "description": "Information about a computer on which a management agent is deployed.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "connectionStatus": {
             "enum": [
@@ -188974,15 +188970,14 @@
             "readOnly": true
           },
           "restoreSession": {
-            "type": "object",
-            "allOf": [
+            "description": "Information about a failover session. Can be obtained only from a server with Veeam Backup & Replication version 11 or later.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupFailoverPlanRestoreSession"
               }
-            ],
-            "description": "Information about a failover session. Can be obtained only from a server with Veeam Backup & Replication version 11 or later.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         }
       },
@@ -190462,15 +190457,14 @@
           "_embedded": {
             "properties": {
               "providerInfo": {
-                "type": "object",
-                "allOf": [
+                "description": "Resource representation of an identity provider.",
+                "nullable": true,
+                "readOnly": true,
+                "anyOf": [
                   {
                     "$ref": "#/components/schemas/IdentityProvider"
                   }
-                ],
-                "description": "Resource representation of an identity provider.",
-                "nullable": true,
-                "readOnly": true
+                ]
               }
             },
             "description": "Resource representation of the related identity provider entity.",
@@ -190857,14 +190851,13 @@
             "x-veeam-create-by-default": true
           },
           "mountServer": {
-            "type": "object",
-            "allOf": [
+            "description": "Mount server settings. If the value is not provided, the default Veeam Backup & Replication mount server will be used.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerMountServersSettings"
               }
-            ],
-            "description": "Mount server settings. If the value is not provided, the default Veeam Backup & Replication mount server will be used.",
-            "nullable": true
+            ]
           },
           "_embedded": {
             "$ref": "#/components/schemas/EmbeddedForBackupServerRepositoryChildren"
@@ -190902,14 +190895,13 @@
             "nullable": true
           },
           "advancedSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Advanced repository settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerRepositoryAdvancedSettings"
               }
-            ],
-            "description": "Advanced repository settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -190966,24 +190958,22 @@
             "$ref": "#/components/schemas/BackupServerMountServerSettingsType"
           },
           "windows": {
-            "type": "object",
-            "allOf": [
+            "description": "Windows-based mount server settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerMountServerSettings"
               }
-            ],
-            "description": "Windows-based mount server settings.",
-            "nullable": true
+            ]
           },
           "linux": {
-            "type": "object",
-            "allOf": [
+            "description": "Linux-based mount server settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerMountServerSettings"
               }
-            ],
-            "description": "Linux-based mount server settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -191009,14 +190999,13 @@
             "description": "Path to a write cache folder."
           },
           "vPowerNFSPortSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Network port settings for the Veeam vPower NFS Service.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerVPowerNFSPortSettings"
               }
-            ],
-            "description": "Network port settings for the Veeam vPower NFS Service.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -191034,14 +191023,13 @@
             "readOnly": true
           },
           "vPowerNFSPortSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "vPower NFS port settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerVPowerNFSPortSettings"
               }
-            ],
-            "description": "vPower NFS port settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -191102,14 +191090,13 @@
             "nullable": true
           },
           "mountServer": {
-            "type": "object",
-            "allOf": [
+            "description": "Mount server settings. If no property value is provided, the default Veeam Backup & Replication mount server will be used.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerMountServersSettings"
               }
-            ],
-            "description": "Mount server settings. If no property value is provided, the default Veeam Backup & Replication mount server will be used.",
-            "nullable": true
+            ]
           },
           "account": {
             "$ref": "#/components/schemas/BackupServerVeeamDataCloudStorageAccount"
@@ -191126,15 +191113,14 @@
         "type": "object",
         "properties": {
           "backupRepository": {
-            "type": "object",
-            "allOf": [
+            "description": "Backup repository settings.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupRepository"
               }
-            ],
-            "description": "Backup repository settings.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         },
         "description": "Resource representation of the related backup repository.",
@@ -191152,14 +191138,13 @@
             "description": "Name of a storage container."
           },
           "storageConsumptionLimit": {
-            "type": "object",
-            "allOf": [
+            "description": "Soft limit for storage space consumption.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerObjectStorageConsumptionLimit"
               }
-            ],
-            "description": "Soft limit for storage space consumption.",
-            "nullable": true
+            ]
           },
           "immutability": {
             "type": "object",
@@ -191217,14 +191202,13 @@
             "$ref": "#/components/schemas/BackupServerVeeamDataCloudVaultModel"
           },
           "connectionSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Connection mode.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerObjectStorageConnection"
               }
-            ],
-            "description": "Connection mode.",
-            "nullable": true
+            ]
           }
         },
         "description": "Veeam account settings."
@@ -191328,22 +191312,20 @@
             "readOnly": true
           },
           "type": {
-            "type": "object",
-            "allOf": [
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerMountServerType"
               }
-            ],
-            "nullable": true
+            ]
           },
           "settings": {
-            "type": "object",
-            "allOf": [
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerMountServerOptions"
               }
-            ],
-            "nullable": true
+            ]
           },
           "isDefault": {
             "type": "boolean",
@@ -191693,15 +191675,14 @@
             "readOnly": true
           },
           "source": {
-            "type": "object",
-            "allOf": [
+            "description": "Backup scope settings.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerAgentJobSource"
               }
-            ],
-            "description": "Backup scope settings.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "jobMode": {
             "enum": [
@@ -192144,15 +192125,14 @@
             }
           },
           "schedule": {
-            "type": "object",
-            "allOf": [
+            "description": "Backup job schedule.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerJobSchedule"
               }
-            ],
-            "description": "Backup job schedule.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "failureMessage": {
             "type": "string",
@@ -192340,15 +192320,14 @@
         "type": "object",
         "properties": {
           "backupServerJob": {
-            "type": "object",
-            "allOf": [
+            "description": "Resource representation of a job.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerJob"
               }
-            ],
-            "description": "Resource representation of a job.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         },
         "description": "Resource representation of the related Veeam Backup & Replication server job entity.",
@@ -193665,26 +193644,24 @@
             "readOnly": true
           },
           "lastPeriod": {
-            "type": "object",
-            "allOf": [
+            "description": "Information on data collected during the period between the creation of two long-term restore points.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerCdpReplicationJobLastPeriod"
               }
-            ],
-            "description": "Information on data collected during the period between the creation of two long-term restore points.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "lastDay": {
-            "type": "object",
-            "allOf": [
+            "description": "Information on data collected during the last 24-hour period.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerCdpReplicationJobLastDay"
               }
-            ],
-            "description": "Information on data collected during the last 24-hour period.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         }
       },
@@ -194148,15 +194125,14 @@
             "readOnly": true
           },
           "lastSession": {
-            "type": "object",
-            "allOf": [
+            "description": "Information about the latest job session.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerJobObjectLastSession"
               }
-            ],
-            "description": "Information about the latest job session.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         }
       },
@@ -197647,26 +197623,24 @@
             "description": "Location of the backup files."
           },
           "serverModeSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings required for the Server operation mode.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsServerModeJobSettings"
               }
-            ],
-            "description": "Settings required for the Server operation mode.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "workstationModeSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings required for the Workstation operation mode.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsWorkstationModeJobSettings"
               }
-            ],
-            "description": "Settings required for the Workstation operation mode.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "advancedSettings": {
             "type": "object",
@@ -197679,14 +197653,13 @@
             "x-veeam-create-by-default": true
           },
           "gfsRetentionSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for the backup job.\n> The null value indicates that GFS retention is disabled. <br>\n> Available only to Veeam Agent for Microsoft Windows starting from version 5.0.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsGfsRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for the backup job.\n> The null value indicates that GFS retention is disabled. <br>\n> Available only to Veeam Agent for Microsoft Windows starting from version 5.0.'\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -197704,24 +197677,22 @@
             "x-veeam-create-by-default": true
           },
           "scheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for a backup chain created with a backup job.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsAdvancedScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings for a backup chain created with a backup job.",
-            "nullable": true
+            ]
           },
           "maintenanceSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Maintenance settings for a backup chain created with the backup job.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsMaintenanceJobSettings"
               }
-            ],
-            "description": "Maintenance settings for a backup chain created with the backup job.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -197729,25 +197700,23 @@
         "type": "object",
         "properties": {
           "backupHealthCheckSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for periodic health checks of the latest restore points.\n> The `null` value indicates that health checks are disabled.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MonthlyOrWeeklyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings for periodic health checks of the latest restore points.\n> The `null` value indicates that health checks are disabled.\n",
-            "nullable": true
+            ]
           },
           "fullBackupFileMaintenanceSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Full backup file maintenance settings\n> The `null` value indicates that maintenance of full backup files is disabled.\n",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsFullBackupFileMaintenanceSettings"
               }
-            ],
-            "description": "Full backup file maintenance settings\n> The `null` value indicates that maintenance of full backup files is disabled.\n",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "fullHealthCheck": {
             "type": "boolean",
@@ -197773,14 +197742,13 @@
             "default": 30
           },
           "defragmentAndCompactFullBackupFileSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings for periodic compacting of full backup files\n> The `null` value indicates that compacting is disabled.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MonthlyOrWeeklyScheduleSettings"
               }
-            ],
-            "description": "Settings for periodic compacting of full backup files\n> The `null` value indicates that compacting is disabled.\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -197788,24 +197756,22 @@
         "type": "object",
         "properties": {
           "syntheticFullSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for periodically created synthetic full backups.\n> The `null` value indicates that periodic creation of synthetic full backups is disabled.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MonthlyOrWeeklyScheduleWithDaySettings"
               }
-            ],
-            "description": "Scheduling settings for periodically created synthetic full backups.\n> The `null` value indicates that periodic creation of synthetic full backups is disabled.\n",
-            "nullable": true
+            ]
           },
           "activeFullSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for periodically created active full backups.\n> The `null` value indicates that periodic creation of active full backups is disabled.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MonthlyOrWeeklyScheduleWithDaySettings"
               }
-            ],
-            "description": "Scheduling settings for periodically created active full backups.\n> The `null` value indicates that periodic creation of active full backups is disabled.\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -197813,14 +197779,13 @@
         "type": "object",
         "properties": {
           "monthlySettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for monthly full backup creation.\n> If the `weeklyOnDays` property is also provided, monthly schedule is ignored.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsMonthlyScheduleCalendarSettings"
               }
-            ],
-            "description": "Scheduling settings for monthly full backup creation.\n> If the `weeklyOnDays` property is also provided, monthly schedule is ignored.'\n",
-            "nullable": true
+            ]
           },
           "weeklyOnDays": {
             "minItems": 1,
@@ -197850,14 +197815,13 @@
         "type": "object",
         "properties": {
           "monthlySettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for monthly full backup creation.\n> If the `weeklyOnDays` property is also provided, monthly schedule is ignored.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsMonthlyScheduleCalendarWithDaySettings"
               }
-            ],
-            "description": "Scheduling settings for monthly full backup creation.\n> If the `weeklyOnDays` property is also provided, monthly schedule is ignored.\n",
-            "nullable": true
+            ]
           },
           "weeklyOnDays": {
             "minItems": 1,
@@ -197902,46 +197866,42 @@
             }
           },
           "dailyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required for a daily running job.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsDailyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required for a daily running job.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "monthlyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required for a monthly running job.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsMonthlyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required for a monthly running job.",
-            "nullable": true
+            ]
           },
           "periodicalScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required to run a job repeatedly throughout a day.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsPeriodicalScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required to run a job repeatedly throughout a day.",
-            "nullable": true
+            ]
           },
           "continuousScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for a continuously running job.\n> The `null` value indicates that a job can be run at any time.\n",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsContinuousScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings for a continuously running job.\n> The `null` value indicates that a job can be run at any time.\n",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "retrySettings": {
             "type": "object",
@@ -197992,15 +197952,14 @@
       "WindowsContinuousScheduleSettings": {
         "properties": {
           "backupWindowSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Permitted time window for a continuously running job.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsPeriodicallyScheduleWindowSettings"
               }
-            ],
-            "description": "Permitted time window for a continuously running job.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           }
         }
       },
@@ -198017,15 +197976,14 @@
             "description": "Time interval for a periodically running job, in minutes."
           },
           "backupWindowSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Permitted time window for a periodically running job.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsPeriodicallyScheduleWindowSettings"
               }
-            ],
-            "description": "Permitted time window for a periodically running job.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           }
         }
       },
@@ -198344,14 +198302,13 @@
             "x-veeam-create-by-default": true
           },
           "indexingSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Guest OS indexing settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsIndexingSettings"
               }
-            ],
-            "description": "Guest OS indexing settings.",
-            "nullable": true
+            ]
           },
           "applicationAwareProcessingSettings": {
             "type": "object",
@@ -198386,44 +198343,40 @@
             }
           },
           "sqlServerTransactionLogHandlingSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Transaction log handling settings for Microsoft SQL Server.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsSqlServerTransactionLogHandlingSettings"
               }
-            ],
-            "description": "Transaction log handling settings for Microsoft SQL Server.",
-            "nullable": true
+            ]
           },
           "oracleTransactionLogHandlingSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Archived log handling settings for Oracle database.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsOracleTransactionLogHandlingSettings"
               }
-            ],
-            "description": "Archived log handling settings for Oracle database.",
-            "nullable": true
+            ]
           },
           "sharePointAccountSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft SharePoint account settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/SharePointAccountSettings"
               }
-            ],
-            "description": "Microsoft SharePoint account settings.",
-            "nullable": true
+            ]
           },
           "scriptSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Execution settings for pre-freeze and post-thaw scripts.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsJobScriptSettings"
               }
-            ],
-            "description": "Execution settings for pre-freeze and post-thaw scripts.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -198444,34 +198397,31 @@
             }
           },
           "preFreezeScript": {
-            "type": "object",
-            "allOf": [
+            "description": "Path to a pre-freeze script file.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsJobScript"
               }
-            ],
-            "description": "Path to a pre-freeze script file.",
-            "nullable": true
+            ]
           },
           "postThawScript": {
-            "type": "object",
-            "allOf": [
+            "description": "Path to a post-thaw script file.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsJobScript"
               }
-            ],
-            "description": "Path to a post-thaw script file.",
-            "nullable": true
+            ]
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of a user account with permissions to run scripts.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsJobScriptExecutionAccount"
               }
-            ],
-            "description": "Credentials of a user account with permissions to run scripts.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -198542,14 +198492,13 @@
       "WindowsOracleTransactionLogHandlingSettings": {
         "properties": {
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of a user account that Veeam Agent for Microsoft Windows must use to connect to the Oracle database.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsOracleAccountSettings"
               }
-            ],
-            "description": "Credentials of a user account that Veeam Agent for Microsoft Windows must use to connect to the Oracle database.",
-            "nullable": true
+            ]
           },
           "archivedLogsRetentionMode": {
             "enum": [
@@ -198586,15 +198535,14 @@
             "default": false
           },
           "periodicallyBackupSetting": {
-            "type": "object",
-            "allOf": [
+            "description": "Archive log backup settings.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsPolicyPeriodicallyLogBackupSettings"
               }
-            ],
-            "description": "Archive log backup settings.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           }
         }
       },
@@ -198667,14 +198615,13 @@
         "type": "object",
         "properties": {
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of a user account that Veeam Agent for Microsoft Windows must use to connect to the Microsoft SQL Server.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsMsSqlAccountSettings"
               }
-            ],
-            "description": "Credentials of a user account that Veeam Agent for Microsoft Windows must use to connect to the Microsoft SQL Server.",
-            "nullable": true
+            ]
           },
           "logsProcessingMode": {
             "enum": [
@@ -198690,15 +198637,14 @@
             }
           },
           "periodicallyBackupSetting": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings for periodic transaction log backup.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsPolicyPeriodicallyLogBackupSettings"
               }
-            ],
-            "description": "Settings for periodic transaction log backup.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           }
         }
       },
@@ -198727,15 +198673,14 @@
         "type": "object",
         "properties": {
           "dailyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required for a daily running job.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsDailyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required for a daily running job.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "shutdownAction": {
             "enum": [
@@ -198820,15 +198765,14 @@
             "default": true
           },
           "periodicalScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for daily backup job launch.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsWorkstationJobPeriodicalScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings for daily backup job launch.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "eventTriggerSettings": {
             "type": "object",
@@ -199003,34 +198947,31 @@
             "nullable": true
           },
           "sharedFolder": {
-            "type": "object",
-            "allOf": [
+            "description": "Shared folder settings.\n> Required for the `SharedFolder` target location.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsSharedFolderTarget"
               }
-            ],
-            "description": "Shared folder settings.\n> Required for the `SharedFolder` target location.\n",
-            "nullable": true
+            ]
           },
           "backupRepository": {
-            "type": "object",
-            "allOf": [
+            "description": "Veeam Backup & Replication repository settings.\n> Required for the `BackupRepository` target location.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsBackupRepositoryTarget"
               }
-            ],
-            "description": "Veeam Backup & Replication repository settings.\n> Required for the `BackupRepository` target location.\n",
-            "nullable": true
+            ]
           },
           "cloudRepository": {
-            "type": "object",
-            "allOf": [
+            "description": "Cloud repository settings.\n> Optional for the `CloudRepository` target location.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsCloudRepositoryTarget"
               }
-            ],
-            "description": "Cloud repository settings.\n> Optional for the `CloudRepository` target location.\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -199056,44 +198997,40 @@
             }
           },
           "timeZone": {
-            "type": "object",
-            "allOf": [
+            "description": "Time zone settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/TimeZone"
               }
-            ],
-            "description": "Time zone settings.",
-            "nullable": true
+            ]
           },
           "dailyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required to run discovery daily.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleDailyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required to run discovery daily.",
-            "nullable": true
+            ]
           },
           "monthlyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required to run discovery monthly.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleMonthlyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required to run discovery monthly.",
-            "nullable": true
+            ]
           },
           "periodicalScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required to run discovery repeatedly throughout a day.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRulePeriodicalScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required to run discovery repeatedly throughout a day.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -199291,34 +199228,31 @@
         "type": "object",
         "properties": {
           "weekly": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for weekly full backups.\nThe `null` value indicates that long-term retention is disabled for weekly full backups.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsGfsWeeklyRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for weekly full backups.\nThe `null` value indicates that long-term retention is disabled for weekly full backups.\n",
-            "nullable": true
+            ]
           },
           "monthly": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for monthly full backups.\n> The `null` value indicates that long-term retention is disabled for monthly full backups.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsGfsMonthlyRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for monthly full backups.\n> The `null` value indicates that long-term retention is disabled for monthly full backups.\n",
-            "nullable": true
+            ]
           },
           "yearly": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for yearly full backups.\n> The `null` value indicates that long-term retention is disabled for yearly full backups.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsGfsYearlyRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for yearly full backups.\n> The `null` value indicates that long-term retention is disabled for yearly full backups.\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -199437,24 +199371,22 @@
             "description": "UNC name of the network shared folder in which you want to store backup files. The UNC name must start with two back slashes (\\\\)."
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of a user account that has access permissions on the shared folder.\n> If no user credentials are specified, backup job uses the Microsoft Entra ID computer account or account configured in Veeam Agent for Microsoft Windows. In this case, policy creation and modification are not available.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsPolicyTargetCredentials"
               }
-            ],
-            "description": "Credentials of a user account that has access permissions on the shared folder.\n> If no user credentials are specified, backup job uses the Microsoft Entra ID computer account or account configured in Veeam Agent for Microsoft Windows. In this case, policy creation and modification are not available.\n",
-            "nullable": true
+            ]
           },
           "backupCacheSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Local backup cache settings.\n> The `null` value indicates that local backup cache is disabled.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupCacheSettings"
               }
-            ],
-            "description": "Local backup cache settings.\n> The `null` value indicates that local backup cache is disabled.\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -199525,24 +199457,22 @@
             "description": "Veeam Backup & Replication server connection settings."
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of a user account that has access to the backup repository. \n> If no user credentials are specified, backup job uses the Microsoft Entra ID computer account.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsPolicyTargetCredentials"
               }
-            ],
-            "description": "Credentials of a user account that has access to the backup repository. \n> If no user credentials are specified, backup job uses the Microsoft Entra ID computer account.\n",
-            "nullable": true
+            ]
           },
           "backupCacheSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Local backup cache settings.\n> The `null` value indicates that local backup cache is disabled.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupCacheSettings"
               }
-            ],
-            "description": "Local backup cache settings.\n> The `null` value indicates that local backup cache is disabled.\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -199550,14 +199480,13 @@
         "type": "object",
         "properties": {
           "backupCacheSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Local backup cache settings.\n> The `null` value indicates that local backup cache is disabled.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupCacheSettings"
               }
-            ],
-            "description": "Local backup cache settings.\n> The `null` value indicates that local backup cache is disabled.\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -199605,34 +199534,31 @@
             }
           },
           "computerLevelOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings for entire computer backup.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsComputerLevelBackupSource"
               }
-            ],
-            "description": "Settings for entire computer backup.",
-            "nullable": true
+            ]
           },
           "volumeLevelOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings required for the `Volume` backup mode.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsVolumeLevelBackupSource"
               }
-            ],
-            "description": "Settings required for the `Volume` backup mode.",
-            "nullable": true
+            ]
           },
           "fileLevelOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings required for the `FilesFolders` backup mode.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsFileLevelBackupSource"
               }
-            ],
-            "description": "Settings required for the `FilesFolders` backup mode.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -199764,14 +199690,13 @@
             "default": false
           },
           "personalFilesAdvancedSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Advanced settings for personal files included in the backup scope.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsPersonalFilesBackupAdvancedSettings"
               }
-            ],
-            "description": "Advanced settings for personal files included in the backup scope.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -200061,24 +199986,22 @@
             "x-veeam-create-by-default": true
           },
           "indexingSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Guest OS indexing settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxIndexingSettings"
               }
-            ],
-            "description": "Guest OS indexing settings.",
-            "nullable": true
+            ]
           },
           "scriptSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Execution settings for job and snapshot scripts.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxJobScriptSettings"
               }
-            ],
-            "description": "Execution settings for job and snapshot scripts.",
-            "nullable": true
+            ]
           },
           "retentionSettings": {
             "type": "object",
@@ -200101,24 +200024,22 @@
             "x-veeam-create-by-default": true
           },
           "applicationAwareProcessingSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Application-aware processing settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxJobApplicationAwareProcessingSettings"
               }
-            ],
-            "description": "Application-aware processing settings.",
-            "nullable": true
+            ]
           },
           "gfsRetentionSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for the backup job.\n> The null value indicates that GFS retention is disabled. <br>\n> Available only to Veeam Agent for Linux starting from version 6.0.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxGfsRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for the backup job.\n> The null value indicates that GFS retention is disabled. <br>\n> Available only to Veeam Agent for Linux starting from version 6.0.'\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -200126,34 +200047,31 @@
         "type": "object",
         "properties": {
           "weekly": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for weekly full backups.\nThe `null` value indicates that long-term retention is disabled for weekly full backups.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxGfsWeeklyRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for weekly full backups.\nThe `null` value indicates that long-term retention is disabled for weekly full backups.\n",
-            "nullable": true
+            ]
           },
           "monthly": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for monthly full backups.\n> The `null` value indicates that long-term retention is disabled for monthly full backups.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxGfsMonthlyRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for monthly full backups.\n> The `null` value indicates that long-term retention is disabled for monthly full backups.\n",
-            "nullable": true
+            ]
           },
           "yearly": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for yearly full backups.\n> The `null` value indicates that long-term retention is disabled for yearly full backups.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxGfsYearlyRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for yearly full backups.\n> The `null` value indicates that long-term retention is disabled for yearly full backups.\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -200319,24 +200237,22 @@
             }
           },
           "volumeLevelOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings required for the `Volume` backup mode.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxVolumeLevelBackupSource"
               }
-            ],
-            "description": "Settings required for the `Volume` backup mode.",
-            "nullable": true
+            ]
           },
           "fileLevelOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings required for the `FilesFolders` backup mode.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxFileLevelBackupSource"
               }
-            ],
-            "description": "Settings required for the `FilesFolders` backup mode.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -200460,24 +200376,22 @@
             "nullable": true
           },
           "sharedFolder": {
-            "type": "object",
-            "allOf": [
+            "description": "Shared folder settings.\n> Required for the `SharedFolder` target location.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxSharedFolderTarget"
               }
-            ],
-            "description": "Shared folder settings.\n> Required for the `SharedFolder` target location.\n",
-            "nullable": true
+            ]
           },
           "backupRepository": {
-            "type": "object",
-            "allOf": [
+            "description": "Veeam Backup & Replication repository settings.\n> Required for the `BackupRepository` target location.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxBackupServerSettings"
               }
-            ],
-            "description": "Veeam Backup & Replication repository settings.\n> Required for the `BackupRepository` target location.'\n",
-            "nullable": true
+            ]
           },
           "enableDeletedFilesRetention": {
             "type": "boolean",
@@ -200497,14 +200411,13 @@
         "type": "object",
         "properties": {
           "monthlySettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for monthly full backup creation.\n> If the `weeklyOnDays` property is also provided, monthly schedule is ignored.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxBackupHealthCheckMonthlySchedule"
               }
-            ],
-            "description": "Scheduling settings for monthly full backup creation.\n> If the `weeklyOnDays` property is also provided, monthly schedule is ignored.\n",
-            "nullable": true
+            ]
           },
           "weeklyOnDays": {
             "minItems": 1,
@@ -200686,44 +200599,40 @@
             "default": false
           },
           "preJobScript": {
-            "type": "object",
-            "allOf": [
+            "description": "Path to a pre-job script.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxJobScript"
               }
-            ],
-            "description": "Path to a pre-job script.",
-            "nullable": true
+            ]
           },
           "postJobScript": {
-            "type": "object",
-            "allOf": [
+            "description": "Path to a post-job script.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxJobScript"
               }
-            ],
-            "description": "Path to a post-job script.",
-            "nullable": true
+            ]
           },
           "preFreezeScript": {
-            "type": "object",
-            "allOf": [
+            "description": "Path to a pre-freeze script.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxJobScript"
               }
-            ],
-            "description": "Path to a pre-freeze script.",
-            "nullable": true
+            ]
           },
           "postThawScript": {
-            "type": "object",
-            "allOf": [
+            "description": "Path to a post-thaw script.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxJobScript"
               }
-            ],
-            "description": "Path to a post-thaw script.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -200790,76 +200699,69 @@
             }
           },
           "dailyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required for a daily running job.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxDailyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required for a daily running job.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "monthlyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required for a monthly running job.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxMonthlyScheduleSettingsWithTime"
               }
-            ],
-            "description": "Scheduling settings required for a monthly running job.",
-            "nullable": true
+            ]
           },
           "periodicallyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required to run a job repeatedly throughout a day.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxPeriodicallyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required to run a job repeatedly throughout a day.",
-            "nullable": true
+            ]
           },
           "activeFullSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for periodically created active full backups.\n> The `null` value indicates that periodic creation of active full backups is disabled.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxActiveFullSettings"
               }
-            ],
-            "description": "Scheduling settings for periodically created active full backups.\n> The `null` value indicates that periodic creation of active full backups is disabled.'\n",
-            "nullable": true
+            ]
           },
           "retrySettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Automatic retry settings.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxScheduleRetrySettings"
               }
-            ],
-            "description": "Automatic retry settings.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "backupHealthCheckScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Backup files health check settings.\n> The `null` value indicates that health checks are disabled.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxBackupHealthCheckScheduleSettings"
               }
-            ],
-            "description": "Backup files health check settings.\n> The `null` value indicates that health checks are disabled.\n",
-            "nullable": true
+            ]
           },
           "syntheticFullSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for periodically created synthetic full backups.\n> The `null` value indicates that periodic creation of synthetic full backups is disabled.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxSyntheticFullSettings"
               }
-            ],
-            "description": "Scheduling settings for periodically created synthetic full backups.\n> The `null` value indicates that periodic creation of synthetic full backups is disabled.'\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -200882,13 +200784,12 @@
             }
           },
           "monthly": {
-            "type": "object",
-            "allOf": [
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxMonthlyScheduleSettings"
               }
-            ],
-            "nullable": true
+            ]
           },
           "weeklyOnDays": {
             "minItems": 1,
@@ -201137,13 +201038,12 @@
             }
           },
           "monthly": {
-            "type": "object",
-            "allOf": [
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxMonthlyScheduleSettings"
               }
-            ],
-            "nullable": true
+            ]
           },
           "weeklyOnDays": {
             "minItems": 1,
@@ -201201,34 +201101,31 @@
         "type": "object",
         "properties": {
           "oracleAapSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Archived log handling settings for Oracle database.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxOracleApplicationAwareProcessingSettings"
               }
-            ],
-            "description": "Archived log handling settings for Oracle database.",
-            "nullable": true
+            ]
           },
           "mySqlAapSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "MySQL database processing settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxMySqlApplicationAwareProcessingSettings"
               }
-            ],
-            "description": "MySQL database processing settings.",
-            "nullable": true
+            ]
           },
           "postgreSqlAapSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "PostgreSQL database processing settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxPostgreSqlApplicationAwareProcessingSettings"
               }
-            ],
-            "description": "PostgreSQL database processing settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -201249,24 +201146,22 @@
             }
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of a user account that Veeam Agent for Linux must use to connect to the Oracle database.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxBaseCredentials"
               }
-            ],
-            "description": "Credentials of a user account that Veeam Agent for Linux must use to connect to the Oracle database.",
-            "nullable": true
+            ]
           },
           "truncationConfig": {
-            "type": "object",
-            "allOf": [
+            "description": "Archived log processing settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxOracleArchivedLogsTruncationConfig"
               }
-            ],
-            "description": "Archived log processing settings.",
-            "nullable": true
+            ]
           },
           "useOracleCredentials": {
             "type": "boolean",
@@ -201328,14 +201223,13 @@
             }
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of a user account that Veeam Agent for Linux must use to connect to the MySQL database.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxBaseCredentials"
               }
-            ],
-            "description": "Credentials of a user account that Veeam Agent for Linux must use to connect to the MySQL database.",
-            "nullable": true
+            ]
           },
           "authType": {
             "enum": [
@@ -201373,14 +201267,13 @@
             }
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of a user account that Veeam Agent for Linux must use to connect to the PostgreSQL database.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxBaseCredentials"
               }
-            ],
-            "description": "Credentials of a user account that Veeam Agent for Linux must use to connect to the PostgreSQL database.",
-            "nullable": true
+            ]
           },
           "authType": {
             "enum": [
@@ -201422,14 +201315,13 @@
             "description": "Path to a network shared folder.'"
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of a user account that has access permissions on a shared folder.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxCommonCredentials"
               }
-            ],
-            "description": "Credentials of a user account that has access permissions on a shared folder.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -201808,14 +201700,13 @@
             "x-veeam-create-by-default": true
           },
           "gfsRetentionSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for a backup job.\n> The null value indicates that GFS retention is disabled.\n> Available only to Veeam Agent for Mac starting from version 2.1.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacGfsRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for a backup job.\n> The null value indicates that GFS retention is disabled.\n> Available only to Veeam Agent for Mac starting from version 2.1.'\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -201874,14 +201765,13 @@
             "nullable": true
           },
           "personalFilesAdvancedSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Advanced settings for personal files included in the backup scope.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacPersonalFilesBackupAdvancedSettings"
               }
-            ],
-            "description": "Advanced settings for personal files included in the backup scope.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -201953,24 +201843,22 @@
             "nullable": true
           },
           "sharedFolder": {
-            "type": "object",
-            "allOf": [
+            "description": "Shared folder settings.\n> Required for the `SharedFolder` target location.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacSharedFolderTarget"
               }
-            ],
-            "description": "Shared folder settings.\n> Required for the `SharedFolder` target location.\n",
-            "nullable": true
+            ]
           },
           "backupRepository": {
-            "type": "object",
-            "allOf": [
+            "description": "Veeam Backup & Replication repository settings.\n> Required for the `BackupRepository` target location.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacBackupServerSettings"
               }
-            ],
-            "description": "Veeam Backup & Replication repository settings.\n> Required for the `BackupRepository` target location.'\n",
-            "nullable": true
+            ]
           },
           "enableDeletedFilesRetention": {
             "type": "boolean",
@@ -201999,14 +201887,13 @@
             "description": "Path to a network shared folder."
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of a user account that has access permissions on a shared folder.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacCommonCredentials"
               }
-            ],
-            "description": "Credentials of a user account that has access permissions on a shared folder.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -202169,76 +202056,69 @@
             }
           },
           "dailyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required for a daily running job.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacDailyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required for a daily running job.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "monthlyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required for a monthly running job.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacMonthlyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required for a monthly running job.",
-            "nullable": true
+            ]
           },
           "periodicallyScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings required to run a job repeatedly throughout a day.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacPeriodicallyScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings required to run a job repeatedly throughout a day.",
-            "nullable": true
+            ]
           },
           "activeFullSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for periodically created active full backups.\n> The `null` value indicates that periodic creation of active full backups is disabled.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacActiveFullSettings"
               }
-            ],
-            "description": "Scheduling settings for periodically created active full backups.\n> The `null` value indicates that periodic creation of active full backups is disabled.'\n",
-            "nullable": true
+            ]
           },
           "retrySettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Automatic retry settings.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacScheduleRetrySettings"
               }
-            ],
-            "description": "Automatic retry settings.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "backupHealthCheckScheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for backup file health checks.\n> The `null` value indicates that health checks are disabled.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacBackupHealthCheckScheduleSettings"
               }
-            ],
-            "description": "Scheduling settings for backup file health checks.\n> The `null` value indicates that health checks are disabled.\n",
-            "nullable": true
+            ]
           },
           "syntheticFullSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for periodically created synthetic full backups.\n> The `null` value indicates that periodic creation of synthetic full backups is disabled.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacSyntheticFullSettings"
               }
-            ],
-            "description": "Scheduling settings for periodically created synthetic full backups.\n> The `null` value indicates that periodic creation of synthetic full backups is disabled.'\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -202261,14 +202141,13 @@
             }
           },
           "monthly": {
-            "type": "object",
-            "allOf": [
+            "description": "Monthly schedule settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacMonthlyScheduleSettings"
               }
-            ],
-            "description": "Monthly schedule settings.",
-            "nullable": true
+            ]
           },
           "weeklyOnDays": {
             "minItems": 1,
@@ -202298,14 +202177,13 @@
         "type": "object",
         "properties": {
           "monthlySettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Scheduling settings for monthly full backup creation.\n> If the `weeklyOnDays` property is also provided, monthly schedule is ignored.'\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacBackupHealthCheckMonthlySchedule"
               }
-            ],
-            "description": "Scheduling settings for monthly full backup creation.\n> If the `weeklyOnDays` property is also provided, monthly schedule is ignored.'\n",
-            "nullable": true
+            ]
           },
           "weeklyOnDays": {
             "minItems": 1,
@@ -202538,14 +202416,13 @@
             }
           },
           "monthly": {
-            "type": "object",
-            "allOf": [
+            "description": "Monthly schedule settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacMonthlyScheduleSettings"
               }
-            ],
-            "description": "Monthly schedule settings.",
-            "nullable": true
+            ]
           },
           "weeklyOnDays": {
             "minItems": 1,
@@ -202624,34 +202501,31 @@
         "type": "object",
         "properties": {
           "weekly": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for weekly full backups.\nThe `null` value indicates that long-term retention is disabled for weekly full backups.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacGfsWeeklyRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for weekly full backups.\nThe `null` value indicates that long-term retention is disabled for weekly full backups.\n",
-            "nullable": true
+            ]
           },
           "monthly": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for monthly full backups.\nThe `null` value indicates that long-term retention is disabled for monthly full backups.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacGfsMonthlyRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for monthly full backups.\nThe `null` value indicates that long-term retention is disabled for monthly full backups.\n",
-            "nullable": true
+            ]
           },
           "yearly": {
-            "type": "object",
-            "allOf": [
+            "description": "GFS retention policy settings for yearly full backups.\n> The `null` value indicates that long-term retention is disabled for yearly full backups.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MacGfsYearlyRetentionSettings"
               }
-            ],
-            "description": "GFS retention policy settings for yearly full backups.\n> The `null` value indicates that long-term retention is disabled for yearly full backups.\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -204022,14 +203896,13 @@
             "nullable": true
           },
           "oAuth2Credential": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials for OAuth 2.0 authentication to an SMTP server.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/OAuth2Credential"
               }
-            ],
-            "description": "Credentials for OAuth 2.0 authentication to an SMTP server.",
-            "nullable": true
+            ]
           },
           "exclusivelyAcceptedCertificateHash": {
             "type": "string",
@@ -204488,14 +204361,13 @@
         "type": "object",
         "properties": {
           "smtp": {
-            "type": "object",
-            "allOf": [
+            "description": "SMTP server settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/SmtpSettings"
               }
-            ],
-            "description": "SMTP server settings.",
-            "nullable": true
+            ]
           },
           "billing": {
             "type": "object",
@@ -205094,35 +204966,32 @@
             "readOnly": true
           },
           "filter": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery filter.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleFilter"
               }
-            ],
-            "description": "Discovery filter.",
-            "nullable": true
+            ]
           },
           "notificationSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for email notifications about discovery results.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleNotificationSettings"
               }
-            ],
-            "description": "Settings configured for email notifications about discovery results.",
-            "nullable": true
+            ]
           },
           "scheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery scheduling settings.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleScheduleSettings"
               }
-            ],
-            "description": "Discovery scheduling settings.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           },
           "totalComputersCount": {
             "type": "integer",
@@ -205148,15 +205017,14 @@
         "type": "object",
         "properties": {
           "discoveryRule": {
-            "type": "object",
-            "allOf": [
+            "description": "Resource representation of a discovery rule.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRule"
               }
-            ],
-            "description": "Resource representation of a discovery rule.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         },
         "description": "Resource representation of the related discovery rule entity.",
@@ -205167,26 +205035,24 @@
         "type": "object",
         "properties": {
           "discoveryRule": {
-            "type": "object",
-            "allOf": [
+            "description": "Resource representation of a descovery rule.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRule"
               }
-            ],
-            "description": "Resource representation of a descovery rule.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "windowsDiscoveryRule": {
-            "type": "object",
-            "allOf": [
+            "description": "Resource representation of a Windows discovery rule.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsDiscoveryRule"
               }
-            ],
-            "description": "Resource representation of a Windows discovery rule.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         },
         "description": "Resource representation of the related Windows discovery rule entity.",
@@ -205197,26 +205063,24 @@
         "type": "object",
         "properties": {
           "discoveryRule": {
-            "type": "object",
-            "allOf": [
+            "description": "Resource representation of discovery rule.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRule"
               }
-            ],
-            "description": "Resource representation of discovery rule.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "linuxDiscoveryRule": {
-            "type": "object",
-            "allOf": [
+            "description": "Resource representation of a Linux discovery rule.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxDiscoveryRule"
               }
-            ],
-            "description": "Resource representation of a Linux discovery rule.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         },
         "description": "Resource representation of the related Linux discovery rule entity.",
@@ -205267,14 +205131,13 @@
             "description": "Credentials of an account with Local Administrator permissions on discovered computers."
           },
           "deploymentSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for Veeam backup agent deployment.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsDiscoveryRuleDeploymentSettings"
               }
-            ],
-            "description": "Settings configured for Veeam backup agent deployment.",
-            "nullable": true
+            ]
           },
           "_embedded": {
             "$ref": "#/components/schemas/EmbeddedForDiscoveryRuleChildren"
@@ -205317,14 +205180,13 @@
             "description": "Credentials required to access discovered computers."
           },
           "deploymentSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for Veeam backup agent deployment.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxDiscoveryRuleDeploymentSettings"
               }
-            ],
-            "description": "Settings configured for Veeam backup agent deployment.",
-            "nullable": true
+            ]
           },
           "_embedded": {
             "$ref": "#/components/schemas/EmbeddedForDiscoveryRuleChildren"
@@ -205454,14 +205316,13 @@
             "description": "Last IP-address in the range set for discovery."
           },
           "trustOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Trust options for Linux computers in the selected range of IP addresses.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/MachinesNetworkTrustOptions"
               }
-            ],
-            "description": "Trust options for Linux computers in the selected range of IP addresses.",
-            "nullable": true
+            ]
           }
         },
         "example": {
@@ -205589,45 +205450,41 @@
             "description": "Credentials of an account with Local Administrator permissions on discovered computers."
           },
           "filter": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery filter.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleFilter"
               }
-            ],
-            "description": "Discovery filter.",
-            "nullable": true
+            ]
           },
           "notificationSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for email notifications about discovery results.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleNotificationSettings"
               }
-            ],
-            "description": "Settings configured for email notifications about discovery results.",
-            "nullable": true
+            ]
           },
           "deploymentSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for Veeam backup agent deployment.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsDiscoveryRuleDeploymentSettings"
               }
-            ],
-            "description": "Settings configured for Veeam backup agent deployment.",
-            "nullable": true
+            ]
           },
           "scheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery scheduling settings.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleScheduleSettings"
               }
-            ],
-            "description": "Discovery scheduling settings.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           }
         }
       },
@@ -205667,45 +205524,41 @@
             "description": "Credentials required to access discovered computers."
           },
           "filter": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery filter.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleFilter"
               }
-            ],
-            "description": "Discovery filter.",
-            "nullable": true
+            ]
           },
           "notificationSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for email notifications about discovery results.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleNotificationSettings"
               }
-            ],
-            "description": "Settings configured for email notifications about discovery results.",
-            "nullable": true
+            ]
           },
           "deploymentSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for Veeam backup agent deployment.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxDiscoveryRuleDeploymentSettings"
               }
-            ],
-            "description": "Settings configured for Veeam backup agent deployment.",
-            "nullable": true
+            ]
           },
           "scheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery scheduling settings.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleScheduleSettings"
               }
-            ],
-            "description": "Discovery scheduling settings.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           }
         }
       },
@@ -205803,45 +205656,41 @@
             "description": "Credentials of an account with Local Administrator permissions on discovered computers."
           },
           "filter": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery filter.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleFilter"
               }
-            ],
-            "description": "Discovery filter.",
-            "nullable": true
+            ]
           },
           "notificationSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for email notifications about discovery results.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleNotificationSettings"
               }
-            ],
-            "description": "Settings configured for email notifications about discovery results.",
-            "nullable": true
+            ]
           },
           "deploymentSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for Veeam backup agent deployment.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsDiscoveryRuleDeploymentSettings"
               }
-            ],
-            "description": "Settings configured for Veeam backup agent deployment.",
-            "nullable": true
+            ]
           },
           "scheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery scheduling settings.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleScheduleSettings"
               }
-            ],
-            "description": "Discovery scheduling settings.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           }
         }
       },
@@ -205881,45 +205730,41 @@
             "description": "Credentials required to access discovered computers."
           },
           "filter": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery filter.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleFilter"
               }
-            ],
-            "description": "Discovery filter.",
-            "nullable": true
+            ]
           },
           "notificationSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for email notifications about discovery results.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleNotificationSettings"
               }
-            ],
-            "description": "Settings configured for email notifications about discovery results.",
-            "nullable": true
+            ]
           },
           "deploymentSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for Veeam backup agent deployment.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/LinuxDiscoveryRuleDeploymentSettings"
               }
-            ],
-            "description": "Settings configured for Veeam backup agent deployment.",
-            "nullable": true
+            ]
           },
           "scheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery scheduling settings.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleScheduleSettings"
               }
-            ],
-            "description": "Discovery scheduling settings.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           }
         }
       },
@@ -206026,45 +205871,41 @@
             "description": "Credentials of an account with Local Administrator permissions on discovered computers."
           },
           "filter": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery filter.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleFilter"
               }
-            ],
-            "description": "Discovery filter.",
-            "nullable": true
+            ]
           },
           "notificationSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for email notifications about discovery results.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleNotificationSettings"
               }
-            ],
-            "description": "Settings configured for email notifications about discovery results.",
-            "nullable": true
+            ]
           },
           "deploymentSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings configured for Veeam backup agent deployment.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/WindowsDiscoveryRuleDeploymentSettings"
               }
-            ],
-            "description": "Settings configured for Veeam backup agent deployment.",
-            "nullable": true
+            ]
           },
           "scheduleSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Discovery scheduling settings.",
+            "nullable": true,
+            "x-veeam-create-by-default": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleScheduleSettings"
               }
-            ],
-            "description": "Discovery scheduling settings.",
-            "nullable": true,
-            "x-veeam-create-by-default": true
+            ]
           }
         }
       },
@@ -206173,14 +206014,13 @@
             "default": true
           },
           "backupAgentSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Veeam backup agent settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupAgentSettings"
               }
-            ],
-            "description": "Veeam backup agent settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -206361,14 +206201,13 @@
             "default": true
           },
           "backupAgentSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Veeam backup agent settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupAgentSettings"
               }
-            ],
-            "description": "Veeam backup agent settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -206660,14 +206499,13 @@
         "type": "object",
         "properties": {
           "credential": {
-            "type": "object",
-            "allOf": [
+            "description": "OAuth 2.0 pair of tokens.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/OAuth2Credential"
               }
-            ],
-            "description": "OAuth 2.0 pair of tokens.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -206752,14 +206590,13 @@
             "description": "User profile."
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "User credentials.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/CredentialsInfo"
               }
-            ],
-            "description": "User credentials.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -206925,14 +206762,13 @@
             "description": "User credentials."
           },
           "backupResource": {
-            "type": "object",
-            "allOf": [
+            "description": "Backup resource configured for a subtenant account.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/UserBackupResourceInput"
               }
-            ],
-            "description": "Backup resource configured for a subtenant account.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -208136,14 +207972,13 @@
         "type": "object",
         "properties": {
           "pagingInfo": {
-            "type": "object",
-            "allOf": [
+            "description": "Paging information.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/PagingInformation"
               }
-            ],
-            "description": "Paging information.",
-            "nullable": true
+            ]
           }
         },
         "nullable": true,
@@ -208254,24 +208089,22 @@
             "default": false
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials required to access discovered computers.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DomainCredentials"
               }
-            ],
-            "description": "Credentials required to access discovered computers.",
-            "nullable": true
+            ]
           },
           "backupAgentSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Veeam backup agent global settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupAgentSettings"
               }
-            ],
-            "description": "Veeam backup agent global settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -208565,14 +208398,13 @@
             "description": "License settings."
           },
           "credentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials required to access the target server. Credentials are optional if the service provider management agent is installed on the server.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/VbrDeploymentCredentials"
               }
-            ],
-            "description": "Credentials required to access the target server. Credentials are optional if the service provider management agent is installed on the server.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -208603,14 +208435,13 @@
         "type": "object",
         "properties": {
           "distribution": {
-            "type": "object",
-            "allOf": [
+            "description": "Path to the Veeam Backup & Replication setup file.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/VbrDeploymentDistributionSource"
               }
-            ],
-            "description": "Path to the Veeam Backup & Replication setup file.",
-            "nullable": true
+            ]
           },
           "usePredownloadedIso": {
             "type": "boolean",
@@ -208637,14 +208468,13 @@
             "nullable": true
           },
           "adminCredentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Service account credentials.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/ManagementAgentCredentials"
               }
-            ],
-            "description": "Service account credentials.",
-            "nullable": true
+            ]
           }
         },
         "description": "If the `distribution` and `usePredownloadedIso` properties have the `null` value, the most recent version of Veeam Backup & Replication will be downloaded automatically."
@@ -211593,15 +211423,14 @@
             "readOnly": true
           },
           "backupServer": {
-            "type": "object",
-            "allOf": [
+            "description": "Information about a Veeam Backup & Replication server.\n> If management agent is not installed on this server, the property value is `null`.'\n",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServer"
               }
-            ],
-            "description": "Information about a Veeam Backup & Replication server.\n> If management agent is not installed on this server, the property value is `null`.'\n",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         },
         "externalDocs": {
@@ -211899,14 +211728,13 @@
         "type": "object",
         "properties": {
           "distribution": {
-            "type": "object",
-            "allOf": [
+            "description": "Path to the Veeam ONE setup file.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/VOneDeploymentDistributionSource"
               }
-            ],
-            "description": "Path to the Veeam ONE setup file.",
-            "nullable": true
+            ]
           },
           "usePredownloadedIso": {
             "type": "boolean",
@@ -211933,14 +211761,13 @@
             "nullable": true
           },
           "adminCredentials": {
-            "type": "object",
-            "allOf": [
+            "description": "Service account credentials.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/ManagementAgentCredentials"
               }
-            ],
-            "description": "Service account credentials.",
-            "nullable": true
+            ]
           }
         },
         "description": "Deployment configuration.\n> If the `distribution` and `usePredownloadedIso` properties have the `null` value, the most recent version of Veeam ONE will be downloaded automatically.      \n"
@@ -212462,15 +212289,14 @@
             "readOnly": true
           },
           "_embedded": {
-            "type": "object",
-            "allOf": [
+            "description": "Detailed information about a Microsoft organization.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OrganizationBaseEmbedded"
               }
-            ],
-            "description": "Detailed information about a Microsoft organization.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         }
       },
@@ -212478,26 +212304,24 @@
         "type": "object",
         "properties": {
           "organizationDetails": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft organization details.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OrganizationDetails"
               }
-            ],
-            "description": "Microsoft organization details.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "vb365Server": {
-            "type": "object",
-            "allOf": [
+            "description": "Information on a Veeam Backup for Microsoft 365 server.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Server"
               }
-            ],
-            "description": "Information on a Veeam Backup for Microsoft 365 server.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         }
       },
@@ -212505,37 +212329,34 @@
         "type": "object",
         "properties": {
           "microsoft365OrganizationDetails": {
-            "type": "object",
-            "allOf": [
+            "description": "Detailed information about a Microsoft 365 organization.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Microsoft365Organization"
               }
-            ],
-            "description": "Detailed information about a Microsoft 365 organization.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "onPremisesOrganizationDetails": {
-            "type": "object",
-            "allOf": [
+            "description": "Detailed information about an on-premises Microsoft organization.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OnPremisesMicrosoftOrganization"
               }
-            ],
-            "description": "Detailed information about an on-premises Microsoft organization.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "hybridOrganizationDetails": {
-            "type": "object",
-            "allOf": [
+            "description": "Detailed information about a hybrid Microsoft organization.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365HybridOrganization"
               }
-            ],
-            "description": "Detailed information about a hybrid Microsoft organization.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         }
       },
@@ -212579,15 +212400,14 @@
             "$ref": "#/components/schemas/Vb365OrganizationRegion"
           },
           "_embedded": {
-            "type": "object",
-            "allOf": [
+            "description": "Information about a source Microsoft organization.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OrganizationChildrenEmbedded"
               }
-            ],
-            "description": "Information about a source Microsoft organization.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         }
       },
@@ -212595,34 +212415,31 @@
         "type": "object",
         "properties": {
           "modernAppOnlyAuthenticationSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings for modern app-only authentication.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Microsoft365ModernAppOnlyAuthenticationConnectionSettings"
               }
-            ],
-            "description": "Settings for modern app-only authentication.",
-            "nullable": true
+            ]
           },
           "modernAuthenticationWithLegacyProtocolsSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings for modern authentication and MFA-enabled service account with enabled legacy protocol.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsConnectionSettings"
               }
-            ],
-            "description": "Settings for modern authentication and MFA-enabled service account with enabled legacy protocol.",
-            "nullable": true
+            ]
           },
           "basicAuthenticationSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Settings for basic authentication.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Microsoft365BasicAuthenticationConnectionSettings"
               }
-            ],
-            "description": "Settings for basic authentication.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -212674,24 +212491,22 @@
             "readOnly": true
           },
           "sharePointSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft SharePoint Online connection settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings"
               }
-            ],
-            "description": "Microsoft SharePoint Online connection settings.",
-            "nullable": true
+            ]
           },
           "exchangeSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft Exchange Online connection settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Microsoft365ModernAppOnlyAuthenticationExchangeConnectionSettings"
               }
-            ],
-            "description": "Microsoft Exchange Online connection settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -212699,24 +212514,22 @@
         "type": "object",
         "properties": {
           "sharePointSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft SharePoint Online connection settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings"
               }
-            ],
-            "description": "Microsoft SharePoint Online connection settings.",
-            "nullable": true
+            ]
           },
           "exchangeSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft Exchange Online connection settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Microsoft365ModernAuthenticationWithLegacyProtocolsCommonConnectionSettings"
               }
-            ],
-            "description": "Microsoft Exchange Online connection settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -212724,24 +212537,22 @@
         "type": "object",
         "properties": {
           "sharePointSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft SharePoint Online connection settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Microsoft365BasicAuthenticationCommonConnectionSettings"
               }
-            ],
-            "description": "Microsoft SharePoint Online connection settings.",
-            "nullable": true
+            ]
           },
           "exchangeSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft Exchange Online connection settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365Microsoft365BasicAuthenticationCommonConnectionSettings"
               }
-            ],
-            "description": "Microsoft Exchange Online connection settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -212882,35 +212693,32 @@
             "description": "Name of an on-premises Microsoft organization."
           },
           "sharePointSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft SharePoint Online connection settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OnPremisesMicrosoftSharePointSettings"
               }
-            ],
-            "description": "Microsoft SharePoint Online connection settings.",
-            "nullable": true
+            ]
           },
           "exchangeSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft Exchange Online connection settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OnPremisesMicrosoftExchangeSettings"
               }
-            ],
-            "description": "Microsoft Exchange Online connection settings.",
-            "nullable": true
+            ]
           },
           "_embedded": {
-            "type": "object",
-            "allOf": [
+            "description": "Information about a source Microsoft organization.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OrganizationChildrenEmbedded"
               }
-            ],
-            "description": "Information about a source Microsoft organization.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         }
       },
@@ -213046,35 +212854,32 @@
             "$ref": "#/components/schemas/Vb365OrganizationRegion"
           },
           "sharePointSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft SharePoint Online connection settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OnPremisesMicrosoftSharePointSettings"
               }
-            ],
-            "description": "Microsoft SharePoint Online connection settings.",
-            "nullable": true
+            ]
           },
           "exchangeSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft Exchange Online connection settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OnPremisesMicrosoftExchangeSettings"
               }
-            ],
-            "description": "Microsoft Exchange Online connection settings.",
-            "nullable": true
+            ]
           },
           "_embedded": {
-            "type": "object",
-            "allOf": [
+            "description": "Information about a source Microsoft organization.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OrganizationChildrenEmbedded"
               }
-            ],
-            "description": "Information about a source Microsoft organization.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         }
       },
@@ -213082,15 +212887,14 @@
         "type": "object",
         "properties": {
           "organizationBase": {
-            "type": "object",
-            "allOf": [
+            "description": "Resource representation of a source Microsoft organization.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365OrganizationBase"
               }
-            ],
-            "description": "Resource representation of a source Microsoft organization.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         }
       },
@@ -213706,14 +213510,13 @@
             "x-veeam-empty-array-by-default": true
           },
           "schedulePolicy": {
-            "type": "object",
-            "allOf": [
+            "description": "Schedule settings of a Veeam Backup for Microsoft 365 backup copy job.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365CopyJobSchedulePolicy"
               }
-            ],
-            "description": "Schedule settings of a Veeam Backup for Microsoft 365 backup copy job.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -213784,14 +213587,13 @@
             "default": false
           },
           "backupWindowSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Backup window settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365BackupWindowSettings"
               }
-            ],
-            "description": "Backup window settings.",
-            "nullable": true
+            ]
           },
           "dailyTime": {
             "type": "string",
@@ -213956,14 +213758,13 @@
             "x-veeam-empty-array-by-default": true
           },
           "schedulePolicy": {
-            "type": "object",
-            "allOf": [
+            "description": "Backup job schedule settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365BackupJobSchedulePolicy"
               }
-            ],
-            "description": "Backup job schedule settings.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -214096,44 +213897,40 @@
             "default": false
           },
           "site": {
-            "type": "object",
-            "allOf": [
+            "description": "Site data.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365JobItemSite"
               }
-            ],
-            "description": "Site data.",
-            "nullable": true
+            ]
           },
           "team": {
-            "type": "object",
-            "allOf": [
+            "description": "Microsoft Teams data.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365JobItemTeam"
               }
-            ],
-            "description": "Microsoft Teams data.",
-            "nullable": true
+            ]
           },
           "user": {
-            "type": "object",
-            "allOf": [
+            "description": "User data.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365JobItemUser"
               }
-            ],
-            "description": "User data.",
-            "nullable": true
+            ]
           },
           "group": {
-            "type": "object",
-            "allOf": [
+            "description": "Group data.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365JobItemGroup"
               }
-            ],
-            "description": "Group data.",
-            "nullable": true
+            ]
           }
         }
       },
@@ -214423,24 +214220,22 @@
             "default": false
           },
           "backupWindowSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Backup window settings.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365BackupWindowSettings"
               }
-            ],
-            "description": "Backup window settings.",
-            "nullable": true
+            ]
           },
           "periodicallyWindowSettings": {
-            "type": "object",
-            "allOf": [
+            "description": "Backup window settings for periodically running jobs.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/Vb365BackupWindowSettings"
               }
-            ],
-            "description": "Backup window settings for periodically running jobs.",
-            "nullable": true
+            ]
           },
           "periodicallyWindowEnabled": {
             "type": "boolean",
@@ -219717,14 +219512,13 @@
             "readOnly": true
           },
           "linuxCredentialsDetails": {
-            "type": "object",
-            "allOf": [
+            "description": "Details of credentials used to access Linux computers.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerCredentialsRecordLinuxDetails"
               }
-            ],
-            "description": "Details of credentials used to access Linux computers.",
-            "nullable": true
+            ]
           }
         },
         "description": "Veeam Backup & Replication credentials.",
@@ -220254,24 +220048,22 @@
         "type": "object",
         "properties": {
           "preCommand": {
-            "type": "object",
-            "allOf": [
+            "description": "Script executed before a backup job.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerScriptCommand"
               }
-            ],
-            "description": "Script executed before a backup job.",
-            "nullable": true
+            ]
           },
           "postCommand": {
-            "type": "object",
-            "allOf": [
+            "description": "Script executed after a backup job.",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerScriptCommand"
               }
-            ],
-            "description": "Script executed after a backup job.",
-            "nullable": true
+            ]
           },
           "periodicityType": {
             "$ref": "#/components/schemas/BackupServerScriptPeriodicityType"
@@ -221768,14 +221560,13 @@
             "nullable": true
           },
           "serviceAccount": {
-            "type": "object",
-            "allOf": [
+            "description": "Credentials of an account with Local Administrator permissions on discovered computers.\n> The null value indicates that management agent credentials will be used as service account credentials.\n",
+            "nullable": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DiscoveryRuleCredentials"
               }
-            ],
-            "description": "Credentials of an account with Local Administrator permissions on discovered computers.\n> The null value indicates that management agent credentials will be used as service account credentials.\n",
-            "nullable": true
+            ]
           }
         }
       },
@@ -222051,48 +221842,44 @@
             "readOnly": true
           },
           "dailyScheduleOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Daily schedule settings.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerJobScheduleOptionsDaily"
               }
-            ],
-            "description": "Daily schedule settings.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "monthlyScheduleOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Monthly schedule settings.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerJobScheduleOptionsMonthly"
               }
-            ],
-            "description": "Monthly schedule settings.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "periodicallyScheduleOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Periodical schedule settings.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerJobScheduleOptionsPeriodically"
               }
-            ],
-            "description": "Periodical schedule settings.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "backupWindowOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Backup window settings.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerJobScheduleOptionsBackupWindow"
               }
-            ],
-            "description": "Backup window settings.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "continuousScheduleEnabled": {
             "type": "boolean",
@@ -222100,15 +221887,14 @@
             "readOnly": true
           },
           "chainingOptions": {
-            "type": "object",
-            "allOf": [
+            "description": "Job chaining settings.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/BackupServerJobScheduleOptionsChaining"
               }
-            ],
-            "description": "Job chaining settings.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         },
         "readOnly": true
@@ -222688,48 +222474,44 @@
         "type": "object",
         "properties": {
           "country": {
-            "type": "object",
-            "allOf": [
+            "description": "Country where a storage vault is located.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/VdcVaultCountry"
               }
-            ],
-            "description": "Country where a storage vault is located.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "dataCenter": {
-            "type": "object",
-            "allOf": [
+            "description": "Veeam Data Cloud Vault datacenter.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/VdcVaultDataCenter"
               }
-            ],
-            "description": "Veeam Data Cloud Vault datacenter.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "tenant": {
-            "type": "object",
-            "allOf": [
+            "description": "Veeam Data Cloud Vault tenant.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/VdcVaultTenant"
               }
-            ],
-            "description": "Veeam Data Cloud Vault tenant.",
-            "nullable": true,
-            "readOnly": true
+            ]
           },
           "subscription": {
-            "type": "object",
-            "allOf": [
+            "description": "Veeam Data Cloud Vault subscription.",
+            "nullable": true,
+            "readOnly": true,
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/VdcVaultSubscription"
               }
-            ],
-            "description": "Veeam Data Cloud Vault subscription.",
-            "nullable": true,
-            "readOnly": true
+            ]
           }
         },
         "nullable": true,

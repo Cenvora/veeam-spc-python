@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -27,7 +27,9 @@ class Saml2CompatibilityConfiguration:
 
     ignore_missing_in_response_to: bool | Unset = False
     ignore_authentication_context_in_response: bool | None | Unset = UNSET
-    unpack_entities_descriptor_in_identity_provider_metadata: bool | None | Unset = UNSET
+    unpack_entities_descriptor_in_identity_provider_metadata: bool | None | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,10 +39,14 @@ class Saml2CompatibilityConfiguration:
         if isinstance(self.ignore_authentication_context_in_response, Unset):
             ignore_authentication_context_in_response = UNSET
         else:
-            ignore_authentication_context_in_response = self.ignore_authentication_context_in_response
+            ignore_authentication_context_in_response = (
+                self.ignore_authentication_context_in_response
+            )
 
         unpack_entities_descriptor_in_identity_provider_metadata: bool | None | Unset
-        if isinstance(self.unpack_entities_descriptor_in_identity_provider_metadata, Unset):
+        if isinstance(
+            self.unpack_entities_descriptor_in_identity_provider_metadata, Unset
+        ):
             unpack_entities_descriptor_in_identity_provider_metadata = UNSET
         else:
             unpack_entities_descriptor_in_identity_provider_metadata = (
@@ -53,7 +59,9 @@ class Saml2CompatibilityConfiguration:
         if ignore_missing_in_response_to is not UNSET:
             field_dict["ignoreMissingInResponseTo"] = ignore_missing_in_response_to
         if ignore_authentication_context_in_response is not UNSET:
-            field_dict["ignoreAuthenticationContextInResponse"] = ignore_authentication_context_in_response
+            field_dict["ignoreAuthenticationContextInResponse"] = (
+                ignore_authentication_context_in_response
+            )
         if unpack_entities_descriptor_in_identity_provider_metadata is not UNSET:
             field_dict["unpackEntitiesDescriptorInIdentityProviderMetadata"] = (
                 unpack_entities_descriptor_in_identity_provider_metadata
@@ -62,22 +70,28 @@ class Saml2CompatibilityConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         ignore_missing_in_response_to = d.pop("ignoreMissingInResponseTo", UNSET)
 
-        def _parse_ignore_authentication_context_in_response(data: object) -> bool | None | Unset:
+        def _parse_ignore_authentication_context_in_response(
+            data: object,
+        ) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(bool | None | Unset, data)
 
-        ignore_authentication_context_in_response = _parse_ignore_authentication_context_in_response(
-            d.pop("ignoreAuthenticationContextInResponse", UNSET)
+        ignore_authentication_context_in_response = (
+            _parse_ignore_authentication_context_in_response(
+                d.pop("ignoreAuthenticationContextInResponse", UNSET)
+            )
         )
 
-        def _parse_unpack_entities_descriptor_in_identity_provider_metadata(data: object) -> bool | None | Unset:
+        def _parse_unpack_entities_descriptor_in_identity_provider_metadata(
+            data: object,
+        ) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

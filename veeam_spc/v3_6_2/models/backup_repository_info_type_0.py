@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_repository_info_type_0_status import BackupRepositoryInfoType0Status
+from ..models.backup_repository_info_type_0_status import (
+    BackupRepositoryInfoType0Status,
+)
 from ..models.backup_repository_info_type_0_type import BackupRepositoryInfoType0Type
 from ..types import UNSET, Unset
 
@@ -198,7 +200,7 @@ class BackupRepositoryInfoType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_parent_repository_uid(data: object) -> None | Unset | UUID:
@@ -216,7 +218,9 @@ class BackupRepositoryInfoType0:
                 pass
             return cast(None | Unset | UUID, data)
 
-        parent_repository_uid = _parse_parent_repository_uid(d.pop("parentRepositoryUid", UNSET))
+        parent_repository_uid = _parse_parent_repository_uid(
+            d.pop("parentRepositoryUid", UNSET)
+        )
 
         def _parse_per_vm_backup_files(data: object) -> bool | None | Unset:
             if data is None:
@@ -225,7 +229,9 @@ class BackupRepositoryInfoType0:
                 return data
             return cast(bool | None | Unset, data)
 
-        per_vm_backup_files = _parse_per_vm_backup_files(d.pop("perVMBackupFiles", UNSET))
+        per_vm_backup_files = _parse_per_vm_backup_files(
+            d.pop("perVMBackupFiles", UNSET)
+        )
 
         def _parse_capacity(data: object) -> int | None | Unset:
             if data is None:
@@ -276,7 +282,9 @@ class BackupRepositoryInfoType0:
                 return data
             return cast(bool | None | Unset, data)
 
-        is_immutability_enabled = _parse_is_immutability_enabled(d.pop("isImmutabilityEnabled", UNSET))
+        is_immutability_enabled = _parse_is_immutability_enabled(
+            d.pop("isImmutabilityEnabled", UNSET)
+        )
 
         def _parse_immutability_interval(data: object) -> int | None | Unset:
             if data is None:
@@ -285,7 +293,9 @@ class BackupRepositoryInfoType0:
                 return data
             return cast(int | None | Unset, data)
 
-        immutability_interval = _parse_immutability_interval(d.pop("immutabilityInterval", UNSET))
+        immutability_interval = _parse_immutability_interval(
+            d.pop("immutabilityInterval", UNSET)
+        )
 
         _type_ = d.pop("type", UNSET)
         type_: BackupRepositoryInfoType0Type | Unset
@@ -309,7 +319,9 @@ class BackupRepositoryInfoType0:
                 pass
             return cast(None | Unset | UUID, data)
 
-        cloud_repository_uid = _parse_cloud_repository_uid(d.pop("cloudRepositoryUid", UNSET))
+        cloud_repository_uid = _parse_cloud_repository_uid(
+            d.pop("cloudRepositoryUid", UNSET)
+        )
 
         path = d.pop("path", UNSET)
 

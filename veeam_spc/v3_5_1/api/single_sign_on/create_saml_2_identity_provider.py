@@ -1,11 +1,14 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.create_saml_2_identity_provider_response_200 import CreateSaml2IdentityProviderResponse200
+from ...models.create_saml_2_identity_provider_response_200 import (
+    CreateSaml2IdentityProviderResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...models.identity_provider_settings import IdentityProviderSettings
 from ...types import UNSET, Response, Unset
@@ -15,8 +18,8 @@ def _get_kwargs(
     organization_uid: UUID,
     *,
     body: IdentityProviderSettings,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -27,7 +30,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/organizations/{organization_uid}/identityProviders/saml2",
+        "url": "/organizations/{organization_uid}/identityProviders/saml2".format(
+            organization_uid=quote(str(organization_uid), safe=""),
+        ),
     }
 
     _kwargs["json"] = body.to_dict()
@@ -39,8 +44,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CreateSaml2IdentityProviderResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CreateSaml2IdentityProviderResponse200 | ErrorResponse:
     if response.status_code == 200:
         response_200 = CreateSaml2IdentityProviderResponse200.from_dict(response.json())
 
@@ -56,8 +61,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CreateSaml2IdentityProviderResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CreateSaml2IdentityProviderResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,12 +74,12 @@ def _build_response(
 def sync_detailed(
     organization_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: IdentityProviderSettings,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateSaml2IdentityProviderResponse200, ErrorResponse]]:
-    r"""Create SAML2 Identity Provider
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateSaml2IdentityProviderResponse200 | ErrorResponse]:
+    """Create SAML2 Identity Provider
 
      Creates a new SAML2 identity provider.
     > Before you create a new SAML2 identity provider for a company you must generate a company portal
@@ -82,24 +87,24 @@ def sync_detailed(
 
     Args:
         organization_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (IdentityProviderSettings):  Example: {'name': 'myadfs', 'displayName': 'Microsoft
             Entra ID Federation Services', 'template': 'ADFS', 'type': 'SAML2',
             'configurationValidationSucceeded': True, 'errorMessage': None, 'configuration':
-            '<identityProvider>\n  <saml2 entityId="http://vac.myserver.com/Saml2/myadfs/"
-            returnUrl="http://vac.myserver.com/Saml2/myadfs/">\n    <federations>\n      <add metadata
-            Location="https://adfs.mydomain.com/federationmetadata/2007-06/federationmetadata.xml"\n
-            allowUnsolicitedAuthnResponse="true" />\n    </federations>\n
-            </saml2>\n</identityProvider>\n', 'rulesCount': 1, 'configurationCompleted': True,
-            'enabled': True}.
+            '<identityProvider>\\n  <saml2 entityId="http://vac.myserver.com/Saml2/myadfs/"
+            returnUrl="http://vac.myserver.com/Saml2/myadfs/">\\n    <federations>\\n      <add
+            metadataLocation="https://adfs.mydomain.com/federationmetadata/2007-06/feder
+            ationmetadata.xml"\\n       allowUnsolicitedAuthnResponse="true" />\\n
+            </federations>\\n  </saml2>\\n</identityProvider>\\n', 'rulesCount': 1,
+            'configurationCompleted': True, 'enabled': True}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateSaml2IdentityProviderResponse200, ErrorResponse]]
+        Response[Any | CreateSaml2IdentityProviderResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -119,12 +124,12 @@ def sync_detailed(
 def sync(
     organization_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: IdentityProviderSettings,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateSaml2IdentityProviderResponse200, ErrorResponse]]:
-    r"""Create SAML2 Identity Provider
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateSaml2IdentityProviderResponse200 | ErrorResponse | None:
+    """Create SAML2 Identity Provider
 
      Creates a new SAML2 identity provider.
     > Before you create a new SAML2 identity provider for a company you must generate a company portal
@@ -132,24 +137,24 @@ def sync(
 
     Args:
         organization_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (IdentityProviderSettings):  Example: {'name': 'myadfs', 'displayName': 'Microsoft
             Entra ID Federation Services', 'template': 'ADFS', 'type': 'SAML2',
             'configurationValidationSucceeded': True, 'errorMessage': None, 'configuration':
-            '<identityProvider>\n  <saml2 entityId="http://vac.myserver.com/Saml2/myadfs/"
-            returnUrl="http://vac.myserver.com/Saml2/myadfs/">\n    <federations>\n      <add metadata
-            Location="https://adfs.mydomain.com/federationmetadata/2007-06/federationmetadata.xml"\n
-            allowUnsolicitedAuthnResponse="true" />\n    </federations>\n
-            </saml2>\n</identityProvider>\n', 'rulesCount': 1, 'configurationCompleted': True,
-            'enabled': True}.
+            '<identityProvider>\\n  <saml2 entityId="http://vac.myserver.com/Saml2/myadfs/"
+            returnUrl="http://vac.myserver.com/Saml2/myadfs/">\\n    <federations>\\n      <add
+            metadataLocation="https://adfs.mydomain.com/federationmetadata/2007-06/feder
+            ationmetadata.xml"\\n       allowUnsolicitedAuthnResponse="true" />\\n
+            </federations>\\n  </saml2>\\n</identityProvider>\\n', 'rulesCount': 1,
+            'configurationCompleted': True, 'enabled': True}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateSaml2IdentityProviderResponse200, ErrorResponse]
+        Any | CreateSaml2IdentityProviderResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -164,12 +169,12 @@ def sync(
 async def asyncio_detailed(
     organization_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: IdentityProviderSettings,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateSaml2IdentityProviderResponse200, ErrorResponse]]:
-    r"""Create SAML2 Identity Provider
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateSaml2IdentityProviderResponse200 | ErrorResponse]:
+    """Create SAML2 Identity Provider
 
      Creates a new SAML2 identity provider.
     > Before you create a new SAML2 identity provider for a company you must generate a company portal
@@ -177,24 +182,24 @@ async def asyncio_detailed(
 
     Args:
         organization_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (IdentityProviderSettings):  Example: {'name': 'myadfs', 'displayName': 'Microsoft
             Entra ID Federation Services', 'template': 'ADFS', 'type': 'SAML2',
             'configurationValidationSucceeded': True, 'errorMessage': None, 'configuration':
-            '<identityProvider>\n  <saml2 entityId="http://vac.myserver.com/Saml2/myadfs/"
-            returnUrl="http://vac.myserver.com/Saml2/myadfs/">\n    <federations>\n      <add metadata
-            Location="https://adfs.mydomain.com/federationmetadata/2007-06/federationmetadata.xml"\n
-            allowUnsolicitedAuthnResponse="true" />\n    </federations>\n
-            </saml2>\n</identityProvider>\n', 'rulesCount': 1, 'configurationCompleted': True,
-            'enabled': True}.
+            '<identityProvider>\\n  <saml2 entityId="http://vac.myserver.com/Saml2/myadfs/"
+            returnUrl="http://vac.myserver.com/Saml2/myadfs/">\\n    <federations>\\n      <add
+            metadataLocation="https://adfs.mydomain.com/federationmetadata/2007-06/feder
+            ationmetadata.xml"\\n       allowUnsolicitedAuthnResponse="true" />\\n
+            </federations>\\n  </saml2>\\n</identityProvider>\\n', 'rulesCount': 1,
+            'configurationCompleted': True, 'enabled': True}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateSaml2IdentityProviderResponse200, ErrorResponse]]
+        Response[Any | CreateSaml2IdentityProviderResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -212,12 +217,12 @@ async def asyncio_detailed(
 async def asyncio(
     organization_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: IdentityProviderSettings,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateSaml2IdentityProviderResponse200, ErrorResponse]]:
-    r"""Create SAML2 Identity Provider
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateSaml2IdentityProviderResponse200 | ErrorResponse | None:
+    """Create SAML2 Identity Provider
 
      Creates a new SAML2 identity provider.
     > Before you create a new SAML2 identity provider for a company you must generate a company portal
@@ -225,24 +230,24 @@ async def asyncio(
 
     Args:
         organization_uid (UUID):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (IdentityProviderSettings):  Example: {'name': 'myadfs', 'displayName': 'Microsoft
             Entra ID Federation Services', 'template': 'ADFS', 'type': 'SAML2',
             'configurationValidationSucceeded': True, 'errorMessage': None, 'configuration':
-            '<identityProvider>\n  <saml2 entityId="http://vac.myserver.com/Saml2/myadfs/"
-            returnUrl="http://vac.myserver.com/Saml2/myadfs/">\n    <federations>\n      <add metadata
-            Location="https://adfs.mydomain.com/federationmetadata/2007-06/federationmetadata.xml"\n
-            allowUnsolicitedAuthnResponse="true" />\n    </federations>\n
-            </saml2>\n</identityProvider>\n', 'rulesCount': 1, 'configurationCompleted': True,
-            'enabled': True}.
+            '<identityProvider>\\n  <saml2 entityId="http://vac.myserver.com/Saml2/myadfs/"
+            returnUrl="http://vac.myserver.com/Saml2/myadfs/">\\n    <federations>\\n      <add
+            metadataLocation="https://adfs.mydomain.com/federationmetadata/2007-06/feder
+            ationmetadata.xml"\\n       allowUnsolicitedAuthnResponse="true" />\\n
+            </federations>\\n  </saml2>\\n</identityProvider>\\n', 'rulesCount': 1,
+            'configurationCompleted': True, 'enabled': True}.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateSaml2IdentityProviderResponse200, ErrorResponse]
+        Any | CreateSaml2IdentityProviderResponse200 | ErrorResponse
     """
 
     return (

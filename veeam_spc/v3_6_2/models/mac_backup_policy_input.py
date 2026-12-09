@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -92,7 +92,7 @@ class MacBackupPolicyInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mac_backup_job_configuration import MacBackupJobConfiguration
 
         d = dict(src_dict)
@@ -102,7 +102,9 @@ class MacBackupPolicyInput:
 
         access_mode = BackupPolicyAccessMode(d.pop("accessMode"))
 
-        job_configuration = MacBackupJobConfiguration.from_dict(d.pop("jobConfiguration"))
+        job_configuration = MacBackupJobConfiguration.from_dict(
+            d.pop("jobConfiguration")
+        )
 
         description = d.pop("description", UNSET)
 
@@ -117,7 +119,9 @@ class MacBackupPolicyInput:
                 return data
             return cast(int | None | Unset, data)
 
-        repository_quota_gb = _parse_repository_quota_gb(d.pop("repositoryQuotaGb", UNSET))
+        repository_quota_gb = _parse_repository_quota_gb(
+            d.pop("repositoryQuotaGb", UNSET)
+        )
 
         mac_backup_policy_input = cls(
             name=name,

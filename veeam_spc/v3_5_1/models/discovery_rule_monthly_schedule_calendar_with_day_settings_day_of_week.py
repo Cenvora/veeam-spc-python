@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek(str, Enum):
+class DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsDayOfWeek(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LocalUserRuleTypeReadOnly(str, Enum):
+class LocalUserRuleTypeReadOnly(StrEnum):
     WINNTGROUP = "winNTGroup"
     WINNTUSER = "winNTUser"
 

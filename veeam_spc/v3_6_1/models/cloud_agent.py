@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,52 +18,53 @@ class CloudAgent:
 
     Attributes:
         site_name (str): Name of a Veeam Cloud Connect site.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect server on which a management agent is
-            installed.
-        description (Union[None, Unset, str]): Description of a Veeam Cloud Connect site.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent.
-        maintenance_mode_is_enabled (Union[Unset, bool]): Indicates whether the maintenance mode is enabled for a Veeam
-            Cloud Connect site.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect server on which a management agent is installed.
+        description (None | str | Unset): Description of a Veeam Cloud Connect site.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent.
+        maintenance_mode_is_enabled (bool | Unset): Indicates whether the maintenance mode is enabled for a Veeam Cloud
+            Connect site.
             > Can be changed by performing the `SetSiteMaintenanceMode` operation.
-        tenant_management_in_cloud_connect_is_enabled (Union[Unset, bool]): Indicates whether tenant and cloud resource
+        tenant_management_in_cloud_connect_is_enabled (bool | Unset): Indicates whether tenant and cloud resource
             management in Veeam Service Provider Console and Veeam Backup & Replication console is allowed.
             > Can be changed by performing the `SetSiteTenantManagementMode` operation.
     """
 
     site_name: str
-    site_uid: Union[Unset, UUID] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
-    maintenance_mode_is_enabled: Union[Unset, bool] = UNSET
-    tenant_management_in_cloud_connect_is_enabled: Union[Unset, bool] = UNSET
+    site_uid: UUID | Unset = UNSET
+    description: None | str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
+    maintenance_mode_is_enabled: bool | Unset = UNSET
+    tenant_management_in_cloud_connect_is_enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         site_name = self.site_name
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
         maintenance_mode_is_enabled = self.maintenance_mode_is_enabled
 
-        tenant_management_in_cloud_connect_is_enabled = self.tenant_management_in_cloud_connect_is_enabled
+        tenant_management_in_cloud_connect_is_enabled = (
+            self.tenant_management_in_cloud_connect_is_enabled
+        )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -81,40 +84,42 @@ class CloudAgent:
         if maintenance_mode_is_enabled is not UNSET:
             field_dict["maintenanceModeIsEnabled"] = maintenance_mode_is_enabled
         if tenant_management_in_cloud_connect_is_enabled is not UNSET:
-            field_dict["tenantManagementInCloudConnectIsEnabled"] = tenant_management_in_cloud_connect_is_enabled
+            field_dict["tenantManagementInCloudConnectIsEnabled"] = (
+                tenant_management_in_cloud_connect_is_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         site_name = d.pop("siteName")
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:
@@ -122,7 +127,9 @@ class CloudAgent:
 
         maintenance_mode_is_enabled = d.pop("maintenanceModeIsEnabled", UNSET)
 
-        tenant_management_in_cloud_connect_is_enabled = d.pop("tenantManagementInCloudConnectIsEnabled", UNSET)
+        tenant_management_in_cloud_connect_is_enabled = d.pop(
+            "tenantManagementInCloudConnectIsEnabled", UNSET
+        )
 
         cloud_agent = cls(
             site_name=site_name,

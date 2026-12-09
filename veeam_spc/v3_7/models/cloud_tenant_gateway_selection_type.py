@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CloudTenantGatewaySelectionType(str, Enum):
+class CloudTenantGatewaySelectionType(StrEnum):
     GATEWAYPOOL = "GatewayPool"
     STANDALONEGATEWAYS = "StandaloneGateways"
     UNKNOWN = "Unknown"

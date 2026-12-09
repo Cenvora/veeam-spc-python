@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetBackupServerCredentialsByServerOrderColumn(str, Enum):
+class GetBackupServerCredentialsByServerOrderColumn(StrEnum):
     DESCRIPTION = "Description"
     USERNAME = "Username"
 

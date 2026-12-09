@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.windows_personal_files_backup_advanced_settings import WindowsPersonalFilesBackupAdvancedSettings
+    from ..models.windows_personal_files_backup_advanced_settings import (
+        WindowsPersonalFilesBackupAdvancedSettings,
+    )
 
 
 T = TypeVar("T", bound="WindowsFileLevelBackupSource")
@@ -38,7 +40,8 @@ class WindowsFileLevelBackupSource:
             all user settings and data.
             > Has the `true` value if the `osfilesIncluded` property has the `true` value.'
              Default: False.
-        personal_files_advanced_settings (WindowsPersonalFilesBackupAdvancedSettings | Unset):
+        personal_files_advanced_settings (None | Unset | WindowsPersonalFilesBackupAdvancedSettings): Advanced settings
+            for personal files included in the backup scope.
     """
 
     include_directories: list[str] | None | Unset = UNSET
@@ -48,10 +51,16 @@ class WindowsFileLevelBackupSource:
     osfiles_included: bool | Unset = False
     exclude_one_drive_folders: bool | Unset = False
     personal_files_included: bool | Unset = False
-    personal_files_advanced_settings: WindowsPersonalFilesBackupAdvancedSettings | Unset = UNSET
+    personal_files_advanced_settings: (
+        None | Unset | WindowsPersonalFilesBackupAdvancedSettings
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.windows_personal_files_backup_advanced_settings import (
+            WindowsPersonalFilesBackupAdvancedSettings,
+        )
+
         include_directories: list[str] | None | Unset
         if isinstance(self.include_directories, Unset):
             include_directories = UNSET
@@ -94,9 +103,18 @@ class WindowsFileLevelBackupSource:
 
         personal_files_included = self.personal_files_included
 
-        personal_files_advanced_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.personal_files_advanced_settings, Unset):
-            personal_files_advanced_settings = self.personal_files_advanced_settings.to_dict()
+        personal_files_advanced_settings: dict[str, Any] | None | Unset
+        if isinstance(self.personal_files_advanced_settings, Unset):
+            personal_files_advanced_settings = UNSET
+        elif isinstance(
+            self.personal_files_advanced_settings,
+            WindowsPersonalFilesBackupAdvancedSettings,
+        ):
+            personal_files_advanced_settings = (
+                self.personal_files_advanced_settings.to_dict()
+            )
+        else:
+            personal_files_advanced_settings = self.personal_files_advanced_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -116,13 +134,17 @@ class WindowsFileLevelBackupSource:
         if personal_files_included is not UNSET:
             field_dict["personalFilesIncluded"] = personal_files_included
         if personal_files_advanced_settings is not UNSET:
-            field_dict["personalFilesAdvancedSettings"] = personal_files_advanced_settings
+            field_dict["personalFilesAdvancedSettings"] = (
+                personal_files_advanced_settings
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_personal_files_backup_advanced_settings import WindowsPersonalFilesBackupAdvancedSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_personal_files_backup_advanced_settings import (
+            WindowsPersonalFilesBackupAdvancedSettings,
+        )
 
         d = dict(src_dict)
 
@@ -141,7 +163,9 @@ class WindowsFileLevelBackupSource:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        include_directories = _parse_include_directories(d.pop("includeDirectories", UNSET))
+        include_directories = _parse_include_directories(
+            d.pop("includeDirectories", UNSET)
+        )
 
         def _parse_exclude_directories(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -158,7 +182,9 @@ class WindowsFileLevelBackupSource:
                 pass
             return cast(list[str] | None | Unset, data)
 
-        exclude_directories = _parse_exclude_directories(d.pop("excludeDirectories", UNSET))
+        exclude_directories = _parse_exclude_directories(
+            d.pop("excludeDirectories", UNSET)
+        )
 
         def _parse_inclusion_masks(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -200,14 +226,28 @@ class WindowsFileLevelBackupSource:
 
         personal_files_included = d.pop("personalFilesIncluded", UNSET)
 
-        _personal_files_advanced_settings = d.pop("personalFilesAdvancedSettings", UNSET)
-        personal_files_advanced_settings: WindowsPersonalFilesBackupAdvancedSettings | Unset
-        if isinstance(_personal_files_advanced_settings, Unset):
-            personal_files_advanced_settings = UNSET
-        else:
-            personal_files_advanced_settings = WindowsPersonalFilesBackupAdvancedSettings.from_dict(
-                _personal_files_advanced_settings
-            )
+        def _parse_personal_files_advanced_settings(
+            data: object,
+        ) -> None | Unset | WindowsPersonalFilesBackupAdvancedSettings:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                personal_files_advanced_settings_type_0 = (
+                    WindowsPersonalFilesBackupAdvancedSettings.from_dict(data)
+                )
+
+                return personal_files_advanced_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsPersonalFilesBackupAdvancedSettings, data)
+
+        personal_files_advanced_settings = _parse_personal_files_advanced_settings(
+            d.pop("personalFilesAdvancedSettings", UNSET)
+        )
 
         windows_file_level_backup_source = cls(
             include_directories=include_directories,

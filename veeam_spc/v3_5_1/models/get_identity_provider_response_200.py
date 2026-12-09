@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,35 +19,34 @@ T = TypeVar("T", bound="GetIdentityProviderResponse200")
 
 @_attrs_define
 class GetIdentityProviderResponse200:
-    r"""
+    """
     Attributes:
-        meta (Union[Unset, ResponseMetadata]):
-        data (Union[Unset, IdentityProviderSettings]):  Example: {'name': 'myadfs', 'displayName': 'Microsoft Entra ID
+        meta (ResponseMetadata | Unset):
+        data (IdentityProviderSettings | Unset):  Example: {'name': 'myadfs', 'displayName': 'Microsoft Entra ID
             Federation Services', 'template': 'ADFS', 'type': 'SAML2', 'configurationValidationSucceeded': True,
-            'errorMessage': None, 'configuration': '<identityProvider>\n  <saml2
-            entityId="http://vac.myserver.com/Saml2/myadfs/" returnUrl="http://vac.myserver.com/Saml2/myadfs/">\n
-            <federations>\n      <add
-            metadataLocation="https://adfs.mydomain.com/federationmetadata/2007-06/federationmetadata.xml"\n
-            allowUnsolicitedAuthnResponse="true" />\n    </federations>\n  </saml2>\n</identityProvider>\n', 'rulesCount':
-            1, 'configurationCompleted': True, 'enabled': True}.
-        errors (Union[Unset, list['ResponseError']]):
+            'errorMessage': None, 'configuration': '<identityProvider>\\n  <saml2
+            entityId="http://vac.myserver.com/Saml2/myadfs/" returnUrl="http://vac.myserver.com/Saml2/myadfs/">\\n
+            <federations>\\n      <add metadataLocation="https://adfs.mydomain.com/federationmetadata/2007-06/feder
+            ationmetadata.xml"\\n       allowUnsolicitedAuthnResponse="true" />\\n    </federations>\\n
+            </saml2>\\n</identityProvider>\\n', 'rulesCount': 1, 'configurationCompleted': True, 'enabled': True}.
+        errors (list[ResponseError] | Unset):
     """
 
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    data: Union[Unset, "IdentityProviderSettings"] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    meta: ResponseMetadata | Unset = UNSET
+    data: IdentityProviderSettings | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        data: Union[Unset, dict[str, Any]] = UNSET
+        data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -65,32 +66,34 @@ class GetIdentityProviderResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.identity_provider_settings import IdentityProviderSettings
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
 
         d = dict(src_dict)
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
         _data = d.pop("data", UNSET)
-        data: Union[Unset, IdentityProviderSettings]
+        data: IdentityProviderSettings | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
             data = IdentityProviderSettings.from_dict(_data)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         get_identity_provider_response_200 = cls(
             meta=meta,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -172,7 +172,7 @@ class TenantBackupResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         cloud_repository_name = d.pop("cloudRepositoryName")
 
@@ -250,7 +250,9 @@ class TenantBackupResource:
                 return data
             return cast(int | None | Unset, data)
 
-        workstations_quota = _parse_workstations_quota(d.pop("workstationsQuota", UNSET))
+        workstations_quota = _parse_workstations_quota(
+            d.pop("workstationsQuota", UNSET)
+        )
 
         is_workstations_quota_unlimited = d.pop("isWorkstationsQuotaUnlimited", UNSET)
 
@@ -282,7 +284,9 @@ class TenantBackupResource:
                 pass
             return cast(None | Unset | UUID, data)
 
-        wan_accelerator_uid = _parse_wan_accelerator_uid(d.pop("wanAcceleratorUid", UNSET))
+        wan_accelerator_uid = _parse_wan_accelerator_uid(
+            d.pop("wanAcceleratorUid", UNSET)
+        )
 
         is_default = d.pop("isDefault", UNSET)
 

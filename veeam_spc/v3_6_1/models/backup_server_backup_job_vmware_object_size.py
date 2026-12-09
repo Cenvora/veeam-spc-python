@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,17 +21,17 @@ class BackupServerBackupJobVmwareObjectSize:
 
     Attributes:
         inventory_object (BackupServerVmwareObject): VMware vSphere object.
-        size (Union[None, Unset, str]): Storage space used by the VMware vSphere object.
+        size (None | str | Unset): Storage space used by the VMware vSphere object.
     """
 
-    inventory_object: "BackupServerVmwareObject"
-    size: Union[None, Unset, str] = UNSET
+    inventory_object: BackupServerVmwareObject
+    size: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         inventory_object = self.inventory_object.to_dict()
 
-        size: Union[None, Unset, str]
+        size: None | str | Unset
         if isinstance(self.size, Unset):
             size = UNSET
         else:
@@ -48,18 +50,18 @@ class BackupServerBackupJobVmwareObjectSize:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_vmware_object import BackupServerVmwareObject
 
         d = dict(src_dict)
         inventory_object = BackupServerVmwareObject.from_dict(d.pop("inventoryObject"))
 
-        def _parse_size(data: object) -> Union[None, Unset, str]:
+        def _parse_size(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         size = _parse_size(d.pop("size", UNSET))
 

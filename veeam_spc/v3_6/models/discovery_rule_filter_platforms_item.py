@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveryRuleFilterPlatformsItem(str, Enum):
+class DiscoveryRuleFilterPlatformsItem(StrEnum):
     AMAZONWEBSERVICES = "AmazonWebServices"
     GOOGLECLOUD = "GoogleCloud"
     MICROSOFTAZURE = "MicrosoftAzure"

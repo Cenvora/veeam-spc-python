@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,36 +18,34 @@ T = TypeVar("T", bound="BackupServerCdpReplicationJobLastPeriod")
 class BackupServerCdpReplicationJobLastPeriod:
     """
     Attributes:
-        success_count (Union[Unset, int]): Number of task sessions completed with the `Success` status.
-        warning_count (Union[Unset, int]): Number of task sessions completed with the `Warning` status.
-        errors_count (Union[Unset, int]): Number of task sessions completed with the `Error` status.
-        average_data (Union[Unset, int]): Avarage amount of data processed during the synchronization session, in
-            kilobytes.
-        maximum_data (Union[Unset, int]): Maximum amount of data processed during the synchronization session, in
-            kilobytes.
-        total_data (Union[Unset, int]): Total size of data processed during the synchronization session, in kilobytes.
-        average_duration (Union[Unset, int]): Average duration of a syncronization session, in seconds.
-        maximum_duration (Union[Unset, int]): Maximum duration of a syncronization session, in seconds.
-        sync_interval (Union[Unset, int]): Duration of a synchronization session configured in the policy, in seconds.
-        sla (Union[Unset, int]): Percentage of sessions completed within the configured RPO.
-        max_delay (Union[Unset, int]): Difference between the configured RPO and time required to transfer and save
-            data, in seconds.
-        bottleneck (Union[Unset, BackupServerCdpReplicationJobLastPeriodBottleneck]): Bottleneck in the data
-            transmission process.
+        success_count (int | Unset): Number of task sessions completed with the `Success` status.
+        warning_count (int | Unset): Number of task sessions completed with the `Warning` status.
+        errors_count (int | Unset): Number of task sessions completed with the `Error` status.
+        average_data (int | Unset): Avarage amount of data processed during the synchronization session, in kilobytes.
+        maximum_data (int | Unset): Maximum amount of data processed during the synchronization session, in kilobytes.
+        total_data (int | Unset): Total size of data processed during the synchronization session, in kilobytes.
+        average_duration (int | Unset): Average duration of a syncronization session, in seconds.
+        maximum_duration (int | Unset): Maximum duration of a syncronization session, in seconds.
+        sync_interval (int | Unset): Duration of a synchronization session configured in the policy, in seconds.
+        sla (int | Unset): Percentage of sessions completed within the configured RPO.
+        max_delay (int | Unset): Difference between the configured RPO and time required to transfer and save data, in
+            seconds.
+        bottleneck (BackupServerCdpReplicationJobLastPeriodBottleneck | Unset): Bottleneck in the data transmission
+            process.
     """
 
-    success_count: Union[Unset, int] = UNSET
-    warning_count: Union[Unset, int] = UNSET
-    errors_count: Union[Unset, int] = UNSET
-    average_data: Union[Unset, int] = UNSET
-    maximum_data: Union[Unset, int] = UNSET
-    total_data: Union[Unset, int] = UNSET
-    average_duration: Union[Unset, int] = UNSET
-    maximum_duration: Union[Unset, int] = UNSET
-    sync_interval: Union[Unset, int] = UNSET
-    sla: Union[Unset, int] = UNSET
-    max_delay: Union[Unset, int] = UNSET
-    bottleneck: Union[Unset, BackupServerCdpReplicationJobLastPeriodBottleneck] = UNSET
+    success_count: int | Unset = UNSET
+    warning_count: int | Unset = UNSET
+    errors_count: int | Unset = UNSET
+    average_data: int | Unset = UNSET
+    maximum_data: int | Unset = UNSET
+    total_data: int | Unset = UNSET
+    average_duration: int | Unset = UNSET
+    maximum_duration: int | Unset = UNSET
+    sync_interval: int | Unset = UNSET
+    sla: int | Unset = UNSET
+    max_delay: int | Unset = UNSET
+    bottleneck: BackupServerCdpReplicationJobLastPeriodBottleneck | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -71,7 +71,7 @@ class BackupServerCdpReplicationJobLastPeriod:
 
         max_delay = self.max_delay
 
-        bottleneck: Union[Unset, str] = UNSET
+        bottleneck: str | Unset = UNSET
         if not isinstance(self.bottleneck, Unset):
             bottleneck = self.bottleneck.value
 
@@ -106,7 +106,7 @@ class BackupServerCdpReplicationJobLastPeriod:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         success_count = d.pop("successCount", UNSET)
 
@@ -131,7 +131,7 @@ class BackupServerCdpReplicationJobLastPeriod:
         max_delay = d.pop("maxDelay", UNSET)
 
         _bottleneck = d.pop("bottleneck", UNSET)
-        bottleneck: Union[Unset, BackupServerCdpReplicationJobLastPeriodBottleneck]
+        bottleneck: BackupServerCdpReplicationJobLastPeriodBottleneck | Unset
         if isinstance(_bottleneck, Unset):
             bottleneck = UNSET
         else:

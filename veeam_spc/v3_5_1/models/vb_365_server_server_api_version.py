@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365ServerServerApiVersion(str, Enum):
+class Vb365ServerServerApiVersion(StrEnum):
     UNKNOWN = "Unknown"
     V6 = "V6"
     V7 = "V7"

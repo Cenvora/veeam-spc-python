@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ProtectedCloudDatabaseBackupBackupType(str, Enum):
+class ProtectedCloudDatabaseBackupBackupType(StrEnum):
     ARCHIVE = "Archive"
     BACKUP = "Backup"
     REPLICASNAPSHOT = "ReplicaSnapshot"

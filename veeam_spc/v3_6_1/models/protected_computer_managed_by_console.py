@@ -1,13 +1,16 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.protected_computer_managed_by_console_operation_mode import ProtectedComputerManagedByConsoleOperationMode
+from ..models.protected_computer_managed_by_console_operation_mode import (
+    ProtectedComputerManagedByConsoleOperationMode,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ProtectedComputerManagedByConsole")
@@ -17,28 +20,28 @@ T = TypeVar("T", bound="ProtectedComputerManagedByConsole")
 class ProtectedComputerManagedByConsole:
     """
     Attributes:
-        backup_agent_uid (Union[Unset, UUID]): UID assigned to a backup agent installed on a computer.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        name (Union[Unset, str]): Hostname of a protected computer.
-        number_of_jobs (Union[Unset, int]): Number of jobs.
-        operation_mode (Union[Unset, ProtectedComputerManagedByConsoleOperationMode]): Operation mode.
-        latest_restore_point_date (Union[Unset, datetime.datetime]): Date and time of the latest restore point creation.
+        backup_agent_uid (UUID | Unset): UID assigned to a backup agent installed on a computer.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        name (str | Unset): Hostname of a protected computer.
+        number_of_jobs (int | Unset): Number of jobs.
+        operation_mode (ProtectedComputerManagedByConsoleOperationMode | Unset): Operation mode.
+        latest_restore_point_date (datetime.datetime | Unset): Date and time of the latest restore point creation.
     """
 
-    backup_agent_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    number_of_jobs: Union[Unset, int] = UNSET
-    operation_mode: Union[Unset, ProtectedComputerManagedByConsoleOperationMode] = UNSET
-    latest_restore_point_date: Union[Unset, datetime.datetime] = UNSET
+    backup_agent_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    number_of_jobs: int | Unset = UNSET
+    operation_mode: ProtectedComputerManagedByConsoleOperationMode | Unset = UNSET
+    latest_restore_point_date: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_agent_uid: Union[Unset, str] = UNSET
+        backup_agent_uid: str | Unset = UNSET
         if not isinstance(self.backup_agent_uid, Unset):
             backup_agent_uid = str(self.backup_agent_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
@@ -46,11 +49,11 @@ class ProtectedComputerManagedByConsole:
 
         number_of_jobs = self.number_of_jobs
 
-        operation_mode: Union[Unset, str] = UNSET
+        operation_mode: str | Unset = UNSET
         if not isinstance(self.operation_mode, Unset):
             operation_mode = self.operation_mode.value
 
-        latest_restore_point_date: Union[Unset, str] = UNSET
+        latest_restore_point_date: str | Unset = UNSET
         if not isinstance(self.latest_restore_point_date, Unset):
             latest_restore_point_date = self.latest_restore_point_date.isoformat()
 
@@ -73,17 +76,17 @@ class ProtectedComputerManagedByConsole:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _backup_agent_uid = d.pop("backupAgentUid", UNSET)
-        backup_agent_uid: Union[Unset, UUID]
+        backup_agent_uid: UUID | Unset
         if isinstance(_backup_agent_uid, Unset):
             backup_agent_uid = UNSET
         else:
             backup_agent_uid = UUID(_backup_agent_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -94,18 +97,22 @@ class ProtectedComputerManagedByConsole:
         number_of_jobs = d.pop("numberOfJobs", UNSET)
 
         _operation_mode = d.pop("operationMode", UNSET)
-        operation_mode: Union[Unset, ProtectedComputerManagedByConsoleOperationMode]
+        operation_mode: ProtectedComputerManagedByConsoleOperationMode | Unset
         if isinstance(_operation_mode, Unset):
             operation_mode = UNSET
         else:
-            operation_mode = ProtectedComputerManagedByConsoleOperationMode(_operation_mode)
+            operation_mode = ProtectedComputerManagedByConsoleOperationMode(
+                _operation_mode
+            )
 
         _latest_restore_point_date = d.pop("latestRestorePointDate", UNSET)
-        latest_restore_point_date: Union[Unset, datetime.datetime]
+        latest_restore_point_date: datetime.datetime | Unset
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         protected_computer_managed_by_console = cls(
             backup_agent_uid=backup_agent_uid,

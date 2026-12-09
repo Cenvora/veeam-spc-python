@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +12,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.company_services import CompanyServices
-    from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+    from ..models.embedded_for_organization_children_type_0 import (
+        EmbeddedForOrganizationChildrenType0,
+    )
     from ..models.owner_credentials import OwnerCredentials
 
 
@@ -22,53 +26,55 @@ class Company:
     """
     Attributes:
         owner_credentials (OwnerCredentials):
-        instance_uid (Union[Unset, UUID]): UID assigned to a company.
-        name (Union[Unset, str]): Name of a company.
+        instance_uid (UUID | Unset): UID assigned to a company.
+        name (str | Unset): Name of a company.
             > Can be changed using the `PatchOrganization` operation.
-        status (Union[Unset, CompanyStatus]): Status of a service provider. You can set the `Active` or `Disabled` value
-            using the PATCH method. Default: CompanyStatus.ACTIVE.
-        reseller_uid (Union[None, UUID, Unset]): UID assigned to a reseller that manages the company.
-        subscription_plan_uid (Union[None, UUID, Unset]): UID assigned to a company subscription plan.
-        is_rest_access_enabled (Union[Unset, bool]): Indicates whether access to REST API is enabled for a company.
-            Default: False.
-        is_alarm_detect_enabled (Union[Unset, bool]): Indicates whether a company must receive notifications about
-            alarms that were triggered for this company. Default: False.
-        company_services (Union[Unset, CompanyServices]):
-        login_url (Union[None, Unset, str]): Company portal URL.
+        status (CompanyStatus | Unset): Status of a service provider. You can set the `Active` or `Disabled` value using
+            the PATCH method. Default: CompanyStatus.ACTIVE.
+        reseller_uid (None | Unset | UUID): UID assigned to a reseller that manages the company.
+        subscription_plan_uid (None | Unset | UUID): UID assigned to a company subscription plan.
+        is_rest_access_enabled (bool | Unset): Indicates whether access to REST API is enabled for a company. Default:
+            False.
+        is_alarm_detect_enabled (bool | Unset): Indicates whether a company must receive notifications about alarms that
+            were triggered for this company. Default: False.
+        company_services (CompanyServices | Unset):
+        login_url (None | str | Unset): Company portal URL.
             > Can be configured by performing the `ReplaceCompanyLoginUrl` operation.'
-        field_embedded (Union['EmbeddedForOrganizationChildrenType0', None, Unset]): Resource representation of the
-            related organization entity.
+        field_embedded (EmbeddedForOrganizationChildrenType0 | None | Unset): Resource representation of the related
+            organization entity.
     """
 
-    owner_credentials: "OwnerCredentials"
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    status: Union[Unset, CompanyStatus] = CompanyStatus.ACTIVE
-    reseller_uid: Union[None, UUID, Unset] = UNSET
-    subscription_plan_uid: Union[None, UUID, Unset] = UNSET
-    is_rest_access_enabled: Union[Unset, bool] = False
-    is_alarm_detect_enabled: Union[Unset, bool] = False
-    company_services: Union[Unset, "CompanyServices"] = UNSET
-    login_url: Union[None, Unset, str] = UNSET
-    field_embedded: Union["EmbeddedForOrganizationChildrenType0", None, Unset] = UNSET
+    owner_credentials: OwnerCredentials
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    status: CompanyStatus | Unset = CompanyStatus.ACTIVE
+    reseller_uid: None | Unset | UUID = UNSET
+    subscription_plan_uid: None | Unset | UUID = UNSET
+    is_rest_access_enabled: bool | Unset = False
+    is_alarm_detect_enabled: bool | Unset = False
+    company_services: CompanyServices | Unset = UNSET
+    login_url: None | str | Unset = UNSET
+    field_embedded: EmbeddedForOrganizationChildrenType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+        from ..models.embedded_for_organization_children_type_0 import (
+            EmbeddedForOrganizationChildrenType0,
+        )
 
         owner_credentials = self.owner_credentials.to_dict()
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        reseller_uid: Union[None, Unset, str]
+        reseller_uid: None | str | Unset
         if isinstance(self.reseller_uid, Unset):
             reseller_uid = UNSET
         elif isinstance(self.reseller_uid, UUID):
@@ -76,7 +82,7 @@ class Company:
         else:
             reseller_uid = self.reseller_uid
 
-        subscription_plan_uid: Union[None, Unset, str]
+        subscription_plan_uid: None | str | Unset
         if isinstance(self.subscription_plan_uid, Unset):
             subscription_plan_uid = UNSET
         elif isinstance(self.subscription_plan_uid, UUID):
@@ -88,17 +94,17 @@ class Company:
 
         is_alarm_detect_enabled = self.is_alarm_detect_enabled
 
-        company_services: Union[Unset, dict[str, Any]] = UNSET
+        company_services: dict[str, Any] | Unset = UNSET
         if not isinstance(self.company_services, Unset):
             company_services = self.company_services.to_dict()
 
-        login_url: Union[None, Unset, str]
+        login_url: None | str | Unset
         if isinstance(self.login_url, Unset):
             login_url = UNSET
         else:
             login_url = self.login_url
 
-        field_embedded: Union[None, Unset, dict[str, Any]]
+        field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
         elif isinstance(self.field_embedded, EmbeddedForOrganizationChildrenType0):
@@ -137,16 +143,18 @@ class Company:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.company_services import CompanyServices
-        from ..models.embedded_for_organization_children_type_0 import EmbeddedForOrganizationChildrenType0
+        from ..models.embedded_for_organization_children_type_0 import (
+            EmbeddedForOrganizationChildrenType0,
+        )
         from ..models.owner_credentials import OwnerCredentials
 
         d = dict(src_dict)
         owner_credentials = OwnerCredentials.from_dict(d.pop("ownerCredentials"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -155,13 +163,13 @@ class Company:
         name = d.pop("name", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, CompanyStatus]
+        status: CompanyStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = CompanyStatus(_status)
 
-        def _parse_reseller_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_reseller_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -172,13 +180,13 @@ class Company:
                 reseller_uid_type_0 = UUID(data)
 
                 return reseller_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         reseller_uid = _parse_reseller_uid(d.pop("resellerUid", UNSET))
 
-        def _parse_subscription_plan_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_subscription_plan_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -189,33 +197,37 @@ class Company:
                 subscription_plan_uid_type_0 = UUID(data)
 
                 return subscription_plan_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        subscription_plan_uid = _parse_subscription_plan_uid(d.pop("subscriptionPlanUid", UNSET))
+        subscription_plan_uid = _parse_subscription_plan_uid(
+            d.pop("subscriptionPlanUid", UNSET)
+        )
 
         is_rest_access_enabled = d.pop("isRestAccessEnabled", UNSET)
 
         is_alarm_detect_enabled = d.pop("isAlarmDetectEnabled", UNSET)
 
         _company_services = d.pop("companyServices", UNSET)
-        company_services: Union[Unset, CompanyServices]
+        company_services: CompanyServices | Unset
         if isinstance(_company_services, Unset):
             company_services = UNSET
         else:
             company_services = CompanyServices.from_dict(_company_services)
 
-        def _parse_login_url(data: object) -> Union[None, Unset, str]:
+        def _parse_login_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         login_url = _parse_login_url(d.pop("loginUrl", UNSET))
 
-        def _parse_field_embedded(data: object) -> Union["EmbeddedForOrganizationChildrenType0", None, Unset]:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForOrganizationChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -228,9 +240,9 @@ class Company:
                 )
 
                 return componentsschemas_embedded_for_organization_children_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["EmbeddedForOrganizationChildrenType0", None, Unset], data)
+            return cast(EmbeddedForOrganizationChildrenType0 | None | Unset, data)
 
         field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 

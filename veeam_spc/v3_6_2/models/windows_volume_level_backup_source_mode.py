@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsVolumeLevelBackupSourceMode(str, Enum):
+class WindowsVolumeLevelBackupSourceMode(StrEnum):
     EXCLUSIONMODE = "ExclusionMode"
     INCLUSIONMODE = "InclusionMode"
     UNKNOWN = "Unknown"

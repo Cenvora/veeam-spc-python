@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.identity_provider_attribute_mapping_attribute import IdentityProviderAttributeMappingAttribute
+from ..models.identity_provider_attribute_mapping_attribute import (
+    IdentityProviderAttributeMappingAttribute,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="IdentityProviderAttributeMapping")
@@ -16,15 +20,15 @@ class IdentityProviderAttributeMapping:
     Attributes:
         claim_type (str): Mapping claim type.
         attribute (IdentityProviderAttributeMappingAttribute): User parameter to which a claim type is mapped.
-        allow_aliases (Union[Unset, bool]): Indicates whether mapping claim name can be identified automatically.
-            Default: True.
-        default_value (Union[None, Unset, str]): Default attribute value.
+        allow_aliases (bool | Unset): Indicates whether mapping claim name can be identified automatically. Default:
+            True.
+        default_value (None | str | Unset): Default attribute value.
     """
 
     claim_type: str
     attribute: IdentityProviderAttributeMappingAttribute
-    allow_aliases: Union[Unset, bool] = True
-    default_value: Union[None, Unset, str] = UNSET
+    allow_aliases: bool | Unset = True
+    default_value: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,7 +38,7 @@ class IdentityProviderAttributeMapping:
 
         allow_aliases = self.allow_aliases
 
-        default_value: Union[None, Unset, str]
+        default_value: None | str | Unset
         if isinstance(self.default_value, Unset):
             default_value = UNSET
         else:
@@ -56,7 +60,7 @@ class IdentityProviderAttributeMapping:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         claim_type = d.pop("claimType")
 
@@ -64,12 +68,12 @@ class IdentityProviderAttributeMapping:
 
         allow_aliases = d.pop("allowAliases", UNSET)
 
-        def _parse_default_value(data: object) -> Union[None, Unset, str]:
+        def _parse_default_value(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         default_value = _parse_default_value(d.pop("defaultValue", UNSET))
 

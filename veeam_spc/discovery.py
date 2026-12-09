@@ -73,7 +73,7 @@ def newest_first(versions: Iterable[str]) -> list[str]:
         return []
 
     padded = _padded(key for key, _ in ranked)
-    return [version for _, version in sorted(zip(padded, (v for _, v in ranked)), reverse=True)]
+    return [version for _, version in sorted(zip(padded, (v for _, v in ranked), strict=True), reverse=True)]
 
 
 def oldest_first(versions: Iterable[str]) -> list[str]:

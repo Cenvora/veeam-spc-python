@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UnverifiedAgentStatus(str, Enum):
+class UnverifiedAgentStatus(StrEnum):
     ACCEPTED = "Accepted"
     APPLYING = "Applying"
     INACCESSIBLE = "Inaccessible"

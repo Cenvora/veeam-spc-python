@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LocalUserRuleMfaPolicyStatus(str, Enum):
+class LocalUserRuleMfaPolicyStatus(StrEnum):
     DISABLED = "disabled"
     ENABLED = "enabled"
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,16 +16,16 @@ T = TypeVar("T", bound="PluginVersionInfo")
 class PluginVersionInfo:
     """
     Attributes:
-        plugin_id (Union[Unset, UUID]): ID assigned to a plugin.
-        version (Union[Unset, str]): Plugin version.
+        plugin_id (UUID | Unset): ID assigned to a plugin.
+        version (str | Unset): Plugin version.
     """
 
-    plugin_id: Union[Unset, UUID] = UNSET
-    version: Union[Unset, str] = UNSET
+    plugin_id: UUID | Unset = UNSET
+    version: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        plugin_id: Union[Unset, str] = UNSET
+        plugin_id: str | Unset = UNSET
         if not isinstance(self.plugin_id, Unset):
             plugin_id = str(self.plugin_id)
 
@@ -40,10 +42,10 @@ class PluginVersionInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _plugin_id = d.pop("pluginId", UNSET)
-        plugin_id: Union[Unset, UUID]
+        plugin_id: UUID | Unset
         if isinstance(_plugin_id, Unset):
             plugin_id = UNSET
         else:

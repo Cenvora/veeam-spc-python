@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -27,7 +27,9 @@ class BackupServerBackupJobGFSPolicySettingsMonthlyType0:
 
     is_enabled: bool
     keep_for_number_of_months: int | None | Unset = UNSET
-    desired_time: BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime | Unset = UNSET
+    desired_time: (
+        BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -58,7 +60,7 @@ class BackupServerBackupJobGFSPolicySettingsMonthlyType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
@@ -69,14 +71,22 @@ class BackupServerBackupJobGFSPolicySettingsMonthlyType0:
                 return data
             return cast(int | None | Unset, data)
 
-        keep_for_number_of_months = _parse_keep_for_number_of_months(d.pop("keepForNumberOfMonths", UNSET))
+        keep_for_number_of_months = _parse_keep_for_number_of_months(
+            d.pop("keepForNumberOfMonths", UNSET)
+        )
 
         _desired_time = d.pop("desiredTime", UNSET)
-        desired_time: BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime | Unset
+        desired_time: (
+            BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime | Unset
+        )
         if isinstance(_desired_time, Unset):
             desired_time = UNSET
         else:
-            desired_time = BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime(_desired_time)
+            desired_time = (
+                BackupServerBackupJobGFSPolicySettingsMonthlyType0DesiredTime(
+                    _desired_time
+                )
+            )
 
         backup_server_backup_job_gfs_policy_settings_monthly_type_0 = cls(
             is_enabled=is_enabled,

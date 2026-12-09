@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class UserInputRole(str, Enum):
+class UserInputRole(StrEnum):
     COMPANYADMINISTRATOR = "CompanyAdministrator"
     COMPANYINVOICEAUDITOR = "CompanyInvoiceAuditor"
     COMPANYLOCATIONADMINISTRATOR = "CompanyLocationAdministrator"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,20 +15,20 @@ T = TypeVar("T", bound="NetworkApplianceTcpIpSettings")
 class NetworkApplianceTcpIpSettings:
     """
     Attributes:
-        dhcp_enabled (Union[Unset, bool]): Indicates whether IP address is automatically assigned to network extension
+        dhcp_enabled (bool | Unset): Indicates whether IP address is automatically assigned to network extension
             appliance by a DHCP server. Default: True.
-        ip_address (Union[Unset, str]): IP address of a network extension appliance.
+        ip_address (str | Unset): IP address of a network extension appliance.
             > The `null` value indicates that IP address is automatically assigned by a DHCP server.
-        subnet_mask (Union[Unset, str]): Subnet mask of a network extension appliance.
+        subnet_mask (str | Unset): Subnet mask of a network extension appliance.
             > The `null` value indicates that IP address is automatically assigned by a DHCP server.
-        default_gateway (Union[Unset, str]): Default gateway of a network extension appliance.
+        default_gateway (str | Unset): Default gateway of a network extension appliance.
             > The `null` value indicates that IP address is automatically assigned by a DHCP server.
     """
 
-    dhcp_enabled: Union[Unset, bool] = True
-    ip_address: Union[Unset, str] = UNSET
-    subnet_mask: Union[Unset, str] = UNSET
-    default_gateway: Union[Unset, str] = UNSET
+    dhcp_enabled: bool | Unset = True
+    ip_address: str | Unset = UNSET
+    subnet_mask: str | Unset = UNSET
+    default_gateway: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,7 +55,7 @@ class NetworkApplianceTcpIpSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         dhcp_enabled = d.pop("dhcpEnabled", UNSET)
 

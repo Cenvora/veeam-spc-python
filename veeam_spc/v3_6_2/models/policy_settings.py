@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -38,7 +38,9 @@ class PolicySettings:
     power_shell_sessions_enabled: bool
     redirecting_to_vbr_wizard_enabled: bool
     redirecting_to_vbr_web_ui_enabled: bool
-    mfa_policy_status: PolicySettingsMfaPolicyStatus | Unset = PolicySettingsMfaPolicyStatus.DISABLED
+    mfa_policy_status: PolicySettingsMfaPolicyStatus | Unset = (
+        PolicySettingsMfaPolicyStatus.DISABLED
+    )
     enforce_mfa_policy: bool | None | Unset = UNSET
     rest_api_proxying_enabled_by_manager: bool | Unset = UNSET
     power_shell_sessions_enabled_by_manager: bool | Unset = UNSET
@@ -67,11 +69,17 @@ class PolicySettings:
 
         rest_api_proxying_enabled_by_manager = self.rest_api_proxying_enabled_by_manager
 
-        power_shell_sessions_enabled_by_manager = self.power_shell_sessions_enabled_by_manager
+        power_shell_sessions_enabled_by_manager = (
+            self.power_shell_sessions_enabled_by_manager
+        )
 
-        redirecting_to_vbr_wizard_enabled_by_manager = self.redirecting_to_vbr_wizard_enabled_by_manager
+        redirecting_to_vbr_wizard_enabled_by_manager = (
+            self.redirecting_to_vbr_wizard_enabled_by_manager
+        )
 
-        redirecting_to_vbr_web_ui_enabled_by_manager = self.redirecting_to_vbr_web_ui_enabled_by_manager
+        redirecting_to_vbr_web_ui_enabled_by_manager = (
+            self.redirecting_to_vbr_web_ui_enabled_by_manager
+        )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -88,18 +96,26 @@ class PolicySettings:
         if enforce_mfa_policy is not UNSET:
             field_dict["enforceMfaPolicy"] = enforce_mfa_policy
         if rest_api_proxying_enabled_by_manager is not UNSET:
-            field_dict["restApiProxyingEnabledByManager"] = rest_api_proxying_enabled_by_manager
+            field_dict["restApiProxyingEnabledByManager"] = (
+                rest_api_proxying_enabled_by_manager
+            )
         if power_shell_sessions_enabled_by_manager is not UNSET:
-            field_dict["powerShellSessionsEnabledByManager"] = power_shell_sessions_enabled_by_manager
+            field_dict["powerShellSessionsEnabledByManager"] = (
+                power_shell_sessions_enabled_by_manager
+            )
         if redirecting_to_vbr_wizard_enabled_by_manager is not UNSET:
-            field_dict["redirectingToVbrWizardEnabledByManager"] = redirecting_to_vbr_wizard_enabled_by_manager
+            field_dict["redirectingToVbrWizardEnabledByManager"] = (
+                redirecting_to_vbr_wizard_enabled_by_manager
+            )
         if redirecting_to_vbr_web_ui_enabled_by_manager is not UNSET:
-            field_dict["redirectingToVbrWebUIEnabledByManager"] = redirecting_to_vbr_web_ui_enabled_by_manager
+            field_dict["redirectingToVbrWebUIEnabledByManager"] = (
+                redirecting_to_vbr_web_ui_enabled_by_manager
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         rest_api_proxying_enabled = d.pop("restApiProxyingEnabled")
 
@@ -125,13 +141,21 @@ class PolicySettings:
 
         enforce_mfa_policy = _parse_enforce_mfa_policy(d.pop("enforceMfaPolicy", UNSET))
 
-        rest_api_proxying_enabled_by_manager = d.pop("restApiProxyingEnabledByManager", UNSET)
+        rest_api_proxying_enabled_by_manager = d.pop(
+            "restApiProxyingEnabledByManager", UNSET
+        )
 
-        power_shell_sessions_enabled_by_manager = d.pop("powerShellSessionsEnabledByManager", UNSET)
+        power_shell_sessions_enabled_by_manager = d.pop(
+            "powerShellSessionsEnabledByManager", UNSET
+        )
 
-        redirecting_to_vbr_wizard_enabled_by_manager = d.pop("redirectingToVbrWizardEnabledByManager", UNSET)
+        redirecting_to_vbr_wizard_enabled_by_manager = d.pop(
+            "redirectingToVbrWizardEnabledByManager", UNSET
+        )
 
-        redirecting_to_vbr_web_ui_enabled_by_manager = d.pop("redirectingToVbrWebUIEnabledByManager", UNSET)
+        redirecting_to_vbr_web_ui_enabled_by_manager = d.pop(
+            "redirectingToVbrWebUIEnabledByManager", UNSET
+        )
 
         policy_settings = cls(
             rest_api_proxying_enabled=rest_api_proxying_enabled,

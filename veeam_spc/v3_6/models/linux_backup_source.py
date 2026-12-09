@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,23 +22,23 @@ class LinuxBackupSource:
     """
     Attributes:
         backup_mode (LinuxBackupSourceBackupMode): Backup mode.
-        volume_level_options (Union[Unset, LinuxVolumeLevelBackupSource]):
-        file_level_options (Union[Unset, LinuxFileLevelBackupSource]):
+        volume_level_options (LinuxVolumeLevelBackupSource | Unset):
+        file_level_options (LinuxFileLevelBackupSource | Unset):
     """
 
     backup_mode: LinuxBackupSourceBackupMode
-    volume_level_options: Union[Unset, "LinuxVolumeLevelBackupSource"] = UNSET
-    file_level_options: Union[Unset, "LinuxFileLevelBackupSource"] = UNSET
+    volume_level_options: LinuxVolumeLevelBackupSource | Unset = UNSET
+    file_level_options: LinuxFileLevelBackupSource | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         backup_mode = self.backup_mode.value
 
-        volume_level_options: Union[Unset, dict[str, Any]] = UNSET
+        volume_level_options: dict[str, Any] | Unset = UNSET
         if not isinstance(self.volume_level_options, Unset):
             volume_level_options = self.volume_level_options.to_dict()
 
-        file_level_options: Union[Unset, dict[str, Any]] = UNSET
+        file_level_options: dict[str, Any] | Unset = UNSET
         if not isinstance(self.file_level_options, Unset):
             file_level_options = self.file_level_options.to_dict()
 
@@ -55,26 +57,32 @@ class LinuxBackupSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_file_level_backup_source import LinuxFileLevelBackupSource
-        from ..models.linux_volume_level_backup_source import LinuxVolumeLevelBackupSource
+        from ..models.linux_volume_level_backup_source import (
+            LinuxVolumeLevelBackupSource,
+        )
 
         d = dict(src_dict)
         backup_mode = LinuxBackupSourceBackupMode(d.pop("backupMode"))
 
         _volume_level_options = d.pop("volumeLevelOptions", UNSET)
-        volume_level_options: Union[Unset, LinuxVolumeLevelBackupSource]
+        volume_level_options: LinuxVolumeLevelBackupSource | Unset
         if isinstance(_volume_level_options, Unset):
             volume_level_options = UNSET
         else:
-            volume_level_options = LinuxVolumeLevelBackupSource.from_dict(_volume_level_options)
+            volume_level_options = LinuxVolumeLevelBackupSource.from_dict(
+                _volume_level_options
+            )
 
         _file_level_options = d.pop("fileLevelOptions", UNSET)
-        file_level_options: Union[Unset, LinuxFileLevelBackupSource]
+        file_level_options: LinuxFileLevelBackupSource | Unset
         if isinstance(_file_level_options, Unset):
             file_level_options = UNSET
         else:
-            file_level_options = LinuxFileLevelBackupSource.from_dict(_file_level_options)
+            file_level_options = LinuxFileLevelBackupSource.from_dict(
+                _file_level_options
+            )
 
         linux_backup_source = cls(
             backup_mode=backup_mode,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -89,7 +89,7 @@ class ResellerSiteReplicationResource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -126,7 +126,9 @@ class ResellerSiteReplicationResource:
                 return data
             return cast(int | None | Unset, data)
 
-        tenants_per_plan_quota = _parse_tenants_per_plan_quota(d.pop("tenantsPerPlanQuota", UNSET))
+        tenants_per_plan_quota = _parse_tenants_per_plan_quota(
+            d.pop("tenantsPerPlanQuota", UNSET)
+        )
 
         is_wan_acceleration_enabled = d.pop("isWanAccelerationEnabled", UNSET)
 
@@ -145,7 +147,9 @@ class ResellerSiteReplicationResource:
                 pass
             return cast(None | Unset | UUID, data)
 
-        wan_accelerator_uid = _parse_wan_accelerator_uid(d.pop("wanAcceleratorUid", UNSET))
+        wan_accelerator_uid = _parse_wan_accelerator_uid(
+            d.pop("wanAcceleratorUid", UNSET)
+        )
 
         reseller_site_replication_resource = cls(
             instance_uid=instance_uid,

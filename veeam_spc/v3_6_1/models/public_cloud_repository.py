@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -33,9 +35,9 @@ class PublicCloudRepository:
             belongs.
         site_name (str): Name of a Veeam Cloud Connect site.
         site_uid (UUID): UID assigned to a Veeam Cloud Connect site.
-        creating_state (Union['CreatingObjectInfoType0', None]): Status of a repository creation.
-        is_encrypted (Union[None, Unset, bool]): Indicates whether stored data encryption is enabled.
-        immutability_enabled (Union[None, Unset, bool]): Indicates whether immutability is enabled.
+        creating_state (CreatingObjectInfoType0 | None): Status of a repository creation.
+        is_encrypted (bool | None | Unset): Indicates whether stored data encryption is enabled.
+        immutability_enabled (bool | None | Unset): Indicates whether immutability is enabled.
     """
 
     instance_uid: str
@@ -52,9 +54,9 @@ class PublicCloudRepository:
     organization_uid: UUID
     site_name: str
     site_uid: UUID
-    creating_state: Union["CreatingObjectInfoType0", None]
-    is_encrypted: Union[None, Unset, bool] = UNSET
-    immutability_enabled: Union[None, Unset, bool] = UNSET
+    creating_state: CreatingObjectInfoType0 | None
+    is_encrypted: bool | None | Unset = UNSET
+    immutability_enabled: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -88,19 +90,19 @@ class PublicCloudRepository:
 
         site_uid = str(self.site_uid)
 
-        creating_state: Union[None, dict[str, Any]]
+        creating_state: dict[str, Any] | None
         if isinstance(self.creating_state, CreatingObjectInfoType0):
             creating_state = self.creating_state.to_dict()
         else:
             creating_state = self.creating_state
 
-        is_encrypted: Union[None, Unset, bool]
+        is_encrypted: bool | None | Unset
         if isinstance(self.is_encrypted, Unset):
             is_encrypted = UNSET
         else:
             is_encrypted = self.is_encrypted
 
-        immutability_enabled: Union[None, Unset, bool]
+        immutability_enabled: bool | None | Unset
         if isinstance(self.immutability_enabled, Unset):
             immutability_enabled = UNSET
         else:
@@ -135,7 +137,7 @@ class PublicCloudRepository:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.creating_object_info_type_0 import CreatingObjectInfoType0
 
         d = dict(src_dict)
@@ -167,38 +169,42 @@ class PublicCloudRepository:
 
         site_uid = UUID(d.pop("siteUid"))
 
-        def _parse_creating_state(data: object) -> Union["CreatingObjectInfoType0", None]:
+        def _parse_creating_state(data: object) -> CreatingObjectInfoType0 | None:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_creating_object_info_type_0 = CreatingObjectInfoType0.from_dict(data)
+                componentsschemas_creating_object_info_type_0 = (
+                    CreatingObjectInfoType0.from_dict(data)
+                )
 
                 return componentsschemas_creating_object_info_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["CreatingObjectInfoType0", None], data)
+            return cast(CreatingObjectInfoType0 | None, data)
 
         creating_state = _parse_creating_state(d.pop("creatingState"))
 
-        def _parse_is_encrypted(data: object) -> Union[None, Unset, bool]:
+        def _parse_is_encrypted(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         is_encrypted = _parse_is_encrypted(d.pop("isEncrypted", UNSET))
 
-        def _parse_immutability_enabled(data: object) -> Union[None, Unset, bool]:
+        def _parse_immutability_enabled(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
-        immutability_enabled = _parse_immutability_enabled(d.pop("immutabilityEnabled", UNSET))
+        immutability_enabled = _parse_immutability_enabled(
+            d.pop("immutabilityEnabled", UNSET)
+        )
 
         public_cloud_repository = cls(
             instance_uid=instance_uid,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VdcVaultPlatform(str, Enum):
+class VdcVaultPlatform(StrEnum):
     AWS = "Aws"
     AZURE = "Azure"
     UNKNOWN = "Unknown"

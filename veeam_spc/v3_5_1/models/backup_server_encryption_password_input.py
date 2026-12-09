@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,18 +18,18 @@ class BackupServerEncryptionPasswordInput:
     Attributes:
         password (str): Veeam Backup & Replication encryption password.
         hint (str): Hint for a Veeam Backup & Replication server encryption password.
-        unique_id (Union[Unset, str]): Unique ID assigned to a Veeam Backup & Replication server encryption password.
-        mapped_organization_uid (Union[Unset, UUID]): UID of a company to whom a Veeam Backup & Replication server
-            encryption password is assigned.
-        mapped_organization_name (Union[Unset, str]): Name of a company to whom a Veeam Backup & Replication server
-            encryption password is assigned.
+        unique_id (str | Unset): Unique ID assigned to a Veeam Backup & Replication server encryption password.
+        mapped_organization_uid (UUID | Unset): UID of a company to whom a Veeam Backup & Replication server encryption
+            password is assigned.
+        mapped_organization_name (str | Unset): Name of a company to whom a Veeam Backup & Replication server encryption
+            password is assigned.
     """
 
     password: str
     hint: str
-    unique_id: Union[Unset, str] = UNSET
-    mapped_organization_uid: Union[Unset, UUID] = UNSET
-    mapped_organization_name: Union[Unset, str] = UNSET
+    unique_id: str | Unset = UNSET
+    mapped_organization_uid: UUID | Unset = UNSET
+    mapped_organization_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,7 +39,7 @@ class BackupServerEncryptionPasswordInput:
 
         unique_id = self.unique_id
 
-        mapped_organization_uid: Union[Unset, str] = UNSET
+        mapped_organization_uid: str | Unset = UNSET
         if not isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = str(self.mapped_organization_uid)
 
@@ -61,7 +63,7 @@ class BackupServerEncryptionPasswordInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         password = d.pop("password")
 
@@ -70,7 +72,7 @@ class BackupServerEncryptionPasswordInput:
         unique_id = d.pop("uniqueId", UNSET)
 
         _mapped_organization_uid = d.pop("mappedOrganizationUid", UNSET)
-        mapped_organization_uid: Union[Unset, UUID]
+        mapped_organization_uid: UUID | Unset
         if isinstance(_mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         else:

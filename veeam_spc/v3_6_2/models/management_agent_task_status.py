@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ManagementAgentTaskStatus(str, Enum):
+class ManagementAgentTaskStatus(StrEnum):
     CANCELED = "Canceled"
     FAILED = "Failed"
     RUNNING = "Running"

@@ -1,14 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-T = TypeVar("T", bound="Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings")
+T = TypeVar(
+    "T",
+    bound="Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings",
+)
 
 
 @_attrs_define
@@ -46,7 +49,7 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         share_point_save_all_web_parts = d.pop("sharePointSaveAllWebParts", UNSET)
 
@@ -57,7 +60,9 @@ class Vb365Microsoft365ModernAppOnlyAuthenticationSharePointConnectionSettings:
                 return data
             return cast(None | str | Unset, data)
 
-        office_organization_name = _parse_office_organization_name(d.pop("officeOrganizationName", UNSET))
+        office_organization_name = _parse_office_organization_name(
+            d.pop("officeOrganizationName", UNSET)
+        )
 
         vb_365_microsoft_365_modern_app_only_authentication_share_point_connection_settings = cls(
             share_point_save_all_web_parts=share_point_save_all_web_parts,

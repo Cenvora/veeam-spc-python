@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,12 +17,12 @@ class BackupServerVirtualMachine:
     Attributes:
         urn (str): VM URN.
         name (str): Name of a VM.
-        size (Union[None, Unset, str]): Size used by a VM.
+        size (None | str | Unset): Size used by a VM.
     """
 
     urn: str
     name: str
-    size: Union[None, Unset, str] = UNSET
+    size: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -28,7 +30,7 @@ class BackupServerVirtualMachine:
 
         name = self.name
 
-        size: Union[None, Unset, str]
+        size: None | str | Unset
         if isinstance(self.size, Unset):
             size = UNSET
         else:
@@ -48,18 +50,18 @@ class BackupServerVirtualMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         urn = d.pop("urn")
 
         name = d.pop("name")
 
-        def _parse_size(data: object) -> Union[None, Unset, str]:
+        def _parse_size(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         size = _parse_size(d.pop("size", UNSET))
 

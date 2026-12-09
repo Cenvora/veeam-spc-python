@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupJobDayNumberInMonthNullable(str, Enum):
+class BackupServerBackupJobDayNumberInMonthNullable(StrEnum):
     FIRST = "First"
     FOURTH = "Fourth"
     LAST = "Last"

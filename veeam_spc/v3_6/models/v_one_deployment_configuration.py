@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -8,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.management_agent_credentials import ManagementAgentCredentials
-    from ..models.v_one_deployment_distribution_source import VOneDeploymentDistributionSource
+    from ..models.v_one_deployment_distribution_source import (
+        VOneDeploymentDistributionSource,
+    )
 
 
 T = TypeVar("T", bound="VOneDeploymentConfiguration")
@@ -22,33 +26,33 @@ class VOneDeploymentConfiguration:
 
         Attributes:
             answer_xml (str): XML string containing installation parameters.
-            distribution (Union[Unset, VOneDeploymentDistributionSource]):
-            use_predownloaded_iso (Union[Unset, bool]): Indicates whether the predownloaded Veeam ONE setup file is used for
+            distribution (VOneDeploymentDistributionSource | Unset):
+            use_predownloaded_iso (bool | Unset): Indicates whether the predownloaded Veeam ONE setup file is used for
                 installation.
                 > Provided value has higher priority than the `distribution` property value.
-            allow_auto_reboot (Union[Unset, bool]): Indicates whether a server must be automatically rebooted after the
+            allow_auto_reboot (bool | Unset): Indicates whether a server must be automatically rebooted after the
                 installation is complete.
-            stop_all_activities (Union[Unset, bool]): Indicates whether all other tasks must be stopped during installation.
-                Can be enabled only for update installation.
-            use_management_agent_credentials (Union[Unset, bool]): Indicates whether management agent credentials must be
-                used as service account credentials.
+            stop_all_activities (bool | Unset): Indicates whether all other tasks must be stopped during installation. Can
+                be enabled only for update installation.
+            use_management_agent_credentials (bool | Unset): Indicates whether management agent credentials must be used as
+                service account credentials.
                 > Provided value has higher priority than the `adminCredentials` property value.
-            admin_credentials (Union[Unset, ManagementAgentCredentials]):
+            admin_credentials (ManagementAgentCredentials | Unset):
     """
 
     answer_xml: str
-    distribution: Union[Unset, "VOneDeploymentDistributionSource"] = UNSET
-    use_predownloaded_iso: Union[Unset, bool] = UNSET
-    allow_auto_reboot: Union[Unset, bool] = UNSET
-    stop_all_activities: Union[Unset, bool] = UNSET
-    use_management_agent_credentials: Union[Unset, bool] = UNSET
-    admin_credentials: Union[Unset, "ManagementAgentCredentials"] = UNSET
+    distribution: VOneDeploymentDistributionSource | Unset = UNSET
+    use_predownloaded_iso: bool | Unset = UNSET
+    allow_auto_reboot: bool | Unset = UNSET
+    stop_all_activities: bool | Unset = UNSET
+    use_management_agent_credentials: bool | Unset = UNSET
+    admin_credentials: ManagementAgentCredentials | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         answer_xml = self.answer_xml
 
-        distribution: Union[Unset, dict[str, Any]] = UNSET
+        distribution: dict[str, Any] | Unset = UNSET
         if not isinstance(self.distribution, Unset):
             distribution = self.distribution.to_dict()
 
@@ -60,7 +64,7 @@ class VOneDeploymentConfiguration:
 
         use_management_agent_credentials = self.use_management_agent_credentials
 
-        admin_credentials: Union[Unset, dict[str, Any]] = UNSET
+        admin_credentials: dict[str, Any] | Unset = UNSET
         if not isinstance(self.admin_credentials, Unset):
             admin_credentials = self.admin_credentials.to_dict()
 
@@ -80,22 +84,26 @@ class VOneDeploymentConfiguration:
         if stop_all_activities is not UNSET:
             field_dict["stopAllActivities"] = stop_all_activities
         if use_management_agent_credentials is not UNSET:
-            field_dict["useManagementAgentCredentials"] = use_management_agent_credentials
+            field_dict["useManagementAgentCredentials"] = (
+                use_management_agent_credentials
+            )
         if admin_credentials is not UNSET:
             field_dict["adminCredentials"] = admin_credentials
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.management_agent_credentials import ManagementAgentCredentials
-        from ..models.v_one_deployment_distribution_source import VOneDeploymentDistributionSource
+        from ..models.v_one_deployment_distribution_source import (
+            VOneDeploymentDistributionSource,
+        )
 
         d = dict(src_dict)
         answer_xml = d.pop("answerXml")
 
         _distribution = d.pop("distribution", UNSET)
-        distribution: Union[Unset, VOneDeploymentDistributionSource]
+        distribution: VOneDeploymentDistributionSource | Unset
         if isinstance(_distribution, Unset):
             distribution = UNSET
         else:
@@ -110,7 +118,7 @@ class VOneDeploymentConfiguration:
         use_management_agent_credentials = d.pop("useManagementAgentCredentials", UNSET)
 
         _admin_credentials = d.pop("adminCredentials", UNSET)
-        admin_credentials: Union[Unset, ManagementAgentCredentials]
+        admin_credentials: ManagementAgentCredentials | Unset
         if isinstance(_admin_credentials, Unset):
             admin_credentials = UNSET
         else:

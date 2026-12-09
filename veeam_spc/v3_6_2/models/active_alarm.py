@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -20,7 +20,7 @@ T = TypeVar("T", bound="ActiveAlarm")
 
 @_attrs_define
 class ActiveAlarm:
-    r"""
+    """
     Example:
         {'instanceUid': '08b46982-1160-4804-bb12-6227b521972e', 'alarmTemplateUid':
             '5cf175f4-d596-4636-bf8e-f166516418df', 'repeatCount': 3, 'object': {'instanceUid': 'baf8d020-fb95-41ba-
@@ -28,7 +28,7 @@ class ActiveAlarm:
             '5523b04d-077b-4526-a219-4533d6f23987', 'managementAgentUid': 'd4b32a13-0b1b-4e7f-9050-309fa0eb7055',
             'computerName': 'ws-5floor', 'objectName': 'Premium repository'}, 'lastActivation': {'instanceUid':
             '86477f51-389e-49bb-9480-25dc9abc71d2', 'time': '2020-01-12T23:20:50.5200000+00:00', 'status': 'Error',
-            'message': 'Free space (2.55%, 1.01 GB) is below the defined threshold (5%).\r\n', 'remark': '\r\n'}}
+            'message': 'Free space (2.55%, 1.01 GB) is below the defined threshold (5%).\\r\\n', 'remark': '\\r\\n'}}
 
     Attributes:
         instance_uid (UUID | Unset): UID assigned to a triggered alarm.
@@ -89,7 +89,7 @@ class ActiveAlarm:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.alarm_activation import AlarmActivation
         from ..models.alarm_object import AlarmObject
 

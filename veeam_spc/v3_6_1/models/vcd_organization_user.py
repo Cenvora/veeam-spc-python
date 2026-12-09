@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,28 +16,28 @@ T = TypeVar("T", bound="VcdOrganizationUser")
 class VcdOrganizationUser:
     """
     Attributes:
-        instance_uid (Union[Unset, str]): UID assigned to a VMware Cloud Director organization user.
-        vcd_organization_uid (Union[Unset, UUID]): UID assigned to a VMware Cloud Director organization.
-        name (Union[Unset, str]): Name of a VMware Cloud Director organization user.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
+        instance_uid (str | Unset): UID assigned to a VMware Cloud Director organization user.
+        vcd_organization_uid (UUID | Unset): UID assigned to a VMware Cloud Director organization.
+        name (str | Unset): Name of a VMware Cloud Director organization user.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
     """
 
-    instance_uid: Union[Unset, str] = UNSET
-    vcd_organization_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
+    instance_uid: str | Unset = UNSET
+    vcd_organization_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         instance_uid = self.instance_uid
 
-        vcd_organization_uid: Union[Unset, str] = UNSET
+        vcd_organization_uid: str | Unset = UNSET
         if not isinstance(self.vcd_organization_uid, Unset):
             vcd_organization_uid = str(self.vcd_organization_uid)
 
         name = self.name
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
@@ -54,12 +56,12 @@ class VcdOrganizationUser:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         instance_uid = d.pop("instanceUid", UNSET)
 
         _vcd_organization_uid = d.pop("vcdOrganizationUid", UNSET)
-        vcd_organization_uid: Union[Unset, UUID]
+        vcd_organization_uid: UUID | Unset
         if isinstance(_vcd_organization_uid, Unset):
             vcd_organization_uid = UNSET
         else:
@@ -68,7 +70,7 @@ class VcdOrganizationUser:
         name = d.pop("name", UNSET)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:

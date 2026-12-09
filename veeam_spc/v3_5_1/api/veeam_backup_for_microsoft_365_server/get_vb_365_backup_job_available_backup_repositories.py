@@ -1,8 +1,9 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
@@ -16,10 +17,10 @@ def _get_kwargs(
     vb_365_server_uid: UUID,
     vb_365_backup_job_uid: UUID,
     *,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -38,7 +39,10 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/infrastructure/vb365Servers/{vb_365_server_uid}/organizations/jobs/backup/{vb_365_backup_job_uid}/availableBackupRepositories",
+        "url": "/infrastructure/vb365Servers/{vb_365_server_uid}/organizations/jobs/backup/{vb_365_backup_job_uid}/availableBackupRepositories".format(
+            vb_365_server_uid=quote(str(vb_365_server_uid), safe=""),
+            vb_365_backup_job_uid=quote(str(vb_365_backup_job_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -47,10 +51,14 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetVb365BackupJobAvailableBackupRepositoriesResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200:
     if response.status_code == 200:
-        response_200 = GetVb365BackupJobAvailableBackupRepositoriesResponse200.from_dict(response.json())
+        response_200 = (
+            GetVb365BackupJobAvailableBackupRepositoriesResponse200.from_dict(
+                response.json()
+            )
+        )
 
         return response_200
 
@@ -64,8 +72,10 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetVb365BackupJobAvailableBackupRepositoriesResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[
+    Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -78,12 +88,14 @@ def sync_detailed(
     vb_365_server_uid: UUID,
     vb_365_backup_job_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetVb365BackupJobAvailableBackupRepositoriesResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[
+    Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200
+]:
     """Get Available Backup Repositories for Veeam Backup for Microsoft 365 Backup Job
 
      Returns a collection resource representation of backup repositories that can be selected as target
@@ -92,17 +104,17 @@ def sync_detailed(
     Args:
         vb_365_server_uid (UUID):
         vb_365_backup_job_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetVb365BackupJobAvailableBackupRepositoriesResponse200]]
+        Response[Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -125,12 +137,14 @@ def sync(
     vb_365_server_uid: UUID,
     vb_365_backup_job_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetVb365BackupJobAvailableBackupRepositoriesResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> (
+    Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200 | None
+):
     """Get Available Backup Repositories for Veeam Backup for Microsoft 365 Backup Job
 
      Returns a collection resource representation of backup repositories that can be selected as target
@@ -139,17 +153,17 @@ def sync(
     Args:
         vb_365_server_uid (UUID):
         vb_365_backup_job_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetVb365BackupJobAvailableBackupRepositoriesResponse200]
+        Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200
     """
 
     return sync_detailed(
@@ -167,12 +181,14 @@ async def asyncio_detailed(
     vb_365_server_uid: UUID,
     vb_365_backup_job_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetVb365BackupJobAvailableBackupRepositoriesResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[
+    Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200
+]:
     """Get Available Backup Repositories for Veeam Backup for Microsoft 365 Backup Job
 
      Returns a collection resource representation of backup repositories that can be selected as target
@@ -181,17 +197,17 @@ async def asyncio_detailed(
     Args:
         vb_365_server_uid (UUID):
         vb_365_backup_job_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetVb365BackupJobAvailableBackupRepositoriesResponse200]]
+        Response[Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -212,12 +228,14 @@ async def asyncio(
     vb_365_server_uid: UUID,
     vb_365_backup_job_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetVb365BackupJobAvailableBackupRepositoriesResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> (
+    Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200 | None
+):
     """Get Available Backup Repositories for Veeam Backup for Microsoft 365 Backup Job
 
      Returns a collection resource representation of backup repositories that can be selected as target
@@ -226,17 +244,17 @@ async def asyncio(
     Args:
         vb_365_server_uid (UUID):
         vb_365_backup_job_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetVb365BackupJobAvailableBackupRepositoriesResponse200]
+        Any | ErrorResponse | GetVb365BackupJobAvailableBackupRepositoriesResponse200
     """
 
     return (

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CreateAzureDeviceCodeRegion(str, Enum):
+class CreateAzureDeviceCodeRegion(StrEnum):
     CHINA = "China"
     DEFAULT = "Default"
     GERMANY = "Germany"

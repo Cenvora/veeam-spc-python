@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobBottleneck(str, Enum):
+class BackupServerJobBottleneck(StrEnum):
     NETWORK = "Network"
     NONE = "None"
     PROXY = "Proxy"

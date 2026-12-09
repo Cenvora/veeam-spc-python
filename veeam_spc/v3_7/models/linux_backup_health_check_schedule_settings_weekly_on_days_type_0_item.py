@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item(str, Enum):
+class LinuxBackupHealthCheckScheduleSettingsWeeklyOnDaysType0Item(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,24 +15,24 @@ T = TypeVar("T", bound="VbrPatchConfiguration")
 class VbrPatchConfiguration:
     """
     Attributes:
-        allow_auto_reboot (Union[None, Unset, bool]): Indicates whether a server must be automatically rebooted after
-            the installation is complete.
-        stop_all_activities (Union[None, Unset, bool]): Indicates whether all other tasks must be stopped during
+        allow_auto_reboot (bool | None | Unset): Indicates whether a server must be automatically rebooted after the
+            installation is complete.
+        stop_all_activities (bool | None | Unset): Indicates whether all other tasks must be stopped during
             installation.
     """
 
-    allow_auto_reboot: Union[None, Unset, bool] = UNSET
-    stop_all_activities: Union[None, Unset, bool] = UNSET
+    allow_auto_reboot: bool | None | Unset = UNSET
+    stop_all_activities: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        allow_auto_reboot: Union[None, Unset, bool]
+        allow_auto_reboot: bool | None | Unset
         if isinstance(self.allow_auto_reboot, Unset):
             allow_auto_reboot = UNSET
         else:
             allow_auto_reboot = self.allow_auto_reboot
 
-        stop_all_activities: Union[None, Unset, bool]
+        stop_all_activities: bool | None | Unset
         if isinstance(self.stop_all_activities, Unset):
             stop_all_activities = UNSET
         else:
@@ -47,26 +49,28 @@ class VbrPatchConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_allow_auto_reboot(data: object) -> Union[None, Unset, bool]:
+        def _parse_allow_auto_reboot(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         allow_auto_reboot = _parse_allow_auto_reboot(d.pop("allowAutoReboot", UNSET))
 
-        def _parse_stop_all_activities(data: object) -> Union[None, Unset, bool]:
+        def _parse_stop_all_activities(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
-        stop_all_activities = _parse_stop_all_activities(d.pop("stopAllActivities", UNSET))
+        stop_all_activities = _parse_stop_all_activities(
+            d.pop("stopAllActivities", UNSET)
+        )
 
         vbr_patch_configuration = cls(
             allow_auto_reboot=allow_auto_reboot,

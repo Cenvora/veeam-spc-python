@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ServerCurrentLicenseUsageServerType(str, Enum):
+class ServerCurrentLicenseUsageServerType(StrEnum):
     BACKUPANDREPLICATION = "BackupAndReplication"
     CLOUDCONNECT = "CloudConnect"
     UNKNOWN = "Unknown"

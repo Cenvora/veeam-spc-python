@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,8 +11,12 @@ from ..models.invoice_charge_measure import InvoiceChargeMeasure
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.invoice_charge_external_charge_info_type_0 import InvoiceChargeExternalChargeInfoType0
-    from ..models.invoice_charge_repository_label_info_type_0 import InvoiceChargeRepositoryLabelInfoType0
+    from ..models.invoice_charge_external_charge_info_type_0 import (
+        InvoiceChargeExternalChargeInfoType0,
+    )
+    from ..models.invoice_charge_repository_label_info_type_0 import (
+        InvoiceChargeRepositoryLabelInfoType0,
+    )
 
 
 T = TypeVar("T", bound="InvoiceCharge")
@@ -59,8 +63,12 @@ class InvoiceCharge:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.invoice_charge_external_charge_info_type_0 import InvoiceChargeExternalChargeInfoType0
-        from ..models.invoice_charge_repository_label_info_type_0 import InvoiceChargeRepositoryLabelInfoType0
+        from ..models.invoice_charge_external_charge_info_type_0 import (
+            InvoiceChargeExternalChargeInfoType0,
+        )
+        from ..models.invoice_charge_repository_label_info_type_0 import (
+            InvoiceChargeRepositoryLabelInfoType0,
+        )
 
         category: str | Unset = UNSET
         if not isinstance(self.category, Unset):
@@ -115,7 +123,9 @@ class InvoiceCharge:
         repository_label_info: dict[str, Any] | None | Unset
         if isinstance(self.repository_label_info, Unset):
             repository_label_info = UNSET
-        elif isinstance(self.repository_label_info, InvoiceChargeRepositoryLabelInfoType0):
+        elif isinstance(
+            self.repository_label_info, InvoiceChargeRepositoryLabelInfoType0
+        ):
             repository_label_info = self.repository_label_info.to_dict()
         else:
             repository_label_info = self.repository_label_info
@@ -123,7 +133,9 @@ class InvoiceCharge:
         external_charge_info: dict[str, Any] | None | Unset
         if isinstance(self.external_charge_info, Unset):
             external_charge_info = UNSET
-        elif isinstance(self.external_charge_info, InvoiceChargeExternalChargeInfoType0):
+        elif isinstance(
+            self.external_charge_info, InvoiceChargeExternalChargeInfoType0
+        ):
             external_charge_info = self.external_charge_info.to_dict()
         else:
             external_charge_info = self.external_charge_info
@@ -157,9 +169,13 @@ class InvoiceCharge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.invoice_charge_external_charge_info_type_0 import InvoiceChargeExternalChargeInfoType0
-        from ..models.invoice_charge_repository_label_info_type_0 import InvoiceChargeRepositoryLabelInfoType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.invoice_charge_external_charge_info_type_0 import (
+            InvoiceChargeExternalChargeInfoType0,
+        )
+        from ..models.invoice_charge_repository_label_info_type_0 import (
+            InvoiceChargeRepositoryLabelInfoType0,
+        )
 
         d = dict(src_dict)
         _category = d.pop("category", UNSET)
@@ -239,7 +255,9 @@ class InvoiceCharge:
 
         display_name = _parse_display_name(d.pop("displayName", UNSET))
 
-        def _parse_repository_label_info(data: object) -> InvoiceChargeRepositoryLabelInfoType0 | None | Unset:
+        def _parse_repository_label_info(
+            data: object,
+        ) -> InvoiceChargeRepositoryLabelInfoType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -247,16 +265,22 @@ class InvoiceCharge:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                repository_label_info_type_0 = InvoiceChargeRepositoryLabelInfoType0.from_dict(data)
+                repository_label_info_type_0 = (
+                    InvoiceChargeRepositoryLabelInfoType0.from_dict(data)
+                )
 
                 return repository_label_info_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(InvoiceChargeRepositoryLabelInfoType0 | None | Unset, data)
 
-        repository_label_info = _parse_repository_label_info(d.pop("repositoryLabelInfo", UNSET))
+        repository_label_info = _parse_repository_label_info(
+            d.pop("repositoryLabelInfo", UNSET)
+        )
 
-        def _parse_external_charge_info(data: object) -> InvoiceChargeExternalChargeInfoType0 | None | Unset:
+        def _parse_external_charge_info(
+            data: object,
+        ) -> InvoiceChargeExternalChargeInfoType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -264,14 +288,18 @@ class InvoiceCharge:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                external_charge_info_type_0 = InvoiceChargeExternalChargeInfoType0.from_dict(data)
+                external_charge_info_type_0 = (
+                    InvoiceChargeExternalChargeInfoType0.from_dict(data)
+                )
 
                 return external_charge_info_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(InvoiceChargeExternalChargeInfoType0 | None | Unset, data)
 
-        external_charge_info = _parse_external_charge_info(d.pop("externalChargeInfo", UNSET))
+        external_charge_info = _parse_external_charge_info(
+            d.pop("externalChargeInfo", UNSET)
+        )
 
         invoice_charge = cls(
             category=category,

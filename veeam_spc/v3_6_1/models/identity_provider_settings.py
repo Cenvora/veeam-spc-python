@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -24,37 +26,36 @@ class IdentityProviderSettings:
         configuration (Saml2Configuration): Represents the `<sustainsys.saml2>` element of SAML2 configuration. For
             details, see the [Sustainsys.Saml2 documentation](https://saml2.sustainsys.com/en/v2/config-elements/sustainsys-
             saml2.html).
-        name (Union[Unset, str]): Name of an identity provider.
-        template (Union[Unset, IdentityProviderTemplate]): Identity provider template.
-        type_ (Union[Unset, IdentityProviderType]): Type of an identity provider.
-        configuration_validation_succeeded (Union[Unset, bool]): Indicates whether an identity provider successfully
-            passed validation procedure.
+        name (str | Unset): Name of an identity provider.
+        template (IdentityProviderTemplate | Unset): Identity provider template.
+        type_ (IdentityProviderType | Unset): Type of an identity provider.
+        configuration_validation_succeeded (bool | Unset): Indicates whether an identity provider successfully passed
+            validation procedure.
             > If the value is `false`, an identity provider is not functional.
-        error_message (Union[None, Unset, str]): Error message.
+        error_message (None | str | Unset): Error message.
             > If identity provider validation fails, the property value is not `null`.
-        rules_count (Union[Unset, int]): Number of mapping rules configured for a service provider.
-        configuration_completed (Union[Unset, bool]): Indicates whether the identity provider configuration is
-            completed.
+        rules_count (int | Unset): Number of mapping rules configured for a service provider.
+        configuration_completed (bool | Unset): Indicates whether the identity provider configuration is completed.
             >If configuration is not completed, an identity provider is not available on the authorization screen of the
             Veeam Service Provider Console web interface.
             >You can complete configuration by modifying this property using the PATCH operation.
             >If another identity provider is already enabled for an organization, this value cannot be modified.
              Default: False.
-        enabled (Union[Unset, bool]): Indicates whether an identity provider is enabled. Default: True.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
+        enabled (bool | Unset): Indicates whether an identity provider is enabled. Default: True.
+        organization_uid (UUID | Unset): UID assigned to an organization.
     """
 
     display_name: str
-    configuration: "Saml2Configuration"
-    name: Union[Unset, str] = UNSET
-    template: Union[Unset, IdentityProviderTemplate] = UNSET
-    type_: Union[Unset, IdentityProviderType] = UNSET
-    configuration_validation_succeeded: Union[Unset, bool] = UNSET
-    error_message: Union[None, Unset, str] = UNSET
-    rules_count: Union[Unset, int] = UNSET
-    configuration_completed: Union[Unset, bool] = False
-    enabled: Union[Unset, bool] = True
-    organization_uid: Union[Unset, UUID] = UNSET
+    configuration: Saml2Configuration
+    name: str | Unset = UNSET
+    template: IdentityProviderTemplate | Unset = UNSET
+    type_: IdentityProviderType | Unset = UNSET
+    configuration_validation_succeeded: bool | Unset = UNSET
+    error_message: None | str | Unset = UNSET
+    rules_count: int | Unset = UNSET
+    configuration_completed: bool | Unset = False
+    enabled: bool | Unset = True
+    organization_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -64,17 +65,17 @@ class IdentityProviderSettings:
 
         name = self.name
 
-        template: Union[Unset, str] = UNSET
+        template: str | Unset = UNSET
         if not isinstance(self.template, Unset):
             template = self.template.value
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
         configuration_validation_succeeded = self.configuration_validation_succeeded
 
-        error_message: Union[None, Unset, str]
+        error_message: None | str | Unset
         if isinstance(self.error_message, Unset):
             error_message = UNSET
         else:
@@ -86,7 +87,7 @@ class IdentityProviderSettings:
 
         enabled = self.enabled
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
@@ -105,7 +106,9 @@ class IdentityProviderSettings:
         if type_ is not UNSET:
             field_dict["type"] = type_
         if configuration_validation_succeeded is not UNSET:
-            field_dict["configurationValidationSucceeded"] = configuration_validation_succeeded
+            field_dict["configurationValidationSucceeded"] = (
+                configuration_validation_succeeded
+            )
         if error_message is not UNSET:
             field_dict["errorMessage"] = error_message
         if rules_count is not UNSET:
@@ -120,7 +123,7 @@ class IdentityProviderSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.saml_2_configuration import Saml2Configuration
 
         d = dict(src_dict)
@@ -131,27 +134,29 @@ class IdentityProviderSettings:
         name = d.pop("name", UNSET)
 
         _template = d.pop("template", UNSET)
-        template: Union[Unset, IdentityProviderTemplate]
+        template: IdentityProviderTemplate | Unset
         if isinstance(_template, Unset):
             template = UNSET
         else:
             template = IdentityProviderTemplate(_template)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, IdentityProviderType]
+        type_: IdentityProviderType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = IdentityProviderType(_type_)
 
-        configuration_validation_succeeded = d.pop("configurationValidationSucceeded", UNSET)
+        configuration_validation_succeeded = d.pop(
+            "configurationValidationSucceeded", UNSET
+        )
 
-        def _parse_error_message(data: object) -> Union[None, Unset, str]:
+        def _parse_error_message(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         error_message = _parse_error_message(d.pop("errorMessage", UNSET))
 
@@ -162,7 +167,7 @@ class IdentityProviderSettings:
         enabled = d.pop("enabled", UNSET)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:

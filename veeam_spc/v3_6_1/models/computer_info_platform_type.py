@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ComputerInfoPlatformType(str, Enum):
+class ComputerInfoPlatformType(StrEnum):
     AMAZON = "Amazon"
     AZURE = "Azure"
     GOOGLE = "Google"

@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.malware_state import MalwareState
 from ..types import UNSET, Unset
@@ -17,54 +18,54 @@ T = TypeVar("T", bound="ProtectedVirtualMachine")
 class ProtectedVirtualMachine:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a protected VM.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a backup server.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        name (Union[Unset, str]): VM hostname.
-        hierarchy_ref (Union[Unset, str]): Reference ID of a VM.
-        parent_host_ref (Union[Unset, str]): Reference ID assigned to a parent hypervisor.
-        object_uid (Union[None, UUID, Unset]): UID assigned to a VM as a job object.
-        ip_addresses (Union[Unset, list[str]]): IP addresses.
-        provisioned_source_size (Union[Unset, int]): Total size of protected VM disks, in bytes.
-        used_source_size (Union[None, Unset, int]): Used space on protected VM disks, in bytes.
-        total_restore_point_size (Union[None, Unset, int]): Total size of all restore points, in bytes.
-        latest_restore_point_size (Union[None, Unset, int]): Size of the latest restore point, in bytes.
-        restore_points (Union[Unset, int]): Number of restore points.
-        latest_restore_point_date (Union[Unset, datetime.datetime]): Date and time of the latest restore point creation.
-        job_uid (Union[None, UUID, Unset]): UID assigned to a backup job that created the latest restore point.
-        malware_state (Union[Unset, MalwareState]): Malware status.
-        immutable (Union[Unset, bool]): Indicates whether a protected VM has any immutable restore points.
+        instance_uid (UUID | Unset): UID assigned to a protected VM.
+        backup_server_uid (UUID | Unset): UID assigned to a backup server.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        name (str | Unset): VM hostname.
+        hierarchy_ref (str | Unset): Reference ID of a VM.
+        parent_host_ref (str | Unset): Reference ID assigned to a parent hypervisor.
+        object_uid (None | Unset | UUID): UID assigned to a VM as a job object.
+        ip_addresses (list[str] | Unset): IP addresses.
+        provisioned_source_size (int | Unset): Total size of protected VM disks, in bytes.
+        used_source_size (int | None | Unset): Used space on protected VM disks, in bytes.
+        total_restore_point_size (int | None | Unset): Total size of all restore points, in bytes.
+        latest_restore_point_size (int | None | Unset): Size of the latest restore point, in bytes.
+        restore_points (int | Unset): Number of restore points.
+        latest_restore_point_date (datetime.datetime | Unset): Date and time of the latest restore point creation.
+        job_uid (None | Unset | UUID): UID assigned to a backup job that created the latest restore point.
+        malware_state (MalwareState | Unset): Malware status.
+        immutable (bool | Unset): Indicates whether a protected VM has any immutable restore points.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    hierarchy_ref: Union[Unset, str] = UNSET
-    parent_host_ref: Union[Unset, str] = UNSET
-    object_uid: Union[None, UUID, Unset] = UNSET
-    ip_addresses: Union[Unset, list[str]] = UNSET
-    provisioned_source_size: Union[Unset, int] = UNSET
-    used_source_size: Union[None, Unset, int] = UNSET
-    total_restore_point_size: Union[None, Unset, int] = UNSET
-    latest_restore_point_size: Union[None, Unset, int] = UNSET
-    restore_points: Union[Unset, int] = UNSET
-    latest_restore_point_date: Union[Unset, datetime.datetime] = UNSET
-    job_uid: Union[None, UUID, Unset] = UNSET
-    malware_state: Union[Unset, MalwareState] = UNSET
-    immutable: Union[Unset, bool] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    hierarchy_ref: str | Unset = UNSET
+    parent_host_ref: str | Unset = UNSET
+    object_uid: None | Unset | UUID = UNSET
+    ip_addresses: list[str] | Unset = UNSET
+    provisioned_source_size: int | Unset = UNSET
+    used_source_size: int | None | Unset = UNSET
+    total_restore_point_size: int | None | Unset = UNSET
+    latest_restore_point_size: int | None | Unset = UNSET
+    restore_points: int | Unset = UNSET
+    latest_restore_point_date: datetime.datetime | Unset = UNSET
+    job_uid: None | Unset | UUID = UNSET
+    malware_state: MalwareState | Unset = UNSET
+    immutable: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
@@ -74,7 +75,7 @@ class ProtectedVirtualMachine:
 
         parent_host_ref = self.parent_host_ref
 
-        object_uid: Union[None, Unset, str]
+        object_uid: None | str | Unset
         if isinstance(self.object_uid, Unset):
             object_uid = UNSET
         elif isinstance(self.object_uid, UUID):
@@ -82,25 +83,25 @@ class ProtectedVirtualMachine:
         else:
             object_uid = self.object_uid
 
-        ip_addresses: Union[Unset, list[str]] = UNSET
+        ip_addresses: list[str] | Unset = UNSET
         if not isinstance(self.ip_addresses, Unset):
             ip_addresses = self.ip_addresses
 
         provisioned_source_size = self.provisioned_source_size
 
-        used_source_size: Union[None, Unset, int]
+        used_source_size: int | None | Unset
         if isinstance(self.used_source_size, Unset):
             used_source_size = UNSET
         else:
             used_source_size = self.used_source_size
 
-        total_restore_point_size: Union[None, Unset, int]
+        total_restore_point_size: int | None | Unset
         if isinstance(self.total_restore_point_size, Unset):
             total_restore_point_size = UNSET
         else:
             total_restore_point_size = self.total_restore_point_size
 
-        latest_restore_point_size: Union[None, Unset, int]
+        latest_restore_point_size: int | None | Unset
         if isinstance(self.latest_restore_point_size, Unset):
             latest_restore_point_size = UNSET
         else:
@@ -108,11 +109,11 @@ class ProtectedVirtualMachine:
 
         restore_points = self.restore_points
 
-        latest_restore_point_date: Union[Unset, str] = UNSET
+        latest_restore_point_date: str | Unset = UNSET
         if not isinstance(self.latest_restore_point_date, Unset):
             latest_restore_point_date = self.latest_restore_point_date.isoformat()
 
-        job_uid: Union[None, Unset, str]
+        job_uid: None | str | Unset
         if isinstance(self.job_uid, Unset):
             job_uid = UNSET
         elif isinstance(self.job_uid, UUID):
@@ -120,7 +121,7 @@ class ProtectedVirtualMachine:
         else:
             job_uid = self.job_uid
 
-        malware_state: Union[Unset, str] = UNSET
+        malware_state: str | Unset = UNSET
         if not isinstance(self.malware_state, Unset):
             malware_state = self.malware_state.value
 
@@ -167,24 +168,24 @@ class ProtectedVirtualMachine:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
@@ -196,7 +197,7 @@ class ProtectedVirtualMachine:
 
         parent_host_ref = d.pop("parentHostRef", UNSET)
 
-        def _parse_object_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_object_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -207,9 +208,9 @@ class ProtectedVirtualMachine:
                 object_uid_type_0 = UUID(data)
 
                 return object_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         object_uid = _parse_object_uid(d.pop("objectUid", UNSET))
 
@@ -217,43 +218,49 @@ class ProtectedVirtualMachine:
 
         provisioned_source_size = d.pop("provisionedSourceSize", UNSET)
 
-        def _parse_used_source_size(data: object) -> Union[None, Unset, int]:
+        def _parse_used_source_size(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         used_source_size = _parse_used_source_size(d.pop("usedSourceSize", UNSET))
 
-        def _parse_total_restore_point_size(data: object) -> Union[None, Unset, int]:
+        def _parse_total_restore_point_size(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        total_restore_point_size = _parse_total_restore_point_size(d.pop("totalRestorePointSize", UNSET))
+        total_restore_point_size = _parse_total_restore_point_size(
+            d.pop("totalRestorePointSize", UNSET)
+        )
 
-        def _parse_latest_restore_point_size(data: object) -> Union[None, Unset, int]:
+        def _parse_latest_restore_point_size(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        latest_restore_point_size = _parse_latest_restore_point_size(d.pop("latestRestorePointSize", UNSET))
+        latest_restore_point_size = _parse_latest_restore_point_size(
+            d.pop("latestRestorePointSize", UNSET)
+        )
 
         restore_points = d.pop("restorePoints", UNSET)
 
         _latest_restore_point_date = d.pop("latestRestorePointDate", UNSET)
-        latest_restore_point_date: Union[Unset, datetime.datetime]
+        latest_restore_point_date: datetime.datetime | Unset
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
-        def _parse_job_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_job_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -264,14 +271,14 @@ class ProtectedVirtualMachine:
                 job_uid_type_0 = UUID(data)
 
                 return job_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         job_uid = _parse_job_uid(d.pop("jobUid", UNSET))
 
         _malware_state = d.pop("malwareState", UNSET)
-        malware_state: Union[Unset, MalwareState]
+        malware_state: MalwareState | Unset
         if isinstance(_malware_state, Unset):
             malware_state = UNSET
         else:

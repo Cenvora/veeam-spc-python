@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -93,7 +92,7 @@ class BackupServerEncryptionPassword:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         hint = d.pop("hint")
 
@@ -121,7 +120,7 @@ class BackupServerEncryptionPassword:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                modification_time_type_0 = isoparse(data)
+                modification_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return modification_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -145,7 +144,9 @@ class BackupServerEncryptionPassword:
                 pass
             return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
         def _parse_mapped_organization_name(data: object) -> None | str | Unset:
             if data is None:
@@ -154,7 +155,9 @@ class BackupServerEncryptionPassword:
                 return data
             return cast(None | str | Unset, data)
 
-        mapped_organization_name = _parse_mapped_organization_name(d.pop("mappedOrganizationName", UNSET))
+        mapped_organization_name = _parse_mapped_organization_name(
+            d.pop("mappedOrganizationName", UNSET)
+        )
 
         backup_server_encryption_password = cls(
             hint=hint,

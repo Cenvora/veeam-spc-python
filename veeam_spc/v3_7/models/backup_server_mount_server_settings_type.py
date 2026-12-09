@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerMountServerSettingsType(str, Enum):
+class BackupServerMountServerSettingsType(StrEnum):
     BOTH = "Both"
     LINUX = "Linux"
     UNKNOWN = "Unknown"

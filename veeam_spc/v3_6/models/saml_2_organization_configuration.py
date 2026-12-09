@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,13 +19,13 @@ class Saml2OrganizationConfiguration:
         name (str): Official name of an organization.
         display_name (str): Friendly name of an organization.
         url (str): URL of an organization public website.
-        language (Union[Unset, str]): Language specification of the organization metadata. Default: 'en'.
+        language (str | Unset): Language specification of the organization metadata. Default: 'en'.
     """
 
     name: str
     display_name: str
     url: str
-    language: Union[Unset, str] = "en"
+    language: str | Unset = "en"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,7 +52,7 @@ class Saml2OrganizationConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 

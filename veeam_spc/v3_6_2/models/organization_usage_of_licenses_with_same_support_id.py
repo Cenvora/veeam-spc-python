@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -67,8 +67,12 @@ class OrganizationUsageOfLicensesWithSameSupportId:
         usage_by_license_and_product: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.usage_by_license_and_product, Unset):
             usage_by_license_and_product = []
-            for usage_by_license_and_product_item_data in self.usage_by_license_and_product:
-                usage_by_license_and_product_item = usage_by_license_and_product_item_data.to_dict()
+            for (
+                usage_by_license_and_product_item_data
+            ) in self.usage_by_license_and_product:
+                usage_by_license_and_product_item = (
+                    usage_by_license_and_product_item_data.to_dict()
+                )
                 usage_by_license_and_product.append(usage_by_license_and_product_item)
 
         field_dict: dict[str, Any] = {}
@@ -92,7 +96,7 @@ class OrganizationUsageOfLicensesWithSameSupportId:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.product_license_usage import ProductLicenseUsage
 
         d = dict(src_dict)
@@ -114,11 +118,15 @@ class OrganizationUsageOfLicensesWithSameSupportId:
 
         support_id = _parse_support_id(d.pop("supportId", UNSET))
 
-        not_collected_client_servers = cast(list[str], d.pop("notCollectedClientServers", UNSET))
+        not_collected_client_servers = cast(
+            list[str], d.pop("notCollectedClientServers", UNSET)
+        )
 
         cloned_client_servers = cast(list[str], d.pop("clonedClientServers", UNSET))
 
-        unsupported_client_servers = cast(list[str], d.pop("unsupportedClientServers", UNSET))
+        unsupported_client_servers = cast(
+            list[str], d.pop("unsupportedClientServers", UNSET)
+        )
 
         _usage_by_license_and_product = d.pop("usageByLicenseAndProduct", UNSET)
         usage_by_license_and_product: list[ProductLicenseUsage] | Unset = UNSET

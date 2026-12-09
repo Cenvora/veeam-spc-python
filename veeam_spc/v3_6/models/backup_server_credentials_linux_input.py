@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,32 +17,32 @@ class BackupServerCredentialsLinuxInput:
     """
     Attributes:
         username (str): User name.
-        password (Union[Unset, str]): Password.
-        description (Union[Unset, str]): Description of credentials.
-        mapped_organization_uid (Union[Unset, UUID]): UID of a company to whom credentials must be assigned.
-        ssh_port (Union[Unset, int]): SSH port used to connect to a Linux server. Default: 22.
-        auto_elevated (Union[Unset, bool]): Indicates whether the account that owns credentials has permissions of a
-            root user. Default: False.
-        add_to_sudoers (Union[Unset, bool]): Indicates whether the account that owns credentials is added to the sudoers
-            file. Default: False.
-        use_su (Union[Unset, bool]): Indicates whether the `su` command is used for Linux distributions where the `sudo`
+        password (str | Unset): Password.
+        description (str | Unset): Description of credentials.
+        mapped_organization_uid (UUID | Unset): UID of a company to whom credentials must be assigned.
+        ssh_port (int | Unset): SSH port used to connect to a Linux server. Default: 22.
+        auto_elevated (bool | Unset): Indicates whether the account that owns credentials has permissions of a root
+            user. Default: False.
+        add_to_sudoers (bool | Unset): Indicates whether the account that owns credentials is added to the sudoers file.
+            Default: False.
+        use_su (bool | Unset): Indicates whether the `su` command is used for Linux distributions where the `sudo`
             command is not available. Default: False.
-        private_key (Union[Unset, str]): Private key.
-        passphrase (Union[Unset, str]): Passphrase for the private key.
-        root_password (Union[Unset, str]): Password of a root account.
+        private_key (str | Unset): Private key.
+        passphrase (str | Unset): Passphrase for the private key.
+        root_password (str | Unset): Password of a root account.
     """
 
     username: str
-    password: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    mapped_organization_uid: Union[Unset, UUID] = UNSET
-    ssh_port: Union[Unset, int] = 22
-    auto_elevated: Union[Unset, bool] = False
-    add_to_sudoers: Union[Unset, bool] = False
-    use_su: Union[Unset, bool] = False
-    private_key: Union[Unset, str] = UNSET
-    passphrase: Union[Unset, str] = UNSET
-    root_password: Union[Unset, str] = UNSET
+    password: str | Unset = UNSET
+    description: str | Unset = UNSET
+    mapped_organization_uid: UUID | Unset = UNSET
+    ssh_port: int | Unset = 22
+    auto_elevated: bool | Unset = False
+    add_to_sudoers: bool | Unset = False
+    use_su: bool | Unset = False
+    private_key: str | Unset = UNSET
+    passphrase: str | Unset = UNSET
+    root_password: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,7 +52,7 @@ class BackupServerCredentialsLinuxInput:
 
         description = self.description
 
-        mapped_organization_uid: Union[Unset, str] = UNSET
+        mapped_organization_uid: str | Unset = UNSET
         if not isinstance(self.mapped_organization_uid, Unset):
             mapped_organization_uid = str(self.mapped_organization_uid)
 
@@ -99,7 +101,7 @@ class BackupServerCredentialsLinuxInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         username = d.pop("username")
 
@@ -108,7 +110,7 @@ class BackupServerCredentialsLinuxInput:
         description = d.pop("description", UNSET)
 
         _mapped_organization_uid = d.pop("mappedOrganizationUid", UNSET)
-        mapped_organization_uid: Union[Unset, UUID]
+        mapped_organization_uid: UUID | Unset
         if isinstance(_mapped_organization_uid, Unset):
             mapped_organization_uid = UNSET
         else:

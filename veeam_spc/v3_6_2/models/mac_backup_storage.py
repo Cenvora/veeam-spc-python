@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.mac_backup_storage_block_size import MacBackupStorageBlockSize
-from ..models.mac_backup_storage_compression_level import MacBackupStorageCompressionLevel
+from ..models.mac_backup_storage_compression_level import (
+    MacBackupStorageCompressionLevel,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="MacBackupStorage")
@@ -30,7 +32,9 @@ class MacBackupStorage:
             > The hint must not consist of the password.
     """
 
-    compression_level: MacBackupStorageCompressionLevel | Unset = MacBackupStorageCompressionLevel.OPTIMAL
+    compression_level: MacBackupStorageCompressionLevel | Unset = (
+        MacBackupStorageCompressionLevel.OPTIMAL
+    )
     block_size: MacBackupStorageBlockSize | Unset = MacBackupStorageBlockSize.LOCAL1MB
     encryption_enabled: bool | Unset = False
     password: None | str | Unset = UNSET
@@ -77,7 +81,7 @@ class MacBackupStorage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _compression_level = d.pop("compressionLevel", UNSET)
         compression_level: MacBackupStorageCompressionLevel | Unset

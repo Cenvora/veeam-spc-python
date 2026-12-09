@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_public_cloud_object_creating_state import EPublicCloudObjectCreatingState
+from ..models.e_public_cloud_object_creating_state import (
+    EPublicCloudObjectCreatingState,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="CreatingObjectInfoType0")
@@ -15,16 +19,16 @@ class CreatingObjectInfoType0:
     """Status of a repository creation.
 
     Attributes:
-        state (Union[Unset, EPublicCloudObjectCreatingState]): Status of object creation.
-        message (Union[Unset, str]): Status message.
+        state (EPublicCloudObjectCreatingState | Unset): Status of object creation.
+        message (str | Unset): Status message.
     """
 
-    state: Union[Unset, EPublicCloudObjectCreatingState] = UNSET
-    message: Union[Unset, str] = UNSET
+    state: EPublicCloudObjectCreatingState | Unset = UNSET
+    message: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        state: Union[Unset, str] = UNSET
+        state: str | Unset = UNSET
         if not isinstance(self.state, Unset):
             state = self.state.value
 
@@ -41,10 +45,10 @@ class CreatingObjectInfoType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _state = d.pop("state", UNSET)
-        state: Union[Unset, EPublicCloudObjectCreatingState]
+        state: EPublicCloudObjectCreatingState | Unset
         if isinstance(_state, Unset):
             state = UNSET
         else:

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,12 +24,12 @@ class VbrDeploymentConfigurationWithCredentials:
         configuration (VbrDeploymentConfiguration): If the `distribution` and `usePredownloadedIso` properties have the
             `null` value, the most recent version of Veeam Backup & Replication will be downloaded automatically.
         license_settings (VbrDeploymentLicenseSettings):
-        credentials (Union[Unset, VbrDeploymentCredentials]):
+        credentials (VbrDeploymentCredentials | Unset):
     """
 
-    configuration: "VbrDeploymentConfiguration"
-    license_settings: "VbrDeploymentLicenseSettings"
-    credentials: Union[Unset, "VbrDeploymentCredentials"] = UNSET
+    configuration: VbrDeploymentConfiguration
+    license_settings: VbrDeploymentLicenseSettings
+    credentials: VbrDeploymentCredentials | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,7 +37,7 @@ class VbrDeploymentConfigurationWithCredentials:
 
         license_settings = self.license_settings.to_dict()
 
-        credentials: Union[Unset, dict[str, Any]] = UNSET
+        credentials: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credentials, Unset):
             credentials = self.credentials.to_dict()
 
@@ -53,18 +55,22 @@ class VbrDeploymentConfigurationWithCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vbr_deployment_configuration import VbrDeploymentConfiguration
         from ..models.vbr_deployment_credentials import VbrDeploymentCredentials
-        from ..models.vbr_deployment_license_settings import VbrDeploymentLicenseSettings
+        from ..models.vbr_deployment_license_settings import (
+            VbrDeploymentLicenseSettings,
+        )
 
         d = dict(src_dict)
         configuration = VbrDeploymentConfiguration.from_dict(d.pop("configuration"))
 
-        license_settings = VbrDeploymentLicenseSettings.from_dict(d.pop("licenseSettings"))
+        license_settings = VbrDeploymentLicenseSettings.from_dict(
+            d.pop("licenseSettings")
+        )
 
         _credentials = d.pop("credentials", UNSET)
-        credentials: Union[Unset, VbrDeploymentCredentials]
+        credentials: VbrDeploymentCredentials | Unset
         if isinstance(_credentials, Unset):
             credentials = UNSET
         else:

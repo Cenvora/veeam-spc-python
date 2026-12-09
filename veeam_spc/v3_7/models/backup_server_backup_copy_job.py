@@ -1,18 +1,24 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_copy_job_retention_policy_type import BackupServerBackupCopyJobRetentionPolicyType
-from ..models.backup_server_backup_copy_job_rpo_options_unit import BackupServerBackupCopyJobRpoOptionsUnit
+from ..models.backup_server_backup_copy_job_retention_policy_type import (
+    BackupServerBackupCopyJobRetentionPolicyType,
+)
+from ..models.backup_server_backup_copy_job_rpo_options_unit import (
+    BackupServerBackupCopyJobRpoOptionsUnit,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    from ..models.embedded_for_backup_server_job_children_type_0 import (
+        EmbeddedForBackupServerJobChildrenType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupCopyJob")
@@ -60,7 +66,9 @@ class BackupServerBackupCopyJob:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
         instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
@@ -149,8 +157,10 @@ class BackupServerBackupCopyJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
@@ -189,7 +199,9 @@ class BackupServerBackupCopyJob:
                 pass
             return cast(None | Unset | UUID, data)
 
-        target_wan_accelerator_uid = _parse_target_wan_accelerator_uid(d.pop("targetWanAcceleratorUid", UNSET))
+        target_wan_accelerator_uid = _parse_target_wan_accelerator_uid(
+            d.pop("targetWanAcceleratorUid", UNSET)
+        )
 
         def _parse_source_wan_accelerator_uid(data: object) -> None | Unset | UUID:
             if data is None:
@@ -206,7 +218,9 @@ class BackupServerBackupCopyJob:
                 pass
             return cast(None | Unset | UUID, data)
 
-        source_wan_accelerator_uid = _parse_source_wan_accelerator_uid(d.pop("sourceWanAcceleratorUid", UNSET))
+        source_wan_accelerator_uid = _parse_source_wan_accelerator_uid(
+            d.pop("sourceWanAcceleratorUid", UNSET)
+        )
 
         weekly_restore_points_to_keep = d.pop("weeklyRestorePointsToKeep", UNSET)
 
@@ -219,7 +233,9 @@ class BackupServerBackupCopyJob:
         if isinstance(_retention_policy_type, Unset):
             retention_policy_type = UNSET
         else:
-            retention_policy_type = BackupServerBackupCopyJobRetentionPolicyType(_retention_policy_type)
+            retention_policy_type = BackupServerBackupCopyJobRetentionPolicyType(
+                _retention_policy_type
+            )
 
         is_rpo_options_enabled = d.pop("isRpoOptionsEnabled", UNSET)
 
@@ -230,9 +246,13 @@ class BackupServerBackupCopyJob:
         if isinstance(_rpo_options_unit, Unset):
             rpo_options_unit = UNSET
         else:
-            rpo_options_unit = BackupServerBackupCopyJobRpoOptionsUnit(_rpo_options_unit)
+            rpo_options_unit = BackupServerBackupCopyJobRpoOptionsUnit(
+                _rpo_options_unit
+            )
 
-        def _parse_field_embedded(data: object) -> EmbeddedForBackupServerJobChildrenType0 | None | Unset:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForBackupServerJobChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

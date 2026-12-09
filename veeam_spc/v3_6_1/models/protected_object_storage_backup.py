@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -20,46 +21,46 @@ T = TypeVar("T", bound="ProtectedObjectStorageBackup")
 class ProtectedObjectStorageBackup:
     """
     Attributes:
-        object_storage_uid (Union[Unset, UUID]): UID assigned to an object storage.
-        bucket_uid (Union[Unset, UUID]): UID assigned to an object storage bucket.
-        job_uid (Union[None, UUID, Unset]): UID assigned to a backup job that protects an object storage.
-        backup_uid (Union[None, UUID, Unset]): UID assigned to a backup.
-        repository_uid (Union[Unset, UUID]): UID assigned to a backup repository.
-        archive_repository_uid (Union[None, UUID, Unset]): UID assigned to an archive repository.
-        archive_size (Union[Unset, int]): Size of archived file copies, in bytes.
-        short_term_backup_size (Union[Unset, int]): Size of recent file copies, in bytes.
-        archive_restore_points (Union[Unset, int]): Number of restore points for long-term retention.
-        restore_points (Union[Unset, int]): Number of restore points.
-        latest_restore_point_date (Union[Unset, datetime.datetime]): Date and time of the latest restore point creation.
-        source_size (Union[None, Unset, int]): Size of the protected data, in bytes.
-        sources (Union[Unset, list['ProtectedObjectStorageSource']]): Object storage backup scope.
+        object_storage_uid (UUID | Unset): UID assigned to an object storage.
+        bucket_uid (UUID | Unset): UID assigned to an object storage bucket.
+        job_uid (None | Unset | UUID): UID assigned to a backup job that protects an object storage.
+        backup_uid (None | Unset | UUID): UID assigned to a backup.
+        repository_uid (UUID | Unset): UID assigned to a backup repository.
+        archive_repository_uid (None | Unset | UUID): UID assigned to an archive repository.
+        archive_size (int | Unset): Size of archived file copies, in bytes.
+        short_term_backup_size (int | Unset): Size of recent file copies, in bytes.
+        archive_restore_points (int | Unset): Number of restore points for long-term retention.
+        restore_points (int | Unset): Number of restore points.
+        latest_restore_point_date (datetime.datetime | Unset): Date and time of the latest restore point creation.
+        source_size (int | None | Unset): Size of the protected data, in bytes.
+        sources (list[ProtectedObjectStorageSource] | Unset): Object storage backup scope.
     """
 
-    object_storage_uid: Union[Unset, UUID] = UNSET
-    bucket_uid: Union[Unset, UUID] = UNSET
-    job_uid: Union[None, UUID, Unset] = UNSET
-    backup_uid: Union[None, UUID, Unset] = UNSET
-    repository_uid: Union[Unset, UUID] = UNSET
-    archive_repository_uid: Union[None, UUID, Unset] = UNSET
-    archive_size: Union[Unset, int] = UNSET
-    short_term_backup_size: Union[Unset, int] = UNSET
-    archive_restore_points: Union[Unset, int] = UNSET
-    restore_points: Union[Unset, int] = UNSET
-    latest_restore_point_date: Union[Unset, datetime.datetime] = UNSET
-    source_size: Union[None, Unset, int] = UNSET
-    sources: Union[Unset, list["ProtectedObjectStorageSource"]] = UNSET
+    object_storage_uid: UUID | Unset = UNSET
+    bucket_uid: UUID | Unset = UNSET
+    job_uid: None | Unset | UUID = UNSET
+    backup_uid: None | Unset | UUID = UNSET
+    repository_uid: UUID | Unset = UNSET
+    archive_repository_uid: None | Unset | UUID = UNSET
+    archive_size: int | Unset = UNSET
+    short_term_backup_size: int | Unset = UNSET
+    archive_restore_points: int | Unset = UNSET
+    restore_points: int | Unset = UNSET
+    latest_restore_point_date: datetime.datetime | Unset = UNSET
+    source_size: int | None | Unset = UNSET
+    sources: list[ProtectedObjectStorageSource] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        object_storage_uid: Union[Unset, str] = UNSET
+        object_storage_uid: str | Unset = UNSET
         if not isinstance(self.object_storage_uid, Unset):
             object_storage_uid = str(self.object_storage_uid)
 
-        bucket_uid: Union[Unset, str] = UNSET
+        bucket_uid: str | Unset = UNSET
         if not isinstance(self.bucket_uid, Unset):
             bucket_uid = str(self.bucket_uid)
 
-        job_uid: Union[None, Unset, str]
+        job_uid: None | str | Unset
         if isinstance(self.job_uid, Unset):
             job_uid = UNSET
         elif isinstance(self.job_uid, UUID):
@@ -67,7 +68,7 @@ class ProtectedObjectStorageBackup:
         else:
             job_uid = self.job_uid
 
-        backup_uid: Union[None, Unset, str]
+        backup_uid: None | str | Unset
         if isinstance(self.backup_uid, Unset):
             backup_uid = UNSET
         elif isinstance(self.backup_uid, UUID):
@@ -75,11 +76,11 @@ class ProtectedObjectStorageBackup:
         else:
             backup_uid = self.backup_uid
 
-        repository_uid: Union[Unset, str] = UNSET
+        repository_uid: str | Unset = UNSET
         if not isinstance(self.repository_uid, Unset):
             repository_uid = str(self.repository_uid)
 
-        archive_repository_uid: Union[None, Unset, str]
+        archive_repository_uid: None | str | Unset
         if isinstance(self.archive_repository_uid, Unset):
             archive_repository_uid = UNSET
         elif isinstance(self.archive_repository_uid, UUID):
@@ -95,17 +96,17 @@ class ProtectedObjectStorageBackup:
 
         restore_points = self.restore_points
 
-        latest_restore_point_date: Union[Unset, str] = UNSET
+        latest_restore_point_date: str | Unset = UNSET
         if not isinstance(self.latest_restore_point_date, Unset):
             latest_restore_point_date = self.latest_restore_point_date.isoformat()
 
-        source_size: Union[None, Unset, int]
+        source_size: int | None | Unset
         if isinstance(self.source_size, Unset):
             source_size = UNSET
         else:
             source_size = self.source_size
 
-        sources: Union[Unset, list[dict[str, Any]]] = UNSET
+        sources: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sources, Unset):
             sources = []
             for sources_item_data in self.sources:
@@ -145,25 +146,27 @@ class ProtectedObjectStorageBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.protected_object_storage_source import ProtectedObjectStorageSource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.protected_object_storage_source import (
+            ProtectedObjectStorageSource,
+        )
 
         d = dict(src_dict)
         _object_storage_uid = d.pop("objectStorageUid", UNSET)
-        object_storage_uid: Union[Unset, UUID]
+        object_storage_uid: UUID | Unset
         if isinstance(_object_storage_uid, Unset):
             object_storage_uid = UNSET
         else:
             object_storage_uid = UUID(_object_storage_uid)
 
         _bucket_uid = d.pop("bucketUid", UNSET)
-        bucket_uid: Union[Unset, UUID]
+        bucket_uid: UUID | Unset
         if isinstance(_bucket_uid, Unset):
             bucket_uid = UNSET
         else:
             bucket_uid = UUID(_bucket_uid)
 
-        def _parse_job_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_job_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -174,13 +177,13 @@ class ProtectedObjectStorageBackup:
                 job_uid_type_0 = UUID(data)
 
                 return job_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         job_uid = _parse_job_uid(d.pop("jobUid", UNSET))
 
-        def _parse_backup_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_backup_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -191,20 +194,20 @@ class ProtectedObjectStorageBackup:
                 backup_uid_type_0 = UUID(data)
 
                 return backup_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
         backup_uid = _parse_backup_uid(d.pop("backupUid", UNSET))
 
         _repository_uid = d.pop("repositoryUid", UNSET)
-        repository_uid: Union[Unset, UUID]
+        repository_uid: UUID | Unset
         if isinstance(_repository_uid, Unset):
             repository_uid = UNSET
         else:
             repository_uid = UUID(_repository_uid)
 
-        def _parse_archive_repository_uid(data: object) -> Union[None, UUID, Unset]:
+        def _parse_archive_repository_uid(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -215,11 +218,13 @@ class ProtectedObjectStorageBackup:
                 archive_repository_uid_type_0 = UUID(data)
 
                 return archive_repository_uid_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, UUID, Unset], data)
+            return cast(None | Unset | UUID, data)
 
-        archive_repository_uid = _parse_archive_repository_uid(d.pop("archiveRepositoryUid", UNSET))
+        archive_repository_uid = _parse_archive_repository_uid(
+            d.pop("archiveRepositoryUid", UNSET)
+        )
 
         archive_size = d.pop("archiveSize", UNSET)
 
@@ -230,27 +235,31 @@ class ProtectedObjectStorageBackup:
         restore_points = d.pop("restorePoints", UNSET)
 
         _latest_restore_point_date = d.pop("latestRestorePointDate", UNSET)
-        latest_restore_point_date: Union[Unset, datetime.datetime]
+        latest_restore_point_date: datetime.datetime | Unset
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
-        def _parse_source_size(data: object) -> Union[None, Unset, int]:
+        def _parse_source_size(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         source_size = _parse_source_size(d.pop("sourceSize", UNSET))
 
-        sources = []
         _sources = d.pop("sources", UNSET)
-        for sources_item_data in _sources or []:
-            sources_item = ProtectedObjectStorageSource.from_dict(sources_item_data)
+        sources: list[ProtectedObjectStorageSource] | Unset = UNSET
+        if _sources is not UNSET:
+            sources = []
+            for sources_item_data in _sources:
+                sources_item = ProtectedObjectStorageSource.from_dict(sources_item_data)
 
-            sources.append(sources_item)
+                sources.append(sources_item)
 
         protected_object_storage_backup = cls(
             object_storage_uid=object_storage_uid,

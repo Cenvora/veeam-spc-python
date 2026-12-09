@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,8 +21,8 @@ T = TypeVar("T", bound="GetTenantResponse200")
 class GetTenantResponse200:
     """
     Attributes:
-        meta (Union[Unset, ResponseMetadata]):
-        data (Union[Unset, CloudTenant]):  Example: {'instanceUid': '0000568E-F90F-4702-8151-CBE3CE2A8C10', 'name':
+        meta (ResponseMetadata | Unset):
+        data (CloudTenant | Unset):  Example: {'instanceUid': '0000568E-F90F-4702-8151-CBE3CE2A8C10', 'name':
             'Tenant01', 'description': 'Created by Veeam Service Provider Console at 01.01.2019', 'hashedPassword':
             '5E884898DA28047151D0E56F8DC6292773603D0D6AABBDD62A11EF721D1542D8', 'type': 'General', 'backupServerUid':
             'DF997BD3-4AE9-4841-8152-8FF5CC703EAB', 'gatewaySelectionType': 'StandaloneGateways', 'isEnabled': True,
@@ -29,24 +31,24 @@ class GetTenantResponse200:
             'backupProtectionPeriod': 14, 'isGatewayFailoverEnabled': True, 'isThrottlingEnabled': True, 'throttlingValue':
             4, 'throttlingUnit': 'MbytePerSec', 'maxConcurrentTask': 7, 'isBackupResourcesEnabled': True,
             'isNativeReplicationResourcesEnabled': True, 'isVcdReplicationResourcesEnabled': True}.
-        errors (Union[Unset, list['ResponseError']]):
+        errors (list[ResponseError] | Unset):
     """
 
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    data: Union[Unset, "CloudTenant"] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    meta: ResponseMetadata | Unset = UNSET
+    data: CloudTenant | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        data: Union[Unset, dict[str, Any]] = UNSET
+        data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -66,32 +68,34 @@ class GetTenantResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.cloud_tenant import CloudTenant
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
 
         d = dict(src_dict)
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
         _data = d.pop("data", UNSET)
-        data: Union[Unset, CloudTenant]
+        data: CloudTenant | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
             data = CloudTenant.from_dict(_data)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         get_tenant_response_200 = cls(
             meta=meta,

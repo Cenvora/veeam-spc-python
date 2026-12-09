@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,20 +20,20 @@ T = TypeVar("T", bound="BackupPolicyToAssign")
 class BackupPolicyToAssign:
     """
     Attributes:
-        company_uid (Union[Unset, UUID]): UID assigned to an organization to whose agents a backup policy is assigned.
-        backup_policies (Union[Unset, list['BackupPolicy']]): Array of backup policies available to assign.
+        company_uid (UUID | Unset): UID assigned to an organization to whose agents a backup policy is assigned.
+        backup_policies (list[BackupPolicy] | Unset): Array of backup policies available to assign.
     """
 
-    company_uid: Union[Unset, UUID] = UNSET
-    backup_policies: Union[Unset, list["BackupPolicy"]] = UNSET
+    company_uid: UUID | Unset = UNSET
+    backup_policies: list[BackupPolicy] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        company_uid: Union[Unset, str] = UNSET
+        company_uid: str | Unset = UNSET
         if not isinstance(self.company_uid, Unset):
             company_uid = str(self.company_uid)
 
-        backup_policies: Union[Unset, list[dict[str, Any]]] = UNSET
+        backup_policies: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.backup_policies, Unset):
             backup_policies = []
             for backup_policies_item_data in self.backup_policies:
@@ -49,23 +51,25 @@ class BackupPolicyToAssign:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_policy import BackupPolicy
 
         d = dict(src_dict)
         _company_uid = d.pop("companyUid", UNSET)
-        company_uid: Union[Unset, UUID]
+        company_uid: UUID | Unset
         if isinstance(_company_uid, Unset):
             company_uid = UNSET
         else:
             company_uid = UUID(_company_uid)
 
-        backup_policies = []
         _backup_policies = d.pop("backupPolicies", UNSET)
-        for backup_policies_item_data in _backup_policies or []:
-            backup_policies_item = BackupPolicy.from_dict(backup_policies_item_data)
+        backup_policies: list[BackupPolicy] | Unset = UNSET
+        if _backup_policies is not UNSET:
+            backup_policies = []
+            for backup_policies_item_data in _backup_policies:
+                backup_policies_item = BackupPolicy.from_dict(backup_policies_item_data)
 
-            backup_policies.append(backup_policies_item)
+                backup_policies.append(backup_policies_item)
 
         backup_policy_to_assign = cls(
             company_uid=company_uid,

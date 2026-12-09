@@ -1,12 +1,15 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.create_azure_device_code_region import CreateAzureDeviceCodeRegion
-from ...models.create_azure_device_code_response_200 import CreateAzureDeviceCodeResponse200
+from ...models.create_azure_device_code_response_200 import (
+    CreateAzureDeviceCodeResponse200,
+)
 from ...models.error_response import ErrorResponse
 from ...types import UNSET, Response, Unset
 
@@ -14,9 +17,9 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     vb_365_server_uid: UUID,
     *,
-    region: Union[Unset, CreateAzureDeviceCodeRegion] = CreateAzureDeviceCodeRegion.DEFAULT,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    region: CreateAzureDeviceCodeRegion | Unset = CreateAzureDeviceCodeRegion.DEFAULT,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -27,7 +30,7 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_region: Union[Unset, str] = UNSET
+    json_region: str | Unset = UNSET
     if not isinstance(region, Unset):
         json_region = region.value
 
@@ -37,7 +40,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/infrastructure/vb365Servers/{vb_365_server_uid}/organizations/deviceCode",
+        "url": "/infrastructure/vb365Servers/{vb_365_server_uid}/organizations/deviceCode".format(
+            vb_365_server_uid=quote(str(vb_365_server_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -46,8 +51,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CreateAzureDeviceCodeResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CreateAzureDeviceCodeResponse200 | ErrorResponse:
     if response.status_code == 200:
         response_200 = CreateAzureDeviceCodeResponse200.from_dict(response.json())
 
@@ -63,8 +68,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CreateAzureDeviceCodeResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CreateAzureDeviceCodeResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -76,11 +81,11 @@ def _build_response(
 def sync_detailed(
     vb_365_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    region: Union[Unset, CreateAzureDeviceCodeRegion] = CreateAzureDeviceCodeRegion.DEFAULT,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateAzureDeviceCodeResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    region: CreateAzureDeviceCodeRegion | Unset = CreateAzureDeviceCodeRegion.DEFAULT,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateAzureDeviceCodeResponse200 | ErrorResponse]:
     """Create Device Code
 
      Generates a device code to log in to a Microsoft organization.
@@ -89,17 +94,17 @@ def sync_detailed(
 
     Args:
         vb_365_server_uid (UUID):
-        region (Union[Unset, CreateAzureDeviceCodeRegion]):  Default:
+        region (CreateAzureDeviceCodeRegion | Unset):  Default:
             CreateAzureDeviceCodeRegion.DEFAULT.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateAzureDeviceCodeResponse200, ErrorResponse]]
+        Response[Any | CreateAzureDeviceCodeResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -119,11 +124,11 @@ def sync_detailed(
 def sync(
     vb_365_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    region: Union[Unset, CreateAzureDeviceCodeRegion] = CreateAzureDeviceCodeRegion.DEFAULT,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateAzureDeviceCodeResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    region: CreateAzureDeviceCodeRegion | Unset = CreateAzureDeviceCodeRegion.DEFAULT,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateAzureDeviceCodeResponse200 | ErrorResponse | None:
     """Create Device Code
 
      Generates a device code to log in to a Microsoft organization.
@@ -132,17 +137,17 @@ def sync(
 
     Args:
         vb_365_server_uid (UUID):
-        region (Union[Unset, CreateAzureDeviceCodeRegion]):  Default:
+        region (CreateAzureDeviceCodeRegion | Unset):  Default:
             CreateAzureDeviceCodeRegion.DEFAULT.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateAzureDeviceCodeResponse200, ErrorResponse]
+        Any | CreateAzureDeviceCodeResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -157,11 +162,11 @@ def sync(
 async def asyncio_detailed(
     vb_365_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    region: Union[Unset, CreateAzureDeviceCodeRegion] = CreateAzureDeviceCodeRegion.DEFAULT,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateAzureDeviceCodeResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    region: CreateAzureDeviceCodeRegion | Unset = CreateAzureDeviceCodeRegion.DEFAULT,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateAzureDeviceCodeResponse200 | ErrorResponse]:
     """Create Device Code
 
      Generates a device code to log in to a Microsoft organization.
@@ -170,17 +175,17 @@ async def asyncio_detailed(
 
     Args:
         vb_365_server_uid (UUID):
-        region (Union[Unset, CreateAzureDeviceCodeRegion]):  Default:
+        region (CreateAzureDeviceCodeRegion | Unset):  Default:
             CreateAzureDeviceCodeRegion.DEFAULT.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateAzureDeviceCodeResponse200, ErrorResponse]]
+        Response[Any | CreateAzureDeviceCodeResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -198,11 +203,11 @@ async def asyncio_detailed(
 async def asyncio(
     vb_365_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    region: Union[Unset, CreateAzureDeviceCodeRegion] = CreateAzureDeviceCodeRegion.DEFAULT,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateAzureDeviceCodeResponse200, ErrorResponse]]:
+    client: AuthenticatedClient | Client,
+    region: CreateAzureDeviceCodeRegion | Unset = CreateAzureDeviceCodeRegion.DEFAULT,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateAzureDeviceCodeResponse200 | ErrorResponse | None:
     """Create Device Code
 
      Generates a device code to log in to a Microsoft organization.
@@ -211,17 +216,17 @@ async def asyncio(
 
     Args:
         vb_365_server_uid (UUID):
-        region (Union[Unset, CreateAzureDeviceCodeRegion]):  Default:
+        region (CreateAzureDeviceCodeRegion | Unset):  Default:
             CreateAzureDeviceCodeRegion.DEFAULT.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateAzureDeviceCodeResponse200, ErrorResponse]
+        Any | CreateAzureDeviceCodeResponse200 | ErrorResponse
     """
 
     return (

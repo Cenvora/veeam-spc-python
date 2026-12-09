@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,19 +19,19 @@ T = TypeVar("T", bound="PulseLicenseProduct")
 class PulseLicenseProduct:
     """
     Attributes:
-        product_id (Union[Unset, str]): ID assigned to a licensed Veeam product.
-        name (Union[Unset, str]): Name of a licensed Veeam product.
-        edition (Union[Unset, str]): Edition of a licensed Veeam product.
-        version (Union[Unset, str]): Version of a licensed Veeam product.
-        workloads (Union[Unset, list['PulseLicenseProductWorkload']]): Array of Veeam product workloads included in the
-            VCSP Pulse license.
+        product_id (str | Unset): ID assigned to a licensed Veeam product.
+        name (str | Unset): Name of a licensed Veeam product.
+        edition (str | Unset): Edition of a licensed Veeam product.
+        version (str | Unset): Version of a licensed Veeam product.
+        workloads (list[PulseLicenseProductWorkload] | Unset): Array of Veeam product workloads included in the VCSP
+            Pulse license.
     """
 
-    product_id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    edition: Union[Unset, str] = UNSET
-    version: Union[Unset, str] = UNSET
-    workloads: Union[Unset, list["PulseLicenseProductWorkload"]] = UNSET
+    product_id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    edition: str | Unset = UNSET
+    version: str | Unset = UNSET
+    workloads: list[PulseLicenseProductWorkload] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,7 +43,7 @@ class PulseLicenseProduct:
 
         version = self.version
 
-        workloads: Union[Unset, list[dict[str, Any]]] = UNSET
+        workloads: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.workloads, Unset):
             workloads = []
             for workloads_item_data in self.workloads:
@@ -65,7 +67,7 @@ class PulseLicenseProduct:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.pulse_license_product_workload import PulseLicenseProductWorkload
 
         d = dict(src_dict)
@@ -77,12 +79,16 @@ class PulseLicenseProduct:
 
         version = d.pop("version", UNSET)
 
-        workloads = []
         _workloads = d.pop("workloads", UNSET)
-        for workloads_item_data in _workloads or []:
-            workloads_item = PulseLicenseProductWorkload.from_dict(workloads_item_data)
+        workloads: list[PulseLicenseProductWorkload] | Unset = UNSET
+        if _workloads is not UNSET:
+            workloads = []
+            for workloads_item_data in _workloads:
+                workloads_item = PulseLicenseProductWorkload.from_dict(
+                    workloads_item_data
+                )
 
-            workloads.append(workloads_item)
+                workloads.append(workloads_item)
 
         pulse_license_product = cls(
             product_id=product_id,

@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.e_azure_account_environment_id_readonly import EAzureAccountEnvironmentIdReadonly
+from ..models.e_azure_account_environment_id_readonly import (
+    EAzureAccountEnvironmentIdReadonly,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PublicCloudAzureAccount")
@@ -18,30 +22,29 @@ class PublicCloudAzureAccount:
         account_name (str): Name of a Microsoft Azure account.
         tenant_id (str): ID assigned to a tenant available to a Microsoft Azure account.
         application_id (str): ID assigned to a Microsoft Azure application.
-        account_uid (Union[Unset, UUID]): UID assigned to a Microsoft Azure account.
-        credential_tag (Union[Unset, UUID]): UID assigned to an account in Microsoft Azure.
-        description (Union[None, Unset, str]): Description of a Microsoft Azure account.
-        environment (Union[Unset, EAzureAccountEnvironmentIdReadonly]): Type of a Microsoft Azure cloud environment.
-        secret (Union[None, Unset, str]): Client secret.
-        created_by (Union[Unset, str]): Name of a user that created an account.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization associated with an account.
-        appliances (Union[None, Unset, list[UUID]]): Array of UIDs assigned to Veeam Backup for Public Clouds
-            appliances.
+        account_uid (UUID | Unset): UID assigned to a Microsoft Azure account.
+        credential_tag (UUID | Unset): UID assigned to an account in Microsoft Azure.
+        description (None | str | Unset): Description of a Microsoft Azure account.
+        environment (EAzureAccountEnvironmentIdReadonly | Unset): Type of a Microsoft Azure cloud environment.
+        secret (None | str | Unset): Client secret.
+        created_by (str | Unset): Name of a user that created an account.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        organization_uid (UUID | Unset): UID assigned to an organization associated with an account.
+        appliances (list[UUID] | None | Unset): Array of UIDs assigned to Veeam Backup for Public Clouds appliances.
     """
 
     account_name: str
     tenant_id: str
     application_id: str
-    account_uid: Union[Unset, UUID] = UNSET
-    credential_tag: Union[Unset, UUID] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    environment: Union[Unset, EAzureAccountEnvironmentIdReadonly] = UNSET
-    secret: Union[None, Unset, str] = UNSET
-    created_by: Union[Unset, str] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    appliances: Union[None, Unset, list[UUID]] = UNSET
+    account_uid: UUID | Unset = UNSET
+    credential_tag: UUID | Unset = UNSET
+    description: None | str | Unset = UNSET
+    environment: EAzureAccountEnvironmentIdReadonly | Unset = UNSET
+    secret: None | str | Unset = UNSET
+    created_by: str | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    appliances: list[UUID] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,25 +54,25 @@ class PublicCloudAzureAccount:
 
         application_id = self.application_id
 
-        account_uid: Union[Unset, str] = UNSET
+        account_uid: str | Unset = UNSET
         if not isinstance(self.account_uid, Unset):
             account_uid = str(self.account_uid)
 
-        credential_tag: Union[Unset, str] = UNSET
+        credential_tag: str | Unset = UNSET
         if not isinstance(self.credential_tag, Unset):
             credential_tag = str(self.credential_tag)
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        environment: Union[Unset, str] = UNSET
+        environment: str | Unset = UNSET
         if not isinstance(self.environment, Unset):
             environment = self.environment.value
 
-        secret: Union[None, Unset, str]
+        secret: None | str | Unset
         if isinstance(self.secret, Unset):
             secret = UNSET
         else:
@@ -77,15 +80,15 @@ class PublicCloudAzureAccount:
 
         created_by = self.created_by
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        appliances: Union[None, Unset, list[str]]
+        appliances: list[str] | None | Unset
         if isinstance(self.appliances, Unset):
             appliances = UNSET
         elif isinstance(self.appliances, list):
@@ -128,7 +131,7 @@ class PublicCloudAzureAccount:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         account_name = d.pop("accountName")
 
@@ -137,61 +140,61 @@ class PublicCloudAzureAccount:
         application_id = d.pop("applicationId")
 
         _account_uid = d.pop("accountUid", UNSET)
-        account_uid: Union[Unset, UUID]
+        account_uid: UUID | Unset
         if isinstance(_account_uid, Unset):
             account_uid = UNSET
         else:
             account_uid = UUID(_account_uid)
 
         _credential_tag = d.pop("credentialTag", UNSET)
-        credential_tag: Union[Unset, UUID]
+        credential_tag: UUID | Unset
         if isinstance(_credential_tag, Unset):
             credential_tag = UNSET
         else:
             credential_tag = UUID(_credential_tag)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
         _environment = d.pop("environment", UNSET)
-        environment: Union[Unset, EAzureAccountEnvironmentIdReadonly]
+        environment: EAzureAccountEnvironmentIdReadonly | Unset
         if isinstance(_environment, Unset):
             environment = UNSET
         else:
             environment = EAzureAccountEnvironmentIdReadonly(_environment)
 
-        def _parse_secret(data: object) -> Union[None, Unset, str]:
+        def _parse_secret(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         secret = _parse_secret(d.pop("secret", UNSET))
 
         created_by = d.pop("createdBy", UNSET)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
-        def _parse_appliances(data: object) -> Union[None, Unset, list[UUID]]:
+        def _parse_appliances(data: object) -> list[UUID] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -207,9 +210,9 @@ class PublicCloudAzureAccount:
                     appliances_type_0.append(appliances_type_0_item)
 
                 return appliances_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[UUID]], data)
+            return cast(list[UUID] | None | Unset, data)
 
         appliances = _parse_appliances(d.pop("appliances", UNSET))
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -16,17 +18,17 @@ class BackupServerBackupJobProxiesSettings:
 
     Attributes:
         auto_selection (bool): Indicates whether backup proxies are detected and assigned automatically. Default: True.
-        proxy_ids (Union[None, Unset, list[UUID]]): Array of UIDs assigned to a backup proxy.
+        proxy_ids (list[UUID] | None | Unset): Array of UIDs assigned to a backup proxy.
     """
 
     auto_selection: bool = True
-    proxy_ids: Union[None, Unset, list[UUID]] = UNSET
+    proxy_ids: list[UUID] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         auto_selection = self.auto_selection
 
-        proxy_ids: Union[None, Unset, list[str]]
+        proxy_ids: list[str] | None | Unset
         if isinstance(self.proxy_ids, Unset):
             proxy_ids = UNSET
         elif isinstance(self.proxy_ids, list):
@@ -51,11 +53,11 @@ class BackupServerBackupJobProxiesSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         auto_selection = d.pop("autoSelection")
 
-        def _parse_proxy_ids(data: object) -> Union[None, Unset, list[UUID]]:
+        def _parse_proxy_ids(data: object) -> list[UUID] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -71,9 +73,9 @@ class BackupServerBackupJobProxiesSettings:
                     proxy_ids_type_0.append(proxy_ids_type_0_item)
 
                 return proxy_ids_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[UUID]], data)
+            return cast(list[UUID] | None | Unset, data)
 
         proxy_ids = _parse_proxy_ids(d.pop("proxyIds", UNSET))
 

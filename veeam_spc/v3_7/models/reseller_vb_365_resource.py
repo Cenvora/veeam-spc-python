@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.reseller_vb_365_repository_resource import ResellerVb365RepositoryResource
+    from ..models.reseller_vb_365_repository_resource import (
+        ResellerVb365RepositoryResource,
+    )
 
 
 T = TypeVar("T", bound="ResellerVb365Resource")
@@ -67,8 +69,10 @@ class ResellerVb365Resource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.reseller_vb_365_repository_resource import ResellerVb365RepositoryResource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.reseller_vb_365_repository_resource import (
+            ResellerVb365RepositoryResource,
+        )
 
         d = dict(src_dict)
         vb_365_server_uid = UUID(d.pop("vb365ServerUid"))
@@ -80,7 +84,9 @@ class ResellerVb365Resource:
         vb_365_repositories = []
         _vb_365_repositories = d.pop("vb365Repositories")
         for vb_365_repositories_item_data in _vb_365_repositories:
-            vb_365_repositories_item = ResellerVb365RepositoryResource.from_dict(vb_365_repositories_item_data)
+            vb_365_repositories_item = ResellerVb365RepositoryResource.from_dict(
+                vb_365_repositories_item_data
+            )
 
             vb_365_repositories.append(vb_365_repositories_item)
 

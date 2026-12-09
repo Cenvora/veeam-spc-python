@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -62,25 +62,25 @@ class SubscriptionPlanCloudReplication:
 
     replicated_vm_price: float | Unset = 0.0
     cloud_storage_consumed_space_price: float | Unset = 0.0
-    cloud_storage_consumed_space_units: SubscriptionPlanCloudReplicationCloudStorageConsumedSpaceUnits | Unset = (
-        SubscriptionPlanCloudReplicationCloudStorageConsumedSpaceUnits.TB
-    )
+    cloud_storage_consumed_space_units: (
+        SubscriptionPlanCloudReplicationCloudStorageConsumedSpaceUnits | Unset
+    ) = SubscriptionPlanCloudReplicationCloudStorageConsumedSpaceUnits.TB
     free_cloud_storage_consumed_space: int | None | Unset = UNSET
     free_cloud_storage_consumed_space_units: (
         SubscriptionPlanCloudReplicationFreeCloudStorageConsumedSpaceUnits | Unset
     ) = SubscriptionPlanCloudReplicationFreeCloudStorageConsumedSpaceUnits.GB
     compute_resources_price: float | Unset = 0.0
-    compute_resources_units: SubscriptionPlanCloudReplicationComputeResourcesUnits | Unset = (
-        SubscriptionPlanCloudReplicationComputeResourcesUnits.HOURS
-    )
+    compute_resources_units: (
+        SubscriptionPlanCloudReplicationComputeResourcesUnits | Unset
+    ) = SubscriptionPlanCloudReplicationComputeResourcesUnits.HOURS
     free_compute_resources: int | Unset = 0
-    free_compute_resources_units: SubscriptionPlanCloudReplicationFreeComputeResourcesUnits | Unset = (
-        SubscriptionPlanCloudReplicationFreeComputeResourcesUnits.MINUTES
-    )
+    free_compute_resources_units: (
+        SubscriptionPlanCloudReplicationFreeComputeResourcesUnits | Unset
+    ) = SubscriptionPlanCloudReplicationFreeComputeResourcesUnits.MINUTES
     replication_data_transfer_out_price: float | Unset = 0.0
-    replication_data_transfer_out_units: SubscriptionPlanCloudReplicationReplicationDataTransferOutUnits | Unset = (
-        SubscriptionPlanCloudReplicationReplicationDataTransferOutUnits.GB
-    )
+    replication_data_transfer_out_units: (
+        SubscriptionPlanCloudReplicationReplicationDataTransferOutUnits | Unset
+    ) = SubscriptionPlanCloudReplicationReplicationDataTransferOutUnits.GB
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -90,7 +90,9 @@ class SubscriptionPlanCloudReplication:
 
         cloud_storage_consumed_space_units: str | Unset = UNSET
         if not isinstance(self.cloud_storage_consumed_space_units, Unset):
-            cloud_storage_consumed_space_units = self.cloud_storage_consumed_space_units.value
+            cloud_storage_consumed_space_units = (
+                self.cloud_storage_consumed_space_units.value
+            )
 
         free_cloud_storage_consumed_space: int | None | Unset
         if isinstance(self.free_cloud_storage_consumed_space, Unset):
@@ -100,7 +102,9 @@ class SubscriptionPlanCloudReplication:
 
         free_cloud_storage_consumed_space_units: str | Unset = UNSET
         if not isinstance(self.free_cloud_storage_consumed_space_units, Unset):
-            free_cloud_storage_consumed_space_units = self.free_cloud_storage_consumed_space_units.value
+            free_cloud_storage_consumed_space_units = (
+                self.free_cloud_storage_consumed_space_units.value
+            )
 
         compute_resources_price = self.compute_resources_price
 
@@ -118,7 +122,9 @@ class SubscriptionPlanCloudReplication:
 
         replication_data_transfer_out_units: str | Unset = UNSET
         if not isinstance(self.replication_data_transfer_out_units, Unset):
-            replication_data_transfer_out_units = self.replication_data_transfer_out_units.value
+            replication_data_transfer_out_units = (
+                self.replication_data_transfer_out_units.value
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -126,13 +132,21 @@ class SubscriptionPlanCloudReplication:
         if replicated_vm_price is not UNSET:
             field_dict["replicatedVmPrice"] = replicated_vm_price
         if cloud_storage_consumed_space_price is not UNSET:
-            field_dict["cloudStorageConsumedSpacePrice"] = cloud_storage_consumed_space_price
+            field_dict["cloudStorageConsumedSpacePrice"] = (
+                cloud_storage_consumed_space_price
+            )
         if cloud_storage_consumed_space_units is not UNSET:
-            field_dict["cloudStorageConsumedSpaceUnits"] = cloud_storage_consumed_space_units
+            field_dict["cloudStorageConsumedSpaceUnits"] = (
+                cloud_storage_consumed_space_units
+            )
         if free_cloud_storage_consumed_space is not UNSET:
-            field_dict["freeCloudStorageConsumedSpace"] = free_cloud_storage_consumed_space
+            field_dict["freeCloudStorageConsumedSpace"] = (
+                free_cloud_storage_consumed_space
+            )
         if free_cloud_storage_consumed_space_units is not UNSET:
-            field_dict["freeCloudStorageConsumedSpaceUnits"] = free_cloud_storage_consumed_space_units
+            field_dict["freeCloudStorageConsumedSpaceUnits"] = (
+                free_cloud_storage_consumed_space_units
+            )
         if compute_resources_price is not UNSET:
             field_dict["computeResourcesPrice"] = compute_resources_price
         if compute_resources_units is not UNSET:
@@ -142,29 +156,43 @@ class SubscriptionPlanCloudReplication:
         if free_compute_resources_units is not UNSET:
             field_dict["freeComputeResourcesUnits"] = free_compute_resources_units
         if replication_data_transfer_out_price is not UNSET:
-            field_dict["replicationDataTransferOutPrice"] = replication_data_transfer_out_price
+            field_dict["replicationDataTransferOutPrice"] = (
+                replication_data_transfer_out_price
+            )
         if replication_data_transfer_out_units is not UNSET:
-            field_dict["replicationDataTransferOutUnits"] = replication_data_transfer_out_units
+            field_dict["replicationDataTransferOutUnits"] = (
+                replication_data_transfer_out_units
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         replicated_vm_price = d.pop("replicatedVmPrice", UNSET)
 
-        cloud_storage_consumed_space_price = d.pop("cloudStorageConsumedSpacePrice", UNSET)
+        cloud_storage_consumed_space_price = d.pop(
+            "cloudStorageConsumedSpacePrice", UNSET
+        )
 
-        _cloud_storage_consumed_space_units = d.pop("cloudStorageConsumedSpaceUnits", UNSET)
-        cloud_storage_consumed_space_units: SubscriptionPlanCloudReplicationCloudStorageConsumedSpaceUnits | Unset
+        _cloud_storage_consumed_space_units = d.pop(
+            "cloudStorageConsumedSpaceUnits", UNSET
+        )
+        cloud_storage_consumed_space_units: (
+            SubscriptionPlanCloudReplicationCloudStorageConsumedSpaceUnits | Unset
+        )
         if isinstance(_cloud_storage_consumed_space_units, Unset):
             cloud_storage_consumed_space_units = UNSET
         else:
-            cloud_storage_consumed_space_units = SubscriptionPlanCloudReplicationCloudStorageConsumedSpaceUnits(
-                _cloud_storage_consumed_space_units
+            cloud_storage_consumed_space_units = (
+                SubscriptionPlanCloudReplicationCloudStorageConsumedSpaceUnits(
+                    _cloud_storage_consumed_space_units
+                )
             )
 
-        def _parse_free_cloud_storage_consumed_space(data: object) -> int | None | Unset:
+        def _parse_free_cloud_storage_consumed_space(
+            data: object,
+        ) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -175,7 +203,9 @@ class SubscriptionPlanCloudReplication:
             d.pop("freeCloudStorageConsumedSpace", UNSET)
         )
 
-        _free_cloud_storage_consumed_space_units = d.pop("freeCloudStorageConsumedSpaceUnits", UNSET)
+        _free_cloud_storage_consumed_space_units = d.pop(
+            "freeCloudStorageConsumedSpaceUnits", UNSET
+        )
         free_cloud_storage_consumed_space_units: (
             SubscriptionPlanCloudReplicationFreeCloudStorageConsumedSpaceUnits | Unset
         )
@@ -191,32 +221,50 @@ class SubscriptionPlanCloudReplication:
         compute_resources_price = d.pop("computeResourcesPrice", UNSET)
 
         _compute_resources_units = d.pop("computeResourcesUnits", UNSET)
-        compute_resources_units: SubscriptionPlanCloudReplicationComputeResourcesUnits | Unset
+        compute_resources_units: (
+            SubscriptionPlanCloudReplicationComputeResourcesUnits | Unset
+        )
         if isinstance(_compute_resources_units, Unset):
             compute_resources_units = UNSET
         else:
-            compute_resources_units = SubscriptionPlanCloudReplicationComputeResourcesUnits(_compute_resources_units)
+            compute_resources_units = (
+                SubscriptionPlanCloudReplicationComputeResourcesUnits(
+                    _compute_resources_units
+                )
+            )
 
         free_compute_resources = d.pop("freeComputeResources", UNSET)
 
         _free_compute_resources_units = d.pop("freeComputeResourcesUnits", UNSET)
-        free_compute_resources_units: SubscriptionPlanCloudReplicationFreeComputeResourcesUnits | Unset
+        free_compute_resources_units: (
+            SubscriptionPlanCloudReplicationFreeComputeResourcesUnits | Unset
+        )
         if isinstance(_free_compute_resources_units, Unset):
             free_compute_resources_units = UNSET
         else:
-            free_compute_resources_units = SubscriptionPlanCloudReplicationFreeComputeResourcesUnits(
-                _free_compute_resources_units
+            free_compute_resources_units = (
+                SubscriptionPlanCloudReplicationFreeComputeResourcesUnits(
+                    _free_compute_resources_units
+                )
             )
 
-        replication_data_transfer_out_price = d.pop("replicationDataTransferOutPrice", UNSET)
+        replication_data_transfer_out_price = d.pop(
+            "replicationDataTransferOutPrice", UNSET
+        )
 
-        _replication_data_transfer_out_units = d.pop("replicationDataTransferOutUnits", UNSET)
-        replication_data_transfer_out_units: SubscriptionPlanCloudReplicationReplicationDataTransferOutUnits | Unset
+        _replication_data_transfer_out_units = d.pop(
+            "replicationDataTransferOutUnits", UNSET
+        )
+        replication_data_transfer_out_units: (
+            SubscriptionPlanCloudReplicationReplicationDataTransferOutUnits | Unset
+        )
         if isinstance(_replication_data_transfer_out_units, Unset):
             replication_data_transfer_out_units = UNSET
         else:
-            replication_data_transfer_out_units = SubscriptionPlanCloudReplicationReplicationDataTransferOutUnits(
-                _replication_data_transfer_out_units
+            replication_data_transfer_out_units = (
+                SubscriptionPlanCloudReplicationReplicationDataTransferOutUnits(
+                    _replication_data_transfer_out_units
+                )
             )
 
         subscription_plan_cloud_replication = cls(

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsWorkstationJobPeriodicalScheduleSettingsShutdownAction(str, Enum):
+class WindowsWorkstationJobPeriodicalScheduleSettingsShutdownAction(StrEnum):
     BACKUPONCEPOWEREDON = "BackupOncePoweredOn"
     SKIPBACKUP = "SkipBackup"
 

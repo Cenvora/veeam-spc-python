@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetPublicCloudAzureDeviceCodeEnvironment(str, Enum):
+class GetPublicCloudAzureDeviceCodeEnvironment(StrEnum):
     CHINA = "China"
     GERMANY = "Germany"
     GLOBAL = "Global"

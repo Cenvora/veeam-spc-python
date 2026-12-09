@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_public_cloud_appliance_platform import BackupServerPublicCloudAppliancePlatform
-from ..models.backup_server_public_cloud_appliance_status import BackupServerPublicCloudApplianceStatus
+from ..models.backup_server_public_cloud_appliance_platform import (
+    BackupServerPublicCloudAppliancePlatform,
+)
+from ..models.backup_server_public_cloud_appliance_status import (
+    BackupServerPublicCloudApplianceStatus,
+)
 from ..models.e_vb_appliance_deployment_status import EVbApplianceDeploymentStatus
 from ..types import UNSET, Unset
 
@@ -159,7 +163,7 @@ class SitePublicCloudAppliance:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
         instance_uid: UUID | Unset
@@ -211,7 +215,9 @@ class SitePublicCloudAppliance:
                 pass
             return cast(None | Unset | UUID, data)
 
-        mapped_organization_uid = _parse_mapped_organization_uid(d.pop("mappedOrganizationUid", UNSET))
+        mapped_organization_uid = _parse_mapped_organization_uid(
+            d.pop("mappedOrganizationUid", UNSET)
+        )
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
         management_agent_uid: UUID | Unset

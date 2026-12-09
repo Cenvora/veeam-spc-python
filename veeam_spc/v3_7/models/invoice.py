@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.invoice_status import InvoiceStatus
 from ..models.invoice_type import InvoiceType
@@ -146,7 +145,7 @@ class Invoice:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.invoice_data import InvoiceData
 
         d = dict(src_dict)
@@ -201,14 +200,16 @@ class Invoice:
                 pass
             return cast(None | Unset | UUID, data)
 
-        subscription_plan_uid = _parse_subscription_plan_uid(d.pop("subscriptionPlanUid", UNSET))
+        subscription_plan_uid = _parse_subscription_plan_uid(
+            d.pop("subscriptionPlanUid", UNSET)
+        )
 
         _creation_date = d.pop("creationDate", UNSET)
         creation_date: datetime.datetime | Unset
         if isinstance(_creation_date, Unset):
             creation_date = UNSET
         else:
-            creation_date = isoparse(_creation_date)
+            creation_date = datetime.datetime.fromisoformat(_creation_date)
 
         def _parse_paid_date(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -218,7 +219,7 @@ class Invoice:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                paid_date_type_0 = isoparse(data)
+                paid_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return paid_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -235,7 +236,7 @@ class Invoice:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                due_date_type_0 = isoparse(data)
+                due_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return due_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

@@ -1,11 +1,17 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.linux_active_full_settings_schedule_type import LinuxActiveFullSettingsScheduleType
-from ..models.linux_active_full_settings_weekly_on_days_item import LinuxActiveFullSettingsWeeklyOnDaysItem
+from ..models.linux_active_full_settings_schedule_type import (
+    LinuxActiveFullSettingsScheduleType,
+)
+from ..models.linux_active_full_settings_weekly_on_days_item import (
+    LinuxActiveFullSettingsWeeklyOnDaysItem,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="LinuxActiveFullSettings")
@@ -15,25 +21,27 @@ T = TypeVar("T", bound="LinuxActiveFullSettings")
 class LinuxActiveFullSettings:
     """
     Attributes:
-        schedule_type (Union[Unset, LinuxActiveFullSettingsScheduleType]): Type of periodicity. Default:
+        schedule_type (LinuxActiveFullSettingsScheduleType | Unset): Type of periodicity. Default:
             LinuxActiveFullSettingsScheduleType.NOTSCHEDULED.
-        day_of_month (Union[Unset, int]): Day of the month. Default: 1.
-        weekly_on_days (Union[Unset, list[LinuxActiveFullSettingsWeeklyOnDaysItem]]): Name of the week day.
+        day_of_month (int | Unset): Day of the month. Default: 1.
+        weekly_on_days (list[LinuxActiveFullSettingsWeeklyOnDaysItem] | Unset): Name of the week day.
     """
 
-    schedule_type: Union[Unset, LinuxActiveFullSettingsScheduleType] = LinuxActiveFullSettingsScheduleType.NOTSCHEDULED
-    day_of_month: Union[Unset, int] = 1
-    weekly_on_days: Union[Unset, list[LinuxActiveFullSettingsWeeklyOnDaysItem]] = UNSET
+    schedule_type: LinuxActiveFullSettingsScheduleType | Unset = (
+        LinuxActiveFullSettingsScheduleType.NOTSCHEDULED
+    )
+    day_of_month: int | Unset = 1
+    weekly_on_days: list[LinuxActiveFullSettingsWeeklyOnDaysItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        schedule_type: Union[Unset, str] = UNSET
+        schedule_type: str | Unset = UNSET
         if not isinstance(self.schedule_type, Unset):
             schedule_type = self.schedule_type.value
 
         day_of_month = self.day_of_month
 
-        weekly_on_days: Union[Unset, list[str]] = UNSET
+        weekly_on_days: list[str] | Unset = UNSET
         if not isinstance(self.weekly_on_days, Unset):
             weekly_on_days = []
             for weekly_on_days_item_data in self.weekly_on_days:
@@ -53,10 +61,10 @@ class LinuxActiveFullSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _schedule_type = d.pop("scheduleType", UNSET)
-        schedule_type: Union[Unset, LinuxActiveFullSettingsScheduleType]
+        schedule_type: LinuxActiveFullSettingsScheduleType | Unset
         if isinstance(_schedule_type, Unset):
             schedule_type = UNSET
         else:
@@ -64,12 +72,16 @@ class LinuxActiveFullSettings:
 
         day_of_month = d.pop("dayOfMonth", UNSET)
 
-        weekly_on_days = []
         _weekly_on_days = d.pop("weeklyOnDays", UNSET)
-        for weekly_on_days_item_data in _weekly_on_days or []:
-            weekly_on_days_item = LinuxActiveFullSettingsWeeklyOnDaysItem(weekly_on_days_item_data)
+        weekly_on_days: list[LinuxActiveFullSettingsWeeklyOnDaysItem] | Unset = UNSET
+        if _weekly_on_days is not UNSET:
+            weekly_on_days = []
+            for weekly_on_days_item_data in _weekly_on_days:
+                weekly_on_days_item = LinuxActiveFullSettingsWeeklyOnDaysItem(
+                    weekly_on_days_item_data
+                )
 
-            weekly_on_days.append(weekly_on_days_item)
+                weekly_on_days.append(weekly_on_days_item)
 
         linux_active_full_settings = cls(
             schedule_type=schedule_type,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ResellerStatus(str, Enum):
+class ResellerStatus(StrEnum):
     ACTIVE = "Active"
     DISABLED = "Disabled"
     UNKNOWN = "Unknown"

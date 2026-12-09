@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,12 +19,12 @@ class CloudRepositoryConnectionSettingsType0:
     Attributes:
         backup_resource_uid (UUID): UID assigned to a cloud repository.'
         username (str): User name.
-        password (Union[None, Unset, str]): Password.
+        password (None | str | Unset): Password.
     """
 
     backup_resource_uid: UUID
     username: str
-    password: Union[None, Unset, str] = UNSET
+    password: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,7 +32,7 @@ class CloudRepositoryConnectionSettingsType0:
 
         username = self.username
 
-        password: Union[None, Unset, str]
+        password: None | str | Unset
         if isinstance(self.password, Unset):
             password = UNSET
         else:
@@ -50,18 +52,18 @@ class CloudRepositoryConnectionSettingsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backup_resource_uid = UUID(d.pop("backupResourceUid"))
 
         username = d.pop("username")
 
-        def _parse_password(data: object) -> Union[None, Unset, str]:
+        def _parse_password(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         password = _parse_password(d.pop("password", UNSET))
 

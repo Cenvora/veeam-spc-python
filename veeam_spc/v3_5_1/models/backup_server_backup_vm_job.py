@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -9,7 +11,9 @@ from ..models.backup_server_backup_vm_job_subtype import BackupServerBackupVmJob
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.embedded_for_backup_server_job_children import EmbeddedForBackupServerJobChildren
+    from ..models.embedded_for_backup_server_job_children import (
+        EmbeddedForBackupServerJobChildren,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupVmJob")
@@ -19,43 +23,43 @@ T = TypeVar("T", bound="BackupServerBackupVmJob")
 class BackupServerBackupVmJob:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Backup & Replication.
-        unique_uid (Union[Unset, UUID]): UID assigned to a job in Veeam Service Provider Console.
-        subtype (Union[Unset, BackupServerBackupVmJobSubtype]): VM platform.
-        target_repository_uid (Union[Unset, UUID]): UID assigned to a target repository.
-        protected_vm_count (Union[Unset, int]): Number of VMs included in a job.
-        field_embedded (Union[Unset, EmbeddedForBackupServerJobChildren]): Resource representation of the related Veeam
-            Backup & Replication server job entity.
+        instance_uid (UUID | Unset): UID assigned to a job in Veeam Backup & Replication.
+        unique_uid (UUID | Unset): UID assigned to a job in Veeam Service Provider Console.
+        subtype (BackupServerBackupVmJobSubtype | Unset): VM platform.
+        target_repository_uid (UUID | Unset): UID assigned to a target repository.
+        protected_vm_count (int | Unset): Number of VMs included in a job.
+        field_embedded (EmbeddedForBackupServerJobChildren | Unset): Resource representation of the related Veeam Backup
+            & Replication server job entity.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    unique_uid: Union[Unset, UUID] = UNSET
-    subtype: Union[Unset, BackupServerBackupVmJobSubtype] = UNSET
-    target_repository_uid: Union[Unset, UUID] = UNSET
-    protected_vm_count: Union[Unset, int] = UNSET
-    field_embedded: Union[Unset, "EmbeddedForBackupServerJobChildren"] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    unique_uid: UUID | Unset = UNSET
+    subtype: BackupServerBackupVmJobSubtype | Unset = UNSET
+    target_repository_uid: UUID | Unset = UNSET
+    protected_vm_count: int | Unset = UNSET
+    field_embedded: EmbeddedForBackupServerJobChildren | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        unique_uid: Union[Unset, str] = UNSET
+        unique_uid: str | Unset = UNSET
         if not isinstance(self.unique_uid, Unset):
             unique_uid = str(self.unique_uid)
 
-        subtype: Union[Unset, str] = UNSET
+        subtype: str | Unset = UNSET
         if not isinstance(self.subtype, Unset):
             subtype = self.subtype.value
 
-        target_repository_uid: Union[Unset, str] = UNSET
+        target_repository_uid: str | Unset = UNSET
         if not isinstance(self.target_repository_uid, Unset):
             target_repository_uid = str(self.target_repository_uid)
 
         protected_vm_count = self.protected_vm_count
 
-        field_embedded: Union[Unset, dict[str, Any]] = UNSET
+        field_embedded: dict[str, Any] | Unset = UNSET
         if not isinstance(self.field_embedded, Unset):
             field_embedded = self.field_embedded.to_dict()
 
@@ -78,33 +82,35 @@ class BackupServerBackupVmJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.embedded_for_backup_server_job_children import EmbeddedForBackupServerJobChildren
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.embedded_for_backup_server_job_children import (
+            EmbeddedForBackupServerJobChildren,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _unique_uid = d.pop("uniqueUid", UNSET)
-        unique_uid: Union[Unset, UUID]
+        unique_uid: UUID | Unset
         if isinstance(_unique_uid, Unset):
             unique_uid = UNSET
         else:
             unique_uid = UUID(_unique_uid)
 
         _subtype = d.pop("subtype", UNSET)
-        subtype: Union[Unset, BackupServerBackupVmJobSubtype]
+        subtype: BackupServerBackupVmJobSubtype | Unset
         if isinstance(_subtype, Unset):
             subtype = UNSET
         else:
             subtype = BackupServerBackupVmJobSubtype(_subtype)
 
         _target_repository_uid = d.pop("targetRepositoryUid", UNSET)
-        target_repository_uid: Union[Unset, UUID]
+        target_repository_uid: UUID | Unset
         if isinstance(_target_repository_uid, Unset):
             target_repository_uid = UNSET
         else:
@@ -113,11 +119,13 @@ class BackupServerBackupVmJob:
         protected_vm_count = d.pop("protectedVmCount", UNSET)
 
         _field_embedded = d.pop("_embedded", UNSET)
-        field_embedded: Union[Unset, EmbeddedForBackupServerJobChildren]
+        field_embedded: EmbeddedForBackupServerJobChildren | Unset
         if isinstance(_field_embedded, Unset):
             field_embedded = UNSET
         else:
-            field_embedded = EmbeddedForBackupServerJobChildren.from_dict(_field_embedded)
+            field_embedded = EmbeddedForBackupServerJobChildren.from_dict(
+                _field_embedded
+            )
 
         backup_server_backup_vm_job = cls(
             instance_uid=instance_uid,

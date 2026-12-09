@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -21,38 +23,40 @@ class CompanyInput:
     """
     Attributes:
         organization_input (OrganizationInput):
-        reseller_uid (Union[Unset, UUID]): UID assigned to a reseller that manages the company.
-        subscription_plan_uid (Union[Unset, UUID]): UID assigned to a company subscription plan.
-        permissions (Union[Unset, list[CompanyPermissionsNullableItem]]): Array of the Veeam Service Provider Console
+        reseller_uid (UUID | Unset): UID assigned to a reseller that manages the company.
+        subscription_plan_uid (UUID | Unset): UID assigned to a company subscription plan.
+        permissions (list[CompanyPermissionsNullableItem] | Unset): Array of the Veeam Service Provider Console
             components that a company can access.
-        is_alarm_detect_enabled (Union[Unset, bool]): Defines whether a company must receive notifications about alarms
-            that were triggered for this company. Default: False.
-        company_services (Union[Unset, CompanyServices]):
+        is_alarm_detect_enabled (bool | Unset): Defines whether a company must receive notifications about alarms that
+            were triggered for this company. Default: False.
+        company_services (CompanyServices | Unset):
     """
 
-    organization_input: "OrganizationInput"
-    reseller_uid: Union[Unset, UUID] = UNSET
-    subscription_plan_uid: Union[Unset, UUID] = UNSET
-    permissions: Union[Unset, list[CompanyPermissionsNullableItem]] = UNSET
-    is_alarm_detect_enabled: Union[Unset, bool] = False
-    company_services: Union[Unset, "CompanyServices"] = UNSET
+    organization_input: OrganizationInput
+    reseller_uid: UUID | Unset = UNSET
+    subscription_plan_uid: UUID | Unset = UNSET
+    permissions: list[CompanyPermissionsNullableItem] | Unset = UNSET
+    is_alarm_detect_enabled: bool | Unset = False
+    company_services: CompanyServices | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         organization_input = self.organization_input.to_dict()
 
-        reseller_uid: Union[Unset, str] = UNSET
+        reseller_uid: str | Unset = UNSET
         if not isinstance(self.reseller_uid, Unset):
             reseller_uid = str(self.reseller_uid)
 
-        subscription_plan_uid: Union[Unset, str] = UNSET
+        subscription_plan_uid: str | Unset = UNSET
         if not isinstance(self.subscription_plan_uid, Unset):
             subscription_plan_uid = str(self.subscription_plan_uid)
 
-        permissions: Union[Unset, list[str]] = UNSET
+        permissions: list[str] | Unset = UNSET
         if not isinstance(self.permissions, Unset):
             permissions = []
-            for componentsschemas_company_permissions_nullable_item_data in self.permissions:
+            for (
+                componentsschemas_company_permissions_nullable_item_data
+            ) in self.permissions:
                 componentsschemas_company_permissions_nullable_item = (
                     componentsschemas_company_permissions_nullable_item_data.value
                 )
@@ -60,7 +64,7 @@ class CompanyInput:
 
         is_alarm_detect_enabled = self.is_alarm_detect_enabled
 
-        company_services: Union[Unset, dict[str, Any]] = UNSET
+        company_services: dict[str, Any] | Unset = UNSET
         if not isinstance(self.company_services, Unset):
             company_services = self.company_services.to_dict()
 
@@ -85,7 +89,7 @@ class CompanyInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.company_services import CompanyServices
         from ..models.organization_input import OrganizationInput
 
@@ -93,32 +97,38 @@ class CompanyInput:
         organization_input = OrganizationInput.from_dict(d.pop("organizationInput"))
 
         _reseller_uid = d.pop("resellerUid", UNSET)
-        reseller_uid: Union[Unset, UUID]
+        reseller_uid: UUID | Unset
         if isinstance(_reseller_uid, Unset):
             reseller_uid = UNSET
         else:
             reseller_uid = UUID(_reseller_uid)
 
         _subscription_plan_uid = d.pop("subscriptionPlanUid", UNSET)
-        subscription_plan_uid: Union[Unset, UUID]
+        subscription_plan_uid: UUID | Unset
         if isinstance(_subscription_plan_uid, Unset):
             subscription_plan_uid = UNSET
         else:
             subscription_plan_uid = UUID(_subscription_plan_uid)
 
-        permissions = []
         _permissions = d.pop("permissions", UNSET)
-        for componentsschemas_company_permissions_nullable_item_data in _permissions or []:
-            componentsschemas_company_permissions_nullable_item = CompanyPermissionsNullableItem(
+        permissions: list[CompanyPermissionsNullableItem] | Unset = UNSET
+        if _permissions is not UNSET:
+            permissions = []
+            for (
                 componentsschemas_company_permissions_nullable_item_data
-            )
+            ) in _permissions:
+                componentsschemas_company_permissions_nullable_item = (
+                    CompanyPermissionsNullableItem(
+                        componentsschemas_company_permissions_nullable_item_data
+                    )
+                )
 
-            permissions.append(componentsschemas_company_permissions_nullable_item)
+                permissions.append(componentsschemas_company_permissions_nullable_item)
 
         is_alarm_detect_enabled = d.pop("isAlarmDetectEnabled", UNSET)
 
         _company_services = d.pop("companyServices", UNSET)
-        company_services: Union[Unset, CompanyServices]
+        company_services: CompanyServices | Unset
         if isinstance(_company_services, Unset):
             company_services = UNSET
         else:

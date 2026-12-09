@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,26 +16,26 @@ T = TypeVar("T", bound="BackupHardwarePlanStorage")
 class BackupHardwarePlanStorage:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a hardware plan storage.
-        name (Union[Unset, str]): Friendly name of a hardware plan storage.
-        hardware_plan_uid (Union[Unset, UUID]): UID assigned to a hardware plan.
-        quota (Union[Unset, int]): Amount of disk space provided to a tenant.
+        instance_uid (UUID | Unset): UID assigned to a hardware plan storage.
+        name (str | Unset): Friendly name of a hardware plan storage.
+        hardware_plan_uid (UUID | Unset): UID assigned to a hardware plan.
+        quota (int | Unset): Amount of disk space provided to a tenant.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    hardware_plan_uid: Union[Unset, UUID] = UNSET
-    quota: Union[Unset, int] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    hardware_plan_uid: UUID | Unset = UNSET
+    quota: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        hardware_plan_uid: Union[Unset, str] = UNSET
+        hardware_plan_uid: str | Unset = UNSET
         if not isinstance(self.hardware_plan_uid, Unset):
             hardware_plan_uid = str(self.hardware_plan_uid)
 
@@ -54,10 +56,10 @@ class BackupHardwarePlanStorage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -66,7 +68,7 @@ class BackupHardwarePlanStorage:
         name = d.pop("name", UNSET)
 
         _hardware_plan_uid = d.pop("hardwarePlanUid", UNSET)
-        hardware_plan_uid: Union[Unset, UUID]
+        hardware_plan_uid: UUID | Unset
         if isinstance(_hardware_plan_uid, Unset):
             hardware_plan_uid = UNSET
         else:

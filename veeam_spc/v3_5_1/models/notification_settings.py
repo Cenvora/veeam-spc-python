@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -26,19 +28,18 @@ class NotificationSettings:
         discovery (NotificationDiscoverySettings):
         alarms (NotificationAlarmsSettings):
         license_ (NotificationLicenseSettings):
-        smtp (Union[Unset, SmtpSettings]):
-        level (Union[Unset, NotificationSettingsLevel]): Level of notifications. Default:
-            NotificationSettingsLevel.DISABLED.
-        default_from (Union[Unset, str]): Default email address from which notification messages must be sent.
+        smtp (SmtpSettings | Unset):
+        level (NotificationSettingsLevel | Unset): Level of notifications. Default: NotificationSettingsLevel.DISABLED.
+        default_from (str | Unset): Default email address from which notification messages must be sent.
     """
 
-    billing: "NotificationBillingSettings"
-    discovery: "NotificationDiscoverySettings"
-    alarms: "NotificationAlarmsSettings"
-    license_: "NotificationLicenseSettings"
-    smtp: Union[Unset, "SmtpSettings"] = UNSET
-    level: Union[Unset, NotificationSettingsLevel] = NotificationSettingsLevel.DISABLED
-    default_from: Union[Unset, str] = UNSET
+    billing: NotificationBillingSettings
+    discovery: NotificationDiscoverySettings
+    alarms: NotificationAlarmsSettings
+    license_: NotificationLicenseSettings
+    smtp: SmtpSettings | Unset = UNSET
+    level: NotificationSettingsLevel | Unset = NotificationSettingsLevel.DISABLED
+    default_from: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,11 +51,11 @@ class NotificationSettings:
 
         license_ = self.license_.to_dict()
 
-        smtp: Union[Unset, dict[str, Any]] = UNSET
+        smtp: dict[str, Any] | Unset = UNSET
         if not isinstance(self.smtp, Unset):
             smtp = self.smtp.to_dict()
 
-        level: Union[Unset, str] = UNSET
+        level: str | Unset = UNSET
         if not isinstance(self.level, Unset):
             level = self.level.value
 
@@ -80,10 +81,12 @@ class NotificationSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.notification_alarms_settings import NotificationAlarmsSettings
         from ..models.notification_billing_settings import NotificationBillingSettings
-        from ..models.notification_discovery_settings import NotificationDiscoverySettings
+        from ..models.notification_discovery_settings import (
+            NotificationDiscoverySettings,
+        )
         from ..models.notification_license_settings import NotificationLicenseSettings
         from ..models.smtp_settings import SmtpSettings
 
@@ -97,14 +100,14 @@ class NotificationSettings:
         license_ = NotificationLicenseSettings.from_dict(d.pop("license"))
 
         _smtp = d.pop("smtp", UNSET)
-        smtp: Union[Unset, SmtpSettings]
+        smtp: SmtpSettings | Unset
         if isinstance(_smtp, Unset):
             smtp = UNSET
         else:
             smtp = SmtpSettings.from_dict(_smtp)
 
         _level = d.pop("level", UNSET)
-        level: Union[Unset, NotificationSettingsLevel]
+        level: NotificationSettingsLevel | Unset
         if isinstance(_level, Unset):
             level = UNSET
         else:

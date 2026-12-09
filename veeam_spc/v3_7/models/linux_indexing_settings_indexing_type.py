@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxIndexingSettingsIndexingType(str, Enum):
+class LinuxIndexingSettingsIndexingType(StrEnum):
     EVERYFOLDERS = "EveryFolders"
     EXCEPTSPECIFIEDFOLDERS = "ExceptSpecifiedFolders"
     NONE = "None"

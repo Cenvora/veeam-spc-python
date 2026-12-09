@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -34,8 +36,8 @@ class PublicCloudRepository:
         site_name (str): Name of a Veeam Cloud Connect site.
         site_uid (UUID): UID assigned to a Veeam Cloud Connect site.
         creating_state (CreatingObjectInfo): Status of a repository creation.
-        is_encrypted (Union[Unset, bool]): Indicates whether stored data encryption is enabled.
-        immutability_enabled (Union[Unset, bool]): Indicates whether immutability is enabled.
+        is_encrypted (bool | Unset): Indicates whether stored data encryption is enabled.
+        immutability_enabled (bool | Unset): Indicates whether immutability is enabled.
     """
 
     instance_uid: str
@@ -52,9 +54,9 @@ class PublicCloudRepository:
     organization_uid: UUID
     site_name: str
     site_uid: UUID
-    creating_state: "CreatingObjectInfo"
-    is_encrypted: Union[Unset, bool] = UNSET
-    immutability_enabled: Union[Unset, bool] = UNSET
+    creating_state: CreatingObjectInfo
+    is_encrypted: bool | Unset = UNSET
+    immutability_enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -121,7 +123,7 @@ class PublicCloudRepository:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.creating_object_info import CreatingObjectInfo
 
         d = dict(src_dict)

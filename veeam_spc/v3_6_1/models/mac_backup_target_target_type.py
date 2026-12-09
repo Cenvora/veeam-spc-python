@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MacBackupTargetTargetType(str, Enum):
+class MacBackupTargetTargetType(StrEnum):
     BACKUPREPOSITORY = "BackupRepository"
     CLOUDREPOSITORY = "CloudRepository"
     EXTERNALREPOSITORY = "ExternalRepository"

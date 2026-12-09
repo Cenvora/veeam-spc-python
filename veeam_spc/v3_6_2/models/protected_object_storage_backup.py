@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -147,8 +146,10 @@ class ProtectedObjectStorageBackup:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.protected_object_storage_source import ProtectedObjectStorageSource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.protected_object_storage_source import (
+            ProtectedObjectStorageSource,
+        )
 
         d = dict(src_dict)
         _object_storage_uid = d.pop("objectStorageUid", UNSET)
@@ -221,7 +222,9 @@ class ProtectedObjectStorageBackup:
                 pass
             return cast(None | Unset | UUID, data)
 
-        archive_repository_uid = _parse_archive_repository_uid(d.pop("archiveRepositoryUid", UNSET))
+        archive_repository_uid = _parse_archive_repository_uid(
+            d.pop("archiveRepositoryUid", UNSET)
+        )
 
         archive_size = d.pop("archiveSize", UNSET)
 
@@ -236,7 +239,9 @@ class ProtectedObjectStorageBackup:
         if isinstance(_latest_restore_point_date, Unset):
             latest_restore_point_date = UNSET
         else:
-            latest_restore_point_date = isoparse(_latest_restore_point_date)
+            latest_restore_point_date = datetime.datetime.fromisoformat(
+                _latest_restore_point_date
+            )
 
         def _parse_source_size(data: object) -> int | None | Unset:
             if data is None:

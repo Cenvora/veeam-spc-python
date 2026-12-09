@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerAgentJobJobMode(str, Enum):
+class BackupServerAgentJobJobMode(StrEnum):
     MANAGEDBYAGENT = "ManagedByAgent"
     MANAGEDBYBACKUPSERVER = "ManagedByBackupServer"
     UNKNOWN = "Unknown"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetPublicCloudTimeZonesPublicCloudType(str, Enum):
+class GetPublicCloudTimeZonesPublicCloudType(StrEnum):
     AWS = "AWS"
     AZURE = "Azure"
     GOOGLE = "Google"

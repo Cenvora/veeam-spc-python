@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerBackupCopyJobRetentionPolicyType(str, Enum):
+class BackupServerBackupCopyJobRetentionPolicyType(StrEnum):
     GFS = "GFS"
     NONE = "None"
     SIMPLE = "Simple"

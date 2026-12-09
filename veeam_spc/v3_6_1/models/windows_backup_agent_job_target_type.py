@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsBackupAgentJobTargetType(str, Enum):
+class WindowsBackupAgentJobTargetType(StrEnum):
     CLOUD = "Cloud"
     LOCAL = "Local"
     UNKNOWN = "Unknown"

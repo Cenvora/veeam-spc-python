@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VdcVaultSubscriptionEdition(str, Enum):
+class VdcVaultSubscriptionEdition(StrEnum):
     ADVANCEDCORE = "AdvancedCore"
     ADVANCEDNONCORE = "AdvancedNonCore"
     FOUNDATIONCORE = "FoundationCore"

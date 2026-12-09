@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.reseller_cloud_connect_quota_type_0_throttling_unit import ResellerCloudConnectQuotaType0ThrottlingUnit
+from ..models.reseller_cloud_connect_quota_type_0_throttling_unit import (
+    ResellerCloudConnectQuotaType0ThrottlingUnit,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ResellerCloudConnectQuotaType0")
@@ -100,7 +102,7 @@ class ResellerCloudConnectQuotaType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_data_transfer_out_quota(data: object) -> int | None | Unset:
@@ -110,7 +112,9 @@ class ResellerCloudConnectQuotaType0:
                 return data
             return cast(int | None | Unset, data)
 
-        data_transfer_out_quota = _parse_data_transfer_out_quota(d.pop("dataTransferOutQuota", UNSET))
+        data_transfer_out_quota = _parse_data_transfer_out_quota(
+            d.pop("dataTransferOutQuota", UNSET)
+        )
 
         def _parse_insider_protection_quota(data: object) -> int | None | Unset:
             if data is None:
@@ -119,7 +123,9 @@ class ResellerCloudConnectQuotaType0:
                 return data
             return cast(int | None | Unset, data)
 
-        insider_protection_quota = _parse_insider_protection_quota(d.pop("insiderProtectionQuota", UNSET))
+        insider_protection_quota = _parse_insider_protection_quota(
+            d.pop("insiderProtectionQuota", UNSET)
+        )
 
         def _parse_throttling_value(data: object) -> int | None | Unset:
             if data is None:
@@ -135,7 +141,9 @@ class ResellerCloudConnectQuotaType0:
         if isinstance(_throttling_unit, Unset):
             throttling_unit = UNSET
         else:
-            throttling_unit = ResellerCloudConnectQuotaType0ThrottlingUnit(_throttling_unit)
+            throttling_unit = ResellerCloudConnectQuotaType0ThrottlingUnit(
+                _throttling_unit
+            )
 
         def _parse_max_concurrent_task(data: object) -> int | None | Unset:
             if data is None:
@@ -144,7 +152,9 @@ class ResellerCloudConnectQuotaType0:
                 return data
             return cast(int | None | Unset, data)
 
-        max_concurrent_task = _parse_max_concurrent_task(d.pop("maxConcurrentTask", UNSET))
+        max_concurrent_task = _parse_max_concurrent_task(
+            d.pop("maxConcurrentTask", UNSET)
+        )
 
         is_wan_acceleration_enabled = d.pop("isWanAccelerationEnabled", UNSET)
 

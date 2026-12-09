@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -22,32 +24,32 @@ class BackupRepository:
             'DF997BD3-4AE9-4841-8152-8FF5CC703EAB'}
 
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a backup repository.
-        name (Union[Unset, str]): Name of a backup repository.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        field_embedded (Union['BackupRepositoryInfoType0', None, Unset]):
+        instance_uid (UUID | Unset): UID assigned to a backup repository.
+        name (str | Unset): Name of a backup repository.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        field_embedded (BackupRepositoryInfoType0 | None | Unset):
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    field_embedded: Union["BackupRepositoryInfoType0", None, Unset] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    field_embedded: BackupRepositoryInfoType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.backup_repository_info_type_0 import BackupRepositoryInfoType0
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         name = self.name
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        field_embedded: Union[None, Unset, dict[str, Any]]
+        field_embedded: dict[str, Any] | None | Unset
         if isinstance(self.field_embedded, Unset):
             field_embedded = UNSET
         elif isinstance(self.field_embedded, BackupRepositoryInfoType0):
@@ -70,12 +72,12 @@ class BackupRepository:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_repository_info_type_0 import BackupRepositoryInfoType0
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -84,13 +86,15 @@ class BackupRepository:
         name = d.pop("name", UNSET)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
-        def _parse_field_embedded(data: object) -> Union["BackupRepositoryInfoType0", None, Unset]:
+        def _parse_field_embedded(
+            data: object,
+        ) -> BackupRepositoryInfoType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -98,12 +102,14 @@ class BackupRepository:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_repository_info_type_0 = BackupRepositoryInfoType0.from_dict(data)
+                componentsschemas_backup_repository_info_type_0 = (
+                    BackupRepositoryInfoType0.from_dict(data)
+                )
 
                 return componentsschemas_backup_repository_info_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["BackupRepositoryInfoType0", None, Unset], data)
+            return cast(BackupRepositoryInfoType0 | None | Unset, data)
 
         field_embedded = _parse_field_embedded(d.pop("_embedded", UNSET))
 

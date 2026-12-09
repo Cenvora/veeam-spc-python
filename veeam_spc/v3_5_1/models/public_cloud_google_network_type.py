@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PublicCloudGoogleNetworkType(str, Enum):
+class PublicCloudGoogleNetworkType(StrEnum):
     SHARED = "Shared"
     STANDALONE = "Standalone"
     UNKNOWN = "Unknown"

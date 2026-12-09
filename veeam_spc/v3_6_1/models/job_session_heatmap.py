@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,17 +19,17 @@ T = TypeVar("T", bound="JobSessionHeatmap")
 class JobSessionHeatmap:
     """
     Attributes:
-        success_jobs_count (Union[Unset, int]): Number of successful job sessions.
-        warning_jobs_count (Union[Unset, int]): Number of job sessions that ended with warnings.
-        fail_jobs_count (Union[Unset, int]): Number of failed job sessions.
-        data_per_days (Union[None, Unset, list['JobSessionHeatmapDailyData']]): Detailed information on job sessions on
-            each day.
+        success_jobs_count (int | Unset): Number of successful job sessions.
+        warning_jobs_count (int | Unset): Number of job sessions that ended with warnings.
+        fail_jobs_count (int | Unset): Number of failed job sessions.
+        data_per_days (list[JobSessionHeatmapDailyData] | None | Unset): Detailed information on job sessions on each
+            day.
     """
 
-    success_jobs_count: Union[Unset, int] = UNSET
-    warning_jobs_count: Union[Unset, int] = UNSET
-    fail_jobs_count: Union[Unset, int] = UNSET
-    data_per_days: Union[None, Unset, list["JobSessionHeatmapDailyData"]] = UNSET
+    success_jobs_count: int | Unset = UNSET
+    warning_jobs_count: int | Unset = UNSET
+    fail_jobs_count: int | Unset = UNSET
+    data_per_days: list[JobSessionHeatmapDailyData] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,7 +39,7 @@ class JobSessionHeatmap:
 
         fail_jobs_count = self.fail_jobs_count
 
-        data_per_days: Union[None, Unset, list[dict[str, Any]]]
+        data_per_days: list[dict[str, Any]] | None | Unset
         if isinstance(self.data_per_days, Unset):
             data_per_days = UNSET
         elif isinstance(self.data_per_days, list):
@@ -64,7 +66,7 @@ class JobSessionHeatmap:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.job_session_heatmap_daily_data import JobSessionHeatmapDailyData
 
         d = dict(src_dict)
@@ -74,7 +76,9 @@ class JobSessionHeatmap:
 
         fail_jobs_count = d.pop("failJobsCount", UNSET)
 
-        def _parse_data_per_days(data: object) -> Union[None, Unset, list["JobSessionHeatmapDailyData"]]:
+        def _parse_data_per_days(
+            data: object,
+        ) -> list[JobSessionHeatmapDailyData] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -85,14 +89,16 @@ class JobSessionHeatmap:
                 data_per_days_type_0 = []
                 _data_per_days_type_0 = data
                 for data_per_days_type_0_item_data in _data_per_days_type_0:
-                    data_per_days_type_0_item = JobSessionHeatmapDailyData.from_dict(data_per_days_type_0_item_data)
+                    data_per_days_type_0_item = JobSessionHeatmapDailyData.from_dict(
+                        data_per_days_type_0_item_data
+                    )
 
                     data_per_days_type_0.append(data_per_days_type_0_item)
 
                 return data_per_days_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list["JobSessionHeatmapDailyData"]], data)
+            return cast(list[JobSessionHeatmapDailyData] | None | Unset, data)
 
         data_per_days = _parse_data_per_days(d.pop("dataPerDays", UNSET))
 

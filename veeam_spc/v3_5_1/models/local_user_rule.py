@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -26,26 +28,26 @@ class LocalUserRule:
         description (str): Description of a user or group.
         role_type (LocalUserRuleRoleType): Role of a user or group users.
         context_type (WinContextType): Type of a location where an account is stored.
-        scope (list['LocalUserRuleObject']): Array of services available to a user or group.
+        scope (list[LocalUserRuleObject]): Array of services available to a user or group.
         type_ (LocalUserRuleType): Type of a user or group.
         mfa_policy_status (LocalUserRuleMfaPolicyStatus): Status of MFA configuration requirement for a user or group.
-        instance_uid (Union[Unset, UUID]): UID assigned to a user or group.
-        sid (Union[Unset, str]): SID assigned to a user or group.
-        enabled (Union[Unset, bool]): Indicates whether a user or group is enabled. Default: True.
-        has_access_to_provider (Union[Unset, bool]):
+        instance_uid (UUID | Unset): UID assigned to a user or group.
+        sid (str | Unset): SID assigned to a user or group.
+        enabled (bool | Unset): Indicates whether a user or group is enabled. Default: True.
+        has_access_to_provider (bool | Unset):
     """
 
     name: str
     description: str
     role_type: LocalUserRuleRoleType
     context_type: WinContextType
-    scope: list["LocalUserRuleObject"]
+    scope: list[LocalUserRuleObject]
     type_: LocalUserRuleType
     mfa_policy_status: LocalUserRuleMfaPolicyStatus
-    instance_uid: Union[Unset, UUID] = UNSET
-    sid: Union[Unset, str] = UNSET
-    enabled: Union[Unset, bool] = True
-    has_access_to_provider: Union[Unset, bool] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    sid: str | Unset = UNSET
+    enabled: bool | Unset = True
+    has_access_to_provider: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -66,7 +68,7 @@ class LocalUserRule:
 
         mfa_policy_status = self.mfa_policy_status.value
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -101,7 +103,7 @@ class LocalUserRule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.local_user_rule_object import LocalUserRuleObject
 
         d = dict(src_dict)
@@ -125,7 +127,7 @@ class LocalUserRule:
         mfa_policy_status = LocalUserRuleMfaPolicyStatus(d.pop("mfaPolicyStatus"))
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:

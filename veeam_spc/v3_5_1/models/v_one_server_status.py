@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VOneServerStatus(str, Enum):
+class VOneServerStatus(StrEnum):
     HEALTHY = "Healthy"
     INACCESSIBLE = "Inaccessible"
     UNKNOWN = "Unknown"

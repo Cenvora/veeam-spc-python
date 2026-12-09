@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EVbApplianceDeploymentStatus(str, Enum):
+class EVbApplianceDeploymentStatus(StrEnum):
     CONNECTING = "Connecting"
     FAILED = "Failed"
     INSTALLING = "Installing"

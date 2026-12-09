@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,16 +10,24 @@ from attrs import field as _attrs_field
 from ..models.backup_server_cdp_replication_job_long_term_retention_unit import (
     BackupServerCdpReplicationJobLongTermRetentionUnit,
 )
-from ..models.backup_server_cdp_replication_job_rpo_unit import BackupServerCdpReplicationJobRpoUnit
+from ..models.backup_server_cdp_replication_job_rpo_unit import (
+    BackupServerCdpReplicationJobRpoUnit,
+)
 from ..models.backup_server_cdp_replication_job_short_term_retention_unit import (
     BackupServerCdpReplicationJobShortTermRetentionUnit,
 )
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_cdp_replication_job_last_day import BackupServerCdpReplicationJobLastDay
-    from ..models.backup_server_cdp_replication_job_last_period import BackupServerCdpReplicationJobLastPeriod
-    from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    from ..models.backup_server_cdp_replication_job_last_day import (
+        BackupServerCdpReplicationJobLastDay,
+    )
+    from ..models.backup_server_cdp_replication_job_last_period import (
+        BackupServerCdpReplicationJobLastPeriod,
+    )
+    from ..models.embedded_for_backup_server_job_children_type_0 import (
+        EmbeddedForBackupServerJobChildrenType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerCdpReplicationJob")
@@ -47,8 +55,10 @@ class BackupServerCdpReplicationJob:
         target_proxy_auto_detect (bool | Unset): Indicates whether Veeam Backup & Replication must select a target proxy
             automatically.
         is_application_aware_enabled (bool | Unset): Indicates whether the application-aware processing is enabled.
-        last_period (BackupServerCdpReplicationJobLastPeriod | Unset):
-        last_day (BackupServerCdpReplicationJobLastDay | Unset):
+        last_period (BackupServerCdpReplicationJobLastPeriod | None | Unset): Information on data collected during the
+            period between the creation of two long-term restore points.
+        last_day (BackupServerCdpReplicationJobLastDay | None | Unset): Information on data collected during the last
+            24-hour period.
     """
 
     instance_uid: UUID | Unset = UNSET
@@ -56,20 +66,32 @@ class BackupServerCdpReplicationJob:
     rpo: int | Unset = UNSET
     rpo_unit: BackupServerCdpReplicationJobRpoUnit | Unset = UNSET
     short_term_retention: int | Unset = UNSET
-    short_term_retention_unit: BackupServerCdpReplicationJobShortTermRetentionUnit | Unset = UNSET
+    short_term_retention_unit: (
+        BackupServerCdpReplicationJobShortTermRetentionUnit | Unset
+    ) = UNSET
     long_term_retention: int | Unset = UNSET
-    long_term_retention_unit: BackupServerCdpReplicationJobLongTermRetentionUnit | Unset = UNSET
+    long_term_retention_unit: (
+        BackupServerCdpReplicationJobLongTermRetentionUnit | Unset
+    ) = UNSET
     field_embedded: EmbeddedForBackupServerJobChildrenType0 | None | Unset = UNSET
     keep_restore_points_in_days: int | Unset = UNSET
     source_proxy_auto_detect: bool | Unset = UNSET
     target_proxy_auto_detect: bool | Unset = UNSET
     is_application_aware_enabled: bool | Unset = UNSET
-    last_period: BackupServerCdpReplicationJobLastPeriod | Unset = UNSET
-    last_day: BackupServerCdpReplicationJobLastDay | Unset = UNSET
+    last_period: BackupServerCdpReplicationJobLastPeriod | None | Unset = UNSET
+    last_day: BackupServerCdpReplicationJobLastDay | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+        from ..models.backup_server_cdp_replication_job_last_day import (
+            BackupServerCdpReplicationJobLastDay,
+        )
+        from ..models.backup_server_cdp_replication_job_last_period import (
+            BackupServerCdpReplicationJobLastPeriod,
+        )
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
         instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
@@ -113,13 +135,21 @@ class BackupServerCdpReplicationJob:
 
         is_application_aware_enabled = self.is_application_aware_enabled
 
-        last_period: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.last_period, Unset):
+        last_period: dict[str, Any] | None | Unset
+        if isinstance(self.last_period, Unset):
+            last_period = UNSET
+        elif isinstance(self.last_period, BackupServerCdpReplicationJobLastPeriod):
             last_period = self.last_period.to_dict()
+        else:
+            last_period = self.last_period
 
-        last_day: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.last_day, Unset):
+        last_day: dict[str, Any] | None | Unset
+        if isinstance(self.last_day, Unset):
+            last_day = UNSET
+        elif isinstance(self.last_day, BackupServerCdpReplicationJobLastDay):
             last_day = self.last_day.to_dict()
+        else:
+            last_day = self.last_day
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -158,10 +188,16 @@ class BackupServerCdpReplicationJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_cdp_replication_job_last_day import BackupServerCdpReplicationJobLastDay
-        from ..models.backup_server_cdp_replication_job_last_period import BackupServerCdpReplicationJobLastPeriod
-        from ..models.embedded_for_backup_server_job_children_type_0 import EmbeddedForBackupServerJobChildrenType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_cdp_replication_job_last_day import (
+            BackupServerCdpReplicationJobLastDay,
+        )
+        from ..models.backup_server_cdp_replication_job_last_period import (
+            BackupServerCdpReplicationJobLastPeriod,
+        )
+        from ..models.embedded_for_backup_server_job_children_type_0 import (
+            EmbeddedForBackupServerJobChildrenType0,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
@@ -190,22 +226,36 @@ class BackupServerCdpReplicationJob:
         short_term_retention = d.pop("shortTermRetention", UNSET)
 
         _short_term_retention_unit = d.pop("shortTermRetentionUnit", UNSET)
-        short_term_retention_unit: BackupServerCdpReplicationJobShortTermRetentionUnit | Unset
+        short_term_retention_unit: (
+            BackupServerCdpReplicationJobShortTermRetentionUnit | Unset
+        )
         if isinstance(_short_term_retention_unit, Unset):
             short_term_retention_unit = UNSET
         else:
-            short_term_retention_unit = BackupServerCdpReplicationJobShortTermRetentionUnit(_short_term_retention_unit)
+            short_term_retention_unit = (
+                BackupServerCdpReplicationJobShortTermRetentionUnit(
+                    _short_term_retention_unit
+                )
+            )
 
         long_term_retention = d.pop("longTermRetention", UNSET)
 
         _long_term_retention_unit = d.pop("longTermRetentionUnit", UNSET)
-        long_term_retention_unit: BackupServerCdpReplicationJobLongTermRetentionUnit | Unset
+        long_term_retention_unit: (
+            BackupServerCdpReplicationJobLongTermRetentionUnit | Unset
+        )
         if isinstance(_long_term_retention_unit, Unset):
             long_term_retention_unit = UNSET
         else:
-            long_term_retention_unit = BackupServerCdpReplicationJobLongTermRetentionUnit(_long_term_retention_unit)
+            long_term_retention_unit = (
+                BackupServerCdpReplicationJobLongTermRetentionUnit(
+                    _long_term_retention_unit
+                )
+            )
 
-        def _parse_field_embedded(data: object) -> EmbeddedForBackupServerJobChildrenType0 | None | Unset:
+        def _parse_field_embedded(
+            data: object,
+        ) -> EmbeddedForBackupServerJobChildrenType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -232,19 +282,45 @@ class BackupServerCdpReplicationJob:
 
         is_application_aware_enabled = d.pop("isApplicationAwareEnabled", UNSET)
 
-        _last_period = d.pop("lastPeriod", UNSET)
-        last_period: BackupServerCdpReplicationJobLastPeriod | Unset
-        if isinstance(_last_period, Unset):
-            last_period = UNSET
-        else:
-            last_period = BackupServerCdpReplicationJobLastPeriod.from_dict(_last_period)
+        def _parse_last_period(
+            data: object,
+        ) -> BackupServerCdpReplicationJobLastPeriod | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                last_period_type_0 = BackupServerCdpReplicationJobLastPeriod.from_dict(
+                    data
+                )
 
-        _last_day = d.pop("lastDay", UNSET)
-        last_day: BackupServerCdpReplicationJobLastDay | Unset
-        if isinstance(_last_day, Unset):
-            last_day = UNSET
-        else:
-            last_day = BackupServerCdpReplicationJobLastDay.from_dict(_last_day)
+                return last_period_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerCdpReplicationJobLastPeriod | None | Unset, data)
+
+        last_period = _parse_last_period(d.pop("lastPeriod", UNSET))
+
+        def _parse_last_day(
+            data: object,
+        ) -> BackupServerCdpReplicationJobLastDay | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                last_day_type_0 = BackupServerCdpReplicationJobLastDay.from_dict(data)
+
+                return last_day_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupServerCdpReplicationJobLastDay | None | Unset, data)
+
+        last_day = _parse_last_day(d.pop("lastDay", UNSET))
 
         backup_server_cdp_replication_job = cls(
             instance_uid=instance_uid,

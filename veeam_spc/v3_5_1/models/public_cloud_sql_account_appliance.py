@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,31 +16,31 @@ T = TypeVar("T", bound="PublicCloudSqlAccountAppliance")
 class PublicCloudSqlAccountAppliance:
     """
     Attributes:
-        appliance_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup for Public Clouds appliance.
-        appliance_name (Union[Unset, str]): Name of a Veeam Backup for Public Clouds appliance.
-        site_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect site.
-        management_agent_uid (Union[Unset, UUID]): UID assigned to a management agent installed on a Veeam Backup for
-            Public Clouds appliance server.
+        appliance_uid (UUID | Unset): UID assigned to a Veeam Backup for Public Clouds appliance.
+        appliance_name (str | Unset): Name of a Veeam Backup for Public Clouds appliance.
+        site_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect site.
+        management_agent_uid (UUID | Unset): UID assigned to a management agent installed on a Veeam Backup for Public
+            Clouds appliance server.
     """
 
-    appliance_uid: Union[Unset, UUID] = UNSET
-    appliance_name: Union[Unset, str] = UNSET
-    site_uid: Union[Unset, UUID] = UNSET
-    management_agent_uid: Union[Unset, UUID] = UNSET
+    appliance_uid: UUID | Unset = UNSET
+    appliance_name: str | Unset = UNSET
+    site_uid: UUID | Unset = UNSET
+    management_agent_uid: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        appliance_uid: Union[Unset, str] = UNSET
+        appliance_uid: str | Unset = UNSET
         if not isinstance(self.appliance_uid, Unset):
             appliance_uid = str(self.appliance_uid)
 
         appliance_name = self.appliance_name
 
-        site_uid: Union[Unset, str] = UNSET
+        site_uid: str | Unset = UNSET
         if not isinstance(self.site_uid, Unset):
             site_uid = str(self.site_uid)
 
-        management_agent_uid: Union[Unset, str] = UNSET
+        management_agent_uid: str | Unset = UNSET
         if not isinstance(self.management_agent_uid, Unset):
             management_agent_uid = str(self.management_agent_uid)
 
@@ -57,10 +59,10 @@ class PublicCloudSqlAccountAppliance:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _appliance_uid = d.pop("applianceUid", UNSET)
-        appliance_uid: Union[Unset, UUID]
+        appliance_uid: UUID | Unset
         if isinstance(_appliance_uid, Unset):
             appliance_uid = UNSET
         else:
@@ -69,14 +71,14 @@ class PublicCloudSqlAccountAppliance:
         appliance_name = d.pop("applianceName", UNSET)
 
         _site_uid = d.pop("siteUid", UNSET)
-        site_uid: Union[Unset, UUID]
+        site_uid: UUID | Unset
         if isinstance(_site_uid, Unset):
             site_uid = UNSET
         else:
             site_uid = UUID(_site_uid)
 
         _management_agent_uid = d.pop("managementAgentUid", UNSET)
-        management_agent_uid: Union[Unset, UUID]
+        management_agent_uid: UUID | Unset
         if isinstance(_management_agent_uid, Unset):
             management_agent_uid = UNSET
         else:

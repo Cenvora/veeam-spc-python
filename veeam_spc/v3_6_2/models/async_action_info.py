@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.async_action_status import AsyncActionStatus
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.async_action_info_query_parameters import AsyncActionInfoQueryParameters
+    from ..models.async_action_info_query_parameters import (
+        AsyncActionInfoQueryParameters,
+    )
 
 
 T = TypeVar("T", bound="AsyncActionInfo")
@@ -72,8 +74,10 @@ class AsyncActionInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.async_action_info_query_parameters import AsyncActionInfoQueryParameters
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.async_action_info_query_parameters import (
+            AsyncActionInfoQueryParameters,
+        )
 
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -84,7 +88,9 @@ class AsyncActionInfo:
 
         status = AsyncActionStatus(d.pop("status"))
 
-        query_parameters = AsyncActionInfoQueryParameters.from_dict(d.pop("queryParameters"))
+        query_parameters = AsyncActionInfoQueryParameters.from_dict(
+            d.pop("queryParameters")
+        )
 
         def _parse_request_body(data: object) -> None | str | Unset:
             if data is None:

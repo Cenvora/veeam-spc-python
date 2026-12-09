@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -18,40 +20,40 @@ class ComputerInfo:
     """Information about a computer on which a management agent is deployed.
 
     Attributes:
-        unique_uid (Union[Unset, UUID]): UID assigned to a computer.
-        bios_uuid (Union[Unset, UUID]): UUID in Win32_ComputerSystem WMI class.
-        host_name (Union[Unset, str]): Name of a computer.
-        fqdn (Union[Unset, str]): FQDN of a computer.
-        guest_os (Union[Unset, str]): Operating system installed on a computer.
-        guest_os_type (Union[Unset, ComputerInfoGuestOsType]): Type of a computer operating system.
-        guest_os_version (Union[Unset, str]): Version of a computer operating system.
-        guest_os_sku (Union[Unset, int]): SKU of a computer operating system.
-        platform_type (Union[Unset, ComputerInfoPlatformType]): Type of a computer platform.
-        ip_addresses (Union[Unset, list[str]]): Computer IP addresses.
-        mac_addresses (Union[Unset, list[str]]): Computer MAC addresses.
-        applications (Union[Unset, list[ComputerInfoApplicationsItem]]): Array of applications installed on a computer.
+        unique_uid (UUID | Unset): UID assigned to a computer.
+        bios_uuid (UUID | Unset): UUID in Win32_ComputerSystem WMI class.
+        host_name (str | Unset): Name of a computer.
+        fqdn (str | Unset): FQDN of a computer.
+        guest_os (str | Unset): Operating system installed on a computer.
+        guest_os_type (ComputerInfoGuestOsType | Unset): Type of a computer operating system.
+        guest_os_version (str | Unset): Version of a computer operating system.
+        guest_os_sku (int | Unset): SKU of a computer operating system.
+        platform_type (ComputerInfoPlatformType | Unset): Type of a computer platform.
+        ip_addresses (list[str] | Unset): Computer IP addresses.
+        mac_addresses (list[str] | Unset): Computer MAC addresses.
+        applications (list[ComputerInfoApplicationsItem] | Unset): Array of applications installed on a computer.
     """
 
-    unique_uid: Union[Unset, UUID] = UNSET
-    bios_uuid: Union[Unset, UUID] = UNSET
-    host_name: Union[Unset, str] = UNSET
-    fqdn: Union[Unset, str] = UNSET
-    guest_os: Union[Unset, str] = UNSET
-    guest_os_type: Union[Unset, ComputerInfoGuestOsType] = UNSET
-    guest_os_version: Union[Unset, str] = UNSET
-    guest_os_sku: Union[Unset, int] = UNSET
-    platform_type: Union[Unset, ComputerInfoPlatformType] = UNSET
-    ip_addresses: Union[Unset, list[str]] = UNSET
-    mac_addresses: Union[Unset, list[str]] = UNSET
-    applications: Union[Unset, list[ComputerInfoApplicationsItem]] = UNSET
+    unique_uid: UUID | Unset = UNSET
+    bios_uuid: UUID | Unset = UNSET
+    host_name: str | Unset = UNSET
+    fqdn: str | Unset = UNSET
+    guest_os: str | Unset = UNSET
+    guest_os_type: ComputerInfoGuestOsType | Unset = UNSET
+    guest_os_version: str | Unset = UNSET
+    guest_os_sku: int | Unset = UNSET
+    platform_type: ComputerInfoPlatformType | Unset = UNSET
+    ip_addresses: list[str] | Unset = UNSET
+    mac_addresses: list[str] | Unset = UNSET
+    applications: list[ComputerInfoApplicationsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        unique_uid: Union[Unset, str] = UNSET
+        unique_uid: str | Unset = UNSET
         if not isinstance(self.unique_uid, Unset):
             unique_uid = str(self.unique_uid)
 
-        bios_uuid: Union[Unset, str] = UNSET
+        bios_uuid: str | Unset = UNSET
         if not isinstance(self.bios_uuid, Unset):
             bios_uuid = str(self.bios_uuid)
 
@@ -61,7 +63,7 @@ class ComputerInfo:
 
         guest_os = self.guest_os
 
-        guest_os_type: Union[Unset, str] = UNSET
+        guest_os_type: str | Unset = UNSET
         if not isinstance(self.guest_os_type, Unset):
             guest_os_type = self.guest_os_type.value
 
@@ -69,19 +71,19 @@ class ComputerInfo:
 
         guest_os_sku = self.guest_os_sku
 
-        platform_type: Union[Unset, str] = UNSET
+        platform_type: str | Unset = UNSET
         if not isinstance(self.platform_type, Unset):
             platform_type = self.platform_type.value
 
-        ip_addresses: Union[Unset, list[str]] = UNSET
+        ip_addresses: list[str] | Unset = UNSET
         if not isinstance(self.ip_addresses, Unset):
             ip_addresses = self.ip_addresses
 
-        mac_addresses: Union[Unset, list[str]] = UNSET
+        mac_addresses: list[str] | Unset = UNSET
         if not isinstance(self.mac_addresses, Unset):
             mac_addresses = self.mac_addresses
 
-        applications: Union[Unset, list[str]] = UNSET
+        applications: list[str] | Unset = UNSET
         if not isinstance(self.applications, Unset):
             applications = []
             for applications_item_data in self.applications:
@@ -119,17 +121,17 @@ class ComputerInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _unique_uid = d.pop("uniqueUid", UNSET)
-        unique_uid: Union[Unset, UUID]
+        unique_uid: UUID | Unset
         if isinstance(_unique_uid, Unset):
             unique_uid = UNSET
         else:
             unique_uid = UUID(_unique_uid)
 
         _bios_uuid = d.pop("biosUuid", UNSET)
-        bios_uuid: Union[Unset, UUID]
+        bios_uuid: UUID | Unset
         if isinstance(_bios_uuid, Unset):
             bios_uuid = UNSET
         else:
@@ -142,7 +144,7 @@ class ComputerInfo:
         guest_os = d.pop("guestOs", UNSET)
 
         _guest_os_type = d.pop("guestOsType", UNSET)
-        guest_os_type: Union[Unset, ComputerInfoGuestOsType]
+        guest_os_type: ComputerInfoGuestOsType | Unset
         if isinstance(_guest_os_type, Unset):
             guest_os_type = UNSET
         else:
@@ -153,7 +155,7 @@ class ComputerInfo:
         guest_os_sku = d.pop("guestOsSku", UNSET)
 
         _platform_type = d.pop("platformType", UNSET)
-        platform_type: Union[Unset, ComputerInfoPlatformType]
+        platform_type: ComputerInfoPlatformType | Unset
         if isinstance(_platform_type, Unset):
             platform_type = UNSET
         else:
@@ -163,12 +165,14 @@ class ComputerInfo:
 
         mac_addresses = cast(list[str], d.pop("macAddresses", UNSET))
 
-        applications = []
         _applications = d.pop("applications", UNSET)
-        for applications_item_data in _applications or []:
-            applications_item = ComputerInfoApplicationsItem(applications_item_data)
+        applications: list[ComputerInfoApplicationsItem] | Unset = UNSET
+        if _applications is not UNSET:
+            applications = []
+            for applications_item_data in _applications:
+                applications_item = ComputerInfoApplicationsItem(applications_item_data)
 
-            applications.append(applications_item)
+                applications.append(applications_item)
 
         computer_info = cls(
             unique_uid=unique_uid,

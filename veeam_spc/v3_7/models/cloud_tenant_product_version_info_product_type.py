@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class CloudTenantProductVersionInfoProductType(str, Enum):
+class CloudTenantProductVersionInfoProductType(StrEnum):
     UNKNOWN = "Unknown"
     VBR = "VBR"
 

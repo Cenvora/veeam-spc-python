@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,14 +21,14 @@ T = TypeVar("T", bound="EmptyResponse")
 class EmptyResponse:
     """
     Attributes:
-        errors (list['ResponseError']):
-        data (Union[Unset, EmptyResponseData]):
-        meta (Union[Unset, ResponseMetadata]):
+        errors (list[ResponseError]):
+        data (EmptyResponseData | Unset):
+        meta (ResponseMetadata | Unset):
     """
 
-    errors: list["ResponseError"]
-    data: Union[Unset, "EmptyResponseData"] = UNSET
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
+    errors: list[ResponseError]
+    data: EmptyResponseData | Unset = UNSET
+    meta: ResponseMetadata | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,11 +37,11 @@ class EmptyResponse:
             errors_item = errors_item_data.to_dict()
             errors.append(errors_item)
 
-        data: Union[Unset, dict[str, Any]] = UNSET
+        data: dict[str, Any] | Unset = UNSET
         if not isinstance(self.data, Unset):
             data = self.data.to_dict()
 
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
@@ -58,7 +60,7 @@ class EmptyResponse:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.empty_response_data import EmptyResponseData
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
@@ -72,14 +74,14 @@ class EmptyResponse:
             errors.append(errors_item)
 
         _data = d.pop("data", UNSET)
-        data: Union[Unset, EmptyResponseData]
+        data: EmptyResponseData | Unset
         if isinstance(_data, Unset):
             data = UNSET
         else:
             data = EmptyResponseData.from_dict(_data)
 
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:

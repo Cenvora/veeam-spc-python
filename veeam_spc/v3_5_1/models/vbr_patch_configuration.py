@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,13 +15,13 @@ T = TypeVar("T", bound="VbrPatchConfiguration")
 class VbrPatchConfiguration:
     """
     Attributes:
-        allow_auto_reboot (Union[Unset, bool]): Indicates whether a server must be automatically rebooted after the
+        allow_auto_reboot (bool | Unset): Indicates whether a server must be automatically rebooted after the
             installation is complete.
-        stop_all_activities (Union[Unset, bool]): Indicates whether all other tasks must be stopped during installation.
+        stop_all_activities (bool | Unset): Indicates whether all other tasks must be stopped during installation.
     """
 
-    allow_auto_reboot: Union[Unset, bool] = UNSET
-    stop_all_activities: Union[Unset, bool] = UNSET
+    allow_auto_reboot: bool | Unset = UNSET
+    stop_all_activities: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,7 +40,7 @@ class VbrPatchConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         allow_auto_reboot = d.pop("allowAutoReboot", UNSET)
 

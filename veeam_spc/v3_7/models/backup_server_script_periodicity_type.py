@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerScriptPeriodicityType(str, Enum):
+class BackupServerScriptPeriodicityType(StrEnum):
     BACKUPSESSIONS = "BackupSessions"
     DAYS = "Days"
 

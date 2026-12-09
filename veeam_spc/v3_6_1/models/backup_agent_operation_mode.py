@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentOperationMode(str, Enum):
+class BackupAgentOperationMode(StrEnum):
     SERVER = "Server"
     UNKNOWN = "Unknown"
     UNLICENSED = "UnLicensed"

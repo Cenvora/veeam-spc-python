@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthsItem(str, Enum):
+class DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthsItem(StrEnum):
     ALL = "All"
     APR = "Apr"
     AUG = "Aug"

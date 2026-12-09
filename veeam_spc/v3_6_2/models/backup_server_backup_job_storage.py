@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,10 +10,18 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_advanced_settings_type_0 import BackupServerBackupJobAdvancedSettingsType0
-    from ..models.backup_server_backup_job_gfs_policy_settings_type_0 import BackupServerBackupJobGFSPolicySettingsType0
-    from ..models.backup_server_backup_job_proxies_settings import BackupServerBackupJobProxiesSettings
-    from ..models.backup_server_backup_job_retention_policy_settings import BackupServerBackupJobRetentionPolicySettings
+    from ..models.backup_server_backup_job_advanced_settings_type_0 import (
+        BackupServerBackupJobAdvancedSettingsType0,
+    )
+    from ..models.backup_server_backup_job_gfs_policy_settings_type_0 import (
+        BackupServerBackupJobGFSPolicySettingsType0,
+    )
+    from ..models.backup_server_backup_job_proxies_settings import (
+        BackupServerBackupJobProxiesSettings,
+    )
+    from ..models.backup_server_backup_job_retention_policy_settings import (
+        BackupServerBackupJobRetentionPolicySettings,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobStorage")
@@ -63,7 +71,9 @@ class BackupServerBackupJobStorage:
         advanced_settings: dict[str, Any] | None | Unset
         if isinstance(self.advanced_settings, Unset):
             advanced_settings = UNSET
-        elif isinstance(self.advanced_settings, BackupServerBackupJobAdvancedSettingsType0):
+        elif isinstance(
+            self.advanced_settings, BackupServerBackupJobAdvancedSettingsType0
+        ):
             advanced_settings = self.advanced_settings.to_dict()
         else:
             advanced_settings = self.advanced_settings
@@ -85,14 +95,16 @@ class BackupServerBackupJobStorage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_advanced_settings_type_0 import (
             BackupServerBackupJobAdvancedSettingsType0,
         )
         from ..models.backup_server_backup_job_gfs_policy_settings_type_0 import (
             BackupServerBackupJobGFSPolicySettingsType0,
         )
-        from ..models.backup_server_backup_job_proxies_settings import BackupServerBackupJobProxiesSettings
+        from ..models.backup_server_backup_job_proxies_settings import (
+            BackupServerBackupJobProxiesSettings,
+        )
         from ..models.backup_server_backup_job_retention_policy_settings import (
             BackupServerBackupJobRetentionPolicySettings,
         )
@@ -100,11 +112,17 @@ class BackupServerBackupJobStorage:
         d = dict(src_dict)
         backup_repository_id = UUID(d.pop("backupRepositoryId"))
 
-        backup_proxies = BackupServerBackupJobProxiesSettings.from_dict(d.pop("backupProxies"))
+        backup_proxies = BackupServerBackupJobProxiesSettings.from_dict(
+            d.pop("backupProxies")
+        )
 
-        retention_policy = BackupServerBackupJobRetentionPolicySettings.from_dict(d.pop("retentionPolicy"))
+        retention_policy = BackupServerBackupJobRetentionPolicySettings.from_dict(
+            d.pop("retentionPolicy")
+        )
 
-        def _parse_gfs_policy(data: object) -> BackupServerBackupJobGFSPolicySettingsType0 | None | Unset:
+        def _parse_gfs_policy(
+            data: object,
+        ) -> BackupServerBackupJobGFSPolicySettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -112,18 +130,22 @@ class BackupServerBackupJobStorage:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_gfs_policy_settings_type_0 = (
-                    BackupServerBackupJobGFSPolicySettingsType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_gfs_policy_settings_type_0 = BackupServerBackupJobGFSPolicySettingsType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_gfs_policy_settings_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerBackupJobGFSPolicySettingsType0 | None | Unset, data)
+            return cast(
+                BackupServerBackupJobGFSPolicySettingsType0 | None | Unset, data
+            )
 
         gfs_policy = _parse_gfs_policy(d.pop("gfsPolicy", UNSET))
 
-        def _parse_advanced_settings(data: object) -> BackupServerBackupJobAdvancedSettingsType0 | None | Unset:
+        def _parse_advanced_settings(
+            data: object,
+        ) -> BackupServerBackupJobAdvancedSettingsType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -135,7 +157,9 @@ class BackupServerBackupJobStorage:
                     BackupServerBackupJobAdvancedSettingsType0.from_dict(data)
                 )
 
-                return componentsschemas_backup_server_backup_job_advanced_settings_type_0
+                return (
+                    componentsschemas_backup_server_backup_job_advanced_settings_type_0
+                )
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(BackupServerBackupJobAdvancedSettingsType0 | None | Unset, data)

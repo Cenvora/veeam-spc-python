@@ -1,11 +1,14 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
-from ...models.backup_server_backup_job_configuration import BackupServerBackupJobConfiguration
+from ...models.backup_server_backup_job_configuration import (
+    BackupServerBackupJobConfiguration,
+)
 from ...models.create_backup_server_backup_vm_v_sphere_job_response_200 import (
     CreateBackupServerBackupVmVSphereJobResponse200,
 )
@@ -17,9 +20,9 @@ def _get_kwargs(
     backup_server_uid: UUID,
     *,
     body: BackupServerBackupJobConfiguration,
-    mapped_organization_uid: Union[Unset, UUID] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    mapped_organization_uid: UUID | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -30,7 +33,7 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_mapped_organization_uid: Union[Unset, str] = UNSET
+    json_mapped_organization_uid: str | Unset = UNSET
     if not isinstance(mapped_organization_uid, Unset):
         json_mapped_organization_uid = str(mapped_organization_uid)
     params["mappedOrganizationUid"] = json_mapped_organization_uid
@@ -39,7 +42,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/infrastructure/backupServers/{backup_server_uid}/jobs/backupVmJobs/vSphere",
+        "url": "/infrastructure/backupServers/{backup_server_uid}/jobs/backupVmJobs/vSphere".format(
+            backup_server_uid=quote(str(backup_server_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -52,10 +57,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, CreateBackupServerBackupVmVSphereJobResponse200, ErrorResponse]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | CreateBackupServerBackupVmVSphereJobResponse200 | ErrorResponse:
     if response.status_code == 200:
-        response_200 = CreateBackupServerBackupVmVSphereJobResponse200.from_dict(response.json())
+        response_200 = CreateBackupServerBackupVmVSphereJobResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -69,8 +76,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, CreateBackupServerBackupVmVSphereJobResponse200, ErrorResponse]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | CreateBackupServerBackupVmVSphereJobResponse200 | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,12 +89,12 @@ def _build_response(
 def sync_detailed(
     backup_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: BackupServerBackupJobConfiguration,
-    mapped_organization_uid: Union[Unset, UUID] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateBackupServerBackupVmVSphereJobResponse200, ErrorResponse]]:
+    mapped_organization_uid: UUID | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateBackupServerBackupVmVSphereJobResponse200 | ErrorResponse]:
     """Create VMware vSphere VM Backup Job
 
      Creates a VMware VSphere VM backup job on a Veeam Backup & Replication server with the specified
@@ -95,17 +102,17 @@ def sync_detailed(
 
     Args:
         backup_server_uid (UUID):
-        mapped_organization_uid (Union[Unset, UUID]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        mapped_organization_uid (UUID | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (BackupServerBackupJobConfiguration):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateBackupServerBackupVmVSphereJobResponse200, ErrorResponse]]
+        Response[Any | CreateBackupServerBackupVmVSphereJobResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -126,12 +133,12 @@ def sync_detailed(
 def sync(
     backup_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: BackupServerBackupJobConfiguration,
-    mapped_organization_uid: Union[Unset, UUID] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateBackupServerBackupVmVSphereJobResponse200, ErrorResponse]]:
+    mapped_organization_uid: UUID | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateBackupServerBackupVmVSphereJobResponse200 | ErrorResponse | None:
     """Create VMware vSphere VM Backup Job
 
      Creates a VMware VSphere VM backup job on a Veeam Backup & Replication server with the specified
@@ -139,17 +146,17 @@ def sync(
 
     Args:
         backup_server_uid (UUID):
-        mapped_organization_uid (Union[Unset, UUID]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        mapped_organization_uid (UUID | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (BackupServerBackupJobConfiguration):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateBackupServerBackupVmVSphereJobResponse200, ErrorResponse]
+        Any | CreateBackupServerBackupVmVSphereJobResponse200 | ErrorResponse
     """
 
     return sync_detailed(
@@ -165,12 +172,12 @@ def sync(
 async def asyncio_detailed(
     backup_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: BackupServerBackupJobConfiguration,
-    mapped_organization_uid: Union[Unset, UUID] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, CreateBackupServerBackupVmVSphereJobResponse200, ErrorResponse]]:
+    mapped_organization_uid: UUID | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | CreateBackupServerBackupVmVSphereJobResponse200 | ErrorResponse]:
     """Create VMware vSphere VM Backup Job
 
      Creates a VMware VSphere VM backup job on a Veeam Backup & Replication server with the specified
@@ -178,17 +185,17 @@ async def asyncio_detailed(
 
     Args:
         backup_server_uid (UUID):
-        mapped_organization_uid (Union[Unset, UUID]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        mapped_organization_uid (UUID | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (BackupServerBackupJobConfiguration):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, CreateBackupServerBackupVmVSphereJobResponse200, ErrorResponse]]
+        Response[Any | CreateBackupServerBackupVmVSphereJobResponse200 | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -207,12 +214,12 @@ async def asyncio_detailed(
 async def asyncio(
     backup_server_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: BackupServerBackupJobConfiguration,
-    mapped_organization_uid: Union[Unset, UUID] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, CreateBackupServerBackupVmVSphereJobResponse200, ErrorResponse]]:
+    mapped_organization_uid: UUID | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | CreateBackupServerBackupVmVSphereJobResponse200 | ErrorResponse | None:
     """Create VMware vSphere VM Backup Job
 
      Creates a VMware VSphere VM backup job on a Veeam Backup & Replication server with the specified
@@ -220,17 +227,17 @@ async def asyncio(
 
     Args:
         backup_server_uid (UUID):
-        mapped_organization_uid (Union[Unset, UUID]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        mapped_organization_uid (UUID | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
         body (BackupServerBackupJobConfiguration):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, CreateBackupServerBackupVmVSphereJobResponse200, ErrorResponse]
+        Any | CreateBackupServerBackupVmVSphereJobResponse200 | ErrorResponse
     """
 
     return (

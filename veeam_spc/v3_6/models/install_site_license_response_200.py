@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -25,23 +27,23 @@ class InstallSiteLicenseResponse200:
             ['Suite'], 'type': 'Rental', 'supportIds': ['987412365'], 'licenseIds':
             ['514c45eb-9543-4799-8003-1e59385b774c'], 'expirationDate': '2018-10-24T14:00:00.0000000-07:00',
             'supportExpirationDate': '2018-10-24T14:00:00.0000000-07:00'}.
-        meta (Union[Unset, ResponseMetadata]):
-        errors (Union[Unset, list['ResponseError']]):
+        meta (ResponseMetadata | Unset):
+        errors (list[ResponseError] | Unset):
     """
 
-    data: "SiteLicense"
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    data: SiteLicense
+    meta: ResponseMetadata | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         data = self.data.to_dict()
 
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -63,7 +65,7 @@ class InstallSiteLicenseResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
         from ..models.site_license import SiteLicense
@@ -72,18 +74,20 @@ class InstallSiteLicenseResponse200:
         data = SiteLicense.from_dict(d.pop("data"))
 
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         install_site_license_response_200 = cls(
             data=data,

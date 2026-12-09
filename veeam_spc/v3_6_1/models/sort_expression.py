@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,13 +19,13 @@ class SortExpression:
     Attributes:
         property_ (str): Path to the required resource property.
         direction (SortExpressionDirection): Direction specifier. Default: SortExpressionDirection.ASCENDING.
-        collation (Union[Unset, Collation]): Type of rules that determine how specified values are compared with
-            resource property values.
+        collation (Collation | Unset): Type of rules that determine how specified values are compared with resource
+            property values.
     """
 
     property_: str
     direction: SortExpressionDirection = SortExpressionDirection.ASCENDING
-    collation: Union[Unset, Collation] = UNSET
+    collation: Collation | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,7 +33,7 @@ class SortExpression:
 
         direction = self.direction.value
 
-        collation: Union[Unset, str] = UNSET
+        collation: str | Unset = UNSET
         if not isinstance(self.collation, Unset):
             collation = self.collation.value
 
@@ -49,14 +51,14 @@ class SortExpression:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         property_ = d.pop("property")
 
         direction = SortExpressionDirection(d.pop("direction"))
 
         _collation = d.pop("collation", UNSET)
-        collation: Union[Unset, Collation]
+        collation: Collation | Unset
         if isinstance(_collation, Unset):
             collation = UNSET
         else:

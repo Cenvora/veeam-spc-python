@@ -1,12 +1,15 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.backup_server_job_object_last_session_backup_status import BackupServerJobObjectLastSessionBackupStatus
+from ..models.backup_server_job_object_last_session_backup_status import (
+    BackupServerJobObjectLastSessionBackupStatus,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerJobObjectLastSession")
@@ -16,26 +19,26 @@ T = TypeVar("T", bound="BackupServerJobObjectLastSession")
 class BackupServerJobObjectLastSession:
     """
     Attributes:
-        backup_status (Union[Unset, BackupServerJobObjectLastSessionBackupStatus]): Status of the latest job session.
-        total_backed_size (Union[Unset, int]): Size of backup files, in bytes.
-        source_size (Union[Unset, int]): Size of processed data, in bytes.
-        start_time (Union[Unset, datetime.datetime]): Date and time when the latest job session started.
-        end_time (Union[Unset, datetime.datetime]): Date and time when the latest job session finished.
-        duration (Union[Unset, int]): Time taken to complete the latest job session, in seconds.
-        messages (Union[Unset, list[str]]): Array of job session messages.
+        backup_status (BackupServerJobObjectLastSessionBackupStatus | Unset): Status of the latest job session.
+        total_backed_size (int | Unset): Size of backup files, in bytes.
+        source_size (int | Unset): Size of processed data, in bytes.
+        start_time (datetime.datetime | Unset): Date and time when the latest job session started.
+        end_time (datetime.datetime | Unset): Date and time when the latest job session finished.
+        duration (int | Unset): Time taken to complete the latest job session, in seconds.
+        messages (list[str] | Unset): Array of job session messages.
     """
 
-    backup_status: Union[Unset, BackupServerJobObjectLastSessionBackupStatus] = UNSET
-    total_backed_size: Union[Unset, int] = UNSET
-    source_size: Union[Unset, int] = UNSET
-    start_time: Union[Unset, datetime.datetime] = UNSET
-    end_time: Union[Unset, datetime.datetime] = UNSET
-    duration: Union[Unset, int] = UNSET
-    messages: Union[Unset, list[str]] = UNSET
+    backup_status: BackupServerJobObjectLastSessionBackupStatus | Unset = UNSET
+    total_backed_size: int | Unset = UNSET
+    source_size: int | Unset = UNSET
+    start_time: datetime.datetime | Unset = UNSET
+    end_time: datetime.datetime | Unset = UNSET
+    duration: int | Unset = UNSET
+    messages: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_status: Union[Unset, str] = UNSET
+        backup_status: str | Unset = UNSET
         if not isinstance(self.backup_status, Unset):
             backup_status = self.backup_status.value
 
@@ -43,17 +46,17 @@ class BackupServerJobObjectLastSession:
 
         source_size = self.source_size
 
-        start_time: Union[Unset, str] = UNSET
+        start_time: str | Unset = UNSET
         if not isinstance(self.start_time, Unset):
             start_time = self.start_time.isoformat()
 
-        end_time: Union[Unset, str] = UNSET
+        end_time: str | Unset = UNSET
         if not isinstance(self.end_time, Unset):
             end_time = self.end_time.isoformat()
 
         duration = self.duration
 
-        messages: Union[Unset, list[str]] = UNSET
+        messages: list[str] | Unset = UNSET
         if not isinstance(self.messages, Unset):
             messages = self.messages
 
@@ -78,10 +81,10 @@ class BackupServerJobObjectLastSession:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _backup_status = d.pop("backupStatus", UNSET)
-        backup_status: Union[Unset, BackupServerJobObjectLastSessionBackupStatus]
+        backup_status: BackupServerJobObjectLastSessionBackupStatus | Unset
         if isinstance(_backup_status, Unset):
             backup_status = UNSET
         else:
@@ -92,18 +95,18 @@ class BackupServerJobObjectLastSession:
         source_size = d.pop("sourceSize", UNSET)
 
         _start_time = d.pop("startTime", UNSET)
-        start_time: Union[Unset, datetime.datetime]
+        start_time: datetime.datetime | Unset
         if isinstance(_start_time, Unset):
             start_time = UNSET
         else:
-            start_time = isoparse(_start_time)
+            start_time = datetime.datetime.fromisoformat(_start_time)
 
         _end_time = d.pop("endTime", UNSET)
-        end_time: Union[Unset, datetime.datetime]
+        end_time: datetime.datetime | Unset
         if isinstance(_end_time, Unset):
             end_time = UNSET
         else:
-            end_time = isoparse(_end_time)
+            end_time = datetime.datetime.fromisoformat(_end_time)
 
         duration = d.pop("duration", UNSET)
 

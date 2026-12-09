@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -21,14 +21,18 @@ class DiscoverActiveDirectoryTreeInput:
     """
     Attributes:
         discovery_rule_uid (None | Unset | UUID): UID assigned to a discovery rule.
-        service_account (DiscoveryRuleCredentials | Unset):
+        service_account (DiscoveryRuleCredentials | None | Unset): Credentials of an account with Local Administrator
+            permissions on discovered computers.
+            > The null value indicates that management agent credentials will be used as service account credentials.
     """
 
     discovery_rule_uid: None | Unset | UUID = UNSET
-    service_account: DiscoveryRuleCredentials | Unset = UNSET
+    service_account: DiscoveryRuleCredentials | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.discovery_rule_credentials import DiscoveryRuleCredentials
+
         discovery_rule_uid: None | str | Unset
         if isinstance(self.discovery_rule_uid, Unset):
             discovery_rule_uid = UNSET
@@ -37,9 +41,13 @@ class DiscoverActiveDirectoryTreeInput:
         else:
             discovery_rule_uid = self.discovery_rule_uid
 
-        service_account: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.service_account, Unset):
+        service_account: dict[str, Any] | None | Unset
+        if isinstance(self.service_account, Unset):
+            service_account = UNSET
+        elif isinstance(self.service_account, DiscoveryRuleCredentials):
             service_account = self.service_account.to_dict()
+        else:
+            service_account = self.service_account
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -52,7 +60,7 @@ class DiscoverActiveDirectoryTreeInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule_credentials import DiscoveryRuleCredentials
 
         d = dict(src_dict)
@@ -74,12 +82,24 @@ class DiscoverActiveDirectoryTreeInput:
 
         discovery_rule_uid = _parse_discovery_rule_uid(d.pop("discoveryRuleUid", UNSET))
 
-        _service_account = d.pop("serviceAccount", UNSET)
-        service_account: DiscoveryRuleCredentials | Unset
-        if isinstance(_service_account, Unset):
-            service_account = UNSET
-        else:
-            service_account = DiscoveryRuleCredentials.from_dict(_service_account)
+        def _parse_service_account(
+            data: object,
+        ) -> DiscoveryRuleCredentials | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                service_account_type_0 = DiscoveryRuleCredentials.from_dict(data)
+
+                return service_account_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(DiscoveryRuleCredentials | None | Unset, data)
+
+        service_account = _parse_service_account(d.pop("serviceAccount", UNSET))
 
         discover_active_directory_tree_input = cls(
             discovery_rule_uid=discovery_rule_uid,

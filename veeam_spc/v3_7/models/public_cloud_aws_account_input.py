@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,10 +13,10 @@ T = TypeVar("T", bound="PublicCloudAwsAccountInput")
 
 @_attrs_define
 class PublicCloudAwsAccountInput:
-    r"""
+    """
     Example:
         {'accessKey': 'AKIAIOSYFWMCY6EPFODNN', 'secretKey': 'IARGqk4zm1W0CILr3BMu2y9ylvtI6OkGq7Vc9jVw', 'description':
-            'Created by Veeam Service Provider Console. My Company: BM-1\\Administrator'}
+            'Created by Veeam Service Provider Console. My Company: BM-1\\\\Administrator'}
 
     Attributes:
         access_key (str): AWS access key.
@@ -54,7 +54,7 @@ class PublicCloudAwsAccountInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         access_key = d.pop("accessKey")
 

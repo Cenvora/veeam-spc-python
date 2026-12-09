@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,16 +19,23 @@ T = TypeVar("T", bound="WindowsCloudRepositoryTarget")
 class WindowsCloudRepositoryTarget:
     """
     Attributes:
-        backup_cache_settings (BackupCacheSettings | Unset):
+        backup_cache_settings (BackupCacheSettings | None | Unset): Local backup cache settings.
+            > The `null` value indicates that local backup cache is disabled.
     """
 
-    backup_cache_settings: BackupCacheSettings | Unset = UNSET
+    backup_cache_settings: BackupCacheSettings | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        backup_cache_settings: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.backup_cache_settings, Unset):
+        from ..models.backup_cache_settings import BackupCacheSettings
+
+        backup_cache_settings: dict[str, Any] | None | Unset
+        if isinstance(self.backup_cache_settings, Unset):
+            backup_cache_settings = UNSET
+        elif isinstance(self.backup_cache_settings, BackupCacheSettings):
             backup_cache_settings = self.backup_cache_settings.to_dict()
+        else:
+            backup_cache_settings = self.backup_cache_settings
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -39,16 +46,31 @@ class WindowsCloudRepositoryTarget:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_cache_settings import BackupCacheSettings
 
         d = dict(src_dict)
-        _backup_cache_settings = d.pop("backupCacheSettings", UNSET)
-        backup_cache_settings: BackupCacheSettings | Unset
-        if isinstance(_backup_cache_settings, Unset):
-            backup_cache_settings = UNSET
-        else:
-            backup_cache_settings = BackupCacheSettings.from_dict(_backup_cache_settings)
+
+        def _parse_backup_cache_settings(
+            data: object,
+        ) -> BackupCacheSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                backup_cache_settings_type_0 = BackupCacheSettings.from_dict(data)
+
+                return backup_cache_settings_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BackupCacheSettings | None | Unset, data)
+
+        backup_cache_settings = _parse_backup_cache_settings(
+            d.pop("backupCacheSettings", UNSET)
+        )
 
         windows_cloud_repository_target = cls(
             backup_cache_settings=backup_cache_settings,

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,20 +21,20 @@ class EmbeddedForLinuxDiscoveryRuleChildren:
     """Resource representation of the related Linux discovery rule entity.
 
     Attributes:
-        discovery_rule (Union[Unset, DiscoveryRule]):
-        linux_discovery_rule (Union[Unset, LinuxDiscoveryRule]):
+        discovery_rule (DiscoveryRule | Unset):
+        linux_discovery_rule (LinuxDiscoveryRule | Unset):
     """
 
-    discovery_rule: Union[Unset, "DiscoveryRule"] = UNSET
-    linux_discovery_rule: Union[Unset, "LinuxDiscoveryRule"] = UNSET
+    discovery_rule: DiscoveryRule | Unset = UNSET
+    linux_discovery_rule: LinuxDiscoveryRule | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        discovery_rule: Union[Unset, dict[str, Any]] = UNSET
+        discovery_rule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.discovery_rule, Unset):
             discovery_rule = self.discovery_rule.to_dict()
 
-        linux_discovery_rule: Union[Unset, dict[str, Any]] = UNSET
+        linux_discovery_rule: dict[str, Any] | Unset = UNSET
         if not isinstance(self.linux_discovery_rule, Unset):
             linux_discovery_rule = self.linux_discovery_rule.to_dict()
 
@@ -47,20 +49,20 @@ class EmbeddedForLinuxDiscoveryRuleChildren:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.discovery_rule import DiscoveryRule
         from ..models.linux_discovery_rule import LinuxDiscoveryRule
 
         d = dict(src_dict)
         _discovery_rule = d.pop("discoveryRule", UNSET)
-        discovery_rule: Union[Unset, DiscoveryRule]
+        discovery_rule: DiscoveryRule | Unset
         if isinstance(_discovery_rule, Unset):
             discovery_rule = UNSET
         else:
             discovery_rule = DiscoveryRule.from_dict(_discovery_rule)
 
         _linux_discovery_rule = d.pop("linuxDiscoveryRule", UNSET)
-        linux_discovery_rule: Union[Unset, LinuxDiscoveryRule]
+        linux_discovery_rule: LinuxDiscoveryRule | Unset
         if isinstance(_linux_discovery_rule, Unset):
             linux_discovery_rule = UNSET
         else:

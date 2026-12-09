@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsJobScriptSettingsMode(str, Enum):
+class WindowsJobScriptSettingsMode(StrEnum):
     DISABLED = "Disabled"
     FAILJOBONERROR = "FailJobOnError"
     IGNOREERRORS = "IgnoreErrors"

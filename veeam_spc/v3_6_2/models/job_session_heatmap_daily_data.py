@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -57,7 +56,7 @@ class JobSessionHeatmapDailyData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.job_session_heatmap_session import JobSessionHeatmapSession
 
         d = dict(src_dict)
@@ -66,9 +65,11 @@ class JobSessionHeatmapDailyData:
         if isinstance(_date, Unset):
             date = UNSET
         else:
-            date = isoparse(_date).date()
+            date = datetime.date.fromisoformat(_date)
 
-        def _parse_sessions(data: object) -> list[JobSessionHeatmapSession] | None | Unset:
+        def _parse_sessions(
+            data: object,
+        ) -> list[JobSessionHeatmapSession] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -79,7 +80,9 @@ class JobSessionHeatmapDailyData:
                 sessions_type_0 = []
                 _sessions_type_0 = data
                 for sessions_type_0_item_data in _sessions_type_0:
-                    sessions_type_0_item = JobSessionHeatmapSession.from_dict(sessions_type_0_item_data)
+                    sessions_type_0_item = JobSessionHeatmapSession.from_dict(
+                        sessions_type_0_item_data
+                    )
 
                     sessions_type_0.append(sessions_type_0_item)
 

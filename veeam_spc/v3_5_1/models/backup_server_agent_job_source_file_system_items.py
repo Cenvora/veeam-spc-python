@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,23 +13,23 @@ T = TypeVar("T", bound="BackupServerAgentJobSourceFileSystemItems")
 
 @_attrs_define
 class BackupServerAgentJobSourceFileSystemItems:
-    r"""Files and folders of an agent computer are included in a backup scope.
+    """Files and folders of an agent computer are included in a backup scope.
 
     Attributes:
-        volumes (Union[Unset, list[str]]): Array of drive letters in the following format: `C:\`
-        files_and_folders (Union[Unset, list[str]]): Array of protected files and folders.
+        volumes (list[str] | Unset): Array of drive letters in the following format: `C:\\`
+        files_and_folders (list[str] | Unset): Array of protected files and folders.
     """
 
-    volumes: Union[Unset, list[str]] = UNSET
-    files_and_folders: Union[Unset, list[str]] = UNSET
+    volumes: list[str] | Unset = UNSET
+    files_and_folders: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        volumes: Union[Unset, list[str]] = UNSET
+        volumes: list[str] | Unset = UNSET
         if not isinstance(self.volumes, Unset):
             volumes = self.volumes
 
-        files_and_folders: Union[Unset, list[str]] = UNSET
+        files_and_folders: list[str] | Unset = UNSET
         if not isinstance(self.files_and_folders, Unset):
             files_and_folders = self.files_and_folders
 
@@ -42,7 +44,7 @@ class BackupServerAgentJobSourceFileSystemItems:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         volumes = cast(list[str], d.pop("volumes", UNSET))
 

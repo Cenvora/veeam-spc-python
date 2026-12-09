@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class SobrRepositoryTier(str, Enum):
+class SobrRepositoryTier(StrEnum):
     ARCHIVE = "Archive"
     CAPACITY = "Capacity"
     NONE = "None"

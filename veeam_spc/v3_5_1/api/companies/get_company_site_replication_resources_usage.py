@@ -1,8 +1,9 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
@@ -16,10 +17,10 @@ def _get_kwargs(
     company_uid: UUID,
     site_uid: UUID,
     *,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -38,7 +39,10 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/organizations/companies/{company_uid}/sites/{site_uid}/replicationResources/usage",
+        "url": "/organizations/companies/{company_uid}/sites/{site_uid}/replicationResources/usage".format(
+            company_uid=quote(str(company_uid), safe=""),
+            site_uid=quote(str(site_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -47,10 +51,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetCompanySiteReplicationResourcesUsageResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetCompanySiteReplicationResourcesUsageResponse200:
     if response.status_code == 200:
-        response_200 = GetCompanySiteReplicationResourcesUsageResponse200.from_dict(response.json())
+        response_200 = GetCompanySiteReplicationResourcesUsageResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -64,8 +70,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetCompanySiteReplicationResourcesUsageResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetCompanySiteReplicationResourcesUsageResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -78,12 +84,12 @@ def sync_detailed(
     company_uid: UUID,
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetCompanySiteReplicationResourcesUsageResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetCompanySiteReplicationResourcesUsageResponse200]:
     """Get Usage of All Replication Resources Allocated to Company on Site
 
      Returns a collection resource representation of usage of all cloud replication resources allocated
@@ -92,17 +98,17 @@ def sync_detailed(
     Args:
         company_uid (UUID):
         site_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetCompanySiteReplicationResourcesUsageResponse200]]
+        Response[Any | ErrorResponse | GetCompanySiteReplicationResourcesUsageResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -125,12 +131,12 @@ def sync(
     company_uid: UUID,
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetCompanySiteReplicationResourcesUsageResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetCompanySiteReplicationResourcesUsageResponse200 | None:
     """Get Usage of All Replication Resources Allocated to Company on Site
 
      Returns a collection resource representation of usage of all cloud replication resources allocated
@@ -139,17 +145,17 @@ def sync(
     Args:
         company_uid (UUID):
         site_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetCompanySiteReplicationResourcesUsageResponse200]
+        Any | ErrorResponse | GetCompanySiteReplicationResourcesUsageResponse200
     """
 
     return sync_detailed(
@@ -167,12 +173,12 @@ async def asyncio_detailed(
     company_uid: UUID,
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetCompanySiteReplicationResourcesUsageResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetCompanySiteReplicationResourcesUsageResponse200]:
     """Get Usage of All Replication Resources Allocated to Company on Site
 
      Returns a collection resource representation of usage of all cloud replication resources allocated
@@ -181,17 +187,17 @@ async def asyncio_detailed(
     Args:
         company_uid (UUID):
         site_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetCompanySiteReplicationResourcesUsageResponse200]]
+        Response[Any | ErrorResponse | GetCompanySiteReplicationResourcesUsageResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -212,12 +218,12 @@ async def asyncio(
     company_uid: UUID,
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetCompanySiteReplicationResourcesUsageResponse200]]:
+    client: AuthenticatedClient | Client,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetCompanySiteReplicationResourcesUsageResponse200 | None:
     """Get Usage of All Replication Resources Allocated to Company on Site
 
      Returns a collection resource representation of usage of all cloud replication resources allocated
@@ -226,17 +232,17 @@ async def asyncio(
     Args:
         company_uid (UUID):
         site_uid (UUID):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetCompanySiteReplicationResourcesUsageResponse200]
+        Any | ErrorResponse | GetCompanySiteReplicationResourcesUsageResponse200
     """
 
     return (

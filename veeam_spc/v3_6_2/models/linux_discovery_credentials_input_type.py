@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxDiscoveryCredentialsInputType(str, Enum):
+class LinuxDiscoveryCredentialsInputType(StrEnum):
     LINUXBASED = "LinuxBased"
     LINUXCERTIFICATE = "LinuxCertificate"
     UNKNOWN = "Unknown"

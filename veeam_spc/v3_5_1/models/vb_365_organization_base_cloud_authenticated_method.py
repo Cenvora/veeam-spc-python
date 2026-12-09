@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365OrganizationBaseCloudAuthenticatedMethod(str, Enum):
+class Vb365OrganizationBaseCloudAuthenticatedMethod(StrEnum):
     BASIC = "Basic"
     MODERN = "Modern"
     MODERNWITHLEGACYPROTOCOLS = "ModernWithLegacyProtocols"

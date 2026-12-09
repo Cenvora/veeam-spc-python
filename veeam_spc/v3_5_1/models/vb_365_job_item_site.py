@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,23 +18,23 @@ class Vb365JobItemSite:
         id (str): ID assigned to a site.
         title (str): Title of a site.
         url (str): Site URL.
-        name (Union[Unset, str]): Name of a site.
-        parent_url (Union[Unset, str]): Parent URL of a site.
-        is_cloud (Union[Unset, bool]): Indicates whether a site is cloud-based.
-        is_personal (Union[Unset, bool]): Indicates whether a site is personal.
-        is_available (Union[Unset, bool]): Indicates whether a site can be included in a backup job.
-        site_collection_error (Union[Unset, str]): Message for site collection processing error.
+        name (str | Unset): Name of a site.
+        parent_url (str | Unset): Parent URL of a site.
+        is_cloud (bool | Unset): Indicates whether a site is cloud-based.
+        is_personal (bool | Unset): Indicates whether a site is personal.
+        is_available (bool | Unset): Indicates whether a site can be included in a backup job.
+        site_collection_error (str | Unset): Message for site collection processing error.
     """
 
     id: str
     title: str
     url: str
-    name: Union[Unset, str] = UNSET
-    parent_url: Union[Unset, str] = UNSET
-    is_cloud: Union[Unset, bool] = UNSET
-    is_personal: Union[Unset, bool] = UNSET
-    is_available: Union[Unset, bool] = UNSET
-    site_collection_error: Union[Unset, str] = UNSET
+    name: str | Unset = UNSET
+    parent_url: str | Unset = UNSET
+    is_cloud: bool | Unset = UNSET
+    is_personal: bool | Unset = UNSET
+    is_available: bool | Unset = UNSET
+    site_collection_error: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -79,7 +81,7 @@ class Vb365JobItemSite:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         id = d.pop("id")
 

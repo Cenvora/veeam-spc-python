@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AlarmObjectType(str, Enum):
+class AlarmObjectType(StrEnum):
     BACKUPAGENT = "BackupAgent"
     BACKUPMICROSOFT365SERVER = "BackupMicrosoft365Server"
     BACKUPPROXY = "BackupProxy"

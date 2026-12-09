@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365BackupProxyStatus(str, Enum):
+class Vb365BackupProxyStatus(StrEnum):
     OFFLINE = "Offline"
     ONLINE = "Online"
     UNKNOWN = "Unknown"

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,7 +12,9 @@ from ..models.backup_failover_plan_type import BackupFailoverPlanType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_failover_plan_last_session_type_0 import BackupFailoverPlanLastSessionType0
+    from ..models.backup_failover_plan_last_session_type_0 import (
+        BackupFailoverPlanLastSessionType0,
+    )
 
 
 T = TypeVar("T", bound="BackupFailoverPlan")
@@ -59,7 +61,9 @@ class BackupFailoverPlan:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.backup_failover_plan_last_session_type_0 import BackupFailoverPlanLastSessionType0
+        from ..models.backup_failover_plan_last_session_type_0 import (
+            BackupFailoverPlanLastSessionType0,
+        )
 
         instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
@@ -158,8 +162,10 @@ class BackupFailoverPlan:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_failover_plan_last_session_type_0 import BackupFailoverPlanLastSessionType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_failover_plan_last_session_type_0 import (
+            BackupFailoverPlanLastSessionType0,
+        )
 
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
@@ -225,7 +231,9 @@ class BackupFailoverPlan:
                 return data
             return cast(bool | None | Unset, data)
 
-        pre_failover_script_enabled = _parse_pre_failover_script_enabled(d.pop("preFailoverScriptEnabled", UNSET))
+        pre_failover_script_enabled = _parse_pre_failover_script_enabled(
+            d.pop("preFailoverScriptEnabled", UNSET)
+        )
 
         def _parse_pre_failover_command(data: object) -> None | str | Unset:
             if data is None:
@@ -234,7 +242,9 @@ class BackupFailoverPlan:
                 return data
             return cast(None | str | Unset, data)
 
-        pre_failover_command = _parse_pre_failover_command(d.pop("preFailoverCommand", UNSET))
+        pre_failover_command = _parse_pre_failover_command(
+            d.pop("preFailoverCommand", UNSET)
+        )
 
         def _parse_post_failover_command(data: object) -> None | str | Unset:
             if data is None:
@@ -243,7 +253,9 @@ class BackupFailoverPlan:
                 return data
             return cast(None | str | Unset, data)
 
-        post_failover_command = _parse_post_failover_command(d.pop("postFailoverCommand", UNSET))
+        post_failover_command = _parse_post_failover_command(
+            d.pop("postFailoverCommand", UNSET)
+        )
 
         def _parse_post_failover_script_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -252,9 +264,13 @@ class BackupFailoverPlan:
                 return data
             return cast(bool | None | Unset, data)
 
-        post_failover_script_enabled = _parse_post_failover_script_enabled(d.pop("postFailoverScriptEnabled", UNSET))
+        post_failover_script_enabled = _parse_post_failover_script_enabled(
+            d.pop("postFailoverScriptEnabled", UNSET)
+        )
 
-        def _parse_last_session(data: object) -> BackupFailoverPlanLastSessionType0 | None | Unset:
+        def _parse_last_session(
+            data: object,
+        ) -> BackupFailoverPlanLastSessionType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):

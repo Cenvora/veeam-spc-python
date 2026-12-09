@@ -1,26 +1,28 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
-from ...models.get_vb_365_organizations_response_200 import GetVb365OrganizationsResponse200
+from ...models.get_vb_365_organizations_response_200 import (
+    GetVb365OrganizationsResponse200,
+)
 from ...models.vb_365_organization_base_expand import Vb365OrganizationBaseExpand
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    expand: Union[Unset, list[Vb365OrganizationBaseExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    site_filter: Union[Unset, list[UUID]] = UNSET,
-    organization_filter: Union[Unset, UUID] = UNSET,
-    location_filter: Union[Unset, UUID] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    expand: list[Vb365OrganizationBaseExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    site_filter: list[UUID] | Unset = UNSET,
+    organization_filter: UUID | Unset = UNSET,
+    location_filter: UUID | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -31,7 +33,7 @@ def _get_kwargs(
 
     params: dict[str, Any] = {}
 
-    json_expand: Union[Unset, list[str]] = UNSET
+    json_expand: list[str] | Unset = UNSET
     if not isinstance(expand, Unset):
         json_expand = []
         for expand_item_data in expand:
@@ -44,7 +46,7 @@ def _get_kwargs(
 
     params["offset"] = offset
 
-    json_site_filter: Union[Unset, list[str]] = UNSET
+    json_site_filter: list[str] | Unset = UNSET
     if not isinstance(site_filter, Unset):
         json_site_filter = []
         for site_filter_item_data in site_filter:
@@ -53,12 +55,12 @@ def _get_kwargs(
 
     params["siteFilter"] = json_site_filter
 
-    json_organization_filter: Union[Unset, str] = UNSET
+    json_organization_filter: str | Unset = UNSET
     if not isinstance(organization_filter, Unset):
         json_organization_filter = str(organization_filter)
     params["organizationFilter"] = json_organization_filter
 
-    json_location_filter: Union[Unset, str] = UNSET
+    json_location_filter: str | Unset = UNSET
     if not isinstance(location_filter, Unset):
         json_location_filter = str(location_filter)
     params["locationFilter"] = json_location_filter
@@ -76,8 +78,8 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetVb365OrganizationsResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetVb365OrganizationsResponse200:
     if response.status_code == 200:
         response_200 = GetVb365OrganizationsResponse200.from_dict(response.json())
 
@@ -93,8 +95,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetVb365OrganizationsResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetVb365OrganizationsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -105,37 +107,37 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[Vb365OrganizationBaseExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    site_filter: Union[Unset, list[UUID]] = UNSET,
-    organization_filter: Union[Unset, UUID] = UNSET,
-    location_filter: Union[Unset, UUID] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetVb365OrganizationsResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[Vb365OrganizationBaseExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    site_filter: list[UUID] | Unset = UNSET,
+    organization_filter: UUID | Unset = UNSET,
+    location_filter: UUID | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetVb365OrganizationsResponse200]:
     """Get All Microsoft Organizations
 
      Returns a collection resource representation of all Microsoft organizations.
     > Does not include hybrid and on-premises organizations.
 
     Args:
-        expand (Union[Unset, list[Vb365OrganizationBaseExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        site_filter (Union[Unset, list[UUID]]):
-        organization_filter (Union[Unset, UUID]):
-        location_filter (Union[Unset, UUID]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[Vb365OrganizationBaseExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        site_filter (list[UUID] | Unset):
+        organization_filter (UUID | Unset):
+        location_filter (UUID | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetVb365OrganizationsResponse200]]
+        Response[Any | ErrorResponse | GetVb365OrganizationsResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -158,37 +160,37 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[Vb365OrganizationBaseExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    site_filter: Union[Unset, list[UUID]] = UNSET,
-    organization_filter: Union[Unset, UUID] = UNSET,
-    location_filter: Union[Unset, UUID] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetVb365OrganizationsResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[Vb365OrganizationBaseExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    site_filter: list[UUID] | Unset = UNSET,
+    organization_filter: UUID | Unset = UNSET,
+    location_filter: UUID | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetVb365OrganizationsResponse200 | None:
     """Get All Microsoft Organizations
 
      Returns a collection resource representation of all Microsoft organizations.
     > Does not include hybrid and on-premises organizations.
 
     Args:
-        expand (Union[Unset, list[Vb365OrganizationBaseExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        site_filter (Union[Unset, list[UUID]]):
-        organization_filter (Union[Unset, UUID]):
-        location_filter (Union[Unset, UUID]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[Vb365OrganizationBaseExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        site_filter (list[UUID] | Unset):
+        organization_filter (UUID | Unset):
+        location_filter (UUID | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetVb365OrganizationsResponse200]
+        Any | ErrorResponse | GetVb365OrganizationsResponse200
     """
 
     return sync_detailed(
@@ -206,37 +208,37 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[Vb365OrganizationBaseExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    site_filter: Union[Unset, list[UUID]] = UNSET,
-    organization_filter: Union[Unset, UUID] = UNSET,
-    location_filter: Union[Unset, UUID] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetVb365OrganizationsResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[Vb365OrganizationBaseExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    site_filter: list[UUID] | Unset = UNSET,
+    organization_filter: UUID | Unset = UNSET,
+    location_filter: UUID | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetVb365OrganizationsResponse200]:
     """Get All Microsoft Organizations
 
      Returns a collection resource representation of all Microsoft organizations.
     > Does not include hybrid and on-premises organizations.
 
     Args:
-        expand (Union[Unset, list[Vb365OrganizationBaseExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        site_filter (Union[Unset, list[UUID]]):
-        organization_filter (Union[Unset, UUID]):
-        location_filter (Union[Unset, UUID]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[Vb365OrganizationBaseExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        site_filter (list[UUID] | Unset):
+        organization_filter (UUID | Unset):
+        location_filter (UUID | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetVb365OrganizationsResponse200]]
+        Response[Any | ErrorResponse | GetVb365OrganizationsResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -257,37 +259,37 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    expand: Union[Unset, list[Vb365OrganizationBaseExpand]] = UNSET,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    site_filter: Union[Unset, list[UUID]] = UNSET,
-    organization_filter: Union[Unset, UUID] = UNSET,
-    location_filter: Union[Unset, UUID] = UNSET,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetVb365OrganizationsResponse200]]:
+    client: AuthenticatedClient | Client,
+    expand: list[Vb365OrganizationBaseExpand] | Unset = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    site_filter: list[UUID] | Unset = UNSET,
+    organization_filter: UUID | Unset = UNSET,
+    location_filter: UUID | Unset = UNSET,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetVb365OrganizationsResponse200 | None:
     """Get All Microsoft Organizations
 
      Returns a collection resource representation of all Microsoft organizations.
     > Does not include hybrid and on-premises organizations.
 
     Args:
-        expand (Union[Unset, list[Vb365OrganizationBaseExpand]]):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        site_filter (Union[Unset, list[UUID]]):
-        organization_filter (Union[Unset, UUID]):
-        location_filter (Union[Unset, UUID]):
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        expand (list[Vb365OrganizationBaseExpand] | Unset):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        site_filter (list[UUID] | Unset):
+        organization_filter (UUID | Unset):
+        location_filter (UUID | Unset):
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetVb365OrganizationsResponse200]
+        Any | ErrorResponse | GetVb365OrganizationsResponse200
     """
 
     return (

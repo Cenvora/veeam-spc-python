@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,14 +19,14 @@ T = TypeVar("T", bound="PublicCloudAzureNetwork")
 class PublicCloudAzureNetwork:
     """
     Attributes:
-        network_id (Union[Unset, str]): ID assigned to a network.
-        network_name (Union[Unset, str]): Name of a network.
-        subnets (Union[Unset, list['PublicCloudAzureSubnet']]): Array of subnets.
+        network_id (str | Unset): ID assigned to a network.
+        network_name (str | Unset): Name of a network.
+        subnets (list[PublicCloudAzureSubnet] | Unset): Array of subnets.
     """
 
-    network_id: Union[Unset, str] = UNSET
-    network_name: Union[Unset, str] = UNSET
-    subnets: Union[Unset, list["PublicCloudAzureSubnet"]] = UNSET
+    network_id: str | Unset = UNSET
+    network_name: str | Unset = UNSET
+    subnets: list[PublicCloudAzureSubnet] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -32,7 +34,7 @@ class PublicCloudAzureNetwork:
 
         network_name = self.network_name
 
-        subnets: Union[Unset, list[dict[str, Any]]] = UNSET
+        subnets: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.subnets, Unset):
             subnets = []
             for subnets_item_data in self.subnets:
@@ -52,7 +54,7 @@ class PublicCloudAzureNetwork:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.public_cloud_azure_subnet import PublicCloudAzureSubnet
 
         d = dict(src_dict)
@@ -60,12 +62,14 @@ class PublicCloudAzureNetwork:
 
         network_name = d.pop("networkName", UNSET)
 
-        subnets = []
         _subnets = d.pop("subnets", UNSET)
-        for subnets_item_data in _subnets or []:
-            subnets_item = PublicCloudAzureSubnet.from_dict(subnets_item_data)
+        subnets: list[PublicCloudAzureSubnet] | Unset = UNSET
+        if _subnets is not UNSET:
+            subnets = []
+            for subnets_item_data in _subnets:
+                subnets_item = PublicCloudAzureSubnet.from_dict(subnets_item_data)
 
-            subnets.append(subnets_item)
+                subnets.append(subnets_item)
 
         public_cloud_azure_network = cls(
             network_id=network_id,

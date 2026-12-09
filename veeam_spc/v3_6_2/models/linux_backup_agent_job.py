@@ -2,17 +2,18 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_agent_job_backup_mode import BackupAgentJobBackupMode
 from ..models.backup_agent_job_schedule_type import BackupAgentJobScheduleType
 from ..models.backup_agent_job_status import BackupAgentJobStatus
-from ..models.backup_agent_job_target_type_detailed import BackupAgentJobTargetTypeDetailed
+from ..models.backup_agent_job_target_type_detailed import (
+    BackupAgentJobTargetTypeDetailed,
+)
 from ..models.backup_agent_operation_mode import BackupAgentOperationMode
 from ..models.backup_policy_assign_status import BackupPolicyAssignStatus
 from ..types import UNSET, Unset
@@ -22,7 +23,7 @@ T = TypeVar("T", bound="LinuxBackupAgentJob")
 
 @_attrs_define
 class LinuxBackupAgentJob:
-    r"""
+    """
     Attributes:
         status (BackupAgentJobStatus): Status of the latest job session.
             > Can be changed to `Running` or `Stopping` using the PATCH endpoint.
@@ -36,7 +37,7 @@ class LinuxBackupAgentJob:
         backup_policy_name (None | str | Unset): Name of a backup policy assigned to a Veeam backup agent.
         backup_policy_assign_status (BackupPolicyAssignStatus | Unset):
         backup_policy_failure_message (None | str | Unset): Message that is displayed in case a backup policy job fails.
-            > Every line break is represented by the `\r\n` control characters.
+            > Every line break is represented by the `\\r\\n` control characters.
         operation_mode (BackupAgentOperationMode | Unset): Backup job operation mode.
         destination (None | str | Unset): Location where backup files for a Veeam backup agent reside.
         restore_points (int | None | Unset): Number of restore points.
@@ -308,7 +309,7 @@ class LinuxBackupAgentJob:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         status = BackupAgentJobStatus(d.pop("status"))
 
@@ -389,7 +390,9 @@ class LinuxBackupAgentJob:
         if isinstance(_backup_policy_assign_status, Unset):
             backup_policy_assign_status = UNSET
         else:
-            backup_policy_assign_status = BackupPolicyAssignStatus(_backup_policy_assign_status)
+            backup_policy_assign_status = BackupPolicyAssignStatus(
+                _backup_policy_assign_status
+            )
 
         def _parse_backup_policy_failure_message(data: object) -> None | str | Unset:
             if data is None:
@@ -398,7 +401,9 @@ class LinuxBackupAgentJob:
                 return data
             return cast(None | str | Unset, data)
 
-        backup_policy_failure_message = _parse_backup_policy_failure_message(d.pop("backupPolicyFailureMessage", UNSET))
+        backup_policy_failure_message = _parse_backup_policy_failure_message(
+            d.pop("backupPolicyFailureMessage", UNSET)
+        )
 
         _operation_mode = d.pop("operationMode", UNSET)
         operation_mode: BackupAgentOperationMode | Unset
@@ -433,7 +438,7 @@ class LinuxBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_run_type_0 = isoparse(data)
+                last_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -450,7 +455,7 @@ class LinuxBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_end_time_type_0 = isoparse(data)
+                last_end_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_end_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -476,7 +481,7 @@ class LinuxBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_run_type_0 = isoparse(data)
+                next_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -525,7 +530,7 @@ class LinuxBackupAgentJob:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_modified_date_type_0 = isoparse(data)
+                last_modified_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_modified_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

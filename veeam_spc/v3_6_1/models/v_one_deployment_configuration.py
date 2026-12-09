@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -8,7 +10,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.management_agent_credentials import ManagementAgentCredentials
-    from ..models.v_one_deployment_distribution_source import VOneDeploymentDistributionSource
+    from ..models.v_one_deployment_distribution_source import (
+        VOneDeploymentDistributionSource,
+    )
 
 
 T = TypeVar("T", bound="VOneDeploymentConfiguration")
@@ -22,63 +26,76 @@ class VOneDeploymentConfiguration:
 
         Attributes:
             answer_xml (str): XML string containing installation parameters.
-            distribution (Union[Unset, VOneDeploymentDistributionSource]):
-            use_predownloaded_iso (Union[None, Unset, bool]): Indicates whether the predownloaded Veeam ONE setup file is
-                used for installation.
+            distribution (None | Unset | VOneDeploymentDistributionSource): Path to the Veeam ONE setup file.
+            use_predownloaded_iso (bool | None | Unset): Indicates whether the predownloaded Veeam ONE setup file is used
+                for installation.
                 > Provided value has higher priority than the `distribution` property value.
-            allow_auto_reboot (Union[None, Unset, bool]): Indicates whether a server must be automatically rebooted after
-                the installation is complete.
-            stop_all_activities (Union[None, Unset, bool]): Indicates whether all other tasks must be stopped during
+            allow_auto_reboot (bool | None | Unset): Indicates whether a server must be automatically rebooted after the
+                installation is complete.
+            stop_all_activities (bool | None | Unset): Indicates whether all other tasks must be stopped during
                 installation. Can be enabled only for update installation.
-            use_management_agent_credentials (Union[None, Unset, bool]): Indicates whether management agent credentials must
-                be used as service account credentials.
+            use_management_agent_credentials (bool | None | Unset): Indicates whether management agent credentials must be
+                used as service account credentials.
                 > Provided value has higher priority than the `adminCredentials` property value.
-            admin_credentials (Union[Unset, ManagementAgentCredentials]):
+            admin_credentials (ManagementAgentCredentials | None | Unset): Service account credentials.
     """
 
     answer_xml: str
-    distribution: Union[Unset, "VOneDeploymentDistributionSource"] = UNSET
-    use_predownloaded_iso: Union[None, Unset, bool] = UNSET
-    allow_auto_reboot: Union[None, Unset, bool] = UNSET
-    stop_all_activities: Union[None, Unset, bool] = UNSET
-    use_management_agent_credentials: Union[None, Unset, bool] = UNSET
-    admin_credentials: Union[Unset, "ManagementAgentCredentials"] = UNSET
+    distribution: None | Unset | VOneDeploymentDistributionSource = UNSET
+    use_predownloaded_iso: bool | None | Unset = UNSET
+    allow_auto_reboot: bool | None | Unset = UNSET
+    stop_all_activities: bool | None | Unset = UNSET
+    use_management_agent_credentials: bool | None | Unset = UNSET
+    admin_credentials: ManagementAgentCredentials | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.management_agent_credentials import ManagementAgentCredentials
+        from ..models.v_one_deployment_distribution_source import (
+            VOneDeploymentDistributionSource,
+        )
+
         answer_xml = self.answer_xml
 
-        distribution: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.distribution, Unset):
+        distribution: dict[str, Any] | None | Unset
+        if isinstance(self.distribution, Unset):
+            distribution = UNSET
+        elif isinstance(self.distribution, VOneDeploymentDistributionSource):
             distribution = self.distribution.to_dict()
+        else:
+            distribution = self.distribution
 
-        use_predownloaded_iso: Union[None, Unset, bool]
+        use_predownloaded_iso: bool | None | Unset
         if isinstance(self.use_predownloaded_iso, Unset):
             use_predownloaded_iso = UNSET
         else:
             use_predownloaded_iso = self.use_predownloaded_iso
 
-        allow_auto_reboot: Union[None, Unset, bool]
+        allow_auto_reboot: bool | None | Unset
         if isinstance(self.allow_auto_reboot, Unset):
             allow_auto_reboot = UNSET
         else:
             allow_auto_reboot = self.allow_auto_reboot
 
-        stop_all_activities: Union[None, Unset, bool]
+        stop_all_activities: bool | None | Unset
         if isinstance(self.stop_all_activities, Unset):
             stop_all_activities = UNSET
         else:
             stop_all_activities = self.stop_all_activities
 
-        use_management_agent_credentials: Union[None, Unset, bool]
+        use_management_agent_credentials: bool | None | Unset
         if isinstance(self.use_management_agent_credentials, Unset):
             use_management_agent_credentials = UNSET
         else:
             use_management_agent_credentials = self.use_management_agent_credentials
 
-        admin_credentials: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.admin_credentials, Unset):
+        admin_credentials: dict[str, Any] | None | Unset
+        if isinstance(self.admin_credentials, Unset):
+            admin_credentials = UNSET
+        elif isinstance(self.admin_credentials, ManagementAgentCredentials):
             admin_credentials = self.admin_credentials.to_dict()
+        else:
+            admin_credentials = self.admin_credentials
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -96,71 +113,105 @@ class VOneDeploymentConfiguration:
         if stop_all_activities is not UNSET:
             field_dict["stopAllActivities"] = stop_all_activities
         if use_management_agent_credentials is not UNSET:
-            field_dict["useManagementAgentCredentials"] = use_management_agent_credentials
+            field_dict["useManagementAgentCredentials"] = (
+                use_management_agent_credentials
+            )
         if admin_credentials is not UNSET:
             field_dict["adminCredentials"] = admin_credentials
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.management_agent_credentials import ManagementAgentCredentials
-        from ..models.v_one_deployment_distribution_source import VOneDeploymentDistributionSource
+        from ..models.v_one_deployment_distribution_source import (
+            VOneDeploymentDistributionSource,
+        )
 
         d = dict(src_dict)
         answer_xml = d.pop("answerXml")
 
-        _distribution = d.pop("distribution", UNSET)
-        distribution: Union[Unset, VOneDeploymentDistributionSource]
-        if isinstance(_distribution, Unset):
-            distribution = UNSET
-        else:
-            distribution = VOneDeploymentDistributionSource.from_dict(_distribution)
-
-        def _parse_use_predownloaded_iso(data: object) -> Union[None, Unset, bool]:
+        def _parse_distribution(
+            data: object,
+        ) -> None | Unset | VOneDeploymentDistributionSource:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                distribution_type_0 = VOneDeploymentDistributionSource.from_dict(data)
 
-        use_predownloaded_iso = _parse_use_predownloaded_iso(d.pop("usePredownloadedIso", UNSET))
+                return distribution_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VOneDeploymentDistributionSource, data)
 
-        def _parse_allow_auto_reboot(data: object) -> Union[None, Unset, bool]:
+        distribution = _parse_distribution(d.pop("distribution", UNSET))
+
+        def _parse_use_predownloaded_iso(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
+
+        use_predownloaded_iso = _parse_use_predownloaded_iso(
+            d.pop("usePredownloadedIso", UNSET)
+        )
+
+        def _parse_allow_auto_reboot(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
 
         allow_auto_reboot = _parse_allow_auto_reboot(d.pop("allowAutoReboot", UNSET))
 
-        def _parse_stop_all_activities(data: object) -> Union[None, Unset, bool]:
+        def _parse_stop_all_activities(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
-        stop_all_activities = _parse_stop_all_activities(d.pop("stopAllActivities", UNSET))
+        stop_all_activities = _parse_stop_all_activities(
+            d.pop("stopAllActivities", UNSET)
+        )
 
-        def _parse_use_management_agent_credentials(data: object) -> Union[None, Unset, bool]:
+        def _parse_use_management_agent_credentials(
+            data: object,
+        ) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         use_management_agent_credentials = _parse_use_management_agent_credentials(
             d.pop("useManagementAgentCredentials", UNSET)
         )
 
-        _admin_credentials = d.pop("adminCredentials", UNSET)
-        admin_credentials: Union[Unset, ManagementAgentCredentials]
-        if isinstance(_admin_credentials, Unset):
-            admin_credentials = UNSET
-        else:
-            admin_credentials = ManagementAgentCredentials.from_dict(_admin_credentials)
+        def _parse_admin_credentials(
+            data: object,
+        ) -> ManagementAgentCredentials | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                admin_credentials_type_0 = ManagementAgentCredentials.from_dict(data)
+
+                return admin_credentials_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ManagementAgentCredentials | None | Unset, data)
+
+        admin_credentials = _parse_admin_credentials(d.pop("adminCredentials", UNSET))
 
         v_one_deployment_configuration = cls(
             answer_xml=answer_xml,

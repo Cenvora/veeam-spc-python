@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -20,26 +21,26 @@ T = TypeVar("T", bound="ResellerAggregatedUsage")
 class ResellerAggregatedUsage:
     """
     Attributes:
-        reseller_uid (Union[Unset, UUID]): UID assigned to a reseller.
-        date (Union[Unset, datetime.date]): Date of data aggregation.
-        counters (Union[Unset, list['AggregatedUsage']]): Managed services counters.
+        reseller_uid (UUID | Unset): UID assigned to a reseller.
+        date (datetime.date | Unset): Date of data aggregation.
+        counters (list[AggregatedUsage] | Unset): Managed services counters.
     """
 
-    reseller_uid: Union[Unset, UUID] = UNSET
-    date: Union[Unset, datetime.date] = UNSET
-    counters: Union[Unset, list["AggregatedUsage"]] = UNSET
+    reseller_uid: UUID | Unset = UNSET
+    date: datetime.date | Unset = UNSET
+    counters: list[AggregatedUsage] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        reseller_uid: Union[Unset, str] = UNSET
+        reseller_uid: str | Unset = UNSET
         if not isinstance(self.reseller_uid, Unset):
             reseller_uid = str(self.reseller_uid)
 
-        date: Union[Unset, str] = UNSET
+        date: str | Unset = UNSET
         if not isinstance(self.date, Unset):
             date = self.date.isoformat()
 
-        counters: Union[Unset, list[dict[str, Any]]] = UNSET
+        counters: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.counters, Unset):
             counters = []
             for counters_item_data in self.counters:
@@ -59,30 +60,32 @@ class ResellerAggregatedUsage:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.aggregated_usage import AggregatedUsage
 
         d = dict(src_dict)
         _reseller_uid = d.pop("resellerUid", UNSET)
-        reseller_uid: Union[Unset, UUID]
+        reseller_uid: UUID | Unset
         if isinstance(_reseller_uid, Unset):
             reseller_uid = UNSET
         else:
             reseller_uid = UUID(_reseller_uid)
 
         _date = d.pop("date", UNSET)
-        date: Union[Unset, datetime.date]
+        date: datetime.date | Unset
         if isinstance(_date, Unset):
             date = UNSET
         else:
-            date = isoparse(_date).date()
+            date = datetime.date.fromisoformat(_date)
 
-        counters = []
         _counters = d.pop("counters", UNSET)
-        for counters_item_data in _counters or []:
-            counters_item = AggregatedUsage.from_dict(counters_item_data)
+        counters: list[AggregatedUsage] | Unset = UNSET
+        if _counters is not UNSET:
+            counters = []
+            for counters_item_data in _counters:
+                counters_item = AggregatedUsage.from_dict(counters_item_data)
 
-            counters.append(counters_item)
+                counters.append(counters_item)
 
         reseller_aggregated_usage = cls(
             reseller_uid=reseller_uid,

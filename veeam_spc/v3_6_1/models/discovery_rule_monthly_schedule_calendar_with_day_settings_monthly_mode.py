@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode(str, Enum):
+class DiscoveryRuleMonthlyScheduleCalendarWithDaySettingsMonthlyMode(StrEnum):
     DAY = "Day"
     DAYOFWEEK = "DayOfWeek"
     LASTDAYOFMONTH = "LastDayOfMonth"

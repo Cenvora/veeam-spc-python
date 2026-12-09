@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,7 +11,9 @@ from ..models.webhook_auth_type import WebhookAuthType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.webhook_configuration_custom_headers_type_0 import WebhookConfigurationCustomHeadersType0
+    from ..models.webhook_configuration_custom_headers_type_0 import (
+        WebhookConfigurationCustomHeadersType0,
+    )
 
 
 T = TypeVar("T", bound="WebhookConfiguration")
@@ -49,7 +51,9 @@ class WebhookConfiguration:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.webhook_configuration_custom_headers_type_0 import WebhookConfigurationCustomHeadersType0
+        from ..models.webhook_configuration_custom_headers_type_0 import (
+            WebhookConfigurationCustomHeadersType0,
+        )
 
         name = self.name
 
@@ -120,8 +124,10 @@ class WebhookConfiguration:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.webhook_configuration_custom_headers_type_0 import WebhookConfigurationCustomHeadersType0
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.webhook_configuration_custom_headers_type_0 import (
+            WebhookConfigurationCustomHeadersType0,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -153,7 +159,9 @@ class WebhookConfiguration:
 
         auth_value = _parse_auth_value(d.pop("authValue", UNSET))
 
-        def _parse_custom_headers(data: object) -> None | Unset | WebhookConfigurationCustomHeadersType0:
+        def _parse_custom_headers(
+            data: object,
+        ) -> None | Unset | WebhookConfigurationCustomHeadersType0:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -161,7 +169,9 @@ class WebhookConfiguration:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                custom_headers_type_0 = WebhookConfigurationCustomHeadersType0.from_dict(data)
+                custom_headers_type_0 = (
+                    WebhookConfigurationCustomHeadersType0.from_dict(data)
+                )
 
                 return custom_headers_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

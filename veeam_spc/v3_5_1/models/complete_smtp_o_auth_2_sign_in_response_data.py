@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,14 +19,14 @@ T = TypeVar("T", bound="CompleteSmtpOAuth2SignInResponseData")
 class CompleteSmtpOAuth2SignInResponseData:
     """
     Attributes:
-        credential (Union[Unset, OAuth2Credential]):
+        credential (OAuth2Credential | Unset):
     """
 
-    credential: Union[Unset, "OAuth2Credential"] = UNSET
+    credential: OAuth2Credential | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        credential: Union[Unset, dict[str, Any]] = UNSET
+        credential: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credential, Unset):
             credential = self.credential.to_dict()
 
@@ -37,12 +39,12 @@ class CompleteSmtpOAuth2SignInResponseData:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.o_auth_2_credential import OAuth2Credential
 
         d = dict(src_dict)
         _credential = d.pop("credential", UNSET)
-        credential: Union[Unset, OAuth2Credential]
+        credential: OAuth2Credential | Unset
         if isinstance(_credential, Unset):
             credential = UNSET
         else:

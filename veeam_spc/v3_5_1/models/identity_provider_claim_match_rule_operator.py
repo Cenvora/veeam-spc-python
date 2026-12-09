@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class IdentityProviderClaimMatchRuleOperator(str, Enum):
+class IdentityProviderClaimMatchRuleOperator(StrEnum):
     CONTAINS = "Contains"
     EQUALS = "Equals"
     MATCHREGEX = "MatchRegex"

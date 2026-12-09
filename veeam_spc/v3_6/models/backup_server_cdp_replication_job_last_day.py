@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,30 +18,29 @@ T = TypeVar("T", bound="BackupServerCdpReplicationJobLastDay")
 class BackupServerCdpReplicationJobLastDay:
     """
     Attributes:
-        success_count (Union[Unset, int]): Number of task sessions that have completed with the `Success` status.
-        warning_count (Union[Unset, int]): Number of task sessions that have completed with the `Warning` status.
-        errors_count (Union[Unset, int]): Number of task sessions that have completed with the `Error` status.
-        total_size (Union[Unset, int]): Total size of the processed data, in kilobytes.
-        read_data (Union[Unset, int]): Amount of data read from the datastore prior to applying compression and
-            deduplication, in kilobytes.
-        transferred_data (Union[Unset, int]): Amount of data transferred from the source proxy to the target proxy, in
+        success_count (int | Unset): Number of task sessions that have completed with the `Success` status.
+        warning_count (int | Unset): Number of task sessions that have completed with the `Warning` status.
+        errors_count (int | Unset): Number of task sessions that have completed with the `Error` status.
+        total_size (int | Unset): Total size of the processed data, in kilobytes.
+        read_data (int | Unset): Amount of data read from the datastore prior to applying compression and deduplication,
+            in kilobytes.
+        transferred_data (int | Unset): Amount of data transferred from the source proxy to the target proxy, in
             kilobytes.
-        sla (Union[Unset, int]): Percentage of sessions completed within the configured RPO.
-        max_delay (Union[Unset, int]): Difference between the configured RPO and time required to transfer and save
-            data.
-        bottleneck (Union[Unset, BackupServerCdpReplicationJobLastDayBottleneck]): Bottleneck in the data transmission
+        sla (int | Unset): Percentage of sessions completed within the configured RPO.
+        max_delay (int | Unset): Difference between the configured RPO and time required to transfer and save data.
+        bottleneck (BackupServerCdpReplicationJobLastDayBottleneck | Unset): Bottleneck in the data transmission
             process.
     """
 
-    success_count: Union[Unset, int] = UNSET
-    warning_count: Union[Unset, int] = UNSET
-    errors_count: Union[Unset, int] = UNSET
-    total_size: Union[Unset, int] = UNSET
-    read_data: Union[Unset, int] = UNSET
-    transferred_data: Union[Unset, int] = UNSET
-    sla: Union[Unset, int] = UNSET
-    max_delay: Union[Unset, int] = UNSET
-    bottleneck: Union[Unset, BackupServerCdpReplicationJobLastDayBottleneck] = UNSET
+    success_count: int | Unset = UNSET
+    warning_count: int | Unset = UNSET
+    errors_count: int | Unset = UNSET
+    total_size: int | Unset = UNSET
+    read_data: int | Unset = UNSET
+    transferred_data: int | Unset = UNSET
+    sla: int | Unset = UNSET
+    max_delay: int | Unset = UNSET
+    bottleneck: BackupServerCdpReplicationJobLastDayBottleneck | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -59,7 +60,7 @@ class BackupServerCdpReplicationJobLastDay:
 
         max_delay = self.max_delay
 
-        bottleneck: Union[Unset, str] = UNSET
+        bottleneck: str | Unset = UNSET
         if not isinstance(self.bottleneck, Unset):
             bottleneck = self.bottleneck.value
 
@@ -88,7 +89,7 @@ class BackupServerCdpReplicationJobLastDay:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         success_count = d.pop("successCount", UNSET)
 
@@ -107,7 +108,7 @@ class BackupServerCdpReplicationJobLastDay:
         max_delay = d.pop("maxDelay", UNSET)
 
         _bottleneck = d.pop("bottleneck", UNSET)
-        bottleneck: Union[Unset, BackupServerCdpReplicationJobLastDayBottleneck]
+        bottleneck: BackupServerCdpReplicationJobLastDayBottleneck | Unset
         if isinstance(_bottleneck, Unset):
             bottleneck = UNSET
         else:

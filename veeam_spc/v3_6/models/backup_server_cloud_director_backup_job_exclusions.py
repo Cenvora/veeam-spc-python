@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,9 +9,15 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_exclusions_templates import BackupServerBackupJobExclusionsTemplates
-    from ..models.backup_server_cloud_director_backup_job_disk import BackupServerCloudDirectorBackupJobDisk
-    from ..models.backup_server_cloud_director_object import BackupServerCloudDirectorObject
+    from ..models.backup_server_backup_job_exclusions_templates import (
+        BackupServerBackupJobExclusionsTemplates,
+    )
+    from ..models.backup_server_cloud_director_backup_job_disk import (
+        BackupServerCloudDirectorBackupJobDisk,
+    )
+    from ..models.backup_server_cloud_director_object import (
+        BackupServerCloudDirectorObject,
+    )
 
 
 T = TypeVar("T", bound="BackupServerCloudDirectorBackupJobExclusions")
@@ -20,33 +28,32 @@ class BackupServerCloudDirectorBackupJobExclusions:
     """Array of objects excluded from a backup job.
 
     Attributes:
-        vms (Union[Unset, list['BackupServerCloudDirectorObject']]): Array of VMs excluded from a backup job.'
-        disks (Union[Unset, list['BackupServerCloudDirectorBackupJobDisk']]): Array of VM disks excluded from a backup
-            job.
-        templates (Union[Unset, BackupServerBackupJobExclusionsTemplates]): Excluded VM templates.
+        vms (list[BackupServerCloudDirectorObject] | Unset): Array of VMs excluded from a backup job.'
+        disks (list[BackupServerCloudDirectorBackupJobDisk] | Unset): Array of VM disks excluded from a backup job.
+        templates (BackupServerBackupJobExclusionsTemplates | Unset): Excluded VM templates.
     """
 
-    vms: Union[Unset, list["BackupServerCloudDirectorObject"]] = UNSET
-    disks: Union[Unset, list["BackupServerCloudDirectorBackupJobDisk"]] = UNSET
-    templates: Union[Unset, "BackupServerBackupJobExclusionsTemplates"] = UNSET
+    vms: list[BackupServerCloudDirectorObject] | Unset = UNSET
+    disks: list[BackupServerCloudDirectorBackupJobDisk] | Unset = UNSET
+    templates: BackupServerBackupJobExclusionsTemplates | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        vms: Union[Unset, list[dict[str, Any]]] = UNSET
+        vms: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.vms, Unset):
             vms = []
             for vms_item_data in self.vms:
                 vms_item = vms_item_data.to_dict()
                 vms.append(vms_item)
 
-        disks: Union[Unset, list[dict[str, Any]]] = UNSET
+        disks: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.disks, Unset):
             disks = []
             for disks_item_data in self.disks:
                 disks_item = disks_item_data.to_dict()
                 disks.append(disks_item)
 
-        templates: Union[Unset, dict[str, Any]] = UNSET
+        templates: dict[str, Any] | Unset = UNSET
         if not isinstance(self.templates, Unset):
             templates = self.templates.to_dict()
 
@@ -63,28 +70,40 @@ class BackupServerCloudDirectorBackupJobExclusions:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_exclusions_templates import BackupServerBackupJobExclusionsTemplates
-        from ..models.backup_server_cloud_director_backup_job_disk import BackupServerCloudDirectorBackupJobDisk
-        from ..models.backup_server_cloud_director_object import BackupServerCloudDirectorObject
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_exclusions_templates import (
+            BackupServerBackupJobExclusionsTemplates,
+        )
+        from ..models.backup_server_cloud_director_backup_job_disk import (
+            BackupServerCloudDirectorBackupJobDisk,
+        )
+        from ..models.backup_server_cloud_director_object import (
+            BackupServerCloudDirectorObject,
+        )
 
         d = dict(src_dict)
-        vms = []
         _vms = d.pop("vms", UNSET)
-        for vms_item_data in _vms or []:
-            vms_item = BackupServerCloudDirectorObject.from_dict(vms_item_data)
+        vms: list[BackupServerCloudDirectorObject] | Unset = UNSET
+        if _vms is not UNSET:
+            vms = []
+            for vms_item_data in _vms:
+                vms_item = BackupServerCloudDirectorObject.from_dict(vms_item_data)
 
-            vms.append(vms_item)
+                vms.append(vms_item)
 
-        disks = []
         _disks = d.pop("disks", UNSET)
-        for disks_item_data in _disks or []:
-            disks_item = BackupServerCloudDirectorBackupJobDisk.from_dict(disks_item_data)
+        disks: list[BackupServerCloudDirectorBackupJobDisk] | Unset = UNSET
+        if _disks is not UNSET:
+            disks = []
+            for disks_item_data in _disks:
+                disks_item = BackupServerCloudDirectorBackupJobDisk.from_dict(
+                    disks_item_data
+                )
 
-            disks.append(disks_item)
+                disks.append(disks_item)
 
         _templates = d.pop("templates", UNSET)
-        templates: Union[Unset, BackupServerBackupJobExclusionsTemplates]
+        templates: BackupServerBackupJobExclusionsTemplates | Unset
         if isinstance(_templates, Unset):
             templates = UNSET
         else:

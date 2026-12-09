@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MeasureCategory(str, Enum):
+class MeasureCategory(StrEnum):
     NONE = "None"
     SIZE = "Size"
     TIME = "Time"

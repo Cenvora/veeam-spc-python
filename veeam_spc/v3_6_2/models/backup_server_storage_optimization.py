@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerStorageOptimization(str, Enum):
+class BackupServerStorageOptimization(StrEnum):
     LANTARGET = "LANTarget"
     LOCALTARGET = "LocalTarget"
     LOCALTARGETLARGE = "LocalTargetLarge"

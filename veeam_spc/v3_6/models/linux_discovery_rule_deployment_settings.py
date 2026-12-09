@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,22 +16,22 @@ T = TypeVar("T", bound="LinuxDiscoveryRuleDeploymentSettings")
 class LinuxDiscoveryRuleDeploymentSettings:
     """
     Attributes:
-        is_enabled (Union[Unset, bool]): Indicates whether Veeam backup agent is automatically installed on computers as
-            part of discovery. Default: False.
-        backup_policy_uid (Union[Unset, UUID]): UID of a discovery rule that must be assigned after installation.
-        set_read_only_access (Union[Unset, bool]): Indicates whether the read-only access mode is enabled for Veeam
-            Agent for Linux. Default: True.
+        is_enabled (bool | Unset): Indicates whether Veeam backup agent is automatically installed on computers as part
+            of discovery. Default: False.
+        backup_policy_uid (UUID | Unset): UID of a discovery rule that must be assigned after installation.
+        set_read_only_access (bool | Unset): Indicates whether the read-only access mode is enabled for Veeam Agent for
+            Linux. Default: True.
     """
 
-    is_enabled: Union[Unset, bool] = False
-    backup_policy_uid: Union[Unset, UUID] = UNSET
-    set_read_only_access: Union[Unset, bool] = True
+    is_enabled: bool | Unset = False
+    backup_policy_uid: UUID | Unset = UNSET
+    set_read_only_access: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         is_enabled = self.is_enabled
 
-        backup_policy_uid: Union[Unset, str] = UNSET
+        backup_policy_uid: str | Unset = UNSET
         if not isinstance(self.backup_policy_uid, Unset):
             backup_policy_uid = str(self.backup_policy_uid)
 
@@ -48,12 +50,12 @@ class LinuxDiscoveryRuleDeploymentSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled", UNSET)
 
         _backup_policy_uid = d.pop("backupPolicyUid", UNSET)
-        backup_policy_uid: Union[Unset, UUID]
+        backup_policy_uid: UUID | Unset
         if isinstance(_backup_policy_uid, Unset):
             backup_policy_uid = UNSET
         else:

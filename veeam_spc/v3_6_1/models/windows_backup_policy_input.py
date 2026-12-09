@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,21 +25,20 @@ class WindowsBackupPolicyInput:
         operation_mode (BackupJobOperationMode): Backup job operation mode.
         access_mode (BackupPolicyAccessMode): Backup policy access mode.
         job_configuration (WindowsBackupJobConfiguration):
-        description (Union[None, Unset, str]): Backup policy description.
-        create_subtenants (Union[Unset, bool]): Defines whether a subtenant must be created for each Veeam Agent for
-            Microsoft Windows.
+        description (None | str | Unset): Backup policy description.
+        create_subtenants (bool | Unset): Defines whether a subtenant must be created for each Veeam Agent for Microsoft
+            Windows.
             > Available if a cloud repository is selected as backup destination.
              Default: True.
-        create_sub_folders (Union[Unset, bool]): Defines whether a subfolder must be created for each Veeam Agent for
+        create_sub_folders (bool | Unset): Defines whether a subfolder must be created for each Veeam Agent for
             Microsoft Windows on the shared folder.
             > Available if a shared folder is selected as backup destination.
              Default: False.
-        unlimited_subtenant_quota (Union[Unset, bool]): Defines whether a subtenant can consume unlimited amount of
-            space on a repository.
+        unlimited_subtenant_quota (bool | Unset): Defines whether a subtenant can consume unlimited amount of space on a
+            repository.
             > Available if a cloud repository is selected as backup destination.
              Default: False.
-        repository_quota_gb (Union[None, Unset, int]): Maximum amount of space that a subtenant can consume on a
-            repository.
+        repository_quota_gb (int | None | Unset): Maximum amount of space that a subtenant can consume on a repository.
             > If a subtenant can consume unlimited amount of space, the value of this property is ignored. <br>
             > Available if a cloud repository is selected as backup destination.
              Default: 100.
@@ -46,12 +47,12 @@ class WindowsBackupPolicyInput:
     name: str
     operation_mode: BackupJobOperationMode
     access_mode: BackupPolicyAccessMode
-    job_configuration: "WindowsBackupJobConfiguration"
-    description: Union[None, Unset, str] = UNSET
-    create_subtenants: Union[Unset, bool] = True
-    create_sub_folders: Union[Unset, bool] = False
-    unlimited_subtenant_quota: Union[Unset, bool] = False
-    repository_quota_gb: Union[None, Unset, int] = 100
+    job_configuration: WindowsBackupJobConfiguration
+    description: None | str | Unset = UNSET
+    create_subtenants: bool | Unset = True
+    create_sub_folders: bool | Unset = False
+    unlimited_subtenant_quota: bool | Unset = False
+    repository_quota_gb: int | None | Unset = 100
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -63,7 +64,7 @@ class WindowsBackupPolicyInput:
 
         job_configuration = self.job_configuration.to_dict()
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
@@ -75,7 +76,7 @@ class WindowsBackupPolicyInput:
 
         unlimited_subtenant_quota = self.unlimited_subtenant_quota
 
-        repository_quota_gb: Union[None, Unset, int]
+        repository_quota_gb: int | None | Unset
         if isinstance(self.repository_quota_gb, Unset):
             repository_quota_gb = UNSET
         else:
@@ -105,8 +106,10 @@ class WindowsBackupPolicyInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_backup_job_configuration import WindowsBackupJobConfiguration
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_backup_job_configuration import (
+            WindowsBackupJobConfiguration,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -115,14 +118,16 @@ class WindowsBackupPolicyInput:
 
         access_mode = BackupPolicyAccessMode(d.pop("accessMode"))
 
-        job_configuration = WindowsBackupJobConfiguration.from_dict(d.pop("jobConfiguration"))
+        job_configuration = WindowsBackupJobConfiguration.from_dict(
+            d.pop("jobConfiguration")
+        )
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
@@ -132,14 +137,16 @@ class WindowsBackupPolicyInput:
 
         unlimited_subtenant_quota = d.pop("unlimitedSubtenantQuota", UNSET)
 
-        def _parse_repository_quota_gb(data: object) -> Union[None, Unset, int]:
+        def _parse_repository_quota_gb(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
-        repository_quota_gb = _parse_repository_quota_gb(d.pop("repositoryQuotaGb", UNSET))
+        repository_quota_gb = _parse_repository_quota_gb(
+            d.pop("repositoryQuotaGb", UNSET)
+        )
 
         windows_backup_policy_input = cls(
             name=name,

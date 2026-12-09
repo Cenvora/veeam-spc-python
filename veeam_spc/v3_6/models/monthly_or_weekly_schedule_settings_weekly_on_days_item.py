@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MonthlyOrWeeklyScheduleSettingsWeeklyOnDaysItem(str, Enum):
+class MonthlyOrWeeklyScheduleSettingsWeeklyOnDaysItem(StrEnum):
     FRIDAY = "Friday"
     MONDAY = "Monday"
     SATURDAY = "Saturday"

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ConsoleLicenseStatus(str, Enum):
+class ConsoleLicenseStatus(StrEnum):
     ERROR = "Error"
     EXPIRED = "Expired"
     UNKNOWN = "Unknown"

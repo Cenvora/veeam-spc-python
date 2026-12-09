@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.computer_info_applications_type_0_item import ComputerInfoApplicationsType0Item
+from ..models.computer_info_applications_type_0_item import (
+    ComputerInfoApplicationsType0Item,
+)
 from ..models.computer_info_guest_os_type import ComputerInfoGuestOsType
 from ..models.computer_info_platform_type import ComputerInfoPlatformType
 from ..types import UNSET, Unset
@@ -131,7 +133,7 @@ class ComputerInfo:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _unique_uid = d.pop("uniqueUid", UNSET)
         unique_uid: UUID | Unset
@@ -182,7 +184,9 @@ class ComputerInfo:
 
         mac_addresses = cast(list[str], d.pop("macAddresses", UNSET))
 
-        def _parse_applications(data: object) -> list[ComputerInfoApplicationsType0Item] | None | Unset:
+        def _parse_applications(
+            data: object,
+        ) -> list[ComputerInfoApplicationsType0Item] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -193,7 +197,9 @@ class ComputerInfo:
                 applications_type_0 = []
                 _applications_type_0 = data
                 for applications_type_0_item_data in _applications_type_0:
-                    applications_type_0_item = ComputerInfoApplicationsType0Item(applications_type_0_item_data)
+                    applications_type_0_item = ComputerInfoApplicationsType0Item(
+                        applications_type_0_item_data
+                    )
 
                     applications_type_0.append(applications_type_0_item)
 

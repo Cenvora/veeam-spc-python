@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,32 +17,32 @@ class CompanyVb365BackupResourceInput:
     """
     Attributes:
         repository_uid (UUID): UID assigned to a backup repository.
-        proxy_uid (Union[Unset, UUID]): UID assigned to a backup proxy.
-        proxy_pool_uid (Union[Unset, UUID]): UID assigned to a backup proxy pool.
-        users_quota (Union[Unset, int]): Maximum number of protected user accounts.
-        is_users_quota_unlimited (Union[Unset, bool]): Indicates whether a number of protected user accounts is
-            unlimited. Default: True.
-        storage_quota (Union[Unset, int]): Amount of space that a company can use to store user account data, in bytes.
-        is_storage_quota_unlimited (Union[Unset, bool]): Indicates whether a storage quota is unlimited. Default: True.
+        proxy_uid (UUID | Unset): UID assigned to a backup proxy.
+        proxy_pool_uid (UUID | Unset): UID assigned to a backup proxy pool.
+        users_quota (int | Unset): Maximum number of protected user accounts.
+        is_users_quota_unlimited (bool | Unset): Indicates whether a number of protected user accounts is unlimited.
+            Default: True.
+        storage_quota (int | Unset): Amount of space that a company can use to store user account data, in bytes.
+        is_storage_quota_unlimited (bool | Unset): Indicates whether a storage quota is unlimited. Default: True.
     """
 
     repository_uid: UUID
-    proxy_uid: Union[Unset, UUID] = UNSET
-    proxy_pool_uid: Union[Unset, UUID] = UNSET
-    users_quota: Union[Unset, int] = UNSET
-    is_users_quota_unlimited: Union[Unset, bool] = True
-    storage_quota: Union[Unset, int] = UNSET
-    is_storage_quota_unlimited: Union[Unset, bool] = True
+    proxy_uid: UUID | Unset = UNSET
+    proxy_pool_uid: UUID | Unset = UNSET
+    users_quota: int | Unset = UNSET
+    is_users_quota_unlimited: bool | Unset = True
+    storage_quota: int | Unset = UNSET
+    is_storage_quota_unlimited: bool | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         repository_uid = str(self.repository_uid)
 
-        proxy_uid: Union[Unset, str] = UNSET
+        proxy_uid: str | Unset = UNSET
         if not isinstance(self.proxy_uid, Unset):
             proxy_uid = str(self.proxy_uid)
 
-        proxy_pool_uid: Union[Unset, str] = UNSET
+        proxy_pool_uid: str | Unset = UNSET
         if not isinstance(self.proxy_pool_uid, Unset):
             proxy_pool_uid = str(self.proxy_pool_uid)
 
@@ -75,19 +77,19 @@ class CompanyVb365BackupResourceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         repository_uid = UUID(d.pop("repositoryUid"))
 
         _proxy_uid = d.pop("proxyUid", UNSET)
-        proxy_uid: Union[Unset, UUID]
+        proxy_uid: UUID | Unset
         if isinstance(_proxy_uid, Unset):
             proxy_uid = UNSET
         else:
             proxy_uid = UUID(_proxy_uid)
 
         _proxy_pool_uid = d.pop("proxyPoolUid", UNSET)
-        proxy_pool_uid: Union[Unset, UUID]
+        proxy_pool_uid: UUID | Unset
         if isinstance(_proxy_pool_uid, Unset):
             proxy_pool_uid = UNSET
         else:

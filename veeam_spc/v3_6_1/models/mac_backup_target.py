@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,40 +22,53 @@ class MacBackupTarget:
     """
     Attributes:
         target_type (MacBackupTargetTargetType): Type of a target location for the created backup.
-        local_path (Union[None, Unset, str]): Path to the folder where backup files must be stored.
+        local_path (None | str | Unset): Path to the folder where backup files must be stored.
             > Required for the `LocalFolder` target location.
-        shared_folder (Union[Unset, MacSharedFolderTarget]):
-        backup_repository (Union[Unset, MacBackupServerSettings]):
-        enable_deleted_files_retention (Union[Unset, bool]): Defines whether the deleted backup files must be removed
-            after a specific time period. Default: False.
-        remove_deleted_items_data_after (Union[Unset, int]): Number of days for which the deleted backup files are
-            stored. Default: 30.
+        shared_folder (MacSharedFolderTarget | None | Unset): Shared folder settings.
+            > Required for the `SharedFolder` target location.
+        backup_repository (MacBackupServerSettings | None | Unset): Veeam Backup & Replication repository settings.
+            > Required for the `BackupRepository` target location.'
+        enable_deleted_files_retention (bool | Unset): Defines whether the deleted backup files must be removed after a
+            specific time period. Default: False.
+        remove_deleted_items_data_after (int | Unset): Number of days for which the deleted backup files are stored.
+            Default: 30.
     """
 
     target_type: MacBackupTargetTargetType
-    local_path: Union[None, Unset, str] = UNSET
-    shared_folder: Union[Unset, "MacSharedFolderTarget"] = UNSET
-    backup_repository: Union[Unset, "MacBackupServerSettings"] = UNSET
-    enable_deleted_files_retention: Union[Unset, bool] = False
-    remove_deleted_items_data_after: Union[Unset, int] = 30
+    local_path: None | str | Unset = UNSET
+    shared_folder: MacSharedFolderTarget | None | Unset = UNSET
+    backup_repository: MacBackupServerSettings | None | Unset = UNSET
+    enable_deleted_files_retention: bool | Unset = False
+    remove_deleted_items_data_after: int | Unset = 30
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.mac_backup_server_settings import MacBackupServerSettings
+        from ..models.mac_shared_folder_target import MacSharedFolderTarget
+
         target_type = self.target_type.value
 
-        local_path: Union[None, Unset, str]
+        local_path: None | str | Unset
         if isinstance(self.local_path, Unset):
             local_path = UNSET
         else:
             local_path = self.local_path
 
-        shared_folder: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.shared_folder, Unset):
+        shared_folder: dict[str, Any] | None | Unset
+        if isinstance(self.shared_folder, Unset):
+            shared_folder = UNSET
+        elif isinstance(self.shared_folder, MacSharedFolderTarget):
             shared_folder = self.shared_folder.to_dict()
+        else:
+            shared_folder = self.shared_folder
 
-        backup_repository: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.backup_repository, Unset):
+        backup_repository: dict[str, Any] | None | Unset
+        if isinstance(self.backup_repository, Unset):
+            backup_repository = UNSET
+        elif isinstance(self.backup_repository, MacBackupServerSettings):
             backup_repository = self.backup_repository.to_dict()
+        else:
+            backup_repository = self.backup_repository
 
         enable_deleted_files_retention = self.enable_deleted_files_retention
 
@@ -80,35 +95,57 @@ class MacBackupTarget:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mac_backup_server_settings import MacBackupServerSettings
         from ..models.mac_shared_folder_target import MacSharedFolderTarget
 
         d = dict(src_dict)
         target_type = MacBackupTargetTargetType(d.pop("targetType"))
 
-        def _parse_local_path(data: object) -> Union[None, Unset, str]:
+        def _parse_local_path(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         local_path = _parse_local_path(d.pop("localPath", UNSET))
 
-        _shared_folder = d.pop("sharedFolder", UNSET)
-        shared_folder: Union[Unset, MacSharedFolderTarget]
-        if isinstance(_shared_folder, Unset):
-            shared_folder = UNSET
-        else:
-            shared_folder = MacSharedFolderTarget.from_dict(_shared_folder)
+        def _parse_shared_folder(data: object) -> MacSharedFolderTarget | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                shared_folder_type_0 = MacSharedFolderTarget.from_dict(data)
 
-        _backup_repository = d.pop("backupRepository", UNSET)
-        backup_repository: Union[Unset, MacBackupServerSettings]
-        if isinstance(_backup_repository, Unset):
-            backup_repository = UNSET
-        else:
-            backup_repository = MacBackupServerSettings.from_dict(_backup_repository)
+                return shared_folder_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MacSharedFolderTarget | None | Unset, data)
+
+        shared_folder = _parse_shared_folder(d.pop("sharedFolder", UNSET))
+
+        def _parse_backup_repository(
+            data: object,
+        ) -> MacBackupServerSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                backup_repository_type_0 = MacBackupServerSettings.from_dict(data)
+
+                return backup_repository_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MacBackupServerSettings | None | Unset, data)
+
+        backup_repository = _parse_backup_repository(d.pop("backupRepository", UNSET))
 
         enable_deleted_files_retention = d.pop("enableDeletedFilesRetention", UNSET)
 

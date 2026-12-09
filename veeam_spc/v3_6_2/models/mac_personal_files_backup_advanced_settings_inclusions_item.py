@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class MacPersonalFilesBackupAdvancedSettingsInclusionsItem(str, Enum):
+class MacPersonalFilesBackupAdvancedSettingsInclusionsItem(StrEnum):
     APPLICATIONDATA = "ApplicationData"
     DESKTOP = "Desktop"
     DOCUMENTS = "Documents"

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,20 +15,20 @@ T = TypeVar("T", bound="PluginUserLoginDataFormats")
 class PluginUserLoginDataFormats:
     """
     Attributes:
-        net_short_time (Union[Unset, str]): Custom format string for short time in the .NET format.
-        net_long_time (Union[Unset, str]): Custom format string for long time in the .NET format.
-        net_short_date (Union[Unset, str]): Custom format string for short date in the .NET format.
-        short_time (Union[Unset, str]): Custom format string for short time in the PHP format.
-        long_time (Union[Unset, str]): Custom format string for long time in the PHP format.
-        short_date (Union[Unset, str]): Custom format string for short date in the PHP format.
+        net_short_time (str | Unset): Custom format string for short time in the .NET format.
+        net_long_time (str | Unset): Custom format string for long time in the .NET format.
+        net_short_date (str | Unset): Custom format string for short date in the .NET format.
+        short_time (str | Unset): Custom format string for short time in the PHP format.
+        long_time (str | Unset): Custom format string for long time in the PHP format.
+        short_date (str | Unset): Custom format string for short date in the PHP format.
     """
 
-    net_short_time: Union[Unset, str] = UNSET
-    net_long_time: Union[Unset, str] = UNSET
-    net_short_date: Union[Unset, str] = UNSET
-    short_time: Union[Unset, str] = UNSET
-    long_time: Union[Unset, str] = UNSET
-    short_date: Union[Unset, str] = UNSET
+    net_short_time: str | Unset = UNSET
+    net_long_time: str | Unset = UNSET
+    net_short_date: str | Unset = UNSET
+    short_time: str | Unset = UNSET
+    long_time: str | Unset = UNSET
+    short_date: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -61,7 +63,7 @@ class PluginUserLoginDataFormats:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         net_short_time = d.pop("netShortTime", UNSET)
 

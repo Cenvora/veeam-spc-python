@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,26 +15,24 @@ T = TypeVar("T", bound="ProtectedObjectStorageSource")
 class ProtectedObjectStorageSource:
     """
     Attributes:
-        path (Union[Unset, str]): Path to a location of protected data.
-        inclusion_masks (Union[Unset, list[str]]): Names and name masks of files that must be included into a backup
-            scope.
-        exclusion_masks (Union[Unset, list[str]]): Names and name masks of files that must be excluded from a backup
-            scope.
+        path (str | Unset): Path to a location of protected data.
+        inclusion_masks (list[str] | Unset): Names and name masks of files that must be included into a backup scope.
+        exclusion_masks (list[str] | Unset): Names and name masks of files that must be excluded from a backup scope.
     """
 
-    path: Union[Unset, str] = UNSET
-    inclusion_masks: Union[Unset, list[str]] = UNSET
-    exclusion_masks: Union[Unset, list[str]] = UNSET
+    path: str | Unset = UNSET
+    inclusion_masks: list[str] | Unset = UNSET
+    exclusion_masks: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         path = self.path
 
-        inclusion_masks: Union[Unset, list[str]] = UNSET
+        inclusion_masks: list[str] | Unset = UNSET
         if not isinstance(self.inclusion_masks, Unset):
             inclusion_masks = self.inclusion_masks
 
-        exclusion_masks: Union[Unset, list[str]] = UNSET
+        exclusion_masks: list[str] | Unset = UNSET
         if not isinstance(self.exclusion_masks, Unset):
             exclusion_masks = self.exclusion_masks
 
@@ -49,7 +49,7 @@ class ProtectedObjectStorageSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         path = d.pop("path", UNSET)
 

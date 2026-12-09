@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,19 +16,18 @@ class BackupServerBackupJobPrimaryStorageIntegrationSettings:
     """Backup from Storage Snapshots settings.
 
     Attributes:
-        is_enabled (Union[Unset, bool]): Indicates whether Backup from Storage Snapshots is enabled. Default: True.
-        limit_processed_vm (Union[Unset, bool]): Indicates whether the number of processed VMs for one storage snapshot
-            is limited. Default: False.
-        limit_processed_vm_count (Union[Unset, int]): Maximum number of processed VMs for one storage snapshot. Default:
-            10.
-        failover_to_standard_backup (Union[Unset, bool]): Indicates whether failover to regular VM snapshot processing
-            is enabled in case Veeam Backup & Replication fails to create storage snapshot. Default: False.
+        is_enabled (bool | Unset): Indicates whether Backup from Storage Snapshots is enabled. Default: True.
+        limit_processed_vm (bool | Unset): Indicates whether the number of processed VMs for one storage snapshot is
+            limited. Default: False.
+        limit_processed_vm_count (int | Unset): Maximum number of processed VMs for one storage snapshot. Default: 10.
+        failover_to_standard_backup (bool | Unset): Indicates whether failover to regular VM snapshot processing is
+            enabled in case Veeam Backup & Replication fails to create storage snapshot. Default: False.
     """
 
-    is_enabled: Union[Unset, bool] = True
-    limit_processed_vm: Union[Unset, bool] = False
-    limit_processed_vm_count: Union[Unset, int] = 10
-    failover_to_standard_backup: Union[Unset, bool] = False
+    is_enabled: bool | Unset = True
+    limit_processed_vm: bool | Unset = False
+    limit_processed_vm_count: int | Unset = 10
+    failover_to_standard_backup: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,7 +54,7 @@ class BackupServerBackupJobPrimaryStorageIntegrationSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled", UNSET)
 

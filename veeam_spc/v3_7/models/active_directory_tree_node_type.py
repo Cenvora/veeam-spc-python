@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ActiveDirectoryTreeNodeType(str, Enum):
+class ActiveDirectoryTreeNodeType(StrEnum):
     COMMONNAME = "CommonName"
     DOMAINCOMPONENT = "DomainComponent"
     ORGANIZATIONALUNIT = "OrganizationalUnit"

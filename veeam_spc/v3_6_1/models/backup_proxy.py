@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -21,32 +23,32 @@ class BackupProxy:
             'Healthy', 'type': 'vSphere'}
 
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a backup proxy.
-        name (Union[Unset, str]): Name of a backup proxy.
-        version (Union[Unset, str]): Version of a backup proxy service.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        is_out_of_date (Union[Unset, bool]): Indicates whether a backup proxy service is outdated.
-        is_disabled (Union[Unset, bool]): Indicates whether a backup proxy is disabled.
-        host_uid (Union[Unset, UUID]): UID assigned to a server that performs a role of a backup proxy.
-        host_name (Union[Unset, str]): Computer name of a server that performs a role of a backup proxy.
-        status (Union[Unset, BackupProxyStatus]): Backup proxy status.
-        type_ (Union[Unset, BackupProxyType]): Type of a backup proxy.
+        instance_uid (UUID | Unset): UID assigned to a backup proxy.
+        name (str | Unset): Name of a backup proxy.
+        version (str | Unset): Version of a backup proxy service.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        is_out_of_date (bool | Unset): Indicates whether a backup proxy service is outdated.
+        is_disabled (bool | Unset): Indicates whether a backup proxy is disabled.
+        host_uid (UUID | Unset): UID assigned to a server that performs a role of a backup proxy.
+        host_name (str | Unset): Computer name of a server that performs a role of a backup proxy.
+        status (BackupProxyStatus | Unset): Backup proxy status.
+        type_ (BackupProxyType | Unset): Type of a backup proxy.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    version: Union[Unset, str] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    is_out_of_date: Union[Unset, bool] = UNSET
-    is_disabled: Union[Unset, bool] = UNSET
-    host_uid: Union[Unset, UUID] = UNSET
-    host_name: Union[Unset, str] = UNSET
-    status: Union[Unset, BackupProxyStatus] = UNSET
-    type_: Union[Unset, BackupProxyType] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    version: str | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    is_out_of_date: bool | Unset = UNSET
+    is_disabled: bool | Unset = UNSET
+    host_uid: UUID | Unset = UNSET
+    host_name: str | Unset = UNSET
+    status: BackupProxyStatus | Unset = UNSET
+    type_: BackupProxyType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -54,7 +56,7 @@ class BackupProxy:
 
         version = self.version
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
@@ -62,17 +64,17 @@ class BackupProxy:
 
         is_disabled = self.is_disabled
 
-        host_uid: Union[Unset, str] = UNSET
+        host_uid: str | Unset = UNSET
         if not isinstance(self.host_uid, Unset):
             host_uid = str(self.host_uid)
 
         host_name = self.host_name
 
-        status: Union[Unset, str] = UNSET
+        status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -103,10 +105,10 @@ class BackupProxy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -117,7 +119,7 @@ class BackupProxy:
         version = d.pop("version", UNSET)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
@@ -128,7 +130,7 @@ class BackupProxy:
         is_disabled = d.pop("isDisabled", UNSET)
 
         _host_uid = d.pop("hostUid", UNSET)
-        host_uid: Union[Unset, UUID]
+        host_uid: UUID | Unset
         if isinstance(_host_uid, Unset):
             host_uid = UNSET
         else:
@@ -137,14 +139,14 @@ class BackupProxy:
         host_name = d.pop("hostName", UNSET)
 
         _status = d.pop("status", UNSET)
-        status: Union[Unset, BackupProxyStatus]
+        status: BackupProxyStatus | Unset
         if isinstance(_status, Unset):
             status = UNSET
         else:
             status = BackupProxyStatus(_status)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, BackupProxyType]
+        type_: BackupProxyType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

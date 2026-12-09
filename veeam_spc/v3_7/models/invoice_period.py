@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -54,7 +53,7 @@ class InvoicePeriod:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_from_date(data: object) -> datetime.datetime | None | Unset:
@@ -65,7 +64,7 @@ class InvoicePeriod:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                from_date_type_0 = isoparse(data)
+                from_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return from_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -82,7 +81,7 @@ class InvoicePeriod:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                to_date_type_0 = isoparse(data)
+                to_date_type_0 = datetime.datetime.fromisoformat(data)
 
                 return to_date_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

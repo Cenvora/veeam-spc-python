@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetVcdOrganizationVAppsByVcdNameSortingDirection(str, Enum):
+class GetVcdOrganizationVAppsByVcdNameSortingDirection(StrEnum):
     ASCENDING = "ascending"
     DESCENDING = "descending"
 

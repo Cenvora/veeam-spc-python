@@ -2,17 +2,18 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.discovered_computer_backup_agent_installation_status import (
     DiscoveredComputerBackupAgentInstallationStatus,
 )
-from ..models.discovered_computer_backup_agent_management_status import DiscoveredComputerBackupAgentManagementStatus
+from ..models.discovered_computer_backup_agent_management_status import (
+    DiscoveredComputerBackupAgentManagementStatus,
+)
 from ..models.discovered_computer_status import DiscoveredComputerStatus
 from ..types import UNSET, Unset
 
@@ -46,10 +47,14 @@ class DiscoveredComputer:
     rule_uid: None | Unset | UUID = UNSET
     management_agent_uid: None | Unset | UUID = UNSET
     discovered_time: datetime.datetime | None | Unset = UNSET
-    backup_agent_installation_status: DiscoveredComputerBackupAgentInstallationStatus | Unset = UNSET
+    backup_agent_installation_status: (
+        DiscoveredComputerBackupAgentInstallationStatus | Unset
+    ) = UNSET
     status: DiscoveredComputerStatus | Unset = UNSET
     backup_agent_version: str | Unset = UNSET
-    backup_agent_management_status: DiscoveredComputerBackupAgentManagementStatus | Unset = UNSET
+    backup_agent_management_status: (
+        DiscoveredComputerBackupAgentManagementStatus | Unset
+    ) = UNSET
     info: ComputerInfo | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -84,7 +89,9 @@ class DiscoveredComputer:
 
         backup_agent_installation_status: str | Unset = UNSET
         if not isinstance(self.backup_agent_installation_status, Unset):
-            backup_agent_installation_status = self.backup_agent_installation_status.value
+            backup_agent_installation_status = (
+                self.backup_agent_installation_status.value
+            )
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
@@ -112,7 +119,9 @@ class DiscoveredComputer:
         if discovered_time is not UNSET:
             field_dict["discoveredTime"] = discovered_time
         if backup_agent_installation_status is not UNSET:
-            field_dict["backupAgentInstallationStatus"] = backup_agent_installation_status
+            field_dict["backupAgentInstallationStatus"] = (
+                backup_agent_installation_status
+            )
         if status is not UNSET:
             field_dict["status"] = status
         if backup_agent_version is not UNSET:
@@ -125,7 +134,7 @@ class DiscoveredComputer:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.computer_info import ComputerInfo
 
         d = dict(src_dict)
@@ -168,7 +177,9 @@ class DiscoveredComputer:
                 pass
             return cast(None | Unset | UUID, data)
 
-        management_agent_uid = _parse_management_agent_uid(d.pop("managementAgentUid", UNSET))
+        management_agent_uid = _parse_management_agent_uid(
+            d.pop("managementAgentUid", UNSET)
+        )
 
         def _parse_discovered_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -178,7 +189,7 @@ class DiscoveredComputer:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                discovered_time_type_0 = isoparse(data)
+                discovered_time_type_0 = datetime.datetime.fromisoformat(data)
 
                 return discovered_time_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -187,13 +198,19 @@ class DiscoveredComputer:
 
         discovered_time = _parse_discovered_time(d.pop("discoveredTime", UNSET))
 
-        _backup_agent_installation_status = d.pop("backupAgentInstallationStatus", UNSET)
-        backup_agent_installation_status: DiscoveredComputerBackupAgentInstallationStatus | Unset
+        _backup_agent_installation_status = d.pop(
+            "backupAgentInstallationStatus", UNSET
+        )
+        backup_agent_installation_status: (
+            DiscoveredComputerBackupAgentInstallationStatus | Unset
+        )
         if isinstance(_backup_agent_installation_status, Unset):
             backup_agent_installation_status = UNSET
         else:
-            backup_agent_installation_status = DiscoveredComputerBackupAgentInstallationStatus(
-                _backup_agent_installation_status
+            backup_agent_installation_status = (
+                DiscoveredComputerBackupAgentInstallationStatus(
+                    _backup_agent_installation_status
+                )
             )
 
         _status = d.pop("status", UNSET)
@@ -206,12 +223,16 @@ class DiscoveredComputer:
         backup_agent_version = d.pop("backupAgentVersion", UNSET)
 
         _backup_agent_management_status = d.pop("backupAgentManagementStatus", UNSET)
-        backup_agent_management_status: DiscoveredComputerBackupAgentManagementStatus | Unset
+        backup_agent_management_status: (
+            DiscoveredComputerBackupAgentManagementStatus | Unset
+        )
         if isinstance(_backup_agent_management_status, Unset):
             backup_agent_management_status = UNSET
         else:
-            backup_agent_management_status = DiscoveredComputerBackupAgentManagementStatus(
-                _backup_agent_management_status
+            backup_agent_management_status = (
+                DiscoveredComputerBackupAgentManagementStatus(
+                    _backup_agent_management_status
+                )
             )
 
         _info = d.pop("info", UNSET)

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsMonthlyScheduleCalendarSettingsMonthsItem(str, Enum):
+class WindowsMonthlyScheduleCalendarSettingsMonthsItem(StrEnum):
     ALL = "All"
     APR = "Apr"
     AUG = "Aug"

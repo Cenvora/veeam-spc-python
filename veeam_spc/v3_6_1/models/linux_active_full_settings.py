@@ -1,11 +1,17 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.linux_active_full_settings_schedule_type import LinuxActiveFullSettingsScheduleType
-from ..models.linux_active_full_settings_weekly_on_days_type_0_item import LinuxActiveFullSettingsWeeklyOnDaysType0Item
+from ..models.linux_active_full_settings_schedule_type import (
+    LinuxActiveFullSettingsScheduleType,
+)
+from ..models.linux_active_full_settings_weekly_on_days_type_0_item import (
+    LinuxActiveFullSettingsWeeklyOnDaysType0Item,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -19,27 +25,39 @@ T = TypeVar("T", bound="LinuxActiveFullSettings")
 class LinuxActiveFullSettings:
     """
     Attributes:
-        schedule_type (Union[Unset, LinuxActiveFullSettingsScheduleType]): Type of periodicity. Default:
+        schedule_type (LinuxActiveFullSettingsScheduleType | Unset): Type of periodicity. Default:
             LinuxActiveFullSettingsScheduleType.NOTSCHEDULED.
-        monthly (Union[Unset, LinuxMonthlyScheduleSettings]):
-        weekly_on_days (Union[None, Unset, list[LinuxActiveFullSettingsWeeklyOnDaysType0Item]]): Name of the week day.
+        monthly (LinuxMonthlyScheduleSettings | None | Unset):
+        weekly_on_days (list[LinuxActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset): Name of the week day.
     """
 
-    schedule_type: Union[Unset, LinuxActiveFullSettingsScheduleType] = LinuxActiveFullSettingsScheduleType.NOTSCHEDULED
-    monthly: Union[Unset, "LinuxMonthlyScheduleSettings"] = UNSET
-    weekly_on_days: Union[None, Unset, list[LinuxActiveFullSettingsWeeklyOnDaysType0Item]] = UNSET
+    schedule_type: LinuxActiveFullSettingsScheduleType | Unset = (
+        LinuxActiveFullSettingsScheduleType.NOTSCHEDULED
+    )
+    monthly: LinuxMonthlyScheduleSettings | None | Unset = UNSET
+    weekly_on_days: (
+        list[LinuxActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        schedule_type: Union[Unset, str] = UNSET
+        from ..models.linux_monthly_schedule_settings import (
+            LinuxMonthlyScheduleSettings,
+        )
+
+        schedule_type: str | Unset = UNSET
         if not isinstance(self.schedule_type, Unset):
             schedule_type = self.schedule_type.value
 
-        monthly: Union[Unset, dict[str, Any]] = UNSET
-        if not isinstance(self.monthly, Unset):
+        monthly: dict[str, Any] | None | Unset
+        if isinstance(self.monthly, Unset):
+            monthly = UNSET
+        elif isinstance(self.monthly, LinuxMonthlyScheduleSettings):
             monthly = self.monthly.to_dict()
+        else:
+            monthly = self.monthly
 
-        weekly_on_days: Union[None, Unset, list[str]]
+        weekly_on_days: list[str] | None | Unset
         if isinstance(self.weekly_on_days, Unset):
             weekly_on_days = UNSET
         elif isinstance(self.weekly_on_days, list):
@@ -64,27 +82,39 @@ class LinuxActiveFullSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.linux_monthly_schedule_settings import LinuxMonthlyScheduleSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.linux_monthly_schedule_settings import (
+            LinuxMonthlyScheduleSettings,
+        )
 
         d = dict(src_dict)
         _schedule_type = d.pop("scheduleType", UNSET)
-        schedule_type: Union[Unset, LinuxActiveFullSettingsScheduleType]
+        schedule_type: LinuxActiveFullSettingsScheduleType | Unset
         if isinstance(_schedule_type, Unset):
             schedule_type = UNSET
         else:
             schedule_type = LinuxActiveFullSettingsScheduleType(_schedule_type)
 
-        _monthly = d.pop("monthly", UNSET)
-        monthly: Union[Unset, LinuxMonthlyScheduleSettings]
-        if isinstance(_monthly, Unset):
-            monthly = UNSET
-        else:
-            monthly = LinuxMonthlyScheduleSettings.from_dict(_monthly)
+        def _parse_monthly(data: object) -> LinuxMonthlyScheduleSettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                monthly_type_0 = LinuxMonthlyScheduleSettings.from_dict(data)
+
+                return monthly_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(LinuxMonthlyScheduleSettings | None | Unset, data)
+
+        monthly = _parse_monthly(d.pop("monthly", UNSET))
 
         def _parse_weekly_on_days(
             data: object,
-        ) -> Union[None, Unset, list[LinuxActiveFullSettingsWeeklyOnDaysType0Item]]:
+        ) -> list[LinuxActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -95,16 +125,20 @@ class LinuxActiveFullSettings:
                 weekly_on_days_type_0 = []
                 _weekly_on_days_type_0 = data
                 for weekly_on_days_type_0_item_data in _weekly_on_days_type_0:
-                    weekly_on_days_type_0_item = LinuxActiveFullSettingsWeeklyOnDaysType0Item(
-                        weekly_on_days_type_0_item_data
+                    weekly_on_days_type_0_item = (
+                        LinuxActiveFullSettingsWeeklyOnDaysType0Item(
+                            weekly_on_days_type_0_item_data
+                        )
                     )
 
                     weekly_on_days_type_0.append(weekly_on_days_type_0_item)
 
                 return weekly_on_days_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, list[LinuxActiveFullSettingsWeeklyOnDaysType0Item]], data)
+            return cast(
+                list[LinuxActiveFullSettingsWeeklyOnDaysType0Item] | None | Unset, data
+            )
 
         weekly_on_days = _parse_weekly_on_days(d.pop("weeklyOnDays", UNSET))
 

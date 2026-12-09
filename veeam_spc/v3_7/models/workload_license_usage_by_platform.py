@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -55,8 +55,10 @@ class WorkloadLicenseUsageByPlatform:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workload_license_usage_by_weight import WorkloadLicenseUsageByWeight
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.workload_license_usage_by_weight import (
+            WorkloadLicenseUsageByWeight,
+        )
 
         d = dict(src_dict)
         type_id = d.pop("typeId", UNSET)
@@ -68,7 +70,9 @@ class WorkloadLicenseUsageByPlatform:
         if _objects_by_weight is not UNSET:
             objects_by_weight = []
             for objects_by_weight_item_data in _objects_by_weight:
-                objects_by_weight_item = WorkloadLicenseUsageByWeight.from_dict(objects_by_weight_item_data)
+                objects_by_weight_item = WorkloadLicenseUsageByWeight.from_dict(
+                    objects_by_weight_item_data
+                )
 
                 objects_by_weight.append(objects_by_weight_item)
 

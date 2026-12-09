@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GetActivityLogsDateSortingDirection(str, Enum):
+class GetActivityLogsDateSortingDirection(StrEnum):
     ASCENDING = "ascending"
     DESCENDING = "descending"
 

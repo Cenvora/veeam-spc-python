@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerLicenseCloudConnect(str, Enum):
+class BackupServerLicenseCloudConnect(StrEnum):
     ENTERPRISE = "Enterprise"
     NO = "No"
     UNKNOWN = "Unknown"

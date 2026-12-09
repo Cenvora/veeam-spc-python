@@ -1,12 +1,15 @@
 from http import HTTPStatus
-from typing import Any, Optional, Union, cast
+from typing import Any, cast
+from urllib.parse import quote
 from uuid import UUID
 
-import httpx
+import httpx2
 
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
-from ...models.get_public_cloud_aws_data_centers_response_200 import GetPublicCloudAwsDataCentersResponse200
+from ...models.get_public_cloud_aws_data_centers_response_200 import (
+    GetPublicCloudAwsDataCentersResponse200,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -14,10 +17,10 @@ def _get_kwargs(
     site_uid: UUID,
     *,
     region_id: str,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_request_id, Unset):
@@ -38,7 +41,9 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/infrastructure/sites/{site_uid}/publicCloud/aws/dataCenters",
+        "url": "/infrastructure/sites/{site_uid}/publicCloud/aws/dataCenters".format(
+            site_uid=quote(str(site_uid), safe=""),
+        ),
         "params": params,
     }
 
@@ -47,10 +52,12 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Union[Any, ErrorResponse, GetPublicCloudAwsDataCentersResponse200]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Any | ErrorResponse | GetPublicCloudAwsDataCentersResponse200:
     if response.status_code == 200:
-        response_200 = GetPublicCloudAwsDataCentersResponse200.from_dict(response.json())
+        response_200 = GetPublicCloudAwsDataCentersResponse200.from_dict(
+            response.json()
+        )
 
         return response_200
 
@@ -64,8 +71,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ErrorResponse, GetPublicCloudAwsDataCentersResponse200]]:
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
+) -> Response[Any | ErrorResponse | GetPublicCloudAwsDataCentersResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -77,13 +84,13 @@ def _build_response(
 def sync_detailed(
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     region_id: str,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetPublicCloudAwsDataCentersResponse200]]:
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetPublicCloudAwsDataCentersResponse200]:
     """Get AWS Datacenters
 
      Returns a collection resource representation of all AWS datacenters registered on a Veeam Cloud
@@ -92,17 +99,17 @@ def sync_detailed(
     Args:
         site_uid (UUID):
         region_id (str):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetPublicCloudAwsDataCentersResponse200]]
+        Response[Any | ErrorResponse | GetPublicCloudAwsDataCentersResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -124,13 +131,13 @@ def sync_detailed(
 def sync(
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     region_id: str,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetPublicCloudAwsDataCentersResponse200]]:
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetPublicCloudAwsDataCentersResponse200 | None:
     """Get AWS Datacenters
 
      Returns a collection resource representation of all AWS datacenters registered on a Veeam Cloud
@@ -139,17 +146,17 @@ def sync(
     Args:
         site_uid (UUID):
         region_id (str):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetPublicCloudAwsDataCentersResponse200]
+        Any | ErrorResponse | GetPublicCloudAwsDataCentersResponse200
     """
 
     return sync_detailed(
@@ -166,13 +173,13 @@ def sync(
 async def asyncio_detailed(
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     region_id: str,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Response[Union[Any, ErrorResponse, GetPublicCloudAwsDataCentersResponse200]]:
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | GetPublicCloudAwsDataCentersResponse200]:
     """Get AWS Datacenters
 
      Returns a collection resource representation of all AWS datacenters registered on a Veeam Cloud
@@ -181,17 +188,17 @@ async def asyncio_detailed(
     Args:
         site_uid (UUID):
         region_id (str):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ErrorResponse, GetPublicCloudAwsDataCentersResponse200]]
+        Response[Any | ErrorResponse | GetPublicCloudAwsDataCentersResponse200]
     """
 
     kwargs = _get_kwargs(
@@ -211,13 +218,13 @@ async def asyncio_detailed(
 async def asyncio(
     site_uid: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     region_id: str,
-    limit: Union[Unset, int] = 100,
-    offset: Union[Unset, int] = 0,
-    x_request_id: Union[Unset, UUID] = UNSET,
-    x_client_version: Union[Unset, str] = UNSET,
-) -> Optional[Union[Any, ErrorResponse, GetPublicCloudAwsDataCentersResponse200]]:
+    limit: int | Unset = 100,
+    offset: int | Unset = 0,
+    x_request_id: UUID | Unset = UNSET,
+    x_client_version: str | Unset = UNSET,
+) -> Any | ErrorResponse | GetPublicCloudAwsDataCentersResponse200 | None:
     """Get AWS Datacenters
 
      Returns a collection resource representation of all AWS datacenters registered on a Veeam Cloud
@@ -226,17 +233,17 @@ async def asyncio(
     Args:
         site_uid (UUID):
         region_id (str):
-        limit (Union[Unset, int]):  Default: 100.
-        offset (Union[Unset, int]):  Default: 0.
-        x_request_id (Union[Unset, UUID]):
-        x_client_version (Union[Unset, str]):
+        limit (int | Unset):  Default: 100.
+        offset (int | Unset):  Default: 0.
+        x_request_id (UUID | Unset):
+        x_client_version (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ErrorResponse, GetPublicCloudAwsDataCentersResponse200]
+        Any | ErrorResponse | GetPublicCloudAwsDataCentersResponse200
     """
 
     return (

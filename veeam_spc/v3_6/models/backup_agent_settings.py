@@ -1,11 +1,15 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_agent_settings_bandwidth_speed_limit_unit import BackupAgentSettingsBandwidthSpeedLimitUnit
+from ..models.backup_agent_settings_bandwidth_speed_limit_unit import (
+    BackupAgentSettingsBandwidthSpeedLimitUnit,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupAgentSettings")
@@ -25,12 +29,12 @@ class BackupAgentSettings:
         restrict_vpn_connections (bool): Indicates whether backup over VPN connections is disabled.
         flr_without_admin_privileges_allowed (bool): Indicates whether file-level restore is available to users that do
             not have administrative privileges.
-        backup_agent_uid (Union[Unset, UUID]): UID assigned to a Veeam backup agent.
-        limit_bandwidth_consumption (Union[Unset, bool]): Indicates whether bandwidth consumption for backup jobs is
-            limited. Default: False.
-        bandwidth_speed_limit (Union[Unset, int]): Value of maximum speed for transferring backed-up data.
-        bandwidth_speed_limit_unit (Union[Unset, BackupAgentSettingsBandwidthSpeedLimitUnit]): Measurement units of
-            maximum speed for transferring backed-up data.
+        backup_agent_uid (UUID | Unset): UID assigned to a Veeam backup agent.
+        limit_bandwidth_consumption (bool | Unset): Indicates whether bandwidth consumption for backup jobs is limited.
+            Default: False.
+        bandwidth_speed_limit (int | Unset): Value of maximum speed for transferring backed-up data.
+        bandwidth_speed_limit_unit (BackupAgentSettingsBandwidthSpeedLimitUnit | Unset): Measurement units of maximum
+            speed for transferring backed-up data.
     """
 
     disable_scheduled_backups: bool
@@ -40,10 +44,12 @@ class BackupAgentSettings:
     flr_without_admin_privileges_allowed: bool
     disable_backup_over_metered_connection: bool = True
     throttle_backup_activity: bool = True
-    backup_agent_uid: Union[Unset, UUID] = UNSET
-    limit_bandwidth_consumption: Union[Unset, bool] = False
-    bandwidth_speed_limit: Union[Unset, int] = UNSET
-    bandwidth_speed_limit_unit: Union[Unset, BackupAgentSettingsBandwidthSpeedLimitUnit] = UNSET
+    backup_agent_uid: UUID | Unset = UNSET
+    limit_bandwidth_consumption: bool | Unset = False
+    bandwidth_speed_limit: int | Unset = UNSET
+    bandwidth_speed_limit_unit: BackupAgentSettingsBandwidthSpeedLimitUnit | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,7 +57,9 @@ class BackupAgentSettings:
 
         disable_control_panel_notification = self.disable_control_panel_notification
 
-        disable_backup_over_metered_connection = self.disable_backup_over_metered_connection
+        disable_backup_over_metered_connection = (
+            self.disable_backup_over_metered_connection
+        )
 
         disable_schedule_wakeup = self.disable_schedule_wakeup
 
@@ -61,7 +69,7 @@ class BackupAgentSettings:
 
         flr_without_admin_privileges_allowed = self.flr_without_admin_privileges_allowed
 
-        backup_agent_uid: Union[Unset, str] = UNSET
+        backup_agent_uid: str | Unset = UNSET
         if not isinstance(self.backup_agent_uid, Unset):
             backup_agent_uid = str(self.backup_agent_uid)
 
@@ -69,7 +77,7 @@ class BackupAgentSettings:
 
         bandwidth_speed_limit = self.bandwidth_speed_limit
 
-        bandwidth_speed_limit_unit: Union[Unset, str] = UNSET
+        bandwidth_speed_limit_unit: str | Unset = UNSET
         if not isinstance(self.bandwidth_speed_limit_unit, Unset):
             bandwidth_speed_limit_unit = self.bandwidth_speed_limit_unit.value
 
@@ -98,13 +106,15 @@ class BackupAgentSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         disable_scheduled_backups = d.pop("disableScheduledBackups")
 
         disable_control_panel_notification = d.pop("disableControlPanelNotification")
 
-        disable_backup_over_metered_connection = d.pop("disableBackupOverMeteredConnection")
+        disable_backup_over_metered_connection = d.pop(
+            "disableBackupOverMeteredConnection"
+        )
 
         disable_schedule_wakeup = d.pop("disableScheduleWakeup")
 
@@ -115,7 +125,7 @@ class BackupAgentSettings:
         flr_without_admin_privileges_allowed = d.pop("flrWithoutAdminPrivilegesAllowed")
 
         _backup_agent_uid = d.pop("backupAgentUid", UNSET)
-        backup_agent_uid: Union[Unset, UUID]
+        backup_agent_uid: UUID | Unset
         if isinstance(_backup_agent_uid, Unset):
             backup_agent_uid = UNSET
         else:
@@ -126,11 +136,13 @@ class BackupAgentSettings:
         bandwidth_speed_limit = d.pop("bandwidthSpeedLimit", UNSET)
 
         _bandwidth_speed_limit_unit = d.pop("bandwidthSpeedLimitUnit", UNSET)
-        bandwidth_speed_limit_unit: Union[Unset, BackupAgentSettingsBandwidthSpeedLimitUnit]
+        bandwidth_speed_limit_unit: BackupAgentSettingsBandwidthSpeedLimitUnit | Unset
         if isinstance(_bandwidth_speed_limit_unit, Unset):
             bandwidth_speed_limit_unit = UNSET
         else:
-            bandwidth_speed_limit_unit = BackupAgentSettingsBandwidthSpeedLimitUnit(_bandwidth_speed_limit_unit)
+            bandwidth_speed_limit_unit = BackupAgentSettingsBandwidthSpeedLimitUnit(
+                _bandwidth_speed_limit_unit
+            )
 
         backup_agent_settings = cls(
             disable_scheduled_backups=disable_scheduled_backups,

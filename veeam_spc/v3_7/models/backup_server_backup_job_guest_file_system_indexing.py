@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_indexing_settings import BackupServerBackupJobIndexingSettings
+    from ..models.backup_server_backup_job_indexing_settings import (
+        BackupServerBackupJobIndexingSettings,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobGuestFileSystemIndexing")
@@ -26,7 +28,9 @@ class BackupServerBackupJobGuestFileSystemIndexing:
     """
 
     is_enabled: bool | Unset = False
-    indexing_settings: list[BackupServerBackupJobIndexingSettings] | None | Unset = UNSET
+    indexing_settings: list[BackupServerBackupJobIndexingSettings] | None | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,7 +42,9 @@ class BackupServerBackupJobGuestFileSystemIndexing:
         elif isinstance(self.indexing_settings, list):
             indexing_settings = []
             for indexing_settings_type_0_item_data in self.indexing_settings:
-                indexing_settings_type_0_item = indexing_settings_type_0_item_data.to_dict()
+                indexing_settings_type_0_item = (
+                    indexing_settings_type_0_item_data.to_dict()
+                )
                 indexing_settings.append(indexing_settings_type_0_item)
 
         else:
@@ -55,13 +61,17 @@ class BackupServerBackupJobGuestFileSystemIndexing:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_indexing_settings import BackupServerBackupJobIndexingSettings
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_indexing_settings import (
+            BackupServerBackupJobIndexingSettings,
+        )
 
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled", UNSET)
 
-        def _parse_indexing_settings(data: object) -> list[BackupServerBackupJobIndexingSettings] | None | Unset:
+        def _parse_indexing_settings(
+            data: object,
+        ) -> list[BackupServerBackupJobIndexingSettings] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -72,8 +82,10 @@ class BackupServerBackupJobGuestFileSystemIndexing:
                 indexing_settings_type_0 = []
                 _indexing_settings_type_0 = data
                 for indexing_settings_type_0_item_data in _indexing_settings_type_0:
-                    indexing_settings_type_0_item = BackupServerBackupJobIndexingSettings.from_dict(
-                        indexing_settings_type_0_item_data
+                    indexing_settings_type_0_item = (
+                        BackupServerBackupJobIndexingSettings.from_dict(
+                            indexing_settings_type_0_item_data
+                        )
                     )
 
                     indexing_settings_type_0.append(indexing_settings_type_0_item)
@@ -81,7 +93,9 @@ class BackupServerBackupJobGuestFileSystemIndexing:
                 return indexing_settings_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(list[BackupServerBackupJobIndexingSettings] | None | Unset, data)
+            return cast(
+                list[BackupServerBackupJobIndexingSettings] | None | Unset, data
+            )
 
         indexing_settings = _parse_indexing_settings(d.pop("indexingSettings", UNSET))
 

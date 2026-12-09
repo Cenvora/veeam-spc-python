@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_exclusion_policy import BackupServerBackupJobExclusionPolicy
+from ..models.backup_server_backup_job_exclusion_policy import (
+    BackupServerBackupJobExclusionPolicy,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="BackupServerBackupJobBackupFSExclusionsType0")
@@ -52,9 +54,11 @@ class BackupServerBackupJobBackupFSExclusionsType0:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        exclusion_policy = BackupServerBackupJobExclusionPolicy(d.pop("exclusionPolicy"))
+        exclusion_policy = BackupServerBackupJobExclusionPolicy(
+            d.pop("exclusionPolicy")
+        )
 
         def _parse_items_list(data: object) -> list[str] | None | Unset:
             if data is None:

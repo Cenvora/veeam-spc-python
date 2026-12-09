@@ -1,10 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.notification_alarms_settings_daily_sorting import NotificationAlarmsSettingsDailySorting
+from ..models.notification_alarms_settings_daily_sorting import (
+    NotificationAlarmsSettingsDailySorting,
+)
 from ..models.notification_alarms_settings_daily_status_filter_item import (
     NotificationAlarmsSettingsDailyStatusFilterItem,
 )
@@ -15,29 +19,33 @@ T = TypeVar("T", bound="NotificationAlarmsSettings")
 
 @_attrs_define
 class NotificationAlarmsSettings:
-    r"""
+    """
     Attributes:
-        from_ (Union[Unset, str]): Email address from which notifications must be sent.
-        to (Union[Unset, str]): Email address at which notifications must be sent.
-        daily_subject (Union[Unset, str]): Subject of notification message. Default: 'Company: \\"%company%\\",
-            Location: \\"%location%\\", Alarm: \\"%alarmName%\\", Status: \\"%alarmStatus%\\" '.
-        is_daily_notification_enabled (Union[Unset, bool]): Indicates whether summary daily notifications is enabled.
-        daily_time (Union[Unset, str]): Time of the day when summary daily notifications are sent. Default: '9:00'.
-        daily_status_filter (Union[Unset, list[NotificationAlarmsSettingsDailyStatusFilterItem]]): Array of statuses
-            that alarms must have to be included into daily notifications.
-        daily_sorting (Union[Unset, NotificationAlarmsSettingsDailySorting]): Type of sorting applied to the list of
-            alarms included into daily notifications. Default: NotificationAlarmsSettingsDailySorting.BYTIME.
+        from_ (str | Unset): Email address from which notifications must be sent.
+        to (str | Unset): Email address at which notifications must be sent.
+        daily_subject (str | Unset): Subject of notification message. Default: 'Company: \\\\"%company%\\\\", Location:
+            \\\\"%location%\\\\", Alarm: \\\\"%alarmName%\\\\", Status: \\\\"%alarmStatus%\\\\" '.
+        is_daily_notification_enabled (bool | Unset): Indicates whether summary daily notifications is enabled.
+        daily_time (str | Unset): Time of the day when summary daily notifications are sent. Default: '9:00'.
+        daily_status_filter (list[NotificationAlarmsSettingsDailyStatusFilterItem] | Unset): Array of statuses that
+            alarms must have to be included into daily notifications.
+        daily_sorting (NotificationAlarmsSettingsDailySorting | Unset): Type of sorting applied to the list of alarms
+            included into daily notifications. Default: NotificationAlarmsSettingsDailySorting.BYTIME.
     """
 
-    from_: Union[Unset, str] = UNSET
-    to: Union[Unset, str] = UNSET
-    daily_subject: Union[Unset, str] = (
+    from_: str | Unset = UNSET
+    to: str | Unset = UNSET
+    daily_subject: str | Unset = (
         'Company: \\"%company%\\", Location: \\"%location%\\", Alarm: \\"%alarmName%\\", Status: \\"%alarmStatus%\\" '
     )
-    is_daily_notification_enabled: Union[Unset, bool] = UNSET
-    daily_time: Union[Unset, str] = "9:00"
-    daily_status_filter: Union[Unset, list[NotificationAlarmsSettingsDailyStatusFilterItem]] = UNSET
-    daily_sorting: Union[Unset, NotificationAlarmsSettingsDailySorting] = NotificationAlarmsSettingsDailySorting.BYTIME
+    is_daily_notification_enabled: bool | Unset = UNSET
+    daily_time: str | Unset = "9:00"
+    daily_status_filter: (
+        list[NotificationAlarmsSettingsDailyStatusFilterItem] | Unset
+    ) = UNSET
+    daily_sorting: NotificationAlarmsSettingsDailySorting | Unset = (
+        NotificationAlarmsSettingsDailySorting.BYTIME
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,14 +59,14 @@ class NotificationAlarmsSettings:
 
         daily_time = self.daily_time
 
-        daily_status_filter: Union[Unset, list[str]] = UNSET
+        daily_status_filter: list[str] | Unset = UNSET
         if not isinstance(self.daily_status_filter, Unset):
             daily_status_filter = []
             for daily_status_filter_item_data in self.daily_status_filter:
                 daily_status_filter_item = daily_status_filter_item_data.value
                 daily_status_filter.append(daily_status_filter_item)
 
-        daily_sorting: Union[Unset, str] = UNSET
+        daily_sorting: str | Unset = UNSET
         if not isinstance(self.daily_sorting, Unset):
             daily_sorting = self.daily_sorting.value
 
@@ -83,7 +91,7 @@ class NotificationAlarmsSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         from_ = d.pop("from", UNSET)
 
@@ -95,15 +103,23 @@ class NotificationAlarmsSettings:
 
         daily_time = d.pop("dailyTime", UNSET)
 
-        daily_status_filter = []
         _daily_status_filter = d.pop("dailyStatusFilter", UNSET)
-        for daily_status_filter_item_data in _daily_status_filter or []:
-            daily_status_filter_item = NotificationAlarmsSettingsDailyStatusFilterItem(daily_status_filter_item_data)
+        daily_status_filter: (
+            list[NotificationAlarmsSettingsDailyStatusFilterItem] | Unset
+        ) = UNSET
+        if _daily_status_filter is not UNSET:
+            daily_status_filter = []
+            for daily_status_filter_item_data in _daily_status_filter:
+                daily_status_filter_item = (
+                    NotificationAlarmsSettingsDailyStatusFilterItem(
+                        daily_status_filter_item_data
+                    )
+                )
 
-            daily_status_filter.append(daily_status_filter_item)
+                daily_status_filter.append(daily_status_filter_item)
 
         _daily_sorting = d.pop("dailySorting", UNSET)
-        daily_sorting: Union[Unset, NotificationAlarmsSettingsDailySorting]
+        daily_sorting: NotificationAlarmsSettingsDailySorting | Unset
         if isinstance(_daily_sorting, Unset):
             daily_sorting = UNSET
         else:

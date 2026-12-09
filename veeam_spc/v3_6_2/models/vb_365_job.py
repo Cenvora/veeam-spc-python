@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.vb_365_job_job_type import Vb365JobJobType
 from ..models.vb_365_job_last_status import Vb365JobLastStatus
@@ -215,7 +214,7 @@ class Vb365Job:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vb_365_job_session_log import Vb365JobSessionLog
 
         d = dict(src_dict)
@@ -266,7 +265,9 @@ class Vb365Job:
                 pass
             return cast(None | Unset | UUID, data)
 
-        vspc_organization_uid = _parse_vspc_organization_uid(d.pop("vspcOrganizationUid", UNSET))
+        vspc_organization_uid = _parse_vspc_organization_uid(
+            d.pop("vspcOrganizationUid", UNSET)
+        )
 
         def _parse_vspc_organization_name(data: object) -> None | str | Unset:
             if data is None:
@@ -275,7 +276,9 @@ class Vb365Job:
                 return data
             return cast(None | str | Unset, data)
 
-        vspc_organization_name = _parse_vspc_organization_name(d.pop("vspcOrganizationName", UNSET))
+        vspc_organization_name = _parse_vspc_organization_name(
+            d.pop("vspcOrganizationName", UNSET)
+        )
 
         schedule_editing_available = d.pop("scheduleEditingAvailable", UNSET)
 
@@ -303,7 +306,7 @@ class Vb365Job:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_run_type_0 = isoparse(data)
+                last_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -320,7 +323,7 @@ class Vb365Job:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                next_run_type_0 = isoparse(data)
+                next_run_type_0 = datetime.datetime.fromisoformat(data)
 
                 return next_run_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -365,7 +368,9 @@ class Vb365Job:
         if _last_error_log_records is not UNSET:
             last_error_log_records = []
             for last_error_log_records_item_data in _last_error_log_records:
-                last_error_log_records_item = Vb365JobSessionLog.from_dict(last_error_log_records_item_data)
+                last_error_log_records_item = Vb365JobSessionLog.from_dict(
+                    last_error_log_records_item_data
+                )
 
                 last_error_log_records.append(last_error_log_records_item)
 

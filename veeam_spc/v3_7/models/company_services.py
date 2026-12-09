@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,22 +20,33 @@ T = TypeVar("T", bound="CompanyServices")
 class CompanyServices:
     """
     Attributes:
-        hosted_services (CompanyHostedServices | Unset):
-        remote_services (CompanyRemoteServices | Unset):
+        hosted_services (CompanyHostedServices | None | Unset): Hosted services provided to a company.
+        remote_services (CompanyRemoteServices | None | Unset): Remote services that a company is allowed to manage.
     """
 
-    hosted_services: CompanyHostedServices | Unset = UNSET
-    remote_services: CompanyRemoteServices | Unset = UNSET
+    hosted_services: CompanyHostedServices | None | Unset = UNSET
+    remote_services: CompanyRemoteServices | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        hosted_services: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.hosted_services, Unset):
-            hosted_services = self.hosted_services.to_dict()
+        from ..models.company_hosted_services import CompanyHostedServices
+        from ..models.company_remote_services import CompanyRemoteServices
 
-        remote_services: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.remote_services, Unset):
+        hosted_services: dict[str, Any] | None | Unset
+        if isinstance(self.hosted_services, Unset):
+            hosted_services = UNSET
+        elif isinstance(self.hosted_services, CompanyHostedServices):
+            hosted_services = self.hosted_services.to_dict()
+        else:
+            hosted_services = self.hosted_services
+
+        remote_services: dict[str, Any] | None | Unset
+        if isinstance(self.remote_services, Unset):
+            remote_services = UNSET
+        elif isinstance(self.remote_services, CompanyRemoteServices):
             remote_services = self.remote_services.to_dict()
+        else:
+            remote_services = self.remote_services
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -48,24 +59,49 @@ class CompanyServices:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.company_hosted_services import CompanyHostedServices
         from ..models.company_remote_services import CompanyRemoteServices
 
         d = dict(src_dict)
-        _hosted_services = d.pop("hostedServices", UNSET)
-        hosted_services: CompanyHostedServices | Unset
-        if isinstance(_hosted_services, Unset):
-            hosted_services = UNSET
-        else:
-            hosted_services = CompanyHostedServices.from_dict(_hosted_services)
 
-        _remote_services = d.pop("remoteServices", UNSET)
-        remote_services: CompanyRemoteServices | Unset
-        if isinstance(_remote_services, Unset):
-            remote_services = UNSET
-        else:
-            remote_services = CompanyRemoteServices.from_dict(_remote_services)
+        def _parse_hosted_services(
+            data: object,
+        ) -> CompanyHostedServices | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                hosted_services_type_0 = CompanyHostedServices.from_dict(data)
+
+                return hosted_services_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CompanyHostedServices | None | Unset, data)
+
+        hosted_services = _parse_hosted_services(d.pop("hostedServices", UNSET))
+
+        def _parse_remote_services(
+            data: object,
+        ) -> CompanyRemoteServices | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                remote_services_type_0 = CompanyRemoteServices.from_dict(data)
+
+                return remote_services_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CompanyRemoteServices | None | Unset, data)
+
+        remote_services = _parse_remote_services(d.pop("remoteServices", UNSET))
 
         company_services = cls(
             hosted_services=hosted_services,

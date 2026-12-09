@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -10,7 +10,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.subscription_plan_external_charge import SubscriptionPlanExternalCharge
+    from ..models.subscription_plan_external_charge import (
+        SubscriptionPlanExternalCharge,
+    )
 
 
 T = TypeVar("T", bound="SubscriptionPlanExternalPlugin")
@@ -51,8 +53,10 @@ class SubscriptionPlanExternalPlugin:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.subscription_plan_external_charge import SubscriptionPlanExternalCharge
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.subscription_plan_external_charge import (
+            SubscriptionPlanExternalCharge,
+        )
 
         d = dict(src_dict)
         _source_uid = d.pop("sourceUid", UNSET)
@@ -67,7 +71,9 @@ class SubscriptionPlanExternalPlugin:
         if _charges is not UNSET:
             charges = []
             for charges_item_data in _charges:
-                charges_item = SubscriptionPlanExternalCharge.from_dict(charges_item_data)
+                charges_item = SubscriptionPlanExternalCharge.from_dict(
+                    charges_item_data
+                )
 
                 charges.append(charges_item)
 

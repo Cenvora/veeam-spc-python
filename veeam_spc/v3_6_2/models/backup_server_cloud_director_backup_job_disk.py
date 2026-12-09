@@ -1,16 +1,20 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_vmware_disks_type_to_process import BackupServerBackupJobVmwareDisksTypeToProcess
+from ..models.backup_server_backup_job_vmware_disks_type_to_process import (
+    BackupServerBackupJobVmwareDisksTypeToProcess,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_cloud_director_object import BackupServerCloudDirectorObject
+    from ..models.backup_server_cloud_director_object import (
+        BackupServerCloudDirectorObject,
+    )
 
 
 T = TypeVar("T", bound="BackupServerCloudDirectorBackupJobDisk")
@@ -61,13 +65,17 @@ class BackupServerCloudDirectorBackupJobDisk:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_cloud_director_object import BackupServerCloudDirectorObject
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_cloud_director_object import (
+            BackupServerCloudDirectorObject,
+        )
 
         d = dict(src_dict)
         vm_object = BackupServerCloudDirectorObject.from_dict(d.pop("vmObject"))
 
-        disks_to_process = BackupServerBackupJobVmwareDisksTypeToProcess(d.pop("disksToProcess"))
+        disks_to_process = BackupServerBackupJobVmwareDisksTypeToProcess(
+            d.pop("disksToProcess")
+        )
 
         disks = cast(list[str], d.pop("disks"))
 
@@ -78,7 +86,9 @@ class BackupServerCloudDirectorBackupJobDisk:
                 return data
             return cast(bool | None | Unset, data)
 
-        remove_from_vm_configuration = _parse_remove_from_vm_configuration(d.pop("removeFromVMConfiguration", UNSET))
+        remove_from_vm_configuration = _parse_remove_from_vm_configuration(
+            d.pop("removeFromVMConfiguration", UNSET)
+        )
 
         backup_server_cloud_director_backup_job_disk = cls(
             vm_object=vm_object,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupAgentSettingsBandwidthSpeedLimitUnit(str, Enum):
+class BackupAgentSettingsBandwidthSpeedLimitUnit(StrEnum):
     KBYTEPERSEC = "KbytePerSec"
     MBITPERSEC = "MbitPerSec"
     MBYTEPERSEC = "MbytePerSec"

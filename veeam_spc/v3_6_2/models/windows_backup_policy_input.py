@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -106,8 +106,10 @@ class WindowsBackupPolicyInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_backup_job_configuration import WindowsBackupJobConfiguration
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_backup_job_configuration import (
+            WindowsBackupJobConfiguration,
+        )
 
         d = dict(src_dict)
         name = d.pop("name")
@@ -116,7 +118,9 @@ class WindowsBackupPolicyInput:
 
         access_mode = BackupPolicyAccessMode(d.pop("accessMode"))
 
-        job_configuration = WindowsBackupJobConfiguration.from_dict(d.pop("jobConfiguration"))
+        job_configuration = WindowsBackupJobConfiguration.from_dict(
+            d.pop("jobConfiguration")
+        )
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
@@ -140,7 +144,9 @@ class WindowsBackupPolicyInput:
                 return data
             return cast(int | None | Unset, data)
 
-        repository_quota_gb = _parse_repository_quota_gb(d.pop("repositoryQuotaGb", UNSET))
+        repository_quota_gb = _parse_repository_quota_gb(
+            d.pop("repositoryQuotaGb", UNSET)
+        )
 
         windows_backup_policy_input = cls(
             name=name,

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class Vb365BackupRepositoryYearlyRetentionPeriod(str, Enum):
+class Vb365BackupRepositoryYearlyRetentionPeriod(StrEnum):
     KEEP = "Keep"
     UNKNOWN = "Unknown"
     YEAR1 = "Year1"

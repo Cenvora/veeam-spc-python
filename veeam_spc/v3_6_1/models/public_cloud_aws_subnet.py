@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,16 +15,16 @@ T = TypeVar("T", bound="PublicCloudAwsSubnet")
 class PublicCloudAwsSubnet:
     """
     Attributes:
-        subnet_id (Union[Unset, str]): ID assigned to a subnet.
-        subnet_name (Union[Unset, str]): AWS name of a subnet.
-        range_ (Union[Unset, str]): Range of IP addresses present in a subnet.
-        display_name (Union[Unset, str]): Display name of a subnet.
+        subnet_id (str | Unset): ID assigned to a subnet.
+        subnet_name (str | Unset): AWS name of a subnet.
+        range_ (str | Unset): Range of IP addresses present in a subnet.
+        display_name (str | Unset): Display name of a subnet.
     """
 
-    subnet_id: Union[Unset, str] = UNSET
-    subnet_name: Union[Unset, str] = UNSET
-    range_: Union[Unset, str] = UNSET
-    display_name: Union[Unset, str] = UNSET
+    subnet_id: str | Unset = UNSET
+    subnet_name: str | Unset = UNSET
+    range_: str | Unset = UNSET
+    display_name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,7 +51,7 @@ class PublicCloudAwsSubnet:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         subnet_id = d.pop("subnetId", UNSET)
 

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class VOneDeploymentLicenseSettingsLicenseSource(str, Enum):
+class VOneDeploymentLicenseSettingsLicenseSource(StrEnum):
     ANSWERXML = "AnswerXml"
     LICENSEFILECONTENT = "LicenseFileContent"
     UNKNOWN = "Unknown"

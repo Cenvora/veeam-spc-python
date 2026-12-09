@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -15,26 +17,26 @@ T = TypeVar("T", bound="SubscriptionPlanExternalCharge")
 class SubscriptionPlanExternalCharge:
     """
     Attributes:
-        charge_uid (Union[Unset, UUID]): UID assigned to a charge rate.
-        measure_type (Union[Unset, MeasureUnitType]): Measurement units of provided services.
-        price (Union[None, Unset, float]): Charge rate.
+        charge_uid (UUID | Unset): UID assigned to a charge rate.
+        measure_type (MeasureUnitType | Unset): Measurement units of provided services.
+        price (float | None | Unset): Charge rate.
     """
 
-    charge_uid: Union[Unset, UUID] = UNSET
-    measure_type: Union[Unset, MeasureUnitType] = UNSET
-    price: Union[None, Unset, float] = UNSET
+    charge_uid: UUID | Unset = UNSET
+    measure_type: MeasureUnitType | Unset = UNSET
+    price: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        charge_uid: Union[Unset, str] = UNSET
+        charge_uid: str | Unset = UNSET
         if not isinstance(self.charge_uid, Unset):
             charge_uid = str(self.charge_uid)
 
-        measure_type: Union[Unset, str] = UNSET
+        measure_type: str | Unset = UNSET
         if not isinstance(self.measure_type, Unset):
             measure_type = self.measure_type.value
 
-        price: Union[None, Unset, float]
+        price: float | None | Unset
         if isinstance(self.price, Unset):
             price = UNSET
         else:
@@ -53,28 +55,28 @@ class SubscriptionPlanExternalCharge:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _charge_uid = d.pop("chargeUid", UNSET)
-        charge_uid: Union[Unset, UUID]
+        charge_uid: UUID | Unset
         if isinstance(_charge_uid, Unset):
             charge_uid = UNSET
         else:
             charge_uid = UUID(_charge_uid)
 
         _measure_type = d.pop("measureType", UNSET)
-        measure_type: Union[Unset, MeasureUnitType]
+        measure_type: MeasureUnitType | Unset
         if isinstance(_measure_type, Unset):
             measure_type = UNSET
         else:
             measure_type = MeasureUnitType(_measure_type)
 
-        def _parse_price(data: object) -> Union[None, Unset, float]:
+        def _parse_price(data: object) -> float | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, float], data)
+            return cast(float | None | Unset, data)
 
         price = _parse_price(d.pop("price", UNSET))
 

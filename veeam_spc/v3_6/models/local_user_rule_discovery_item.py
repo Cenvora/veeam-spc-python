@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,20 +17,20 @@ T = TypeVar("T", bound="LocalUserRuleDiscoveryItem")
 class LocalUserRuleDiscoveryItem:
     """
     Attributes:
-        sid (Union[Unset, str]): SID assigned to a user or group.
-        name (Union[Unset, str]): Name of a user or group.
-        display_name (Union[Unset, str]): Display name of a user or group.
-        description (Union[Unset, str]): Description of a user or group.
-        type_ (Union[Unset, LocalUserRuleType]): Type of a user or group.
-        context_type (Union[Unset, WinContextType]): Type of a location where an account is stored.
+        sid (str | Unset): SID assigned to a user or group.
+        name (str | Unset): Name of a user or group.
+        display_name (str | Unset): Display name of a user or group.
+        description (str | Unset): Description of a user or group.
+        type_ (LocalUserRuleType | Unset): Type of a user or group.
+        context_type (WinContextType | Unset): Type of a location where an account is stored.
     """
 
-    sid: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    display_name: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    type_: Union[Unset, LocalUserRuleType] = UNSET
-    context_type: Union[Unset, WinContextType] = UNSET
+    sid: str | Unset = UNSET
+    name: str | Unset = UNSET
+    display_name: str | Unset = UNSET
+    description: str | Unset = UNSET
+    type_: LocalUserRuleType | Unset = UNSET
+    context_type: WinContextType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,11 +42,11 @@ class LocalUserRuleDiscoveryItem:
 
         description = self.description
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        context_type: Union[Unset, str] = UNSET
+        context_type: str | Unset = UNSET
         if not isinstance(self.context_type, Unset):
             context_type = self.context_type.value
 
@@ -67,7 +69,7 @@ class LocalUserRuleDiscoveryItem:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         sid = d.pop("sid", UNSET)
 
@@ -78,14 +80,14 @@ class LocalUserRuleDiscoveryItem:
         description = d.pop("description", UNSET)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, LocalUserRuleType]
+        type_: LocalUserRuleType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = LocalUserRuleType(_type_)
 
         _context_type = d.pop("contextType", UNSET)
-        context_type: Union[Unset, WinContextType]
+        context_type: WinContextType | Unset
         if isinstance(_context_type, Unset):
             context_type = UNSET
         else:

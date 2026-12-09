@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_win_local_repository import BackupServerWinLocalRepository
+    from ..models.backup_server_win_local_repository import (
+        BackupServerWinLocalRepository,
+    )
     from ..models.response_error import ResponseError
     from ..models.response_metadata_type_0 import ResponseMetadataType0
 
@@ -19,18 +21,18 @@ T = TypeVar("T", bound="GetBackupServerWinLocalRepositoryResponse200")
 
 @_attrs_define
 class GetBackupServerWinLocalRepositoryResponse200:
-    r"""
+    """
     Attributes:
         data (BackupServerWinLocalRepository):  Example: {'description': 'Created by MyCompany admin', 'name':
             'LocalRepo2', 'hostId': '6d18e5fe-20e5-4248-a87f-29a109a44b80', 'importBackup': False, 'importIndex': False,
-            'repository': {'maxTaskCount': 10, 'path': '\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0,
+            'repository': {'maxTaskCount': 10, 'path': '\\\\Backups', 'readWriteLimitEnabled': False, 'readWriteRate': 0,
             'taskLimitEnabled': False, 'advancedSettings': {'alignDataBlocks': False, 'decompressBeforeStoring': False,
             'perVmBackup': False, 'rotatedDriveCleanupMode': 'Disabled', 'rotatedDrives': False}}, 'mountServer': {'type':
             'Windows', 'windows': {'mountServerId': 'b3f66f04-5524-4eaa-9219-d73e9427f30d', 'vPowerNFSEnabled': True,
-            'writeCacheFolder': 'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': {'mountPort': 443,
-            'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-be90-19642626ceb4', 'vPowerNFSEnabled':
-            True, 'writeCacheFolder': 'C:\\ProgramData\\Veeam\\Backup\\IRCache\\', 'vPowerNFSPortSettings': {'mountPort':
-            443, 'vPowerNFSPort': 443}}}}.
+            'writeCacheFolder': 'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\', 'vPowerNFSPortSettings':
+            {'mountPort': 443, 'vPowerNFSPort': 443}}, 'linux': {'mountServerId': '92856fe0-7ea4-49ea-be90-19642626ceb4',
+            'vPowerNFSEnabled': True, 'writeCacheFolder': 'C:\\\\ProgramData\\\\Veeam\\\\Backup\\\\IRCache\\\\',
+            'vPowerNFSPortSettings': {'mountPort': 443, 'vPowerNFSPort': 443}}}}.
         meta (None | ResponseMetadataType0 | Unset):
         errors (list[ResponseError] | None | Unset):
     """
@@ -80,8 +82,10 @@ class GetBackupServerWinLocalRepositoryResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_win_local_repository import BackupServerWinLocalRepository
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_win_local_repository import (
+            BackupServerWinLocalRepository,
+        )
         from ..models.response_error import ResponseError
         from ..models.response_metadata_type_0 import ResponseMetadataType0
 
@@ -96,7 +100,9 @@ class GetBackupServerWinLocalRepositoryResponse200:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_response_metadata_type_0 = ResponseMetadataType0.from_dict(data)
+                componentsschemas_response_metadata_type_0 = (
+                    ResponseMetadataType0.from_dict(data)
+                )
 
                 return componentsschemas_response_metadata_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -116,7 +122,9 @@ class GetBackupServerWinLocalRepositoryResponse200:
                 errors_type_0 = []
                 _errors_type_0 = data
                 for errors_type_0_item_data in _errors_type_0:
-                    errors_type_0_item = ResponseError.from_dict(errors_type_0_item_data)
+                    errors_type_0_item = ResponseError.from_dict(
+                        errors_type_0_item_data
+                    )
 
                     errors_type_0.append(errors_type_0_item)
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,25 +15,25 @@ T = TypeVar("T", bound="NotificationBillingSettings")
 class NotificationBillingSettings:
     """
     Attributes:
-        sender_name (Union[None, Unset, str]): Name of a sender.
-        from_ (Union[None, Unset, str]): Email address from which notifications are sent.
-        subject (Union[Unset, str]): Text that is displayed as a subject of notification. Default: '%company%:
+        sender_name (None | str | Unset): Name of a sender.
+        from_ (None | str | Unset): Email address from which notifications are sent.
+        subject (str | Unset): Text that is displayed as a subject of notification. Default: '%company%:
             %invoicePeriod%'.
     """
 
-    sender_name: Union[None, Unset, str] = UNSET
-    from_: Union[None, Unset, str] = UNSET
-    subject: Union[Unset, str] = "%company%: %invoicePeriod%"
+    sender_name: None | str | Unset = UNSET
+    from_: None | str | Unset = UNSET
+    subject: str | Unset = "%company%: %invoicePeriod%"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        sender_name: Union[None, Unset, str]
+        sender_name: None | str | Unset
         if isinstance(self.sender_name, Unset):
             sender_name = UNSET
         else:
             sender_name = self.sender_name
 
-        from_: Union[None, Unset, str]
+        from_: None | str | Unset
         if isinstance(self.from_, Unset):
             from_ = UNSET
         else:
@@ -52,24 +54,24 @@ class NotificationBillingSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_sender_name(data: object) -> Union[None, Unset, str]:
+        def _parse_sender_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         sender_name = _parse_sender_name(d.pop("senderName", UNSET))
 
-        def _parse_from_(data: object) -> Union[None, Unset, str]:
+        def _parse_from_(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         from_ = _parse_from_(d.pop("from", UNSET))
 

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -7,7 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_vmware_object_size import BackupServerBackupJobVmwareObjectSize
+    from ..models.backup_server_backup_job_vmware_object_size import (
+        BackupServerBackupJobVmwareObjectSize,
+    )
     from ..models.response_error import ResponseError
     from ..models.response_metadata import ResponseMetadata
 
@@ -19,14 +23,14 @@ T = TypeVar("T", bound="ExpandBackupServerVirtualServerObjectContainersResponse2
 class ExpandBackupServerVirtualServerObjectContainersResponse200:
     """
     Attributes:
-        data (list['BackupServerBackupJobVmwareObjectSize']):
-        meta (Union[Unset, ResponseMetadata]):
-        errors (Union[Unset, list['ResponseError']]):
+        data (list[BackupServerBackupJobVmwareObjectSize]):
+        meta (ResponseMetadata | Unset):
+        errors (list[ResponseError] | Unset):
     """
 
-    data: list["BackupServerBackupJobVmwareObjectSize"]
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    data: list[BackupServerBackupJobVmwareObjectSize]
+    meta: ResponseMetadata | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,11 +39,11 @@ class ExpandBackupServerVirtualServerObjectContainersResponse200:
             data_item = data_item_data.to_dict()
             data.append(data_item)
 
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -61,8 +65,10 @@ class ExpandBackupServerVirtualServerObjectContainersResponse200:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_vmware_object_size import BackupServerBackupJobVmwareObjectSize
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_vmware_object_size import (
+            BackupServerBackupJobVmwareObjectSize,
+        )
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
 
@@ -75,18 +81,20 @@ class ExpandBackupServerVirtualServerObjectContainersResponse200:
             data.append(data_item)
 
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
             meta = ResponseMetadata.from_dict(_meta)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         expand_backup_server_virtual_server_object_containers_response_200 = cls(
             data=data,

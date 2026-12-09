@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class JobSessionHeatmapJobResult(str, Enum):
+class JobSessionHeatmapJobResult(StrEnum):
     FAILED = "Failed"
     SUCCESS = "Success"
     UNKNOWN = "Unknown"

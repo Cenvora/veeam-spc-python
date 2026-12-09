@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,15 +19,15 @@ T = TypeVar("T", bound="WorkloadLicenseUsageByPlatform")
 class WorkloadLicenseUsageByPlatform:
     """
     Attributes:
-        type_id (Union[Unset, str]): ID of a workload type and platform.
-        description (Union[Unset, str]): Description of a workload type and platform.
-        objects_by_weight (Union[Unset, list['WorkloadLicenseUsageByWeight']]): License usage by workloads for each
-            number of consumed units.
+        type_id (str | Unset): ID of a workload type and platform.
+        description (str | Unset): Description of a workload type and platform.
+        objects_by_weight (list[WorkloadLicenseUsageByWeight] | Unset): License usage by workloads for each number of
+            consumed units.
     """
 
-    type_id: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    objects_by_weight: Union[Unset, list["WorkloadLicenseUsageByWeight"]] = UNSET
+    type_id: str | Unset = UNSET
+    description: str | Unset = UNSET
+    objects_by_weight: list[WorkloadLicenseUsageByWeight] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,7 +35,7 @@ class WorkloadLicenseUsageByPlatform:
 
         description = self.description
 
-        objects_by_weight: Union[Unset, list[dict[str, Any]]] = UNSET
+        objects_by_weight: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.objects_by_weight, Unset):
             objects_by_weight = []
             for objects_by_weight_item_data in self.objects_by_weight:
@@ -53,20 +55,26 @@ class WorkloadLicenseUsageByPlatform:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workload_license_usage_by_weight import WorkloadLicenseUsageByWeight
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.workload_license_usage_by_weight import (
+            WorkloadLicenseUsageByWeight,
+        )
 
         d = dict(src_dict)
         type_id = d.pop("typeId", UNSET)
 
         description = d.pop("description", UNSET)
 
-        objects_by_weight = []
         _objects_by_weight = d.pop("objectsByWeight", UNSET)
-        for objects_by_weight_item_data in _objects_by_weight or []:
-            objects_by_weight_item = WorkloadLicenseUsageByWeight.from_dict(objects_by_weight_item_data)
+        objects_by_weight: list[WorkloadLicenseUsageByWeight] | Unset = UNSET
+        if _objects_by_weight is not UNSET:
+            objects_by_weight = []
+            for objects_by_weight_item_data in _objects_by_weight:
+                objects_by_weight_item = WorkloadLicenseUsageByWeight.from_dict(
+                    objects_by_weight_item_data
+                )
 
-            objects_by_weight.append(objects_by_weight_item)
+                objects_by_weight.append(objects_by_weight_item)
 
         workload_license_usage_by_platform = cls(
             type_id=type_id,

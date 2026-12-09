@@ -1,10 +1,11 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
@@ -15,24 +16,24 @@ T = TypeVar("T", bound="PulseLicenseContract")
 class PulseLicenseContract:
     """
     Attributes:
-        contract_id (Union[Unset, str]): ID assigned to a rental agreement contract.
-        expiration_date (Union[Unset, datetime.datetime]): Date of rental agreement contract expiration.
-        points_limit (Union[Unset, float]): Maximum number of license points that can be consumed according to rental
+        contract_id (str | Unset): ID assigned to a rental agreement contract.
+        expiration_date (datetime.datetime | Unset): Date of rental agreement contract expiration.
+        points_limit (float | Unset): Maximum number of license points that can be consumed according to rental
             agreement contract.
-        automatic_extension_always_on (Union[Unset, bool]): Indicates whether rental agreement contract must be
-            automatically updated.
+        automatic_extension_always_on (bool | Unset): Indicates whether rental agreement contract must be automatically
+            updated.
     """
 
-    contract_id: Union[Unset, str] = UNSET
-    expiration_date: Union[Unset, datetime.datetime] = UNSET
-    points_limit: Union[Unset, float] = UNSET
-    automatic_extension_always_on: Union[Unset, bool] = UNSET
+    contract_id: str | Unset = UNSET
+    expiration_date: datetime.datetime | Unset = UNSET
+    points_limit: float | Unset = UNSET
+    automatic_extension_always_on: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         contract_id = self.contract_id
 
-        expiration_date: Union[Unset, str] = UNSET
+        expiration_date: str | Unset = UNSET
         if not isinstance(self.expiration_date, Unset):
             expiration_date = self.expiration_date.isoformat()
 
@@ -55,16 +56,16 @@ class PulseLicenseContract:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         contract_id = d.pop("contractId", UNSET)
 
         _expiration_date = d.pop("expirationDate", UNSET)
-        expiration_date: Union[Unset, datetime.datetime]
+        expiration_date: datetime.datetime | Unset
         if isinstance(_expiration_date, Unset):
             expiration_date = UNSET
         else:
-            expiration_date = isoparse(_expiration_date)
+            expiration_date = datetime.datetime.fromisoformat(_expiration_date)
 
         points_limit = d.pop("pointsLimit", UNSET)
 

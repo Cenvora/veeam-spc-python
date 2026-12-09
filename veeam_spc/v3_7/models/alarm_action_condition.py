@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AlarmActionCondition(str, Enum):
+class AlarmActionCondition(StrEnum):
     ALLSTATES = "AllStates"
     ERRORSANDWARNINGS = "ErrorsAndWarnings"
     ERRORSONLY = "ErrorsOnly"

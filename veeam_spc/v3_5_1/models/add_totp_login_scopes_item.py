@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class AddTotpLoginScopesItem(str, Enum):
+class AddTotpLoginScopesItem(StrEnum):
     INTEGRATION = "integration"
     REST = "rest"
     UI = "ui"

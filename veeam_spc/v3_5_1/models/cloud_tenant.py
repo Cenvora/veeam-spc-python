@@ -1,11 +1,12 @@
+from __future__ import annotations
+
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.cloud_tenant_gateway_selection_type import CloudTenantGatewaySelectionType
 from ..models.cloud_tenant_throttling_unit import CloudTenantThrottlingUnit
@@ -30,69 +31,66 @@ class CloudTenant:
             'isNativeReplicationResourcesEnabled': True, 'isVcdReplicationResourcesEnabled': True}
 
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect tenant.
-        name (Union[Unset, str]): Name of a tenant account.
-        description (Union[Unset, str]): Description of a tenant account.
-        hashed_password (Union[Unset, str]): Password of a tenant account.
-        type_ (Union[Unset, CloudTenantType]): Type of a tenant account.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Cloud Connect server.
-        last_active (Union[Unset, datetime.datetime]): The last time when a tenant was active.
-        gateway_selection_type (Union[Unset, CloudTenantGatewaySelectionType]): Type of gateway selection.
-        is_enabled (Union[Unset, bool]): Indicates whether a tenant account is enabled.
-        is_lease_expiration_enabled (Union[Unset, bool]): Indicates whether a tenant account must be disabled
-            automatically.
-        lease_expiration_date (Union[Unset, datetime.datetime]): Date and time when a company account must be disabled.
-        is_backup_protection_enabled (Union[Unset, bool]): Indicates whether deleted backup file protection is enabled.
-        backup_protection_period (Union[Unset, int]): Number of days during which deleted backup files must be kept in
-            the recycle bin on the Veeam Cloud Connect server.
-        is_gateway_failover_enabled (Union[Unset, bool]): Indicates whether a tenant is allowed to fail over to a cloud
+        instance_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect tenant.
+        name (str | Unset): Name of a tenant account.
+        description (str | Unset): Description of a tenant account.
+        hashed_password (str | Unset): Password of a tenant account.
+        type_ (CloudTenantType | Unset): Type of a tenant account.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Cloud Connect server.
+        last_active (datetime.datetime | Unset): The last time when a tenant was active.
+        gateway_selection_type (CloudTenantGatewaySelectionType | Unset): Type of gateway selection.
+        is_enabled (bool | Unset): Indicates whether a tenant account is enabled.
+        is_lease_expiration_enabled (bool | Unset): Indicates whether a tenant account must be disabled automatically.
+        lease_expiration_date (datetime.datetime | Unset): Date and time when a company account must be disabled.
+        is_backup_protection_enabled (bool | Unset): Indicates whether deleted backup file protection is enabled.
+        backup_protection_period (int | Unset): Number of days during which deleted backup files must be kept in the
+            recycle bin on the Veeam Cloud Connect server.
+        is_gateway_failover_enabled (bool | Unset): Indicates whether a tenant is allowed to fail over to a cloud
             gateway that is not added to a selected cloud gateway pool.
-        gateway_pools_uids (Union[Unset, list[UUID]]): Collection of UIDs assigned to gateway pools that are allocated
-            to a company.
+        gateway_pools_uids (list[UUID] | Unset): Collection of UIDs assigned to gateway pools that are allocated to a
+            company.
             > If the collection is empty, company will automatically use a standalone gateway.
-        is_throttling_enabled (Union[Unset, bool]): Indicates whether incoming network traffic that will be accepted
-            from a tenant is limited.
-        throttling_value (Union[Unset, int]): Maximum incoming network traffic bandwidth that will be accepted from a
-            tenant.
+        is_throttling_enabled (bool | Unset): Indicates whether incoming network traffic that will be accepted from a
+            tenant is limited.
+        throttling_value (int | Unset): Maximum incoming network traffic bandwidth that will be accepted from a tenant.
             > If throttling is disabled, the property value is `null`.
-        throttling_unit (Union[Unset, CloudTenantThrottlingUnit]): Measurement units of incoming network traffic
-            accepted from a company.
+        throttling_unit (CloudTenantThrottlingUnit | Unset): Measurement units of incoming network traffic accepted from
+            a company.
             > If throttling is disabled, the property value is `null`.
-        max_concurrent_task (Union[Unset, int]): Maximum number of concurrent tasks available to a tenant.
-        is_backup_resources_enabled (Union[Unset, bool]): Indicates whether cloud backup resources are allocated to a
-            tenant.
-        is_native_replication_resources_enabled (Union[Unset, bool]): Indicates whether cloud replication resources are
+        max_concurrent_task (int | Unset): Maximum number of concurrent tasks available to a tenant.
+        is_backup_resources_enabled (bool | Unset): Indicates whether cloud backup resources are allocated to a tenant.
+        is_native_replication_resources_enabled (bool | Unset): Indicates whether cloud replication resources are
             allocated to a tenant.
-        is_vcd_replication_resources_enabled (Union[Unset, bool]): Indicates whether organization VDCs are allocated to
-            a tenant as cloud hosts.
+        is_vcd_replication_resources_enabled (bool | Unset): Indicates whether organization VDCs are allocated to a
+            tenant as cloud hosts.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
-    description: Union[Unset, str] = UNSET
-    hashed_password: Union[Unset, str] = UNSET
-    type_: Union[Unset, CloudTenantType] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    last_active: Union[Unset, datetime.datetime] = UNSET
-    gateway_selection_type: Union[Unset, CloudTenantGatewaySelectionType] = UNSET
-    is_enabled: Union[Unset, bool] = UNSET
-    is_lease_expiration_enabled: Union[Unset, bool] = UNSET
-    lease_expiration_date: Union[Unset, datetime.datetime] = UNSET
-    is_backup_protection_enabled: Union[Unset, bool] = UNSET
-    backup_protection_period: Union[Unset, int] = UNSET
-    is_gateway_failover_enabled: Union[Unset, bool] = UNSET
-    gateway_pools_uids: Union[Unset, list[UUID]] = UNSET
-    is_throttling_enabled: Union[Unset, bool] = UNSET
-    throttling_value: Union[Unset, int] = UNSET
-    throttling_unit: Union[Unset, CloudTenantThrottlingUnit] = UNSET
-    max_concurrent_task: Union[Unset, int] = UNSET
-    is_backup_resources_enabled: Union[Unset, bool] = UNSET
-    is_native_replication_resources_enabled: Union[Unset, bool] = UNSET
-    is_vcd_replication_resources_enabled: Union[Unset, bool] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
+    description: str | Unset = UNSET
+    hashed_password: str | Unset = UNSET
+    type_: CloudTenantType | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    last_active: datetime.datetime | Unset = UNSET
+    gateway_selection_type: CloudTenantGatewaySelectionType | Unset = UNSET
+    is_enabled: bool | Unset = UNSET
+    is_lease_expiration_enabled: bool | Unset = UNSET
+    lease_expiration_date: datetime.datetime | Unset = UNSET
+    is_backup_protection_enabled: bool | Unset = UNSET
+    backup_protection_period: int | Unset = UNSET
+    is_gateway_failover_enabled: bool | Unset = UNSET
+    gateway_pools_uids: list[UUID] | Unset = UNSET
+    is_throttling_enabled: bool | Unset = UNSET
+    throttling_value: int | Unset = UNSET
+    throttling_unit: CloudTenantThrottlingUnit | Unset = UNSET
+    max_concurrent_task: int | Unset = UNSET
+    is_backup_resources_enabled: bool | Unset = UNSET
+    is_native_replication_resources_enabled: bool | Unset = UNSET
+    is_vcd_replication_resources_enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -102,19 +100,19 @@ class CloudTenant:
 
         hashed_password = self.hashed_password
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
-        last_active: Union[Unset, str] = UNSET
+        last_active: str | Unset = UNSET
         if not isinstance(self.last_active, Unset):
             last_active = self.last_active.isoformat()
 
-        gateway_selection_type: Union[Unset, str] = UNSET
+        gateway_selection_type: str | Unset = UNSET
         if not isinstance(self.gateway_selection_type, Unset):
             gateway_selection_type = self.gateway_selection_type.value
 
@@ -122,7 +120,7 @@ class CloudTenant:
 
         is_lease_expiration_enabled = self.is_lease_expiration_enabled
 
-        lease_expiration_date: Union[Unset, str] = UNSET
+        lease_expiration_date: str | Unset = UNSET
         if not isinstance(self.lease_expiration_date, Unset):
             lease_expiration_date = self.lease_expiration_date.isoformat()
 
@@ -132,7 +130,7 @@ class CloudTenant:
 
         is_gateway_failover_enabled = self.is_gateway_failover_enabled
 
-        gateway_pools_uids: Union[Unset, list[str]] = UNSET
+        gateway_pools_uids: list[str] | Unset = UNSET
         if not isinstance(self.gateway_pools_uids, Unset):
             gateway_pools_uids = []
             for gateway_pools_uids_item_data in self.gateway_pools_uids:
@@ -143,7 +141,7 @@ class CloudTenant:
 
         throttling_value = self.throttling_value
 
-        throttling_unit: Union[Unset, str] = UNSET
+        throttling_unit: str | Unset = UNSET
         if not isinstance(self.throttling_unit, Unset):
             throttling_unit = self.throttling_unit.value
 
@@ -151,7 +149,9 @@ class CloudTenant:
 
         is_backup_resources_enabled = self.is_backup_resources_enabled
 
-        is_native_replication_resources_enabled = self.is_native_replication_resources_enabled
+        is_native_replication_resources_enabled = (
+            self.is_native_replication_resources_enabled
+        )
 
         is_vcd_replication_resources_enabled = self.is_vcd_replication_resources_enabled
 
@@ -199,17 +199,21 @@ class CloudTenant:
         if is_backup_resources_enabled is not UNSET:
             field_dict["isBackupResourcesEnabled"] = is_backup_resources_enabled
         if is_native_replication_resources_enabled is not UNSET:
-            field_dict["isNativeReplicationResourcesEnabled"] = is_native_replication_resources_enabled
+            field_dict["isNativeReplicationResourcesEnabled"] = (
+                is_native_replication_resources_enabled
+            )
         if is_vcd_replication_resources_enabled is not UNSET:
-            field_dict["isVcdReplicationResourcesEnabled"] = is_vcd_replication_resources_enabled
+            field_dict["isVcdReplicationResourcesEnabled"] = (
+                is_vcd_replication_resources_enabled
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -222,43 +226,47 @@ class CloudTenant:
         hashed_password = d.pop("hashedPassword", UNSET)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, CloudTenantType]
+        type_: CloudTenantType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:
             type_ = CloudTenantType(_type_)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:
             backup_server_uid = UUID(_backup_server_uid)
 
         _last_active = d.pop("lastActive", UNSET)
-        last_active: Union[Unset, datetime.datetime]
+        last_active: datetime.datetime | Unset
         if isinstance(_last_active, Unset):
             last_active = UNSET
         else:
-            last_active = isoparse(_last_active)
+            last_active = datetime.datetime.fromisoformat(_last_active)
 
         _gateway_selection_type = d.pop("gatewaySelectionType", UNSET)
-        gateway_selection_type: Union[Unset, CloudTenantGatewaySelectionType]
+        gateway_selection_type: CloudTenantGatewaySelectionType | Unset
         if isinstance(_gateway_selection_type, Unset):
             gateway_selection_type = UNSET
         else:
-            gateway_selection_type = CloudTenantGatewaySelectionType(_gateway_selection_type)
+            gateway_selection_type = CloudTenantGatewaySelectionType(
+                _gateway_selection_type
+            )
 
         is_enabled = d.pop("isEnabled", UNSET)
 
         is_lease_expiration_enabled = d.pop("isLeaseExpirationEnabled", UNSET)
 
         _lease_expiration_date = d.pop("leaseExpirationDate", UNSET)
-        lease_expiration_date: Union[Unset, datetime.datetime]
+        lease_expiration_date: datetime.datetime | Unset
         if isinstance(_lease_expiration_date, Unset):
             lease_expiration_date = UNSET
         else:
-            lease_expiration_date = isoparse(_lease_expiration_date)
+            lease_expiration_date = datetime.datetime.fromisoformat(
+                _lease_expiration_date
+            )
 
         is_backup_protection_enabled = d.pop("isBackupProtectionEnabled", UNSET)
 
@@ -266,19 +274,21 @@ class CloudTenant:
 
         is_gateway_failover_enabled = d.pop("isGatewayFailoverEnabled", UNSET)
 
-        gateway_pools_uids = []
         _gateway_pools_uids = d.pop("gatewayPoolsUids", UNSET)
-        for gateway_pools_uids_item_data in _gateway_pools_uids or []:
-            gateway_pools_uids_item = UUID(gateway_pools_uids_item_data)
+        gateway_pools_uids: list[UUID] | Unset = UNSET
+        if _gateway_pools_uids is not UNSET:
+            gateway_pools_uids = []
+            for gateway_pools_uids_item_data in _gateway_pools_uids:
+                gateway_pools_uids_item = UUID(gateway_pools_uids_item_data)
 
-            gateway_pools_uids.append(gateway_pools_uids_item)
+                gateway_pools_uids.append(gateway_pools_uids_item)
 
         is_throttling_enabled = d.pop("isThrottlingEnabled", UNSET)
 
         throttling_value = d.pop("throttlingValue", UNSET)
 
         _throttling_unit = d.pop("throttlingUnit", UNSET)
-        throttling_unit: Union[Unset, CloudTenantThrottlingUnit]
+        throttling_unit: CloudTenantThrottlingUnit | Unset
         if isinstance(_throttling_unit, Unset):
             throttling_unit = UNSET
         else:
@@ -288,9 +298,13 @@ class CloudTenant:
 
         is_backup_resources_enabled = d.pop("isBackupResourcesEnabled", UNSET)
 
-        is_native_replication_resources_enabled = d.pop("isNativeReplicationResourcesEnabled", UNSET)
+        is_native_replication_resources_enabled = d.pop(
+            "isNativeReplicationResourcesEnabled", UNSET
+        )
 
-        is_vcd_replication_resources_enabled = d.pop("isVcdReplicationResourcesEnabled", UNSET)
+        is_vcd_replication_resources_enabled = d.pop(
+            "isVcdReplicationResourcesEnabled", UNSET
+        )
 
         cloud_tenant = cls(
             instance_uid=instance_uid,

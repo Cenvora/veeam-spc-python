@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,9 +10,13 @@ from ..models.windows_backup_source_backup_mode import WindowsBackupSourceBackup
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.windows_computer_level_backup_source import WindowsComputerLevelBackupSource
+    from ..models.windows_computer_level_backup_source import (
+        WindowsComputerLevelBackupSource,
+    )
     from ..models.windows_file_level_backup_source import WindowsFileLevelBackupSource
-    from ..models.windows_volume_level_backup_source import WindowsVolumeLevelBackupSource
+    from ..models.windows_volume_level_backup_source import (
+        WindowsVolumeLevelBackupSource,
+    )
 
 
 T = TypeVar("T", bound="WindowsBackupSource")
@@ -23,31 +27,55 @@ class WindowsBackupSource:
     """
     Attributes:
         backup_mode (WindowsBackupSourceBackupMode): Backup mode.
-        computer_level_options (WindowsComputerLevelBackupSource | Unset):
-        volume_level_options (WindowsVolumeLevelBackupSource | Unset):
-        file_level_options (WindowsFileLevelBackupSource | Unset):
+        computer_level_options (None | Unset | WindowsComputerLevelBackupSource): Settings for entire computer backup.
+        volume_level_options (None | Unset | WindowsVolumeLevelBackupSource): Settings required for the `Volume` backup
+            mode.
+        file_level_options (None | Unset | WindowsFileLevelBackupSource): Settings required for the `FilesFolders`
+            backup mode.
     """
 
     backup_mode: WindowsBackupSourceBackupMode
-    computer_level_options: WindowsComputerLevelBackupSource | Unset = UNSET
-    volume_level_options: WindowsVolumeLevelBackupSource | Unset = UNSET
-    file_level_options: WindowsFileLevelBackupSource | Unset = UNSET
+    computer_level_options: None | Unset | WindowsComputerLevelBackupSource = UNSET
+    volume_level_options: None | Unset | WindowsVolumeLevelBackupSource = UNSET
+    file_level_options: None | Unset | WindowsFileLevelBackupSource = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.windows_computer_level_backup_source import (
+            WindowsComputerLevelBackupSource,
+        )
+        from ..models.windows_file_level_backup_source import (
+            WindowsFileLevelBackupSource,
+        )
+        from ..models.windows_volume_level_backup_source import (
+            WindowsVolumeLevelBackupSource,
+        )
+
         backup_mode = self.backup_mode.value
 
-        computer_level_options: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.computer_level_options, Unset):
+        computer_level_options: dict[str, Any] | None | Unset
+        if isinstance(self.computer_level_options, Unset):
+            computer_level_options = UNSET
+        elif isinstance(self.computer_level_options, WindowsComputerLevelBackupSource):
             computer_level_options = self.computer_level_options.to_dict()
+        else:
+            computer_level_options = self.computer_level_options
 
-        volume_level_options: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.volume_level_options, Unset):
+        volume_level_options: dict[str, Any] | None | Unset
+        if isinstance(self.volume_level_options, Unset):
+            volume_level_options = UNSET
+        elif isinstance(self.volume_level_options, WindowsVolumeLevelBackupSource):
             volume_level_options = self.volume_level_options.to_dict()
+        else:
+            volume_level_options = self.volume_level_options
 
-        file_level_options: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.file_level_options, Unset):
+        file_level_options: dict[str, Any] | None | Unset
+        if isinstance(self.file_level_options, Unset):
+            file_level_options = UNSET
+        elif isinstance(self.file_level_options, WindowsFileLevelBackupSource):
             file_level_options = self.file_level_options.to_dict()
+        else:
+            file_level_options = self.file_level_options
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -66,34 +94,84 @@ class WindowsBackupSource:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.windows_computer_level_backup_source import WindowsComputerLevelBackupSource
-        from ..models.windows_file_level_backup_source import WindowsFileLevelBackupSource
-        from ..models.windows_volume_level_backup_source import WindowsVolumeLevelBackupSource
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.windows_computer_level_backup_source import (
+            WindowsComputerLevelBackupSource,
+        )
+        from ..models.windows_file_level_backup_source import (
+            WindowsFileLevelBackupSource,
+        )
+        from ..models.windows_volume_level_backup_source import (
+            WindowsVolumeLevelBackupSource,
+        )
 
         d = dict(src_dict)
         backup_mode = WindowsBackupSourceBackupMode(d.pop("backupMode"))
 
-        _computer_level_options = d.pop("computerLevelOptions", UNSET)
-        computer_level_options: WindowsComputerLevelBackupSource | Unset
-        if isinstance(_computer_level_options, Unset):
-            computer_level_options = UNSET
-        else:
-            computer_level_options = WindowsComputerLevelBackupSource.from_dict(_computer_level_options)
+        def _parse_computer_level_options(
+            data: object,
+        ) -> None | Unset | WindowsComputerLevelBackupSource:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                computer_level_options_type_0 = (
+                    WindowsComputerLevelBackupSource.from_dict(data)
+                )
 
-        _volume_level_options = d.pop("volumeLevelOptions", UNSET)
-        volume_level_options: WindowsVolumeLevelBackupSource | Unset
-        if isinstance(_volume_level_options, Unset):
-            volume_level_options = UNSET
-        else:
-            volume_level_options = WindowsVolumeLevelBackupSource.from_dict(_volume_level_options)
+                return computer_level_options_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsComputerLevelBackupSource, data)
 
-        _file_level_options = d.pop("fileLevelOptions", UNSET)
-        file_level_options: WindowsFileLevelBackupSource | Unset
-        if isinstance(_file_level_options, Unset):
-            file_level_options = UNSET
-        else:
-            file_level_options = WindowsFileLevelBackupSource.from_dict(_file_level_options)
+        computer_level_options = _parse_computer_level_options(
+            d.pop("computerLevelOptions", UNSET)
+        )
+
+        def _parse_volume_level_options(
+            data: object,
+        ) -> None | Unset | WindowsVolumeLevelBackupSource:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                volume_level_options_type_0 = WindowsVolumeLevelBackupSource.from_dict(
+                    data
+                )
+
+                return volume_level_options_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsVolumeLevelBackupSource, data)
+
+        volume_level_options = _parse_volume_level_options(
+            d.pop("volumeLevelOptions", UNSET)
+        )
+
+        def _parse_file_level_options(
+            data: object,
+        ) -> None | Unset | WindowsFileLevelBackupSource:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                file_level_options_type_0 = WindowsFileLevelBackupSource.from_dict(data)
+
+                return file_level_options_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | WindowsFileLevelBackupSource, data)
+
+        file_level_options = _parse_file_level_options(d.pop("fileLevelOptions", UNSET))
 
         windows_backup_source = cls(
             backup_mode=backup_mode,

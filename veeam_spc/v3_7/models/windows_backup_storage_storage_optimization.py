@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsBackupStorageStorageOptimization(str, Enum):
+class WindowsBackupStorageStorageOptimization(StrEnum):
     LAN512KB = "Lan512KB"
     LOCAL1MB = "Local1MB"
     LOCALLEGACY8MB = "LocalLegacy8Mb"

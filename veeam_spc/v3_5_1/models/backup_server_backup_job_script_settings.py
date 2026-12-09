@@ -1,15 +1,23 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.backup_server_backup_job_script_processing_mode import BackupServerBackupJobScriptProcessingMode
+from ..models.backup_server_backup_job_script_processing_mode import (
+    BackupServerBackupJobScriptProcessingMode,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.backup_server_backup_job_linux_script import BackupServerBackupJobLinuxScript
-    from ..models.backup_server_backup_job_windows_script import BackupServerBackupJobWindowsScript
+    from ..models.backup_server_backup_job_linux_script import (
+        BackupServerBackupJobLinuxScript,
+    )
+    from ..models.backup_server_backup_job_windows_script import (
+        BackupServerBackupJobWindowsScript,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobScriptSettings")
@@ -21,25 +29,25 @@ class BackupServerBackupJobScriptSettings:
 
     Attributes:
         script_processing_mode (BackupServerBackupJobScriptProcessingMode): Scenario for scripts execution.
-        windows_scripts (Union[Unset, BackupServerBackupJobWindowsScript]): Paths to pre-freeze and post-thaw scripts
-            for Microsoft Windows VMs.
-        linux_scripts (Union[Unset, BackupServerBackupJobLinuxScript]): Paths to pre-freeze and post-thaw scripts for
-            Linux VMs.
+        windows_scripts (BackupServerBackupJobWindowsScript | Unset): Paths to pre-freeze and post-thaw scripts for
+            Microsoft Windows VMs.
+        linux_scripts (BackupServerBackupJobLinuxScript | Unset): Paths to pre-freeze and post-thaw scripts for Linux
+            VMs.
     """
 
     script_processing_mode: BackupServerBackupJobScriptProcessingMode
-    windows_scripts: Union[Unset, "BackupServerBackupJobWindowsScript"] = UNSET
-    linux_scripts: Union[Unset, "BackupServerBackupJobLinuxScript"] = UNSET
+    windows_scripts: BackupServerBackupJobWindowsScript | Unset = UNSET
+    linux_scripts: BackupServerBackupJobLinuxScript | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         script_processing_mode = self.script_processing_mode.value
 
-        windows_scripts: Union[Unset, dict[str, Any]] = UNSET
+        windows_scripts: dict[str, Any] | Unset = UNSET
         if not isinstance(self.windows_scripts, Unset):
             windows_scripts = self.windows_scripts.to_dict()
 
-        linux_scripts: Union[Unset, dict[str, Any]] = UNSET
+        linux_scripts: dict[str, Any] | Unset = UNSET
         if not isinstance(self.linux_scripts, Unset):
             linux_scripts = self.linux_scripts.to_dict()
 
@@ -58,22 +66,30 @@ class BackupServerBackupJobScriptSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.backup_server_backup_job_linux_script import BackupServerBackupJobLinuxScript
-        from ..models.backup_server_backup_job_windows_script import BackupServerBackupJobWindowsScript
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.backup_server_backup_job_linux_script import (
+            BackupServerBackupJobLinuxScript,
+        )
+        from ..models.backup_server_backup_job_windows_script import (
+            BackupServerBackupJobWindowsScript,
+        )
 
         d = dict(src_dict)
-        script_processing_mode = BackupServerBackupJobScriptProcessingMode(d.pop("scriptProcessingMode"))
+        script_processing_mode = BackupServerBackupJobScriptProcessingMode(
+            d.pop("scriptProcessingMode")
+        )
 
         _windows_scripts = d.pop("windowsScripts", UNSET)
-        windows_scripts: Union[Unset, BackupServerBackupJobWindowsScript]
+        windows_scripts: BackupServerBackupJobWindowsScript | Unset
         if isinstance(_windows_scripts, Unset):
             windows_scripts = UNSET
         else:
-            windows_scripts = BackupServerBackupJobWindowsScript.from_dict(_windows_scripts)
+            windows_scripts = BackupServerBackupJobWindowsScript.from_dict(
+                _windows_scripts
+            )
 
         _linux_scripts = d.pop("linuxScripts", UNSET)
-        linux_scripts: Union[Unset, BackupServerBackupJobLinuxScript]
+        linux_scripts: BackupServerBackupJobLinuxScript | Unset
         if isinstance(_linux_scripts, Unset):
             linux_scripts = UNSET
         else:

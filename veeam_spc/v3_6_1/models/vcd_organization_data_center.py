@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -14,43 +16,43 @@ T = TypeVar("T", bound="VcdOrganizationDataCenter")
 class VcdOrganizationDataCenter:
     """
     Attributes:
-        instance_uid (Union[Unset, UUID]): UID assigned to an organization VDC.
-        urn (Union[Unset, str]): URN of an organization VDC. That identifier must be used on working with Vcd job
+        instance_uid (UUID | Unset): UID assigned to an organization VDC.
+        urn (str | Unset): URN of an organization VDC. That identifier must be used on working with Vcd job
             configuration.
-        vcd_organization_uid (Union[Unset, UUID]): UID assigned to a VMware Cloud Director organization.
-        vcd_organization_name (Union[Unset, str]): Name of a VMware Cloud Director organization.
-        vcd_server_uid (Union[Unset, UUID]): UID assigned to a VMware Cloud Director server.
-        backup_server_uid (Union[Unset, UUID]): UID assigned to a Veeam Backup & Replication server.
-        name (Union[Unset, str]): Name of an organization VDC.
+        vcd_organization_uid (UUID | Unset): UID assigned to a VMware Cloud Director organization.
+        vcd_organization_name (str | Unset): Name of a VMware Cloud Director organization.
+        vcd_server_uid (UUID | Unset): UID assigned to a VMware Cloud Director server.
+        backup_server_uid (UUID | Unset): UID assigned to a Veeam Backup & Replication server.
+        name (str | Unset): Name of an organization VDC.
     """
 
-    instance_uid: Union[Unset, UUID] = UNSET
-    urn: Union[Unset, str] = UNSET
-    vcd_organization_uid: Union[Unset, UUID] = UNSET
-    vcd_organization_name: Union[Unset, str] = UNSET
-    vcd_server_uid: Union[Unset, UUID] = UNSET
-    backup_server_uid: Union[Unset, UUID] = UNSET
-    name: Union[Unset, str] = UNSET
+    instance_uid: UUID | Unset = UNSET
+    urn: str | Unset = UNSET
+    vcd_organization_uid: UUID | Unset = UNSET
+    vcd_organization_name: str | Unset = UNSET
+    vcd_server_uid: UUID | Unset = UNSET
+    backup_server_uid: UUID | Unset = UNSET
+    name: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
         urn = self.urn
 
-        vcd_organization_uid: Union[Unset, str] = UNSET
+        vcd_organization_uid: str | Unset = UNSET
         if not isinstance(self.vcd_organization_uid, Unset):
             vcd_organization_uid = str(self.vcd_organization_uid)
 
         vcd_organization_name = self.vcd_organization_name
 
-        vcd_server_uid: Union[Unset, str] = UNSET
+        vcd_server_uid: str | Unset = UNSET
         if not isinstance(self.vcd_server_uid, Unset):
             vcd_server_uid = str(self.vcd_server_uid)
 
-        backup_server_uid: Union[Unset, str] = UNSET
+        backup_server_uid: str | Unset = UNSET
         if not isinstance(self.backup_server_uid, Unset):
             backup_server_uid = str(self.backup_server_uid)
 
@@ -77,10 +79,10 @@ class VcdOrganizationDataCenter:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
@@ -89,7 +91,7 @@ class VcdOrganizationDataCenter:
         urn = d.pop("urn", UNSET)
 
         _vcd_organization_uid = d.pop("vcdOrganizationUid", UNSET)
-        vcd_organization_uid: Union[Unset, UUID]
+        vcd_organization_uid: UUID | Unset
         if isinstance(_vcd_organization_uid, Unset):
             vcd_organization_uid = UNSET
         else:
@@ -98,14 +100,14 @@ class VcdOrganizationDataCenter:
         vcd_organization_name = d.pop("vcdOrganizationName", UNSET)
 
         _vcd_server_uid = d.pop("vcdServerUid", UNSET)
-        vcd_server_uid: Union[Unset, UUID]
+        vcd_server_uid: UUID | Unset
         if isinstance(_vcd_server_uid, Unset):
             vcd_server_uid = UNSET
         else:
             vcd_server_uid = UUID(_vcd_server_uid)
 
         _backup_server_uid = d.pop("backupServerUid", UNSET)
-        backup_server_uid: Union[Unset, UUID]
+        backup_server_uid: UUID | Unset
         if isinstance(_backup_server_uid, Unset):
             backup_server_uid = UNSET
         else:

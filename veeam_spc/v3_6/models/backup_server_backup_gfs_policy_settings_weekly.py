@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,14 +20,14 @@ class BackupServerBackupGFSPolicySettingsWeekly:
 
     Attributes:
         is_enabled (bool): Indicates whether the weekly long-term retention policy is enabled.
-        keep_for_number_of_weeks (Union[Unset, int]): Number of weeks during which restore points must be stored.
-        desired_time (Union[Unset, BackupServerBackupGFSPolicySettingsWeeklyDesiredTime]): Day of the week when the
-            weekly retore point must be created.
+        keep_for_number_of_weeks (int | Unset): Number of weeks during which restore points must be stored.
+        desired_time (BackupServerBackupGFSPolicySettingsWeeklyDesiredTime | Unset): Day of the week when the weekly
+            retore point must be created.
     """
 
     is_enabled: bool
-    keep_for_number_of_weeks: Union[Unset, int] = UNSET
-    desired_time: Union[Unset, BackupServerBackupGFSPolicySettingsWeeklyDesiredTime] = UNSET
+    keep_for_number_of_weeks: int | Unset = UNSET
+    desired_time: BackupServerBackupGFSPolicySettingsWeeklyDesiredTime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -33,7 +35,7 @@ class BackupServerBackupGFSPolicySettingsWeekly:
 
         keep_for_number_of_weeks = self.keep_for_number_of_weeks
 
-        desired_time: Union[Unset, str] = UNSET
+        desired_time: str | Unset = UNSET
         if not isinstance(self.desired_time, Unset):
             desired_time = self.desired_time.value
 
@@ -52,18 +54,20 @@ class BackupServerBackupGFSPolicySettingsWeekly:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         is_enabled = d.pop("isEnabled")
 
         keep_for_number_of_weeks = d.pop("keepForNumberOfWeeks", UNSET)
 
         _desired_time = d.pop("desiredTime", UNSET)
-        desired_time: Union[Unset, BackupServerBackupGFSPolicySettingsWeeklyDesiredTime]
+        desired_time: BackupServerBackupGFSPolicySettingsWeeklyDesiredTime | Unset
         if isinstance(_desired_time, Unset):
             desired_time = UNSET
         else:
-            desired_time = BackupServerBackupGFSPolicySettingsWeeklyDesiredTime(_desired_time)
+            desired_time = BackupServerBackupGFSPolicySettingsWeeklyDesiredTime(
+                _desired_time
+            )
 
         backup_server_backup_gfs_policy_settings_weekly = cls(
             is_enabled=is_enabled,

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,20 +20,20 @@ class UserProfile:
             'address': '90 West Broad St Columbus OH 43215', 'phone': '(524) 745-5371'}
 
     Attributes:
-        first_name (Union[Unset, str]): User first name.
-        last_name (Union[Unset, str]): User last name.
-        title (Union[Unset, UserProfileTitle]): User title. Default: UserProfileTitle.UNKNOWN.
-        email (Union[Unset, str]): User email address.
-        address (Union[Unset, str]): Address of a user or user organization.
-        phone (Union[Unset, str]): Telephone number of a user or user organization.
+        first_name (str | Unset): User first name.
+        last_name (str | Unset): User last name.
+        title (UserProfileTitle | Unset): User title. Default: UserProfileTitle.UNKNOWN.
+        email (str | Unset): User email address.
+        address (str | Unset): Address of a user or user organization.
+        phone (str | Unset): Telephone number of a user or user organization.
     """
 
-    first_name: Union[Unset, str] = UNSET
-    last_name: Union[Unset, str] = UNSET
-    title: Union[Unset, UserProfileTitle] = UserProfileTitle.UNKNOWN
-    email: Union[Unset, str] = UNSET
-    address: Union[Unset, str] = UNSET
-    phone: Union[Unset, str] = UNSET
+    first_name: str | Unset = UNSET
+    last_name: str | Unset = UNSET
+    title: UserProfileTitle | Unset = UserProfileTitle.UNKNOWN
+    email: str | Unset = UNSET
+    address: str | Unset = UNSET
+    phone: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,7 +41,7 @@ class UserProfile:
 
         last_name = self.last_name
 
-        title: Union[Unset, str] = UNSET
+        title: str | Unset = UNSET
         if not isinstance(self.title, Unset):
             title = self.title.value
 
@@ -68,14 +70,14 @@ class UserProfile:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         first_name = d.pop("firstName", UNSET)
 
         last_name = d.pop("lastName", UNSET)
 
         _title = d.pop("title", UNSET)
-        title: Union[Unset, UserProfileTitle]
+        title: UserProfileTitle | Unset
         if isinstance(_title, Unset):
             title = UNSET
         else:

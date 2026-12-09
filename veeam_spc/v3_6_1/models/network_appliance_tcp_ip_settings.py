@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,38 +15,38 @@ T = TypeVar("T", bound="NetworkApplianceTcpIpSettings")
 class NetworkApplianceTcpIpSettings:
     """
     Attributes:
-        dhcp_enabled (Union[Unset, bool]): Indicates whether IP address is automatically assigned to network extension
+        dhcp_enabled (bool | Unset): Indicates whether IP address is automatically assigned to network extension
             appliance by a DHCP server. Default: True.
-        ip_address (Union[None, Unset, str]): IP address of a network extension appliance.
+        ip_address (None | str | Unset): IP address of a network extension appliance.
             > The `null` value indicates that IP address is automatically assigned by a DHCP server.
-        subnet_mask (Union[None, Unset, str]): Subnet mask of a network extension appliance.
+        subnet_mask (None | str | Unset): Subnet mask of a network extension appliance.
             > The `null` value indicates that IP address is automatically assigned by a DHCP server.
-        default_gateway (Union[None, Unset, str]): Default gateway of a network extension appliance.
+        default_gateway (None | str | Unset): Default gateway of a network extension appliance.
             > The `null` value indicates that IP address is automatically assigned by a DHCP server.
     """
 
-    dhcp_enabled: Union[Unset, bool] = True
-    ip_address: Union[None, Unset, str] = UNSET
-    subnet_mask: Union[None, Unset, str] = UNSET
-    default_gateway: Union[None, Unset, str] = UNSET
+    dhcp_enabled: bool | Unset = True
+    ip_address: None | str | Unset = UNSET
+    subnet_mask: None | str | Unset = UNSET
+    default_gateway: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         dhcp_enabled = self.dhcp_enabled
 
-        ip_address: Union[None, Unset, str]
+        ip_address: None | str | Unset
         if isinstance(self.ip_address, Unset):
             ip_address = UNSET
         else:
             ip_address = self.ip_address
 
-        subnet_mask: Union[None, Unset, str]
+        subnet_mask: None | str | Unset
         if isinstance(self.subnet_mask, Unset):
             subnet_mask = UNSET
         else:
             subnet_mask = self.subnet_mask
 
-        default_gateway: Union[None, Unset, str]
+        default_gateway: None | str | Unset
         if isinstance(self.default_gateway, Unset):
             default_gateway = UNSET
         else:
@@ -65,34 +67,34 @@ class NetworkApplianceTcpIpSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         dhcp_enabled = d.pop("dhcpEnabled", UNSET)
 
-        def _parse_ip_address(data: object) -> Union[None, Unset, str]:
+        def _parse_ip_address(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         ip_address = _parse_ip_address(d.pop("ipAddress", UNSET))
 
-        def _parse_subnet_mask(data: object) -> Union[None, Unset, str]:
+        def _parse_subnet_mask(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         subnet_mask = _parse_subnet_mask(d.pop("subnetMask", UNSET))
 
-        def _parse_default_gateway(data: object) -> Union[None, Unset, str]:
+        def _parse_default_gateway(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         default_gateway = _parse_default_gateway(d.pop("defaultGateway", UNSET))
 

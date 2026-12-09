@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,14 +15,14 @@ T = TypeVar("T", bound="PublicCloudAzureDeviceCode")
 class PublicCloudAzureDeviceCode:
     """
     Attributes:
-        user_code (Union[Unset, str]): Verification code used to authenticate to the Azure CLI.
-        verification_url (Union[Unset, str]): Redirect URI used to authenticate to the Azure CLI.
-        device_code_token (Union[Unset, str]): Verification code used to start an authentication session.
+        user_code (str | Unset): Verification code used to authenticate to the Azure CLI.
+        verification_url (str | Unset): Redirect URI used to authenticate to the Azure CLI.
+        device_code_token (str | Unset): Verification code used to start an authentication session.
     """
 
-    user_code: Union[Unset, str] = UNSET
-    verification_url: Union[Unset, str] = UNSET
-    device_code_token: Union[Unset, str] = UNSET
+    user_code: str | Unset = UNSET
+    verification_url: str | Unset = UNSET
+    device_code_token: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,7 +45,7 @@ class PublicCloudAzureDeviceCode:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         user_code = d.pop("userCode", UNSET)
 

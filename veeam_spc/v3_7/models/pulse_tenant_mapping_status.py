@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class PulseTenantMappingStatus(str, Enum):
+class PulseTenantMappingStatus(StrEnum):
     FAILEDTOMAP = "FailedToMap"
     MAPPED = "Mapped"
     MAPPINGINPROGGRESS = "MappingInProggress"

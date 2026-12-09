@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class LinuxMonthlyScheduleSettingsMonthlyMode(str, Enum):
+class LinuxMonthlyScheduleSettingsMonthlyMode(StrEnum):
     DAY = "Day"
     DAYOFWEEK = "DayOfWeek"
     LASTDAYOFMONTH = "LastDayOfMonth"

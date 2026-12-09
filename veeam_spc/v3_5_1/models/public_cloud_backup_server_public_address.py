@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,10 +15,10 @@ T = TypeVar("T", bound="PublicCloudBackupServerPublicAddress")
 class PublicCloudBackupServerPublicAddress:
     """
     Attributes:
-        backup_server_ip_addresses (Union[Unset, str]): Array of IP addresses of a Veeam Cloud Connect site.
+        backup_server_ip_addresses (str | Unset): Array of IP addresses of a Veeam Cloud Connect site.
     """
 
-    backup_server_ip_addresses: Union[Unset, str] = UNSET
+    backup_server_ip_addresses: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,7 +33,7 @@ class PublicCloudBackupServerPublicAddress:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         backup_server_ip_addresses = d.pop("backupServerIpAddresses", UNSET)
 

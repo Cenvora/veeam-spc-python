@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..models.backup_job_operation_mode import BackupJobOperationMode
 from ..models.backup_policy_access_mode import BackupPolicyAccessMode
@@ -174,7 +173,7 @@ class MacBackupPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.mac_backup_job_configuration import MacBackupJobConfiguration
 
         d = dict(src_dict)
@@ -182,7 +181,9 @@ class MacBackupPolicy:
 
         operation_mode = BackupJobOperationMode(d.pop("operationMode"))
 
-        job_configuration = MacBackupJobConfiguration.from_dict(d.pop("jobConfiguration"))
+        job_configuration = MacBackupJobConfiguration.from_dict(
+            d.pop("jobConfiguration")
+        )
 
         access_mode = BackupPolicyAccessMode(d.pop("accessMode"))
 
@@ -224,7 +225,9 @@ class MacBackupPolicy:
                 return data
             return cast(int | None | Unset, data)
 
-        repository_quota_gb = _parse_repository_quota_gb(d.pop("repositoryQuotaGb", UNSET))
+        repository_quota_gb = _parse_repository_quota_gb(
+            d.pop("repositoryQuotaGb", UNSET)
+        )
 
         created_by = d.pop("createdBy", UNSET)
 
@@ -233,7 +236,7 @@ class MacBackupPolicy:
         if isinstance(_modified_date, Unset):
             modified_date = UNSET
         else:
-            modified_date = isoparse(_modified_date)
+            modified_date = datetime.datetime.fromisoformat(_modified_date)
 
         _companies = d.pop("companies", UNSET)
         companies: list[UUID] | Unset = UNSET

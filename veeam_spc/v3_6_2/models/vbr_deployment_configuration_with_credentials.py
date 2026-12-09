@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -24,22 +24,29 @@ class VbrDeploymentConfigurationWithCredentials:
         configuration (VbrDeploymentConfiguration): If the `distribution` and `usePredownloadedIso` properties have the
             `null` value, the most recent version of Veeam Backup & Replication will be downloaded automatically.
         license_settings (VbrDeploymentLicenseSettings):
-        credentials (VbrDeploymentCredentials | Unset):
+        credentials (None | Unset | VbrDeploymentCredentials): Credentials required to access the target server.
+            Credentials are optional if the service provider management agent is installed on the server.
     """
 
     configuration: VbrDeploymentConfiguration
     license_settings: VbrDeploymentLicenseSettings
-    credentials: VbrDeploymentCredentials | Unset = UNSET
+    credentials: None | Unset | VbrDeploymentCredentials = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.vbr_deployment_credentials import VbrDeploymentCredentials
+
         configuration = self.configuration.to_dict()
 
         license_settings = self.license_settings.to_dict()
 
-        credentials: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.credentials, Unset):
+        credentials: dict[str, Any] | None | Unset
+        if isinstance(self.credentials, Unset):
+            credentials = UNSET
+        elif isinstance(self.credentials, VbrDeploymentCredentials):
             credentials = self.credentials.to_dict()
+        else:
+            credentials = self.credentials
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -55,22 +62,36 @@ class VbrDeploymentConfigurationWithCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.vbr_deployment_configuration import VbrDeploymentConfiguration
         from ..models.vbr_deployment_credentials import VbrDeploymentCredentials
-        from ..models.vbr_deployment_license_settings import VbrDeploymentLicenseSettings
+        from ..models.vbr_deployment_license_settings import (
+            VbrDeploymentLicenseSettings,
+        )
 
         d = dict(src_dict)
         configuration = VbrDeploymentConfiguration.from_dict(d.pop("configuration"))
 
-        license_settings = VbrDeploymentLicenseSettings.from_dict(d.pop("licenseSettings"))
+        license_settings = VbrDeploymentLicenseSettings.from_dict(
+            d.pop("licenseSettings")
+        )
 
-        _credentials = d.pop("credentials", UNSET)
-        credentials: VbrDeploymentCredentials | Unset
-        if isinstance(_credentials, Unset):
-            credentials = UNSET
-        else:
-            credentials = VbrDeploymentCredentials.from_dict(_credentials)
+        def _parse_credentials(data: object) -> None | Unset | VbrDeploymentCredentials:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                credentials_type_0 = VbrDeploymentCredentials.from_dict(data)
+
+                return credentials_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VbrDeploymentCredentials, data)
+
+        credentials = _parse_credentials(d.pop("credentials", UNSET))
 
         vbr_deployment_configuration_with_credentials = cls(
             configuration=configuration,

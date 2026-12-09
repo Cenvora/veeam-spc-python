@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -17,17 +19,17 @@ class OrganizationLocation:
     Attributes:
         name (str): Name of a location.
         quota_gb (int): Amount of storage space allocated to a location, in gigabytes.
-        instance_uid (Union[Unset, UUID]): UID assigned to a location in Veeam Service Provider Console.
-        organization_uid (Union[Unset, UUID]): UID assigned to an organization.
-        type_ (Union[Unset, OrganizationLocationType]): Type of an organization location. Default:
+        instance_uid (UUID | Unset): UID assigned to a location in Veeam Service Provider Console.
+        organization_uid (UUID | Unset): UID assigned to an organization.
+        type_ (OrganizationLocationType | Unset): Type of an organization location. Default:
             OrganizationLocationType.CUSTOM.
     """
 
     name: str
     quota_gb: int
-    instance_uid: Union[Unset, UUID] = UNSET
-    organization_uid: Union[Unset, UUID] = UNSET
-    type_: Union[Unset, OrganizationLocationType] = OrganizationLocationType.CUSTOM
+    instance_uid: UUID | Unset = UNSET
+    organization_uid: UUID | Unset = UNSET
+    type_: OrganizationLocationType | Unset = OrganizationLocationType.CUSTOM
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -35,15 +37,15 @@ class OrganizationLocation:
 
         quota_gb = self.quota_gb
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
-        organization_uid: Union[Unset, str] = UNSET
+        organization_uid: str | Unset = UNSET
         if not isinstance(self.organization_uid, Unset):
             organization_uid = str(self.organization_uid)
 
-        type_: Union[Unset, str] = UNSET
+        type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
@@ -65,28 +67,28 @@ class OrganizationLocation:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
 
         quota_gb = d.pop("quotaGb")
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:
             instance_uid = UUID(_instance_uid)
 
         _organization_uid = d.pop("organizationUid", UNSET)
-        organization_uid: Union[Unset, UUID]
+        organization_uid: UUID | Unset
         if isinstance(_organization_uid, Unset):
             organization_uid = UNSET
         else:
             organization_uid = UUID(_organization_uid)
 
         _type_ = d.pop("type", UNSET)
-        type_: Union[Unset, OrganizationLocationType]
+        type_: OrganizationLocationType | Unset
         if isinstance(_type_, Unset):
             type_ = UNSET
         else:

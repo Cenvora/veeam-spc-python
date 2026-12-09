@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerPublicCloudApplianceManagementType(str, Enum):
+class BackupServerPublicCloudApplianceManagementType(StrEnum):
     BYBACKUPSERVER = "ByBackupServer"
     BYCONSOLE = "ByConsole"
     UNKNOWN = "Unknown"

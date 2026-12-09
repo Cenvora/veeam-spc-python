@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -11,31 +13,34 @@ if TYPE_CHECKING:
     from ..models.response_metadata import ResponseMetadata
 
 
-T = TypeVar("T", bound="CheckVb365Microsoft365OrganizationCertificateExistenceInTheStorageResponse200")
+T = TypeVar(
+    "T",
+    bound="CheckVb365Microsoft365OrganizationCertificateExistenceInTheStorageResponse200",
+)
 
 
 @_attrs_define
 class CheckVb365Microsoft365OrganizationCertificateExistenceInTheStorageResponse200:
     """
     Attributes:
-        meta (Union[Unset, ResponseMetadata]):
-        data (Union[Unset, bool]):
-        errors (Union[Unset, list['ResponseError']]):
+        meta (ResponseMetadata | Unset):
+        data (bool | Unset):
+        errors (list[ResponseError] | Unset):
     """
 
-    meta: Union[Unset, "ResponseMetadata"] = UNSET
-    data: Union[Unset, bool] = UNSET
-    errors: Union[Unset, list["ResponseError"]] = UNSET
+    meta: ResponseMetadata | Unset = UNSET
+    data: bool | Unset = UNSET
+    errors: list[ResponseError] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        meta: Union[Unset, dict[str, Any]] = UNSET
+        meta: dict[str, Any] | Unset = UNSET
         if not isinstance(self.meta, Unset):
             meta = self.meta.to_dict()
 
         data = self.data
 
-        errors: Union[Unset, list[dict[str, Any]]] = UNSET
+        errors: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.errors, Unset):
             errors = []
             for errors_item_data in self.errors:
@@ -55,13 +60,13 @@ class CheckVb365Microsoft365OrganizationCertificateExistenceInTheStorageResponse
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.response_error import ResponseError
         from ..models.response_metadata import ResponseMetadata
 
         d = dict(src_dict)
         _meta = d.pop("meta", UNSET)
-        meta: Union[Unset, ResponseMetadata]
+        meta: ResponseMetadata | Unset
         if isinstance(_meta, Unset):
             meta = UNSET
         else:
@@ -69,12 +74,14 @@ class CheckVb365Microsoft365OrganizationCertificateExistenceInTheStorageResponse
 
         data = d.pop("data", UNSET)
 
-        errors = []
         _errors = d.pop("errors", UNSET)
-        for errors_item_data in _errors or []:
-            errors_item = ResponseError.from_dict(errors_item_data)
+        errors: list[ResponseError] | Unset = UNSET
+        if _errors is not UNSET:
+            errors = []
+            for errors_item_data in _errors:
+                errors_item = ResponseError.from_dict(errors_item_data)
 
-            errors.append(errors_item)
+                errors.append(errors_item)
 
         check_vb_365_microsoft_365_organization_certificate_existence_in_the_storage_response_200 = cls(
             meta=meta,

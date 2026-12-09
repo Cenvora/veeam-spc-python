@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -25,7 +25,9 @@ class BackupServerObjectStorageImmutability:
 
     is_enabled: bool | None | Unset = False
     days_count: int | None | Unset = UNSET
-    immutability_mode: BackupServerObjectStorageImmutabilityImmutabilityMode | Unset = UNSET
+    immutability_mode: BackupServerObjectStorageImmutabilityImmutabilityMode | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -58,7 +60,7 @@ class BackupServerObjectStorageImmutability:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
         def _parse_is_enabled(data: object) -> bool | None | Unset:
@@ -84,7 +86,9 @@ class BackupServerObjectStorageImmutability:
         if isinstance(_immutability_mode, Unset):
             immutability_mode = UNSET
         else:
-            immutability_mode = BackupServerObjectStorageImmutabilityImmutabilityMode(_immutability_mode)
+            immutability_mode = BackupServerObjectStorageImmutabilityImmutabilityMode(
+                _immutability_mode
+            )
 
         backup_server_object_storage_immutability = cls(
             is_enabled=is_enabled,

@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -21,22 +23,22 @@ class LinuxBackupPolicy:
     Attributes:
         operation_mode (BackupJobOperationMode): Backup job operation mode.
         job_configuration (LinuxBackupJobConfiguration):
-        instance_uid (Union[Unset, UUID]): UID assigned to a backup policy template.
-        create_subtenants (Union[Unset, bool]): Indicates whether a subtenant must be created for each Veeam Agent for
-            Linux. Default: True.
-        unlimited_subtenant_quota (Union[Unset, bool]): Indicates whether a subtenant can consume unlimited amount of
-            space on a repository. Default: False.
-        repository_quota_gb (Union[Unset, int]): Maximum amount of space that a subtenant can consume on a repository.
+        instance_uid (UUID | Unset): UID assigned to a backup policy template.
+        create_subtenants (bool | Unset): Indicates whether a subtenant must be created for each Veeam Agent for Linux.
+            Default: True.
+        unlimited_subtenant_quota (bool | Unset): Indicates whether a subtenant can consume unlimited amount of space on
+            a repository. Default: False.
+        repository_quota_gb (int | Unset): Maximum amount of space that a subtenant can consume on a repository.
             > If a subtenant can consume unlimited amount of space, the value of this property is ignored.'
              Default: 100.
     """
 
     operation_mode: BackupJobOperationMode
-    job_configuration: "LinuxBackupJobConfiguration"
-    instance_uid: Union[Unset, UUID] = UNSET
-    create_subtenants: Union[Unset, bool] = True
-    unlimited_subtenant_quota: Union[Unset, bool] = False
-    repository_quota_gb: Union[Unset, int] = 100
+    job_configuration: LinuxBackupJobConfiguration
+    instance_uid: UUID | Unset = UNSET
+    create_subtenants: bool | Unset = True
+    unlimited_subtenant_quota: bool | Unset = False
+    repository_quota_gb: int | Unset = 100
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,7 +46,7 @@ class LinuxBackupPolicy:
 
         job_configuration = self.job_configuration.to_dict()
 
-        instance_uid: Union[Unset, str] = UNSET
+        instance_uid: str | Unset = UNSET
         if not isinstance(self.instance_uid, Unset):
             instance_uid = str(self.instance_uid)
 
@@ -74,16 +76,18 @@ class LinuxBackupPolicy:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.linux_backup_job_configuration import LinuxBackupJobConfiguration
 
         d = dict(src_dict)
         operation_mode = BackupJobOperationMode(d.pop("operationMode"))
 
-        job_configuration = LinuxBackupJobConfiguration.from_dict(d.pop("jobConfiguration"))
+        job_configuration = LinuxBackupJobConfiguration.from_dict(
+            d.pop("jobConfiguration")
+        )
 
         _instance_uid = d.pop("instanceUid", UNSET)
-        instance_uid: Union[Unset, UUID]
+        instance_uid: UUID | Unset
         if isinstance(_instance_uid, Unset):
             instance_uid = UNSET
         else:

@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerJobType(str, Enum):
+class BackupServerJobType(StrEnum):
     AGENTBACKUPJOB = "AgentBackupJob"
     AGENTPOLICY = "AgentPolicy"
     AHVSTORAGESNAPSHOTJOB = "AhvStorageSnapshotJob"

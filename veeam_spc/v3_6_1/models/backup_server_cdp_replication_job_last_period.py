@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,38 +18,36 @@ T = TypeVar("T", bound="BackupServerCdpReplicationJobLastPeriod")
 class BackupServerCdpReplicationJobLastPeriod:
     """
     Attributes:
-        success_count (Union[Unset, int]): Number of task sessions completed with the `Success` status.
-        warning_count (Union[Unset, int]): Number of task sessions completed with the `Warning` status.
-        errors_count (Union[Unset, int]): Number of task sessions completed with the `Error` status.
-        average_data (Union[None, Unset, int]): Avarage amount of data processed during the synchronization session, in
+        success_count (int | Unset): Number of task sessions completed with the `Success` status.
+        warning_count (int | Unset): Number of task sessions completed with the `Warning` status.
+        errors_count (int | Unset): Number of task sessions completed with the `Error` status.
+        average_data (int | None | Unset): Avarage amount of data processed during the synchronization session, in
             kilobytes.
-        maximum_data (Union[None, Unset, int]): Maximum amount of data processed during the synchronization session, in
+        maximum_data (int | None | Unset): Maximum amount of data processed during the synchronization session, in
             kilobytes.
-        total_data (Union[None, Unset, int]): Total size of data processed during the synchronization session, in
-            kilobytes.
-        average_duration (Union[None, Unset, int]): Average duration of a syncronization session, in seconds.
-        maximum_duration (Union[None, Unset, int]): Maximum duration of a syncronization session, in seconds.
-        sync_interval (Union[None, Unset, int]): Duration of a synchronization session configured in the policy, in
-            seconds.
-        sla (Union[None, Unset, int]): Percentage of sessions completed within the configured RPO.
-        max_delay (Union[None, Unset, int]): Difference between the configured RPO and time required to transfer and
-            save data, in seconds.
-        bottleneck (Union[Unset, BackupServerCdpReplicationJobLastPeriodBottleneck]): Bottleneck in the data
-            transmission process.
+        total_data (int | None | Unset): Total size of data processed during the synchronization session, in kilobytes.
+        average_duration (int | None | Unset): Average duration of a syncronization session, in seconds.
+        maximum_duration (int | None | Unset): Maximum duration of a syncronization session, in seconds.
+        sync_interval (int | None | Unset): Duration of a synchronization session configured in the policy, in seconds.
+        sla (int | None | Unset): Percentage of sessions completed within the configured RPO.
+        max_delay (int | None | Unset): Difference between the configured RPO and time required to transfer and save
+            data, in seconds.
+        bottleneck (BackupServerCdpReplicationJobLastPeriodBottleneck | Unset): Bottleneck in the data transmission
+            process.
     """
 
-    success_count: Union[Unset, int] = UNSET
-    warning_count: Union[Unset, int] = UNSET
-    errors_count: Union[Unset, int] = UNSET
-    average_data: Union[None, Unset, int] = UNSET
-    maximum_data: Union[None, Unset, int] = UNSET
-    total_data: Union[None, Unset, int] = UNSET
-    average_duration: Union[None, Unset, int] = UNSET
-    maximum_duration: Union[None, Unset, int] = UNSET
-    sync_interval: Union[None, Unset, int] = UNSET
-    sla: Union[None, Unset, int] = UNSET
-    max_delay: Union[None, Unset, int] = UNSET
-    bottleneck: Union[Unset, BackupServerCdpReplicationJobLastPeriodBottleneck] = UNSET
+    success_count: int | Unset = UNSET
+    warning_count: int | Unset = UNSET
+    errors_count: int | Unset = UNSET
+    average_data: int | None | Unset = UNSET
+    maximum_data: int | None | Unset = UNSET
+    total_data: int | None | Unset = UNSET
+    average_duration: int | None | Unset = UNSET
+    maximum_duration: int | None | Unset = UNSET
+    sync_interval: int | None | Unset = UNSET
+    sla: int | None | Unset = UNSET
+    max_delay: int | None | Unset = UNSET
+    bottleneck: BackupServerCdpReplicationJobLastPeriodBottleneck | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -57,55 +57,55 @@ class BackupServerCdpReplicationJobLastPeriod:
 
         errors_count = self.errors_count
 
-        average_data: Union[None, Unset, int]
+        average_data: int | None | Unset
         if isinstance(self.average_data, Unset):
             average_data = UNSET
         else:
             average_data = self.average_data
 
-        maximum_data: Union[None, Unset, int]
+        maximum_data: int | None | Unset
         if isinstance(self.maximum_data, Unset):
             maximum_data = UNSET
         else:
             maximum_data = self.maximum_data
 
-        total_data: Union[None, Unset, int]
+        total_data: int | None | Unset
         if isinstance(self.total_data, Unset):
             total_data = UNSET
         else:
             total_data = self.total_data
 
-        average_duration: Union[None, Unset, int]
+        average_duration: int | None | Unset
         if isinstance(self.average_duration, Unset):
             average_duration = UNSET
         else:
             average_duration = self.average_duration
 
-        maximum_duration: Union[None, Unset, int]
+        maximum_duration: int | None | Unset
         if isinstance(self.maximum_duration, Unset):
             maximum_duration = UNSET
         else:
             maximum_duration = self.maximum_duration
 
-        sync_interval: Union[None, Unset, int]
+        sync_interval: int | None | Unset
         if isinstance(self.sync_interval, Unset):
             sync_interval = UNSET
         else:
             sync_interval = self.sync_interval
 
-        sla: Union[None, Unset, int]
+        sla: int | None | Unset
         if isinstance(self.sla, Unset):
             sla = UNSET
         else:
             sla = self.sla
 
-        max_delay: Union[None, Unset, int]
+        max_delay: int | None | Unset
         if isinstance(self.max_delay, Unset):
             max_delay = UNSET
         else:
             max_delay = self.max_delay
 
-        bottleneck: Union[Unset, str] = UNSET
+        bottleneck: str | Unset = UNSET
         if not isinstance(self.bottleneck, Unset):
             bottleneck = self.bottleneck.value
 
@@ -140,7 +140,7 @@ class BackupServerCdpReplicationJobLastPeriod:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         success_count = d.pop("successCount", UNSET)
 
@@ -148,80 +148,80 @@ class BackupServerCdpReplicationJobLastPeriod:
 
         errors_count = d.pop("errorsCount", UNSET)
 
-        def _parse_average_data(data: object) -> Union[None, Unset, int]:
+        def _parse_average_data(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         average_data = _parse_average_data(d.pop("averageData", UNSET))
 
-        def _parse_maximum_data(data: object) -> Union[None, Unset, int]:
+        def _parse_maximum_data(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         maximum_data = _parse_maximum_data(d.pop("maximumData", UNSET))
 
-        def _parse_total_data(data: object) -> Union[None, Unset, int]:
+        def _parse_total_data(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         total_data = _parse_total_data(d.pop("totalData", UNSET))
 
-        def _parse_average_duration(data: object) -> Union[None, Unset, int]:
+        def _parse_average_duration(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         average_duration = _parse_average_duration(d.pop("averageDuration", UNSET))
 
-        def _parse_maximum_duration(data: object) -> Union[None, Unset, int]:
+        def _parse_maximum_duration(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         maximum_duration = _parse_maximum_duration(d.pop("maximumDuration", UNSET))
 
-        def _parse_sync_interval(data: object) -> Union[None, Unset, int]:
+        def _parse_sync_interval(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         sync_interval = _parse_sync_interval(d.pop("syncInterval", UNSET))
 
-        def _parse_sla(data: object) -> Union[None, Unset, int]:
+        def _parse_sla(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         sla = _parse_sla(d.pop("sla", UNSET))
 
-        def _parse_max_delay(data: object) -> Union[None, Unset, int]:
+        def _parse_max_delay(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         max_delay = _parse_max_delay(d.pop("maxDelay", UNSET))
 
         _bottleneck = d.pop("bottleneck", UNSET)
-        bottleneck: Union[Unset, BackupServerCdpReplicationJobLastPeriodBottleneck]
+        bottleneck: BackupServerCdpReplicationJobLastPeriodBottleneck | Unset
         if isinstance(_bottleneck, Unset):
             bottleneck = UNSET
         else:

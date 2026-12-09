@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import Any, TypeVar, Union
+from typing import Any, Self, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -31,81 +33,79 @@ T = TypeVar("T", bound="SubscriptionPlanVb365")
 class SubscriptionPlanVb365:
     """
     Attributes:
-        subscription_user_price (Union[Unset, float]): Charge rate for a protected Microsoft 365 subscription user.
+        subscription_user_price (float | Unset): Charge rate for a protected Microsoft 365 subscription user. Default:
+            0.0.
+        free_subscription_users (int | Unset): Number of Microsoft 365 subscription user that are managed for free.
+            Default: 0.
+        educational_user_price (float | Unset): Charge rate for a protected Microsoft 365 educational subscription user.
             Default: 0.0.
-        free_subscription_users (Union[Unset, int]): Number of Microsoft 365 subscription user that are managed for
-            free. Default: 0.
-        educational_user_price (Union[Unset, float]): Charge rate for a protected Microsoft 365 educational subscription
-            user. Default: 0.0.
-        free_educational_users (Union[Unset, int]): Number of Microsoft 365 educational subscription users that are
-            managed for free. Default: 0.
-        round_up_used_space (Union[Unset, bool]): Indicates whether storage usage cost must be rounded up to a full data
-            block cost when the consumed storage space does not match data block size. Default: False.
-        standard_storage_used_space_price (Union[Unset, float]): Charge rate for a block of stored Microsoft 365 backup
-            data. Default: 0.0.
-        standard_storage_used_space_chunk_size (Union[Unset, int]): Size of a stored Microsoft 365 backup data block.
-            Default: 1.
-        standard_storage_used_space_units (Union[Unset, SubscriptionPlanVb365StandardStorageUsedSpaceUnits]):
-            Measurement units of stored Microsoft 365 backup data block size. Default:
+        free_educational_users (int | Unset): Number of Microsoft 365 educational subscription users that are managed
+            for free. Default: 0.
+        round_up_used_space (bool | Unset): Indicates whether storage usage cost must be rounded up to a full data block
+            cost when the consumed storage space does not match data block size. Default: False.
+        standard_storage_used_space_price (float | Unset): Charge rate for a block of stored Microsoft 365 backup data.
+            Default: 0.0.
+        standard_storage_used_space_chunk_size (int | Unset): Size of a stored Microsoft 365 backup data block. Default:
+            1.
+        standard_storage_used_space_units (SubscriptionPlanVb365StandardStorageUsedSpaceUnits | Unset): Measurement
+            units of stored Microsoft 365 backup data block size. Default:
             SubscriptionPlanVb365StandardStorageUsedSpaceUnits.GB.
-        free_standard_storage_used_space (Union[Unset, int]): Amount of disk space consumed by Microsoft 365 backups
-            that is processed for free.
+        free_standard_storage_used_space (int | Unset): Amount of disk space consumed by Microsoft 365 backups that is
+            processed for free.
             > Maximum value is `1048576` for GB and `1024` for TB.
-        free_standard_storage_used_space_units (Union[Unset, SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits]):
+        free_standard_storage_used_space_units (SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits | Unset):
             Measurement units of disk space consumed by Microsoft 365 backups that is processed for free. Default:
             SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits.GB.
-        archive_storage_used_space_price (Union[Unset, float]): Charge rate for a block of Microsoft 365 backup copy
-            data stored in an archive repository. Default: 0.0.
-        archive_storage_used_space_chunk_size (Union[Unset, int]): Size of a data block of Microsoft 365 backup copies
+        archive_storage_used_space_price (float | Unset): Charge rate for a block of Microsoft 365 backup copy data
+            stored in an archive repository. Default: 0.0.
+        archive_storage_used_space_chunk_size (int | Unset): Size of a data block of Microsoft 365 backup copies
             storedin an archive repository. Default: 1.
-        archive_storage_used_space_units (Union[Unset, SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits]): Measurement
-            units of Microsoft 365 backup copy data blocks. Default: SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits.GB.
-        free_archive_storage_used_space (Union[Unset, int]): Amount of archive repository disk space consumed by
-            Microsoft 365 backup copies that is processed for free.
+        archive_storage_used_space_units (SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits | Unset): Measurement units
+            of Microsoft 365 backup copy data blocks. Default: SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits.GB.
+        free_archive_storage_used_space (int | Unset): Amount of archive repository disk space consumed by Microsoft 365
+            backup copies that is processed for free.
             > Maximum value is `1048576` for GB and `1024` for TB.
-        free_archive_storage_used_space_units (Union[Unset, SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits]):
+        free_archive_storage_used_space_units (SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits | Unset):
             Measurement units of archive repository disk space consumed by Microsoft 365 backup copies that is processed for
             free. Default: SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits.GB.
-        repository_space_usage_algorithm (Union[Unset, SubscriptionPlanVb365RepositorySpaceUsageAlgorithm]): Type of
-            charge rate for storage space on a repository. Default:
-            SubscriptionPlanVb365RepositorySpaceUsageAlgorithm.CONSUMED.
-        repository_allocated_space_price (Union[Unset, float]): Charge rate for one GB or TB of allocated storage space
-            on a repository. Default: 0.0.
-        repository_allocated_space_units (Union[Unset, SubscriptionPlanVb365RepositoryAllocatedSpaceUnits]): Measurement
-            units of allocated storage space on a repository. Default:
-            SubscriptionPlanVb365RepositoryAllocatedSpaceUnits.GB.
+        repository_space_usage_algorithm (SubscriptionPlanVb365RepositorySpaceUsageAlgorithm | Unset): Type of charge
+            rate for storage space on a repository. Default: SubscriptionPlanVb365RepositorySpaceUsageAlgorithm.CONSUMED.
+        repository_allocated_space_price (float | Unset): Charge rate for one GB or TB of allocated storage space on a
+            repository. Default: 0.0.
+        repository_allocated_space_units (SubscriptionPlanVb365RepositoryAllocatedSpaceUnits | Unset): Measurement units
+            of allocated storage space on a repository. Default: SubscriptionPlanVb365RepositoryAllocatedSpaceUnits.GB.
     """
 
-    subscription_user_price: Union[Unset, float] = 0.0
-    free_subscription_users: Union[Unset, int] = 0
-    educational_user_price: Union[Unset, float] = 0.0
-    free_educational_users: Union[Unset, int] = 0
-    round_up_used_space: Union[Unset, bool] = False
-    standard_storage_used_space_price: Union[Unset, float] = 0.0
-    standard_storage_used_space_chunk_size: Union[Unset, int] = 1
-    standard_storage_used_space_units: Union[Unset, SubscriptionPlanVb365StandardStorageUsedSpaceUnits] = (
-        SubscriptionPlanVb365StandardStorageUsedSpaceUnits.GB
-    )
-    free_standard_storage_used_space: Union[Unset, int] = UNSET
-    free_standard_storage_used_space_units: Union[Unset, SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits] = (
-        SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits.GB
-    )
-    archive_storage_used_space_price: Union[Unset, float] = 0.0
-    archive_storage_used_space_chunk_size: Union[Unset, int] = 1
-    archive_storage_used_space_units: Union[Unset, SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits] = (
-        SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits.GB
-    )
-    free_archive_storage_used_space: Union[Unset, int] = UNSET
-    free_archive_storage_used_space_units: Union[Unset, SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits] = (
-        SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits.GB
-    )
-    repository_space_usage_algorithm: Union[Unset, SubscriptionPlanVb365RepositorySpaceUsageAlgorithm] = (
-        SubscriptionPlanVb365RepositorySpaceUsageAlgorithm.CONSUMED
-    )
-    repository_allocated_space_price: Union[Unset, float] = 0.0
-    repository_allocated_space_units: Union[Unset, SubscriptionPlanVb365RepositoryAllocatedSpaceUnits] = (
-        SubscriptionPlanVb365RepositoryAllocatedSpaceUnits.GB
-    )
+    subscription_user_price: float | Unset = 0.0
+    free_subscription_users: int | Unset = 0
+    educational_user_price: float | Unset = 0.0
+    free_educational_users: int | Unset = 0
+    round_up_used_space: bool | Unset = False
+    standard_storage_used_space_price: float | Unset = 0.0
+    standard_storage_used_space_chunk_size: int | Unset = 1
+    standard_storage_used_space_units: (
+        SubscriptionPlanVb365StandardStorageUsedSpaceUnits | Unset
+    ) = SubscriptionPlanVb365StandardStorageUsedSpaceUnits.GB
+    free_standard_storage_used_space: int | Unset = UNSET
+    free_standard_storage_used_space_units: (
+        SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits | Unset
+    ) = SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits.GB
+    archive_storage_used_space_price: float | Unset = 0.0
+    archive_storage_used_space_chunk_size: int | Unset = 1
+    archive_storage_used_space_units: (
+        SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits | Unset
+    ) = SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits.GB
+    free_archive_storage_used_space: int | Unset = UNSET
+    free_archive_storage_used_space_units: (
+        SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits | Unset
+    ) = SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits.GB
+    repository_space_usage_algorithm: (
+        SubscriptionPlanVb365RepositorySpaceUsageAlgorithm | Unset
+    ) = SubscriptionPlanVb365RepositorySpaceUsageAlgorithm.CONSUMED
+    repository_allocated_space_price: float | Unset = 0.0
+    repository_allocated_space_units: (
+        SubscriptionPlanVb365RepositoryAllocatedSpaceUnits | Unset
+    ) = SubscriptionPlanVb365RepositoryAllocatedSpaceUnits.GB
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -121,41 +121,57 @@ class SubscriptionPlanVb365:
 
         standard_storage_used_space_price = self.standard_storage_used_space_price
 
-        standard_storage_used_space_chunk_size = self.standard_storage_used_space_chunk_size
+        standard_storage_used_space_chunk_size = (
+            self.standard_storage_used_space_chunk_size
+        )
 
-        standard_storage_used_space_units: Union[Unset, str] = UNSET
+        standard_storage_used_space_units: str | Unset = UNSET
         if not isinstance(self.standard_storage_used_space_units, Unset):
-            standard_storage_used_space_units = self.standard_storage_used_space_units.value
+            standard_storage_used_space_units = (
+                self.standard_storage_used_space_units.value
+            )
 
         free_standard_storage_used_space = self.free_standard_storage_used_space
 
-        free_standard_storage_used_space_units: Union[Unset, str] = UNSET
+        free_standard_storage_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_standard_storage_used_space_units, Unset):
-            free_standard_storage_used_space_units = self.free_standard_storage_used_space_units.value
+            free_standard_storage_used_space_units = (
+                self.free_standard_storage_used_space_units.value
+            )
 
         archive_storage_used_space_price = self.archive_storage_used_space_price
 
-        archive_storage_used_space_chunk_size = self.archive_storage_used_space_chunk_size
+        archive_storage_used_space_chunk_size = (
+            self.archive_storage_used_space_chunk_size
+        )
 
-        archive_storage_used_space_units: Union[Unset, str] = UNSET
+        archive_storage_used_space_units: str | Unset = UNSET
         if not isinstance(self.archive_storage_used_space_units, Unset):
-            archive_storage_used_space_units = self.archive_storage_used_space_units.value
+            archive_storage_used_space_units = (
+                self.archive_storage_used_space_units.value
+            )
 
         free_archive_storage_used_space = self.free_archive_storage_used_space
 
-        free_archive_storage_used_space_units: Union[Unset, str] = UNSET
+        free_archive_storage_used_space_units: str | Unset = UNSET
         if not isinstance(self.free_archive_storage_used_space_units, Unset):
-            free_archive_storage_used_space_units = self.free_archive_storage_used_space_units.value
+            free_archive_storage_used_space_units = (
+                self.free_archive_storage_used_space_units.value
+            )
 
-        repository_space_usage_algorithm: Union[Unset, str] = UNSET
+        repository_space_usage_algorithm: str | Unset = UNSET
         if not isinstance(self.repository_space_usage_algorithm, Unset):
-            repository_space_usage_algorithm = self.repository_space_usage_algorithm.value
+            repository_space_usage_algorithm = (
+                self.repository_space_usage_algorithm.value
+            )
 
         repository_allocated_space_price = self.repository_allocated_space_price
 
-        repository_allocated_space_units: Union[Unset, str] = UNSET
+        repository_allocated_space_units: str | Unset = UNSET
         if not isinstance(self.repository_allocated_space_units, Unset):
-            repository_allocated_space_units = self.repository_allocated_space_units.value
+            repository_allocated_space_units = (
+                self.repository_allocated_space_units.value
+            )
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -171,36 +187,60 @@ class SubscriptionPlanVb365:
         if round_up_used_space is not UNSET:
             field_dict["roundUpUsedSpace"] = round_up_used_space
         if standard_storage_used_space_price is not UNSET:
-            field_dict["standardStorageUsedSpacePrice"] = standard_storage_used_space_price
+            field_dict["standardStorageUsedSpacePrice"] = (
+                standard_storage_used_space_price
+            )
         if standard_storage_used_space_chunk_size is not UNSET:
-            field_dict["standardStorageUsedSpaceChunkSize"] = standard_storage_used_space_chunk_size
+            field_dict["standardStorageUsedSpaceChunkSize"] = (
+                standard_storage_used_space_chunk_size
+            )
         if standard_storage_used_space_units is not UNSET:
-            field_dict["standardStorageUsedSpaceUnits"] = standard_storage_used_space_units
+            field_dict["standardStorageUsedSpaceUnits"] = (
+                standard_storage_used_space_units
+            )
         if free_standard_storage_used_space is not UNSET:
-            field_dict["freeStandardStorageUsedSpace"] = free_standard_storage_used_space
+            field_dict["freeStandardStorageUsedSpace"] = (
+                free_standard_storage_used_space
+            )
         if free_standard_storage_used_space_units is not UNSET:
-            field_dict["freeStandardStorageUsedSpaceUnits"] = free_standard_storage_used_space_units
+            field_dict["freeStandardStorageUsedSpaceUnits"] = (
+                free_standard_storage_used_space_units
+            )
         if archive_storage_used_space_price is not UNSET:
-            field_dict["archiveStorageUsedSpacePrice"] = archive_storage_used_space_price
+            field_dict["archiveStorageUsedSpacePrice"] = (
+                archive_storage_used_space_price
+            )
         if archive_storage_used_space_chunk_size is not UNSET:
-            field_dict["archiveStorageUsedSpaceChunkSize"] = archive_storage_used_space_chunk_size
+            field_dict["archiveStorageUsedSpaceChunkSize"] = (
+                archive_storage_used_space_chunk_size
+            )
         if archive_storage_used_space_units is not UNSET:
-            field_dict["archiveStorageUsedSpaceUnits"] = archive_storage_used_space_units
+            field_dict["archiveStorageUsedSpaceUnits"] = (
+                archive_storage_used_space_units
+            )
         if free_archive_storage_used_space is not UNSET:
             field_dict["freeArchiveStorageUsedSpace"] = free_archive_storage_used_space
         if free_archive_storage_used_space_units is not UNSET:
-            field_dict["freeArchiveStorageUsedSpaceUnits"] = free_archive_storage_used_space_units
+            field_dict["freeArchiveStorageUsedSpaceUnits"] = (
+                free_archive_storage_used_space_units
+            )
         if repository_space_usage_algorithm is not UNSET:
-            field_dict["repositorySpaceUsageAlgorithm"] = repository_space_usage_algorithm
+            field_dict["repositorySpaceUsageAlgorithm"] = (
+                repository_space_usage_algorithm
+            )
         if repository_allocated_space_price is not UNSET:
-            field_dict["repositoryAllocatedSpacePrice"] = repository_allocated_space_price
+            field_dict["repositoryAllocatedSpacePrice"] = (
+                repository_allocated_space_price
+            )
         if repository_allocated_space_units is not UNSET:
-            field_dict["repositoryAllocatedSpaceUnits"] = repository_allocated_space_units
+            field_dict["repositoryAllocatedSpaceUnits"] = (
+                repository_allocated_space_units
+            )
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         subscription_user_price = d.pop("subscriptionUserPrice", UNSET)
 
@@ -212,72 +252,112 @@ class SubscriptionPlanVb365:
 
         round_up_used_space = d.pop("roundUpUsedSpace", UNSET)
 
-        standard_storage_used_space_price = d.pop("standardStorageUsedSpacePrice", UNSET)
+        standard_storage_used_space_price = d.pop(
+            "standardStorageUsedSpacePrice", UNSET
+        )
 
-        standard_storage_used_space_chunk_size = d.pop("standardStorageUsedSpaceChunkSize", UNSET)
+        standard_storage_used_space_chunk_size = d.pop(
+            "standardStorageUsedSpaceChunkSize", UNSET
+        )
 
-        _standard_storage_used_space_units = d.pop("standardStorageUsedSpaceUnits", UNSET)
-        standard_storage_used_space_units: Union[Unset, SubscriptionPlanVb365StandardStorageUsedSpaceUnits]
+        _standard_storage_used_space_units = d.pop(
+            "standardStorageUsedSpaceUnits", UNSET
+        )
+        standard_storage_used_space_units: (
+            SubscriptionPlanVb365StandardStorageUsedSpaceUnits | Unset
+        )
         if isinstance(_standard_storage_used_space_units, Unset):
             standard_storage_used_space_units = UNSET
         else:
-            standard_storage_used_space_units = SubscriptionPlanVb365StandardStorageUsedSpaceUnits(
-                _standard_storage_used_space_units
+            standard_storage_used_space_units = (
+                SubscriptionPlanVb365StandardStorageUsedSpaceUnits(
+                    _standard_storage_used_space_units
+                )
             )
 
         free_standard_storage_used_space = d.pop("freeStandardStorageUsedSpace", UNSET)
 
-        _free_standard_storage_used_space_units = d.pop("freeStandardStorageUsedSpaceUnits", UNSET)
-        free_standard_storage_used_space_units: Union[Unset, SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits]
+        _free_standard_storage_used_space_units = d.pop(
+            "freeStandardStorageUsedSpaceUnits", UNSET
+        )
+        free_standard_storage_used_space_units: (
+            SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits | Unset
+        )
         if isinstance(_free_standard_storage_used_space_units, Unset):
             free_standard_storage_used_space_units = UNSET
         else:
-            free_standard_storage_used_space_units = SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits(
-                _free_standard_storage_used_space_units
+            free_standard_storage_used_space_units = (
+                SubscriptionPlanVb365FreeStandardStorageUsedSpaceUnits(
+                    _free_standard_storage_used_space_units
+                )
             )
 
         archive_storage_used_space_price = d.pop("archiveStorageUsedSpacePrice", UNSET)
 
-        archive_storage_used_space_chunk_size = d.pop("archiveStorageUsedSpaceChunkSize", UNSET)
+        archive_storage_used_space_chunk_size = d.pop(
+            "archiveStorageUsedSpaceChunkSize", UNSET
+        )
 
         _archive_storage_used_space_units = d.pop("archiveStorageUsedSpaceUnits", UNSET)
-        archive_storage_used_space_units: Union[Unset, SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits]
+        archive_storage_used_space_units: (
+            SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits | Unset
+        )
         if isinstance(_archive_storage_used_space_units, Unset):
             archive_storage_used_space_units = UNSET
         else:
-            archive_storage_used_space_units = SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits(
-                _archive_storage_used_space_units
+            archive_storage_used_space_units = (
+                SubscriptionPlanVb365ArchiveStorageUsedSpaceUnits(
+                    _archive_storage_used_space_units
+                )
             )
 
         free_archive_storage_used_space = d.pop("freeArchiveStorageUsedSpace", UNSET)
 
-        _free_archive_storage_used_space_units = d.pop("freeArchiveStorageUsedSpaceUnits", UNSET)
-        free_archive_storage_used_space_units: Union[Unset, SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits]
+        _free_archive_storage_used_space_units = d.pop(
+            "freeArchiveStorageUsedSpaceUnits", UNSET
+        )
+        free_archive_storage_used_space_units: (
+            SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits | Unset
+        )
         if isinstance(_free_archive_storage_used_space_units, Unset):
             free_archive_storage_used_space_units = UNSET
         else:
-            free_archive_storage_used_space_units = SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits(
-                _free_archive_storage_used_space_units
+            free_archive_storage_used_space_units = (
+                SubscriptionPlanVb365FreeArchiveStorageUsedSpaceUnits(
+                    _free_archive_storage_used_space_units
+                )
             )
 
-        _repository_space_usage_algorithm = d.pop("repositorySpaceUsageAlgorithm", UNSET)
-        repository_space_usage_algorithm: Union[Unset, SubscriptionPlanVb365RepositorySpaceUsageAlgorithm]
+        _repository_space_usage_algorithm = d.pop(
+            "repositorySpaceUsageAlgorithm", UNSET
+        )
+        repository_space_usage_algorithm: (
+            SubscriptionPlanVb365RepositorySpaceUsageAlgorithm | Unset
+        )
         if isinstance(_repository_space_usage_algorithm, Unset):
             repository_space_usage_algorithm = UNSET
         else:
-            repository_space_usage_algorithm = SubscriptionPlanVb365RepositorySpaceUsageAlgorithm(
-                _repository_space_usage_algorithm
+            repository_space_usage_algorithm = (
+                SubscriptionPlanVb365RepositorySpaceUsageAlgorithm(
+                    _repository_space_usage_algorithm
+                )
             )
 
         repository_allocated_space_price = d.pop("repositoryAllocatedSpacePrice", UNSET)
 
-        _repository_allocated_space_units = d.pop("repositoryAllocatedSpaceUnits", UNSET)
-        repository_allocated_space_units: Union[Unset, SubscriptionPlanVb365RepositoryAllocatedSpaceUnits]
+        _repository_allocated_space_units = d.pop(
+            "repositoryAllocatedSpaceUnits", UNSET
+        )
+        repository_allocated_space_units: (
+            SubscriptionPlanVb365RepositoryAllocatedSpaceUnits | Unset
+        )
         if isinstance(_repository_allocated_space_units, Unset):
             repository_allocated_space_units = UNSET
         else:
-            repository_allocated_space_units = SubscriptionPlanVb365RepositoryAllocatedSpaceUnits(
-                _repository_allocated_space_units
+            repository_allocated_space_units = (
+                SubscriptionPlanVb365RepositoryAllocatedSpaceUnits(
+                    _repository_allocated_space_units
+                )
             )
 
         subscription_plan_vb_365 = cls(

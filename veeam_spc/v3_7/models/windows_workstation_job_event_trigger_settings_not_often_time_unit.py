@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit(str, Enum):
+class WindowsWorkstationJobEventTriggerSettingsNotOftenTimeUnit(StrEnum):
     DAYS = "Days"
     HOURS = "Hours"
     MINUTES = "Minutes"

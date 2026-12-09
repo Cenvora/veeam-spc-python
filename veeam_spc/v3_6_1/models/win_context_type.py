@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class WinContextType(str, Enum):
+class WinContextType(StrEnum):
     APPLICATIONDIRECTORY = "applicationDirectory"
     DOMAIN = "domain"
     MACHINE = "machine"

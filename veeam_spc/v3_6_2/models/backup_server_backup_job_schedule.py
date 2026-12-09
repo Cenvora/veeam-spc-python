@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,12 +15,18 @@ if TYPE_CHECKING:
     from ..models.backup_server_backup_job_schedule_backup_window_type_0 import (
         BackupServerBackupJobScheduleBackupWindowType0,
     )
-    from ..models.backup_server_backup_job_schedule_daily_type_0 import BackupServerBackupJobScheduleDailyType0
-    from ..models.backup_server_backup_job_schedule_monthly_type_0 import BackupServerBackupJobScheduleMonthlyType0
+    from ..models.backup_server_backup_job_schedule_daily_type_0 import (
+        BackupServerBackupJobScheduleDailyType0,
+    )
+    from ..models.backup_server_backup_job_schedule_monthly_type_0 import (
+        BackupServerBackupJobScheduleMonthlyType0,
+    )
     from ..models.backup_server_backup_job_schedule_periodically_type_0 import (
         BackupServerBackupJobSchedulePeriodicallyType0,
     )
-    from ..models.backup_server_backup_job_schedule_retry_type_0 import BackupServerBackupJobScheduleRetryType0
+    from ..models.backup_server_backup_job_schedule_retry_type_0 import (
+        BackupServerBackupJobScheduleRetryType0,
+    )
 
 
 T = TypeVar("T", bound="BackupServerBackupJobSchedule")
@@ -46,7 +52,9 @@ class BackupServerBackupJobSchedule:
     monthly: BackupServerBackupJobScheduleMonthlyType0 | None | Unset = UNSET
     periodically: BackupServerBackupJobSchedulePeriodicallyType0 | None | Unset = UNSET
     continuously: BackupServerBackupJobScheduleBackupWindowType0 | None | Unset = UNSET
-    after_this_job: BackupServerBackupJobScheduleAfterThisJobType0 | None | Unset = UNSET
+    after_this_job: BackupServerBackupJobScheduleAfterThisJobType0 | None | Unset = (
+        UNSET
+    )
     retry: BackupServerBackupJobScheduleRetryType0 | None | Unset = UNSET
     backup_window: BackupServerBackupJobScheduleBackupWindowType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -58,12 +66,18 @@ class BackupServerBackupJobSchedule:
         from ..models.backup_server_backup_job_schedule_backup_window_type_0 import (
             BackupServerBackupJobScheduleBackupWindowType0,
         )
-        from ..models.backup_server_backup_job_schedule_daily_type_0 import BackupServerBackupJobScheduleDailyType0
-        from ..models.backup_server_backup_job_schedule_monthly_type_0 import BackupServerBackupJobScheduleMonthlyType0
+        from ..models.backup_server_backup_job_schedule_daily_type_0 import (
+            BackupServerBackupJobScheduleDailyType0,
+        )
+        from ..models.backup_server_backup_job_schedule_monthly_type_0 import (
+            BackupServerBackupJobScheduleMonthlyType0,
+        )
         from ..models.backup_server_backup_job_schedule_periodically_type_0 import (
             BackupServerBackupJobSchedulePeriodicallyType0,
         )
-        from ..models.backup_server_backup_job_schedule_retry_type_0 import BackupServerBackupJobScheduleRetryType0
+        from ..models.backup_server_backup_job_schedule_retry_type_0 import (
+            BackupServerBackupJobScheduleRetryType0,
+        )
 
         run_automatically = self.run_automatically
 
@@ -86,7 +100,9 @@ class BackupServerBackupJobSchedule:
         periodically: dict[str, Any] | None | Unset
         if isinstance(self.periodically, Unset):
             periodically = UNSET
-        elif isinstance(self.periodically, BackupServerBackupJobSchedulePeriodicallyType0):
+        elif isinstance(
+            self.periodically, BackupServerBackupJobSchedulePeriodicallyType0
+        ):
             periodically = self.periodically.to_dict()
         else:
             periodically = self.periodically
@@ -94,7 +110,9 @@ class BackupServerBackupJobSchedule:
         continuously: dict[str, Any] | None | Unset
         if isinstance(self.continuously, Unset):
             continuously = UNSET
-        elif isinstance(self.continuously, BackupServerBackupJobScheduleBackupWindowType0):
+        elif isinstance(
+            self.continuously, BackupServerBackupJobScheduleBackupWindowType0
+        ):
             continuously = self.continuously.to_dict()
         else:
             continuously = self.continuously
@@ -102,7 +120,9 @@ class BackupServerBackupJobSchedule:
         after_this_job: dict[str, Any] | None | Unset
         if isinstance(self.after_this_job, Unset):
             after_this_job = UNSET
-        elif isinstance(self.after_this_job, BackupServerBackupJobScheduleAfterThisJobType0):
+        elif isinstance(
+            self.after_this_job, BackupServerBackupJobScheduleAfterThisJobType0
+        ):
             after_this_job = self.after_this_job.to_dict()
         else:
             after_this_job = self.after_this_job
@@ -118,7 +138,9 @@ class BackupServerBackupJobSchedule:
         backup_window: dict[str, Any] | None | Unset
         if isinstance(self.backup_window, Unset):
             backup_window = UNSET
-        elif isinstance(self.backup_window, BackupServerBackupJobScheduleBackupWindowType0):
+        elif isinstance(
+            self.backup_window, BackupServerBackupJobScheduleBackupWindowType0
+        ):
             backup_window = self.backup_window.to_dict()
         else:
             backup_window = self.backup_window
@@ -146,24 +168,32 @@ class BackupServerBackupJobSchedule:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.backup_server_backup_job_schedule_after_this_job_type_0 import (
             BackupServerBackupJobScheduleAfterThisJobType0,
         )
         from ..models.backup_server_backup_job_schedule_backup_window_type_0 import (
             BackupServerBackupJobScheduleBackupWindowType0,
         )
-        from ..models.backup_server_backup_job_schedule_daily_type_0 import BackupServerBackupJobScheduleDailyType0
-        from ..models.backup_server_backup_job_schedule_monthly_type_0 import BackupServerBackupJobScheduleMonthlyType0
+        from ..models.backup_server_backup_job_schedule_daily_type_0 import (
+            BackupServerBackupJobScheduleDailyType0,
+        )
+        from ..models.backup_server_backup_job_schedule_monthly_type_0 import (
+            BackupServerBackupJobScheduleMonthlyType0,
+        )
         from ..models.backup_server_backup_job_schedule_periodically_type_0 import (
             BackupServerBackupJobSchedulePeriodicallyType0,
         )
-        from ..models.backup_server_backup_job_schedule_retry_type_0 import BackupServerBackupJobScheduleRetryType0
+        from ..models.backup_server_backup_job_schedule_retry_type_0 import (
+            BackupServerBackupJobScheduleRetryType0,
+        )
 
         d = dict(src_dict)
         run_automatically = d.pop("runAutomatically", UNSET)
 
-        def _parse_daily(data: object) -> BackupServerBackupJobScheduleDailyType0 | None | Unset:
+        def _parse_daily(
+            data: object,
+        ) -> BackupServerBackupJobScheduleDailyType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -182,7 +212,9 @@ class BackupServerBackupJobSchedule:
 
         daily = _parse_daily(d.pop("daily", UNSET))
 
-        def _parse_monthly(data: object) -> BackupServerBackupJobScheduleMonthlyType0 | None | Unset:
+        def _parse_monthly(
+            data: object,
+        ) -> BackupServerBackupJobScheduleMonthlyType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -194,14 +226,18 @@ class BackupServerBackupJobSchedule:
                     BackupServerBackupJobScheduleMonthlyType0.from_dict(data)
                 )
 
-                return componentsschemas_backup_server_backup_job_schedule_monthly_type_0
+                return (
+                    componentsschemas_backup_server_backup_job_schedule_monthly_type_0
+                )
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(BackupServerBackupJobScheduleMonthlyType0 | None | Unset, data)
 
         monthly = _parse_monthly(d.pop("monthly", UNSET))
 
-        def _parse_periodically(data: object) -> BackupServerBackupJobSchedulePeriodicallyType0 | None | Unset:
+        def _parse_periodically(
+            data: object,
+        ) -> BackupServerBackupJobSchedulePeriodicallyType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -209,18 +245,22 @@ class BackupServerBackupJobSchedule:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_schedule_periodically_type_0 = (
-                    BackupServerBackupJobSchedulePeriodicallyType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_schedule_periodically_type_0 = BackupServerBackupJobSchedulePeriodicallyType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_schedule_periodically_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerBackupJobSchedulePeriodicallyType0 | None | Unset, data)
+            return cast(
+                BackupServerBackupJobSchedulePeriodicallyType0 | None | Unset, data
+            )
 
         periodically = _parse_periodically(d.pop("periodically", UNSET))
 
-        def _parse_continuously(data: object) -> BackupServerBackupJobScheduleBackupWindowType0 | None | Unset:
+        def _parse_continuously(
+            data: object,
+        ) -> BackupServerBackupJobScheduleBackupWindowType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -228,18 +268,22 @@ class BackupServerBackupJobSchedule:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_schedule_backup_window_type_0 = (
-                    BackupServerBackupJobScheduleBackupWindowType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_schedule_backup_window_type_0 = BackupServerBackupJobScheduleBackupWindowType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_schedule_backup_window_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerBackupJobScheduleBackupWindowType0 | None | Unset, data)
+            return cast(
+                BackupServerBackupJobScheduleBackupWindowType0 | None | Unset, data
+            )
 
         continuously = _parse_continuously(d.pop("continuously", UNSET))
 
-        def _parse_after_this_job(data: object) -> BackupServerBackupJobScheduleAfterThisJobType0 | None | Unset:
+        def _parse_after_this_job(
+            data: object,
+        ) -> BackupServerBackupJobScheduleAfterThisJobType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -247,18 +291,22 @@ class BackupServerBackupJobSchedule:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_schedule_after_this_job_type_0 = (
-                    BackupServerBackupJobScheduleAfterThisJobType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_schedule_after_this_job_type_0 = BackupServerBackupJobScheduleAfterThisJobType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_schedule_after_this_job_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerBackupJobScheduleAfterThisJobType0 | None | Unset, data)
+            return cast(
+                BackupServerBackupJobScheduleAfterThisJobType0 | None | Unset, data
+            )
 
         after_this_job = _parse_after_this_job(d.pop("afterThisJob", UNSET))
 
-        def _parse_retry(data: object) -> BackupServerBackupJobScheduleRetryType0 | None | Unset:
+        def _parse_retry(
+            data: object,
+        ) -> BackupServerBackupJobScheduleRetryType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -277,7 +325,9 @@ class BackupServerBackupJobSchedule:
 
         retry = _parse_retry(d.pop("retry", UNSET))
 
-        def _parse_backup_window(data: object) -> BackupServerBackupJobScheduleBackupWindowType0 | None | Unset:
+        def _parse_backup_window(
+            data: object,
+        ) -> BackupServerBackupJobScheduleBackupWindowType0 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -285,14 +335,16 @@ class BackupServerBackupJobSchedule:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_backup_server_backup_job_schedule_backup_window_type_0 = (
-                    BackupServerBackupJobScheduleBackupWindowType0.from_dict(data)
+                componentsschemas_backup_server_backup_job_schedule_backup_window_type_0 = BackupServerBackupJobScheduleBackupWindowType0.from_dict(
+                    data
                 )
 
                 return componentsschemas_backup_server_backup_job_schedule_backup_window_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(BackupServerBackupJobScheduleBackupWindowType0 | None | Unset, data)
+            return cast(
+                BackupServerBackupJobScheduleBackupWindowType0 | None | Unset, data
+            )
 
         backup_window = _parse_backup_window(d.pop("backupWindow", UNSET))
 

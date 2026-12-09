@@ -1,5 +1,7 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, Union, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -31,13 +33,15 @@ class PublicCloudAzureAddExistingApplianceInput:
         account (PublicCloudAzureAddExistingApplianceInputAccount):
         virtual_machine (PublicCloudAzureAddExistingApplianceInputVirtualMachine):
         guest_os_credentials (PublicCloudAzureAddExistingApplianceInputGuestOsCredentials):
-        network (Union['PublicCloudAzureAddExistingApplianceInputNetworkType0', None, Unset]):
+        network (None | PublicCloudAzureAddExistingApplianceInputNetworkType0 | Unset):
     """
 
-    account: "PublicCloudAzureAddExistingApplianceInputAccount"
-    virtual_machine: "PublicCloudAzureAddExistingApplianceInputVirtualMachine"
-    guest_os_credentials: "PublicCloudAzureAddExistingApplianceInputGuestOsCredentials"
-    network: Union["PublicCloudAzureAddExistingApplianceInputNetworkType0", None, Unset] = UNSET
+    account: PublicCloudAzureAddExistingApplianceInputAccount
+    virtual_machine: PublicCloudAzureAddExistingApplianceInputVirtualMachine
+    guest_os_credentials: PublicCloudAzureAddExistingApplianceInputGuestOsCredentials
+    network: None | PublicCloudAzureAddExistingApplianceInputNetworkType0 | Unset = (
+        UNSET
+    )
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,10 +55,12 @@ class PublicCloudAzureAddExistingApplianceInput:
 
         guest_os_credentials = self.guest_os_credentials.to_dict()
 
-        network: Union[None, Unset, dict[str, Any]]
+        network: dict[str, Any] | None | Unset
         if isinstance(self.network, Unset):
             network = UNSET
-        elif isinstance(self.network, PublicCloudAzureAddExistingApplianceInputNetworkType0):
+        elif isinstance(
+            self.network, PublicCloudAzureAddExistingApplianceInputNetworkType0
+        ):
             network = self.network.to_dict()
         else:
             network = self.network
@@ -74,7 +80,7 @@ class PublicCloudAzureAddExistingApplianceInput:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.public_cloud_azure_add_existing_appliance_input_account import (
             PublicCloudAzureAddExistingApplianceInputAccount,
         )
@@ -89,15 +95,25 @@ class PublicCloudAzureAddExistingApplianceInput:
         )
 
         d = dict(src_dict)
-        account = PublicCloudAzureAddExistingApplianceInputAccount.from_dict(d.pop("account"))
-
-        virtual_machine = PublicCloudAzureAddExistingApplianceInputVirtualMachine.from_dict(d.pop("virtualMachine"))
-
-        guest_os_credentials = PublicCloudAzureAddExistingApplianceInputGuestOsCredentials.from_dict(
-            d.pop("guestOsCredentials")
+        account = PublicCloudAzureAddExistingApplianceInputAccount.from_dict(
+            d.pop("account")
         )
 
-        def _parse_network(data: object) -> Union["PublicCloudAzureAddExistingApplianceInputNetworkType0", None, Unset]:
+        virtual_machine = (
+            PublicCloudAzureAddExistingApplianceInputVirtualMachine.from_dict(
+                d.pop("virtualMachine")
+            )
+        )
+
+        guest_os_credentials = (
+            PublicCloudAzureAddExistingApplianceInputGuestOsCredentials.from_dict(
+                d.pop("guestOsCredentials")
+            )
+        )
+
+        def _parse_network(
+            data: object,
+        ) -> None | PublicCloudAzureAddExistingApplianceInputNetworkType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -105,12 +121,19 @@ class PublicCloudAzureAddExistingApplianceInput:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                network_type_0 = PublicCloudAzureAddExistingApplianceInputNetworkType0.from_dict(data)
+                network_type_0 = (
+                    PublicCloudAzureAddExistingApplianceInputNetworkType0.from_dict(
+                        data
+                    )
+                )
 
                 return network_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union["PublicCloudAzureAddExistingApplianceInputNetworkType0", None, Unset], data)
+            return cast(
+                None | PublicCloudAzureAddExistingApplianceInputNetworkType0 | Unset,
+                data,
+            )
 
         network = _parse_network(d.pop("network", UNSET))
 

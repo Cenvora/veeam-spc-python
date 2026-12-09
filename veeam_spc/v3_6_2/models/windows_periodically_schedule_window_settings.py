@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -54,12 +54,14 @@ class WindowsPeriodicallyScheduleWindowSettings:
         return field_dict
 
     @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.job_schedule_window_day import JobScheduleWindowDay
 
         d = dict(src_dict)
 
-        def _parse_schedule_window(data: object) -> list[JobScheduleWindowDay] | None | Unset:
+        def _parse_schedule_window(
+            data: object,
+        ) -> list[JobScheduleWindowDay] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -70,7 +72,9 @@ class WindowsPeriodicallyScheduleWindowSettings:
                 schedule_window_type_0 = []
                 _schedule_window_type_0 = data
                 for schedule_window_type_0_item_data in _schedule_window_type_0:
-                    schedule_window_type_0_item = JobScheduleWindowDay.from_dict(schedule_window_type_0_item_data)
+                    schedule_window_type_0_item = JobScheduleWindowDay.from_dict(
+                        schedule_window_type_0_item_data
+                    )
 
                     schedule_window_type_0.append(schedule_window_type_0_item)
 

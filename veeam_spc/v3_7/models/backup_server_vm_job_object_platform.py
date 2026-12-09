@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class BackupServerVmJobObjectPlatform(str, Enum):
+class BackupServerVmJobObjectPlatform(StrEnum):
     HPEMORPHEUSVMESSENTIALS = "HpeMorpheusVmEssentials"
     HYPERV = "HyperV"
     KUBEVIRT = "KubeVirt"
